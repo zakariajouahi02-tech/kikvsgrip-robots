@@ -440,6 +440,20 @@
       "slot": "2026-12-23T07:00:00Z",
       "scheduled_for": "2026-12-23T07:00:00Z",
       "story_post_id": "6b2b45b222f49b22245ed890"
+    },
+    {
+      "date": "2026-12-23 03:54",
+      "signature": {
+        "projet": "redkop",
+        "video": "redkop-quiz-03-gf-maroc"
+      },
+      "title": "Guess the flag: easy at first, impossible at the end",
+      "zernio_post_id": "6b2b45ed2554cab3cc929e19",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-23T08:00:00Z",
+      "scheduled_for": "2026-12-23T08:00:00Z",
+      "story_post_id": "6b2b45ee2554cab3cc929e2b"
     }
   ]
 }
