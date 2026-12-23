@@ -1,42 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-09T17": {
-      "title": "Pistachio Cranberry Biscotti",
-      "idea": "Pistachio Cranberry Biscotti",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a862a5d3ce483be41cd6",
-      "reel_post_id": "6b18a9264ef378afa42c17b8",
-      "reel": "12 h 30"
-    },
-    "2026-12-09T18": {
-      "title": "Santa Claus Pancakes",
-      "idea": "Santa Claus Pancakes",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a8814ef378afa42c1620"
-    },
-    "2026-12-09T20": {
-      "title": "Foolproof Cinnamon Star Cookies",
-      "idea": "Cinnamon Star Cookies",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a8a09d81e0de062d4461"
-    },
-    "2026-12-09T22": {
-      "title": "Holiday Mashed Potato Casserole",
-      "idea": "Holiday Mashed Potato Casserole",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a8c59d81e0de062d44f0",
-      "reel_post_id": "6b18a939f6b6f43b267c9c2d",
-      "reel": "17 h 30"
-    },
     "2026-12-09T23": {
       "title": "Christmas Tree Cheese Board",
       "idea": "Christmas Tree Cheese Board",
@@ -1569,9 +1533,38 @@
       "zernio_post_id": "6b2c070a0436922e62095457",
       "reel_post_id": "6b2c07286955ff8a26d57f34",
       "reel": "12 h 30"
+    },
+    "2026-12-24T18": {
+      "title": "Festive Creamed Chipped Beef Toast",
+      "idea": "Old-Fashioned Creamed Chipped Beef on Toast",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2c59cb6b547b5d9100fb50"
+    },
+    "2026-12-24T22": {
+      "title": "Peppermint Cheesecake Bars",
+      "idea": "Peppermint Cheesecake",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2c59e9e72512d6c6ef2e22",
+      "reel_post_id": "6b2c5a18cb3371036685e3ee",
+      "reel": "17 h 30"
+    },
+    "2026-12-24T23": {
+      "title": "Southern Chicken Rice Christmas Bake",
+      "idea": "Southern Chicken and Rice Casserole",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2c5a0a83102d8d24ba71e2"
     }
   },
-  "next_idea_christmas": 194,
-  "next_idea_prio": 92,
-  "compte_prio": 153
+  "next_idea_christmas": 195,
+  "next_idea_prio": 94,
+  "compte_prio": 156
 }
