@@ -343,6 +343,17 @@
       "slot": "2026-12-23T15:07:00Z",
       "scheduled_for": "2026-12-23T15:07:00Z",
       "story_post_id": "6b2bb4e20b71bee6584c39ce"
+    },
+    {
+      "date": "2026-12-23 19:17",
+      "signature": "arizona:save_catch|arizona:save_leap|arizona:goal_nutmeg|arizona:goal_panenka|arizona:goal_wind",
+      "title": "Arizona 🇺🇸 Who wins, Kik or Grip?",
+      "zernio_post_id": "6b2c1e3c12f1dfa08fb29018",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-24T15:07:00Z",
+      "scheduled_for": "2026-12-24T15:07:00Z",
+      "story_post_id": "6b2c1e3d12f1dfa08fb29035"
     }
   ]
 }
