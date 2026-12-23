@@ -1,7 +1,7 @@
 name: Publier une video prete (n'importe quelle page Facebook)
 
 # Publie tout de suite une video deja faite, decrite dans recettes/a-publier/<nom>.json :
-#   "page"       nom de la page Facebook dans Zernio (defaut : Anna Recipes)
+#   "page"       nom de la page Facebook dans Zernio (obligatoire, ex. "Anna Recipes", "Kik.vs.grip")
 #   "video_url"  adresse de la video, si recettes/a-publier/<nom>.mp4 n'existe pas
 #   "title", "caption", "description", "tags", "signature"
 #   "row"        optionnel : ligne du fichier Excel Anna Recipes a passer a published
@@ -71,7 +71,9 @@ jobs:
               print("Couverture : " + base + ".jpg")
           with open("build/meta.json", "w", encoding="utf-8") as fh:
               json.dump(meta, fh, indent=2, ensure_ascii=False)
-          page = meta.get("page") or "Anna Recipes"
+          page = meta.get("page")
+          if not page:
+              raise SystemExit("Indique la page Facebook (champ page) : plus de page par defaut. Rien n'est publie.")
           with open("build/config.json", "w", encoding="utf-8") as fh:
               json.dump({"platforms": ["facebook"], "zernio_usernames": {"facebook": page},
                      "facebook_ai_label": bool(meta.get("ai_label", True))}, fh, ensure_ascii=False)

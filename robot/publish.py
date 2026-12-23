@@ -36,6 +36,9 @@ API = "https://zernio.com/api/v1"
 
 # Comptes Kik vs Grip dans Zernio. robot/config.json peut les remplacer avec "zernio_usernames".
 DEFAULT_USERNAMES = {"tiktok": "kik.vs.grip", "youtube": "kikvsgrip", "facebook": "kikvsgrip"}
+# Identifiants Zernio verifies : si le nom correspond mais pas l'identifiant, on arrete (jamais de mauvaise page).
+# Un reglage "zernio_account_ids" {plateforme: id} dans la config peut en ajouter.
+KNOWN_IDS = {("facebook", "kik.vs.grip"): "6b144cc25fed0ee10bdd3acc"}
 SUPPORTED = ("tiktok", "youtube", "facebook")
 WAITING = ("pending", "processing", "uploading", "publishing", "scheduled")
 NAMES = {"tiktok": "TikTok", "youtube": "YouTube", "facebook": "Facebook"}
@@ -87,17 +90,20 @@ def pick_accounts(headers, platforms, cfg):
     for p in platforms:
         cands = [a for a in accounts if a.get("platform") == p and a.get("isActive", True)]
         match = [a for a in cands if norm(wanted.get(p)) in (norm(a.get("username")), norm(a.get("displayName")))]
-        if match:
-            acc = match[0]
-        elif len(cands) == 1:
-            acc = cands[0]
-            warn(f"{p} : le compte @{acc.get('username')} ne correspond pas a @{wanted.get(p)}, je l'utilise quand meme.")
-        elif not cands:
+        if not cands:
             warn(f"{p} : aucun compte connecte dans Zernio, je saute cette plateforme.")
             continue
-        else:
-            sys.exit(f"{p} : plusieurs comptes dans Zernio et aucun n'est @{wanted.get(p)}. "
-                     f"Ajoute le bon nom dans zernio_usernames de robot/config.json.")
+        if len(match) != 1:
+            # Plus de compte de secours : sans le bon compte exact, on arrete au lieu de publier ailleurs.
+            sys.exit(f"{p} : {'aucun' if not match else 'plusieurs'} compte(s) Zernio @{wanted.get(p)}. "
+                     f"Rien n'est publie. Verifie zernio_usernames dans la config.")
+        acc = match[0]
+        ids = {k: v for k, v in KNOWN_IDS.items()}
+        for plat, i in (cfg.get("zernio_account_ids") or {}).items():
+            ids[(plat, norm(wanted.get(plat)))] = i
+        attendu = ids.get((p, norm(wanted.get(p))))
+        if attendu and str(acc.get("_id")) != str(attendu):
+            sys.exit(f"{p} : le compte @{acc.get('username')} n'a pas l'identifiant Zernio attendu. Rien n'est publie.")
         if acc.get("needsReconnection"):
             warn(f"{p} : Zernio demande de reconnecter @{acc.get('username')}. Je le saute.")
             continue

@@ -38,6 +38,8 @@ def page_facebook():
     for a in r.json().get("accounts", []):
         noms = ((a.get("username") or "").lower(), (a.get("displayName") or "").lower())
         if a.get("platform") == "facebook" and any(p in noms for p in PAGE):
+            if str(a.get("_id")) != "6b144cc25fed0ee10bdd3acc":  # page Kik verifiee, sinon on arrete
+                raise SystemExit("Page Facebook Kik vs Grip : identifiant Zernio inattendu. Rien n'est publie.")
             return a
     raise SystemExit("Page Facebook Kik vs Grip introuvable dans Zernio")
 
