@@ -426,6 +426,20 @@
       "slot": "2026-12-23T06:00:00Z",
       "scheduled_for": "2026-12-23T06:00:00Z",
       "story_post_id": "6b2b454604377ad633c98c8b"
+    },
+    {
+      "date": "2026-12-23 03:53",
+      "signature": {
+        "projet": "redkop",
+        "video": "redkop-quiz-02-of-voix"
+      },
+      "title": "Find the odd flag: which one isn't Cameroon?",
+      "zernio_post_id": "6b2b45b122f49b22245ed88b",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-23T07:00:00Z",
+      "scheduled_for": "2026-12-23T07:00:00Z",
+      "story_post_id": "6b2b45b222f49b22245ed890"
     }
   ]
 }
