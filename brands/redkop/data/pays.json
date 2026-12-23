@@ -1,0 +1,630 @@
+{
+ "_source": "Noms : episodes/flag_serie_data.json (Kik vs Grip). Regions : 54 pays de l'Union africaine membres de l'ONU, 22 membres de la Ligue arabe, Maghreb (UMA), Moyen-Orient. Pays exclus (politique) retires : AF BY CN CU EH IL IQ IR KP PK PS RS RU SY TR TW UA VE XK",
+ "pays": {
+  "AE": {
+   "name": "UAE",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "AO": {
+   "name": "Angola",
+   "regions": [
+    "africa"
+   ]
+  },
+  "AR": {
+   "name": "Argentina",
+   "regions": [
+    "world"
+   ]
+  },
+  "AU": {
+   "name": "Australia",
+   "regions": [
+    "world"
+   ]
+  },
+  "BE": {
+   "name": "Belgium",
+   "regions": [
+    "world"
+   ]
+  },
+  "BF": {
+   "name": "Burkina Faso",
+   "regions": [
+    "africa"
+   ]
+  },
+  "BH": {
+   "name": "Bahrain",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "BI": {
+   "name": "Burundi",
+   "regions": [
+    "africa"
+   ]
+  },
+  "BJ": {
+   "name": "Benin",
+   "regions": [
+    "africa"
+   ]
+  },
+  "BR": {
+   "name": "Brazil",
+   "regions": [
+    "world"
+   ]
+  },
+  "BW": {
+   "name": "Botswana",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CA": {
+   "name": "Canada",
+   "regions": [
+    "world"
+   ]
+  },
+  "CD": {
+   "name": "DR Congo",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CF": {
+   "name": "Central African Rep.",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CG": {
+   "name": "Congo",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CH": {
+   "name": "Switzerland",
+   "regions": [
+    "world"
+   ]
+  },
+  "CI": {
+   "name": "Ivory Coast",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CL": {
+   "name": "Chile",
+   "regions": [
+    "world"
+   ]
+  },
+  "CM": {
+   "name": "Cameroon",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CO": {
+   "name": "Colombia",
+   "regions": [
+    "world"
+   ]
+  },
+  "CV": {
+   "name": "Cape Verde",
+   "regions": [
+    "africa"
+   ]
+  },
+  "CY": {
+   "name": "Cyprus",
+   "regions": [
+    "middle_east"
+   ]
+  },
+  "DE": {
+   "name": "Germany",
+   "regions": [
+    "world"
+   ]
+  },
+  "DJ": {
+   "name": "Djibouti",
+   "regions": [
+    "africa",
+    "arab"
+   ]
+  },
+  "DK": {
+   "name": "Denmark",
+   "regions": [
+    "world"
+   ]
+  },
+  "DZ": {
+   "name": "Algeria",
+   "regions": [
+    "africa",
+    "arab",
+    "maghreb"
+   ]
+  },
+  "EG": {
+   "name": "Egypt",
+   "regions": [
+    "africa",
+    "arab",
+    "middle_east"
+   ]
+  },
+  "ER": {
+   "name": "Eritrea",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ES": {
+   "name": "Spain",
+   "regions": [
+    "world"
+   ]
+  },
+  "ET": {
+   "name": "Ethiopia",
+   "regions": [
+    "africa"
+   ]
+  },
+  "FI": {
+   "name": "Finland",
+   "regions": [
+    "world"
+   ]
+  },
+  "FR": {
+   "name": "France",
+   "regions": [
+    "world"
+   ]
+  },
+  "GA": {
+   "name": "Gabon",
+   "regions": [
+    "africa"
+   ]
+  },
+  "GB": {
+   "name": "United Kingdom",
+   "regions": [
+    "world"
+   ]
+  },
+  "GH": {
+   "name": "Ghana",
+   "regions": [
+    "africa"
+   ]
+  },
+  "GM": {
+   "name": "Gambia",
+   "regions": [
+    "africa"
+   ]
+  },
+  "GN": {
+   "name": "Guinea",
+   "regions": [
+    "africa"
+   ]
+  },
+  "GQ": {
+   "name": "Equatorial Guinea",
+   "regions": [
+    "africa"
+   ]
+  },
+  "GR": {
+   "name": "Greece",
+   "regions": [
+    "world"
+   ]
+  },
+  "GW": {
+   "name": "Guinea-Bissau",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ID": {
+   "name": "Indonesia",
+   "regions": [
+    "world"
+   ]
+  },
+  "IE": {
+   "name": "Ireland",
+   "regions": [
+    "world"
+   ]
+  },
+  "IN": {
+   "name": "India",
+   "regions": [
+    "world"
+   ]
+  },
+  "IT": {
+   "name": "Italy",
+   "regions": [
+    "world"
+   ]
+  },
+  "JM": {
+   "name": "Jamaica",
+   "regions": [
+    "world"
+   ]
+  },
+  "JO": {
+   "name": "Jordan",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "JP": {
+   "name": "Japan",
+   "regions": [
+    "world"
+   ]
+  },
+  "KE": {
+   "name": "Kenya",
+   "regions": [
+    "africa"
+   ]
+  },
+  "KM": {
+   "name": "Comoros",
+   "regions": [
+    "africa",
+    "arab"
+   ]
+  },
+  "KR": {
+   "name": "South Korea",
+   "regions": [
+    "world"
+   ]
+  },
+  "KW": {
+   "name": "Kuwait",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "LB": {
+   "name": "Lebanon",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "LR": {
+   "name": "Liberia",
+   "regions": [
+    "africa"
+   ]
+  },
+  "LS": {
+   "name": "Lesotho",
+   "regions": [
+    "africa"
+   ]
+  },
+  "LY": {
+   "name": "Libya",
+   "regions": [
+    "africa",
+    "arab",
+    "maghreb"
+   ]
+  },
+  "MA": {
+   "name": "Morocco",
+   "regions": [
+    "africa",
+    "arab",
+    "maghreb"
+   ]
+  },
+  "MG": {
+   "name": "Madagascar",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ML": {
+   "name": "Mali",
+   "regions": [
+    "africa"
+   ]
+  },
+  "MR": {
+   "name": "Mauritania",
+   "regions": [
+    "africa",
+    "arab",
+    "maghreb"
+   ]
+  },
+  "MU": {
+   "name": "Mauritius",
+   "regions": [
+    "africa"
+   ]
+  },
+  "MW": {
+   "name": "Malawi",
+   "regions": [
+    "africa"
+   ]
+  },
+  "MX": {
+   "name": "Mexico",
+   "regions": [
+    "world"
+   ]
+  },
+  "MY": {
+   "name": "Malaysia",
+   "regions": [
+    "world"
+   ]
+  },
+  "MZ": {
+   "name": "Mozambique",
+   "regions": [
+    "africa"
+   ]
+  },
+  "NA": {
+   "name": "Namibia",
+   "regions": [
+    "africa"
+   ]
+  },
+  "NE": {
+   "name": "Niger",
+   "regions": [
+    "africa"
+   ]
+  },
+  "NG": {
+   "name": "Nigeria",
+   "regions": [
+    "africa"
+   ]
+  },
+  "NL": {
+   "name": "Netherlands",
+   "regions": [
+    "world"
+   ]
+  },
+  "NO": {
+   "name": "Norway",
+   "regions": [
+    "world"
+   ]
+  },
+  "NZ": {
+   "name": "New Zealand",
+   "regions": [
+    "world"
+   ]
+  },
+  "OM": {
+   "name": "Oman",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "PE": {
+   "name": "Peru",
+   "regions": [
+    "world"
+   ]
+  },
+  "PH": {
+   "name": "Philippines",
+   "regions": [
+    "world"
+   ]
+  },
+  "PL": {
+   "name": "Poland",
+   "regions": [
+    "world"
+   ]
+  },
+  "PT": {
+   "name": "Portugal",
+   "regions": [
+    "world"
+   ]
+  },
+  "QA": {
+   "name": "Qatar",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "RW": {
+   "name": "Rwanda",
+   "regions": [
+    "africa"
+   ]
+  },
+  "SA": {
+   "name": "Saudi Arabia",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "SC": {
+   "name": "Seychelles",
+   "regions": [
+    "africa"
+   ]
+  },
+  "SD": {
+   "name": "Sudan",
+   "regions": [
+    "africa",
+    "arab"
+   ]
+  },
+  "SE": {
+   "name": "Sweden",
+   "regions": [
+    "world"
+   ]
+  },
+  "SG": {
+   "name": "Singapore",
+   "regions": [
+    "world"
+   ]
+  },
+  "SL": {
+   "name": "Sierra Leone",
+   "regions": [
+    "africa"
+   ]
+  },
+  "SN": {
+   "name": "Senegal",
+   "regions": [
+    "africa"
+   ]
+  },
+  "SO": {
+   "name": "Somalia",
+   "regions": [
+    "africa",
+    "arab"
+   ]
+  },
+  "SS": {
+   "name": "South Sudan",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ST": {
+   "name": "Sao Tome & Principe",
+   "regions": [
+    "africa"
+   ]
+  },
+  "SZ": {
+   "name": "Eswatini",
+   "regions": [
+    "africa"
+   ]
+  },
+  "TD": {
+   "name": "Chad",
+   "regions": [
+    "africa"
+   ]
+  },
+  "TG": {
+   "name": "Togo",
+   "regions": [
+    "africa"
+   ]
+  },
+  "TH": {
+   "name": "Thailand",
+   "regions": [
+    "world"
+   ]
+  },
+  "TN": {
+   "name": "Tunisia",
+   "regions": [
+    "africa",
+    "arab",
+    "maghreb"
+   ]
+  },
+  "TZ": {
+   "name": "Tanzania",
+   "regions": [
+    "africa"
+   ]
+  },
+  "UG": {
+   "name": "Uganda",
+   "regions": [
+    "africa"
+   ]
+  },
+  "US": {
+   "name": "United States",
+   "regions": [
+    "world"
+   ]
+  },
+  "VN": {
+   "name": "Vietnam",
+   "regions": [
+    "world"
+   ]
+  },
+  "YE": {
+   "name": "Yemen",
+   "regions": [
+    "arab",
+    "middle_east"
+   ]
+  },
+  "ZA": {
+   "name": "South Africa",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ZM": {
+   "name": "Zambia",
+   "regions": [
+    "africa"
+   ]
+  },
+  "ZW": {
+   "name": "Zimbabwe",
+   "regions": [
+    "africa"
+   ]
+  }
+ }
+}
