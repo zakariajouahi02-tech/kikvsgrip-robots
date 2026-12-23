@@ -484,6 +484,20 @@
       "slot": null,
       "scheduled_for": null,
       "story_post_id": "6b2be3bde3a7bdb54fc2d09b"
+    },
+    {
+      "date": "2026-12-23 15:10",
+      "signature": {
+        "projet": "redkop",
+        "video": "redkop-quiz-06-of-rapide"
+      },
+      "title": "One of these isn't Italy: find the odd flag",
+      "zernio_post_id": "6b2be44a33eaa8d68c2dfcc9",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-23T17:10:00Z",
+      "scheduled_for": "2026-12-23T17:10:00Z",
+      "story_post_id": "6b2be44b9d0e4da6bc4b1bb7"
     }
   ]
 }
