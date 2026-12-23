@@ -1,0 +1,20 @@
+{
+ "_doc": "Red Kop Daily : evenement du moteur -> couches de sons. Cles = catalogue.json (CC0 Kenney) ou synth:<nom> (code maison). Variantes en rotation. Choix faits sur les descripteurs mesures (contour, duree, attaque), a valider a l'oreille par Zak.",
+ "musique": {"bpm": 128, "energie": 1.0, "gain": 0.42},
+ "evenements": {
+  "apparition":      {"couches": [{"sons": ["interface/pluck_002", "interface/drop_002", "interface/drop_003"], "gain": 0.55}]},
+  "transition":      {"couches": [{"sons": ["synth:whoosh"], "gain": 0.55}, {"sons": ["interface/maximize_002", "interface/maximize_009"], "gain": 0.35, "decalage": 0.12}]},
+  "tic":             {"couches": [{"sons": ["interface/tick_002", "ui/click4"], "gain": 0.7, "rotation": false}]},
+  "tic_final":       {"couches": [{"sons": ["interface/tick_004"], "gain": 0.9, "pitch": 5}, {"sons": ["synth:battement"], "gain": 0.6}]},
+  "suspense":        {"couches": [{"sons": ["synth:riser"], "gain": 0.35}]},
+  "roulement":       {"couches": [{"sons": ["synth:roulement"], "gain": 0.5}]},
+  "bonne_reponse":   {"couches": [{"sons": ["interface/confirmation_001", "interface/confirmation_004"], "gain": 0.85}, {"sons": ["jingles/jingles_hit_12", "jingles/jingles_hit_0", "jingles/jingles_hit_16"], "gain": 0.5, "decalage": 0.06}]},
+  "mauvaise_reponse":{"couches": [{"sons": ["interface/error_007", "interface/error_005"], "gain": 0.8}, {"sons": ["impact/impact_soft_heavy_003"], "gain": 0.6}]},
+  "faux_trouve":     {"couches": [{"sons": ["impact/impact_punch_heavy_002", "impact/impact_punch_heavy_001"], "gain": 0.8}, {"sons": ["interface/confirmation_001"], "gain": 0.6, "decalage": 0.18}]},
+  "elimination":     {"couches": [{"sons": ["impact/impact_punch_heavy_002", "impact/impact_punch_heavy_004", "impact/impact_punch_heavy_000"], "gain": 0.85}, {"sons": ["impact/impact_glass_heavy_003", "impact/impact_glass_heavy_000"], "gain": 0.4, "decalage": 0.03}]},
+  "niveau_suivant":  {"couches": [{"sons": ["digital/three_tone_1", "digital/power_up_2"], "gain": 0.55}]},
+  "cta":             {"couches": [{"sons": ["interface/question_003"], "gain": 0.6}, {"sons": ["interface/pluck_001"], "gain": 0.5, "decalage": 0.25}]},
+  "victoire":        {"couches": [{"sons": ["jingles/jingles_hit_10", "jingles/jingles_hit_14", "jingles/jingles_hit_1"], "gain": 0.9}, {"sons": ["impact/impact_bell_heavy_002"], "gain": 0.35, "decalage": 0.02}]},
+  "pas_course":      {"couches": [{"sons": ["impact/footstep_concrete_000", "impact/footstep_concrete_001", "impact/footstep_concrete_002", "impact/footstep_concrete_003", "impact/footstep_concrete_004"], "gain": 0.45}]}
+ }
+}

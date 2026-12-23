@@ -1,0 +1,42 @@
+{
+ "interface": {
+  "pack": "Kenney Interface Sounds",
+  "licence": "CC0 1.0 (domaine public), usage commercial permis, attribution non requise",
+  "source_officielle": "https://kenney.nl (licence confirmée sur kenney.nl/support le 22 déc. 2026)",
+  "copie_github": "https://github.com/Calinou/kenney-interface-sounds",
+  "commit": "4596a49eaf5a533948d49a47467f606bcdea70ff",
+  "fichiers": 100
+ },
+ "ui": {
+  "pack": "Kenney UI Audio",
+  "licence": "CC0 1.0 (domaine public), usage commercial permis, attribution non requise",
+  "source_officielle": "https://kenney.nl (licence confirmée sur kenney.nl/support le 22 déc. 2026)",
+  "copie_github": "https://github.com/Calinou/kenney-ui-audio",
+  "commit": "8c3d81b9159d058c444f89d12d518276b0b09345",
+  "fichiers": 51
+ },
+ "impact": {
+  "pack": "Kenney Impact Sounds",
+  "licence": "CC0 1.0 (domaine public), usage commercial permis, attribution non requise",
+  "source_officielle": "https://kenney.nl (licence confirmée sur kenney.nl/support le 22 déc. 2026)",
+  "copie_github": "https://github.com/Boyquotes/kenney-impact-sounds-for-godot",
+  "commit": "999dd1684873f8b020a3aa5b26e713da21688924",
+  "fichiers": 130
+ },
+ "digital": {
+  "pack": "Kenney Digital Audio",
+  "licence": "CC0 1.0 (domaine public), usage commercial permis, attribution non requise",
+  "source_officielle": "https://kenney.nl (licence confirmée sur kenney.nl/support le 22 déc. 2026)",
+  "copie_github": "https://github.com/Boyquotes/kenney-digital-audio-for-godot",
+  "commit": "185a77e7c675341ad8d0805b3bbe4f20427c2481",
+  "fichiers": 62
+ },
+ "jingles": {
+  "pack": "Kenney Music Jingles",
+  "licence": "CC0 1.0 (domaine public), usage commercial permis, attribution non requise",
+  "source_officielle": "https://kenney.nl (licence confirmée sur kenney.nl/support le 22 déc. 2026)",
+  "copie_github": "https://github.com/Boyquotes/kenney-music-jingles-for-godot",
+  "commit": "1312c1a8ab2b5830136a5f53ea8c570389bd0808",
+  "fichiers": 85
+ }
+}

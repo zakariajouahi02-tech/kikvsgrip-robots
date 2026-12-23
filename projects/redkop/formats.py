@@ -8,6 +8,11 @@ import json
 import math
 import os
 
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+from core.audio import sons as SONS  # banque commune (CC0 Kenney + synthese maison), profil « redkop »
+
 import rk
 from rk import (BODY, BODY2, CARD, GOLD, GREEN, INK, MUTED, RED, TITLE, WHITE, W, H)
 
@@ -65,17 +70,24 @@ def guess_flag(spec):
     FW, FH, FCY = 760, 570, 760
     opt_pos = [(290, 1300), (790, 1300), (290, 1440), (790, 1440)]
 
-    son = rk.Son(total)
-    son.musique(fin=total)
+    son = SONS.Mixeur(total, "redkop")
+    son.musique()
+    prev = None
     for i in range(n):
         t0 = i * per
+        lvl = rounds[i].get("level", "EASY")
         if i:
-            son.whoosh(t0 - 0.15)
-            son.pop(t0 + 0.05)
+            son.evenement(t0 - 0.15, "transition")
+            son.evenement(t0 + 0.05, "apparition")
+        if lvl != prev and i:
+            son.evenement(t0 + 0.2, "niveau_suivant")
+        prev = lvl
+        if lvl in ("HARD", "EXPERT", "IMPOSSIBLE"):
+            son.evenement(t0 + IN + THINK - 2.0, "suspense")
         for k in range(int(THINK)):
-            son.tick(t0 + IN + k, high=(k == int(THINK) - 1))
-        son.ding(t0 + IN + THINK)
-    son.fanfare(t_fin + 0.1)
+            son.evenement(t0 + IN + k, "tic_final" if k == int(THINK) - 1 else "tic")
+        son.evenement(t0 + IN + THINK, "bonne_reponse")
+    son.evenement(t_fin + 0.1, "victoire")
 
     def draw(ctx, t):
         rk.fond(ctx)
@@ -138,17 +150,20 @@ def odd_flag(spec):
     n = len(rounds)
     t_fin = n * per
     total = t_fin + 3.6
-    son = rk.Son(total)
-    son.musique(fin=total)
+    son = SONS.Mixeur(total, "redkop")
+    son.musique()
     for i in range(n):
         t0 = i * per
+        lvl = rounds[i].get("level", "EASY")
         if i:
-            son.whoosh(t0 - 0.15)
+            son.evenement(t0 - 0.15, "transition")
+        son.evenement(t0 + 0.05, "apparition")
+        if lvl in ("HARD", "EXPERT", "IMPOSSIBLE"):
+            son.evenement(t0 + IN + THINK - 2.0, "suspense")
         for k in range(int(THINK)):
-            son.tick(t0 + IN + k, high=(k >= int(THINK) - 2))
-        son.buzz(t0 + IN + THINK)
-        son.ding(t0 + IN + THINK + 0.25)
-    son.fanfare(t_fin + 0.1)
+            son.evenement(t0 + IN + k, "tic_final" if k >= int(THINK) - 2 else "tic")
+        son.evenement(t0 + IN + THINK, "faux_trouve")
+    son.evenement(t_fin + 0.1, "victoire")
 
     def draw(ctx, t):
         rk.fond(ctx)

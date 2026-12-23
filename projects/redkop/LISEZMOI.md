@@ -1,6 +1,6 @@
 # Red Kop Daily : Flag Challenge (moteur des Reels)
 
-Page Facebook Red Kop Daily (Zernio `@Liverpool.RedKopdaily`). Depuis le 22 déc. 2026 : drapeaux, quiz géographiques et challenges. Phase de validation de 10 jours, 3 Reels par jour, 30 vidéos.
+Dossier `projects/redkop/` (architecture Content Factory : core/ + projects/). Page Facebook Red Kop Daily (Zernio `@Liverpool.RedKopdaily`). Depuis le 22 déc. 2026 : drapeaux, quiz géographiques et challenges. Phase de validation de 10 jours, 3 Reels par jour, 30 vidéos.
 
 - `rk.py` : identité et rendu (1080x1920, 30 i/s, sans voix). Fond charbon, rouge Red Kop `#FF3347`, or pour le score, vert pour la bonne réponse. Aucun personnage de Kik vs Grip.
 - `formats.py` : les formats. Faits : `guess_flag` (Guess the Flag), `odd_flag` (Find the Odd Flag). À faire : Similar Flags, Guess the Country, Flag Elimination, Last Flag Standing, Flag Challenge in 3 Seconds.
