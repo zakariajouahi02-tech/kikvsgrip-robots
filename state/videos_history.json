@@ -468,6 +468,22 @@
       "slot": "2026-12-23T09:00:00Z",
       "scheduled_for": "2026-12-23T09:00:00Z",
       "story_post_id": "6b2b463821db773787dc4352"
+    },
+    {
+      "date": "2026-12-23 15:08",
+      "signature": {
+        "projet": "redkop",
+        "video": "redkop-quiz-05-gf-rapide"
+      },
+      "title": "Guess the Flag: 6 flags, 5 seconds each",
+      "zernio_post_id": "6b2be2868e41538826dd34d7",
+      "status": "published",
+      "urls": {
+        "facebook": "https://www.facebook.com/reel/1672056820965982"
+      },
+      "slot": null,
+      "scheduled_for": null,
+      "story_post_id": "6b2be3bde3a7bdb54fc2d09b"
     }
   ]
 }
