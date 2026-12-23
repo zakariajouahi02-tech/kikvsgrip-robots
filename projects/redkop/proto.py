@@ -17,4 +17,4 @@ o={"rounds":[{"code":"DZ","n":4,"mode":"swap","fake":2,"level":"EASY"},
 which=sys.argv[1]; stills=sys.argv[2:] 
 f,spec={"gf":(formats.guess_flag,g),"of":(formats.odd_flag,o)}[which]
 d,T,s=f(spec); print("duree",round(T,1))
-print(rk.rendu(d,T,s,os.path.join(OUT, f"proto_{which}.mp4"),stills=[float(x) for x in stills] if stills else None))
+print(rk.rendu(d,T,s,os.path.join(OUT, f"v2_{which}.mp4"),stills=[float(x) for x in stills] if stills else None))

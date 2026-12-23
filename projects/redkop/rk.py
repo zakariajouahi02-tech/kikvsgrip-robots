@@ -211,8 +211,14 @@ def texte(ctx, s, x, y, size, color=WHITE, font=TITLE, anchor="c", stroke=0, str
     return ew
 
 
+# Nom de la page : Red Kop va changer de nom (Zak, 22 dec. 2026). Pas de logo tant que le nouveau nom n'est pas choisi.
+MARQUE = None
+
+
 def logo(ctx):
-    """Signature de la page, coin haut gauche, dans la zone sure."""
+    """Signature de la page, coin haut gauche. Rien tant que MARQUE est None."""
+    if not MARQUE:
+        return
     x, y = 60, 150
     ctx.set_source_rgb(*RED)
     rrect(ctx, x, y, 76, 76, 18)
@@ -444,3 +450,216 @@ def rendu(draw, total, son, out, stills=None):
     os.remove(tmp)
     os.remove(wav)
     return out
+
+
+# =====================================================================================
+# THEME V2 « ARENA » (22 dec. 2026, demande de Zak : plus de dynamisme)
+# Fond anime (rayons qui tournent, lignes de vitesse), couleur par niveau, camera qui pousse et tremble,
+# confettis, flash, carton plein ecran a chaque niveau, barre de temps, progression en segments.
+# =====================================================================================
+LVL_COL = {"EASY": hx("#19D27A"), "MEDIUM": hx("#FF9F1C"), "HARD": hx("#FF3347"),
+           "EXPERT": hx("#A25CFF"), "IMPOSSIBLE": hx("#A25CFF")}
+
+
+def lerp(a, b, k):
+    return tuple(x + (y - x) * k for x, y in zip(a, b))
+
+
+_VIG = None
+
+
+def fond_anime(ctx, t, col):
+    """Fond qui bouge : degrade de la couleur du niveau, rayons tournants, lignes de vitesse, vignette."""
+    global _VIG
+    g = cairo.RadialGradient(W / 2, 820, 60, W / 2, 820, 1250)
+    g.add_color_stop_rgb(0, *lerp((0.02, 0.02, 0.04), col, 0.62))
+    g.add_color_stop_rgb(0.55, *lerp((0.02, 0.02, 0.04), col, 0.22))
+    g.add_color_stop_rgb(1, 0.02, 0.02, 0.035)
+    ctx.set_source(g)
+    ctx.paint()
+    # rayons
+    ctx.save()
+    ctx.translate(W / 2, 820)
+    ctx.rotate(t * 0.22)
+    n = 16
+    for k in range(n):
+        if k % 2:
+            continue
+        a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 1) / n
+        ctx.move_to(0, 0)
+        ctx.arc(0, 0, 1500, a0, a1)
+        ctx.close_path()
+    ctx.set_source_rgba(1, 1, 1, 0.055)
+    ctx.fill()
+    ctx.restore()
+    # lignes de vitesse diagonales
+    ctx.save()
+    ctx.set_source_rgba(1, 1, 1, 0.07)
+    for k in range(12):
+        sp = 700 + 260 * (k % 4)
+        x = ((k * 397 + t * sp) % (W + 900)) - 450
+        y = (k * 173) % H
+        L = 160 + 90 * (k % 3)
+        ctx.move_to(x, y)
+        ctx.line_to(x + L, y + L * 0.35)
+        ctx.line_to(x + L + 8, y + L * 0.35 + 4)
+        ctx.line_to(x + 8, y + 4)
+        ctx.close_path()
+    ctx.fill()
+    ctx.restore()
+    if _VIG is None:
+        _VIG = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
+        c = cairo.Context(_VIG)
+        v = cairo.RadialGradient(W / 2, H / 2, H * 0.32, W / 2, H / 2, H * 0.72)
+        v.add_color_stop_rgba(0, 0, 0, 0, 0)
+        v.add_color_stop_rgba(1, 0, 0, 0, 0.6)
+        c.set_source(v)
+        c.paint()
+    ctx.set_source_surface(_VIG, 0, 0)
+    ctx.paint()
+
+
+def camera(ctx, zoom=1.0, dx=0.0, dy=0.0, cx=W / 2, cy=H / 2):
+    ctx.translate(cx + dx, cy + dy)
+    ctx.scale(zoom, zoom)
+    ctx.translate(-cx, -cy)
+
+
+def secousse(t, t0, amp=18, d=0.35):
+    """Decalage (dx, dy) qui s'amortit apres t0."""
+    u = t - t0
+    if u < 0 or u > d:
+        return 0.0, 0.0
+    k = (1 - u / d) ** 2
+    return amp * k * math.sin(u * 95), amp * 0.6 * k * math.cos(u * 77)
+
+
+def flash(ctx, t, t0, d=0.18, col=WHITE, amax=0.55):
+    u = t - t0
+    if 0 <= u < d:
+        ctx.set_source_rgba(*col, amax * (1 - u / d))
+        ctx.paint()
+
+
+PALETTE_CONF = [hx("#FF3347"), hx("#FFC83D"), hx("#19D27A"), hx("#3D8BFF"), WHITE, hx("#A25CFF")]
+
+
+def confettis(ctx, t, t0, x, y, n=70, seed=1, d=1.6):
+    u = t - t0
+    if u < 0 or u > d:
+        return
+    rng = np.random.default_rng(seed)
+    a = rng.uniform(-math.pi, 0, n)
+    v = rng.uniform(700, 1500, n)
+    vx, vy = np.cos(a) * v, np.sin(a) * v
+    rot = rng.uniform(0, 6.28, n)
+    spin = rng.uniform(-12, 12, n)
+    cols = rng.integers(0, len(PALETTE_CONF), n)
+    alpha = 1.0 if u < d * 0.7 else (d - u) / (d * 0.3)
+    for i in range(n):
+        px = x + vx[i] * u * 0.85
+        py = y + vy[i] * u + 0.5 * 2300 * u * u
+        ctx.save()
+        ctx.translate(px, py)
+        ctx.rotate(rot[i] + spin[i] * u)
+        ctx.set_source_rgba(*PALETTE_CONF[cols[i]], alpha)
+        ctx.rectangle(-9, -5, 18, 10)
+        ctx.fill()
+        ctx.restore()
+
+
+def titre_sport(ctx, s, y, col, size=86):
+    """Titre penche avec barre de couleur derriere (look sport)."""
+    ctx.save()
+    ctx.translate(W / 2, y)
+    ctx.transform(cairo.Matrix(1, 0, -0.18, 1, 0, 0))
+    ctx.select_font_face(TITLE)
+    ctx.set_font_size(size)
+    w = min(W - 120, ctx.text_extents(s)[2])
+    ctx.set_source_rgba(*col, 0.95)
+    ctx.rectangle(-w / 2 - 34, -size * 0.62, w + 68, size * 1.24)
+    ctx.fill()
+    ctx.set_source_rgba(0, 0, 0, 0.35)
+    ctx.rectangle(-w / 2 - 34, size * 0.5, w + 68, size * 0.12)
+    ctx.fill()
+    texte(ctx, s, 0, 0, size, WHITE, TITLE, stroke=9, maxw=W - 140)
+    ctx.restore()
+
+
+def segments(ctx, n, cur, col, t, y=300):
+    """Progression : n segments, ceux passes allumes, le courant clignote."""
+    gap = 10
+    w = (900 - gap * (n - 1)) / n
+    x0 = (W - 900) / 2
+    for i in range(n):
+        if i < cur:
+            ctx.set_source_rgba(*col, 1)
+        elif i == cur:
+            ctx.set_source_rgba(*col, 0.55 + 0.45 * abs(math.sin(t * 6)))
+        else:
+            ctx.set_source_rgba(1, 1, 1, 0.16)
+        rrect(ctx, x0 + i * (w + gap), y - 9, w, 18, 9)
+        ctx.fill()
+
+
+def barre_temps(ctx, frac, label, y=1180, t=0.0):
+    """Barre de temps pleine largeur + pastille du chiffre. Vert -> orange -> rouge."""
+    x0, w, h = 140, 860, 30
+    ctx.set_source_rgba(1, 1, 1, 0.14)
+    rrect(ctx, x0, y - h / 2, w, h, h / 2)
+    ctx.fill()
+    col = LVL_COL["EASY"] if frac > 0.6 else (LVL_COL["MEDIUM"] if frac > 0.3 else LVL_COL["HARD"])
+    if frac > 0.01:
+        ctx.set_source_rgb(*col)
+        rrect(ctx, x0, y - h / 2, max(h, w * frac), h, h / 2)
+        ctx.fill()
+    # pastille chiffre qui « bat » a chaque seconde
+    beat = 1 + 0.18 * max(0.0, 1 - ((t % 1.0) / 0.25))
+    ctx.save()
+    ctx.translate(86, y)
+    ctx.scale(beat, beat)
+    ctx.set_source_rgb(*col)
+    ctx.arc(0, 0, 52, 0, 2 * math.pi)
+    ctx.fill()
+    ctx.set_source_rgb(*INK)
+    ctx.arc(0, 0, 42, 0, 2 * math.pi)
+    ctx.fill()
+    texte(ctx, label, 0, 2, 50, WHITE, TITLE)
+    ctx.restore()
+
+
+def carton_niveau(ctx, u, num, lvl, col, d=0.75):
+    """Carton plein ecran « LEVEL 3 / HARD » : bande penchee qui traverse l'ecran."""
+    if u < 0 or u > d:
+        return
+    if u < 0.16:
+        x = -W * (1 - ease_out(u / 0.16))
+    elif u > d - 0.16:
+        x = W * ease_out((u - (d - 0.16)) / 0.16)
+    else:
+        x = 0
+    ctx.save()
+    ctx.set_source_rgba(0, 0, 0, 0.45 * (1 - abs(x) / W))
+    ctx.paint()
+    ctx.translate(x, H / 2 - 60)
+    ctx.rotate(-0.12)
+    ctx.set_source_rgb(*col)
+    ctx.rectangle(-200, -230, W + 400, 460)
+    ctx.fill()
+    ctx.set_source_rgb(*INK)
+    ctx.rectangle(-200, 200, W + 400, 30)
+    ctx.fill()
+    texte(ctx, f"LEVEL {num}", W / 2, -70, 150, WHITE, TITLE, stroke=12)
+    texte(ctx, lvl, W / 2, 95, 110, INK if lvl in ("EASY", "MEDIUM") else WHITE, TITLE)
+    ctx.restore()
+
+
+def bouton_follow(ctx, cx, cy, s=1.0):
+    ctx.save()
+    ctx.translate(cx, cy)
+    ctx.scale(s, s)
+    ctx.set_source_rgb(*hx("#1877F2"))
+    rrect(ctx, -220, -62, 440, 124, 62)
+    ctx.fill()
+    texte(ctx, "+  FOLLOW", 0, 0, 56, WHITE, TITLE)
+    ctx.restore()
