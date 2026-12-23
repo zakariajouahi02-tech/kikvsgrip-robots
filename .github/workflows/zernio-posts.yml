@@ -1,0 +1,25 @@
+name: Outil - etat de publications Zernio
+
+on:
+  workflow_dispatch:
+    inputs:
+      ids:
+        description: "Ids Zernio separes par des virgules"
+        required: true
+
+jobs:
+  etat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lire
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POST_IDS: ${{ inputs.ids }}
+        run: |
+          pip install -q requests
+          python outils/zernio_posts.py

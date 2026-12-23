@@ -1,0 +1,1602 @@
+{
+  "next_idea": 7,
+  "scheduled": {
+    "2026-12-07T23": {
+      "title": "Snowman Cheese Ball",
+      "idea": "Snowman Cheese Ball",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b162456544c01b52d0fe6d1"
+    },
+    "2026-12-08T00": {
+      "title": "Christmas Popcorn Mix",
+      "idea": "Christmas Popcorn Mix",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b162476544c01b52d0fe785"
+    },
+    "2026-12-08T01": {
+      "title": "Cozy Stovetop Mulled Wine",
+      "idea": "Mulled Wine",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b162497544c01b52d0fe7eb",
+      "reel_post_id": "6b16250f46c712a9c82cf605",
+      "reel": "20 h 30"
+    },
+    "2026-12-08T02": {
+      "title": "Cranberry Orange Christmas Scones",
+      "idea": "Cranberry Orange Scones",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1624b64c84b8043ccac899"
+    },
+    "2026-12-08T12": {
+      "title": "Spiced Christmas Nuts",
+      "idea": "Spiced Christmas Nuts",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b16a1e776239e408eac9903"
+    },
+    "2026-12-08T14": {
+      "title": "Festive Christmas Cake Pops",
+      "idea": "Christmas Cake Pops",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176d5f19bbe3a1c80aab88",
+      "reel_post_id": "6b176eb1671372862ad66d13",
+      "reel": "09 h 30"
+    },
+    "2026-12-08T15": {
+      "title": "Herb Crusted Beef Tenderloin",
+      "idea": "Herb Crusted Beef Tenderloin",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176d7e8fe784c264626f2f"
+    },
+    "2026-12-08T16": {
+      "title": "Festive Eggnog Bread Pudding",
+      "idea": "Eggnog Bread Pudding",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176d9f8fe784c264626fdb"
+    },
+    "2026-12-08T17": {
+      "title": "Christmas Tree Cupcakes",
+      "idea": "Christmas Tree Cupcakes",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176dbd19bbe3a1c80aad08",
+      "reel_post_id": "6b176ebf19bbe3a1c80aad76",
+      "reel": "12 h 30"
+    },
+    "2026-12-08T18": {
+      "title": "White Christmas Mojito",
+      "idea": "White Christmas Mojito",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176dde0a2adfcbef2efb66"
+    },
+    "2026-12-08T20": {
+      "title": "Peppermint Snow Meringue Cookies",
+      "idea": "Peppermint Meringue Cookies",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176dffd8ba5e41395f1418"
+    },
+    "2026-12-08T22": {
+      "title": "Holiday Green Bean Casserole",
+      "idea": "Holiday Green Bean Casserole",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176e230a2adfcbef2efc5f",
+      "reel_post_id": "6b176ece19bbe3a1c80aadbb",
+      "reel": "17 h 30"
+    },
+    "2026-12-08T23": {
+      "title": "Christmas Cherry Pie",
+      "idea": "Christmas Cherry Pie",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176e414ea2cc1d65521a0e"
+    },
+    "2026-12-09T00": {
+      "title": "Candy Cane Popcorn Bark",
+      "idea": "Candy Cane Popcorn Bark",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176e624ea2cc1d65521ab9"
+    },
+    "2026-12-09T01": {
+      "title": "Cozy Gingerbread Waffles",
+      "idea": "Gingerbread Waffles",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176e81d8ba5e41395f166f",
+      "reel_post_id": "6b176edc19bbe3a1c80aadec",
+      "reel": "20 h 30"
+    },
+    "2026-12-09T02": {
+      "title": "Christmas Morning Monkey Bread",
+      "idea": "Christmas Morning Monkey Bread",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b176ea2779505c1dc4430c3"
+    },
+    "2026-12-09T12": {
+      "title": "Raspberry Thumbprint Christmas Cookies",
+      "idea": "Raspberry Thumbprint Cookies",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18094b5dd5f7f030a06e5f"
+    },
+    "2026-12-09T14": {
+      "title": "Holiday Ham and Cheese Sliders",
+      "idea": "Holiday Ham and Cheese Sliders",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a7ff5ffeb40ba320b63f",
+      "reel_post_id": "6b18a912fde1f053ecf56bd0",
+      "reel": "09 h 30"
+    },
+    "2026-12-09T15": {
+      "title": "Chocolate Orange Truffles",
+      "idea": "Chocolate Orange Christmas Truffles",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a81efde1f053ecf569fa"
+    },
+    "2026-12-09T16": {
+      "title": "Easy Christmas Sangria Pitcher",
+      "idea": "Christmas Sangria",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a83e5ffeb40ba320b72d"
+    },
+    "2026-12-09T17": {
+      "title": "Pistachio Cranberry Biscotti",
+      "idea": "Pistachio Cranberry Biscotti",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a862a5d3ce483be41cd6",
+      "reel_post_id": "6b18a9264ef378afa42c17b8",
+      "reel": "12 h 30"
+    },
+    "2026-12-09T18": {
+      "title": "Santa Claus Pancakes",
+      "idea": "Santa Claus Pancakes",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a8814ef378afa42c1620"
+    },
+    "2026-12-09T20": {
+      "title": "Foolproof Cinnamon Star Cookies",
+      "idea": "Cinnamon Star Cookies",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a8a09d81e0de062d4461"
+    },
+    "2026-12-09T22": {
+      "title": "Holiday Mashed Potato Casserole",
+      "idea": "Holiday Mashed Potato Casserole",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a8c59d81e0de062d44f0",
+      "reel_post_id": "6b18a939f6b6f43b267c9c2d",
+      "reel": "17 h 30"
+    },
+    "2026-12-09T23": {
+      "title": "Christmas Tree Cheese Board",
+      "idea": "Christmas Tree Cheese Board",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a8df2e7723f0a5b9c461"
+    },
+    "2026-12-10T00": {
+      "title": "Snickerdoodle Christmas Cookies",
+      "idea": "Snickerdoodle Christmas Cookies",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b18a8ff4ef378afa42c16df"
+    },
+    "2026-12-10T01": {
+      "title": "Peppermint Cheesecake Squares",
+      "idea": "Peppermint Cheesecake",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1974d0f658da619704e86f",
+      "reel_post_id": "6b19756e038db0f0742400ac",
+      "reel": "20 h 30"
+    },
+    "2026-12-10T02": {
+      "title": "Christmas Wreath Bread",
+      "idea": "Christmas Wreath Bread",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1974eea1437cb6e9bd3c96"
+    },
+    "2026-12-10T12": {
+      "title": "Gingerbread Cheesecake Bars",
+      "idea": "Gingerbread Cheesecake Bars",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1975109bf558cd19d0fc6b"
+    },
+    "2026-12-10T14": {
+      "title": "Hot Buttered Rum for Christmas",
+      "idea": "Hot Buttered Rum",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b197530491d8f5bfc759c6e",
+      "reel_post_id": "6b19758394523d1c29fa79ba",
+      "reel": "09 h 30"
+    },
+    "2026-12-10T15": {
+      "title": "Holiday Stuffed Pork Tenderloin",
+      "idea": "Holiday Stuffed Pork Tenderloin",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b19754e22ea21dcdf50ee59"
+    },
+    "2026-12-10T16": {
+      "title": "Christmas Puppy Chow",
+      "idea": "Christmas Puppy Chow",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a46a7c2989d45973ae88c"
+    },
+    "2026-12-10T17": {
+      "title": "Festive Chocolate Crinkle Cookies",
+      "idea": "Chocolate Crinkle Cookies",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a46c5350f710e6f238980",
+      "reel_post_id": "6b1a47bcd9073fbe1c223b6a",
+      "reel": "12 h 30"
+    },
+    "2026-12-10T18": {
+      "title": "Festive Cranberry Apple Crisp",
+      "idea": "Cranberry Apple Crisp",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a46e6c2989d45973ae920"
+    },
+    "2026-12-10T20": {
+      "title": "Christmas Eve Lasagna Bake",
+      "idea": "Christmas Eve Lasagna",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a470858820f770bbe313a"
+    },
+    "2026-12-10T22": {
+      "title": "Holiday Shrimp Cocktail Wreath",
+      "idea": "Holiday Shrimp Cocktail Wreath",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a474658820f770bbe3222",
+      "reel_post_id": "6b1a47d158820f770bbe3299",
+      "reel": "17 h 30"
+    },
+    "2026-12-10T23": {
+      "title": "Holiday Shrimp Cocktail Wreath",
+      "idea": "Holiday Shrimp Cocktail Wreath",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a474658820f770bbe3222",
+      "reel_post_id": "6b1a47d158820f770bbe3299",
+      "reel": "17 h 30"
+    },
+    "2026-12-11T00": {
+      "title": "Gingerbread Hot Chocolate",
+      "idea": "Gingerbread Hot Chocolate",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b375956caa6ba887124eb"
+    },
+    "2026-12-11T01": {
+      "title": "Maple Pecan Sticky Buns",
+      "idea": "Maple Pecan Sticky Buns",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a4786103621bd2cb32c72",
+      "reel_post_id": "6b1a47e79888eb5843a9dff8",
+      "reel": "20 h 30"
+    },
+    "2026-12-11T02": {
+      "title": "Holiday Bacon Wrapped Dates",
+      "idea": "Holiday Bacon Wrapped Dates",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1a47a6cfa306fe7eb91475"
+    },
+    "2026-12-11T12": {
+      "title": "Christmas Cookie Dough Truffles",
+      "idea": "Christmas Cookie Dough Truffles",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b377ba3d7269b3e1a6759"
+    },
+    "2026-12-11T14": {
+      "title": "Snowy Coconut Christmas Cake",
+      "idea": "Snowy Coconut Christmas Cake",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b37bac425c36e3edb0838",
+      "reel_post_id": "6b1b388f1e2015964729c990",
+      "reel": "09 h 30"
+    },
+    "2026-12-11T15": {
+      "title": "Snowy Coconut Christmas Cake",
+      "idea": "Snowy Coconut Christmas Cake",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b37bac425c36e3edb0838",
+      "reel_post_id": "6b1b388f1e2015964729c990",
+      "reel": "09 h 30"
+    },
+    "2026-12-11T16": {
+      "title": "Christmas Morning Quiche",
+      "idea": "Christmas Morning Quiche",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b37d8a3d7269b3e1a6898"
+    },
+    "2026-12-11T17": {
+      "title": "Peppermint Patty Brownies",
+      "idea": "Peppermint Patty Brownies",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b37faa604b8e4d22dd93d",
+      "reel_post_id": "6b1b38a4e95d23e2c68051c3",
+      "reel": "12 h 30"
+    },
+    "2026-12-11T18": {
+      "title": "Holiday Sweet Potato Casserole",
+      "idea": "Holiday Sweet Potato Casserole",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b3819e95d23e2c680504b"
+    },
+    "2026-12-11T20": {
+      "title": "Christmas Tree Pizza",
+      "idea": "Christmas Tree Pizza",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b3839fb1daecc8ec2fa5e"
+    },
+    "2026-12-11T22": {
+      "title": "Cozy Spiced Apple Cider",
+      "idea": "Spiced Apple Cider",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b3859a604b8e4d22dda4a",
+      "reel_post_id": "6b1b38b9fb1daecc8ec2fb9a",
+      "reel": "17 h 30"
+    },
+    "2026-12-11T23": {
+      "title": "Christmas Cornflake Wreaths",
+      "idea": "Christmas Cornflake Wreaths",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1b387aa604b8e4d22ddb30"
+    },
+    "2026-12-11T23:30": {
+      "title": "No-Bake Strawberry Peppermint Cups",
+      "idea": "No-Bake Strawberry Peppermint Cheesecake Cups",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c7a2dbeba35feb71f2c14"
+    },
+    "2026-12-12T00": {
+      "title": "No-Fail Gingerbread Cookies",
+      "idea": "Gingerbread Cookies",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1c087251d5ebdeadf5d8"
+    },
+    "2026-12-12T01": {
+      "title": "Easy Peppermint Bark",
+      "idea": "Peppermint Bark",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1c27ae45edde6fa2aae4",
+      "reel_post_id": "6b1c1cbb0ab18453e8a073c4",
+      "reel": "20 h 30"
+    },
+    "2026-12-12T02": {
+      "title": "Christmas Tree Brownies",
+      "idea": "Christmas Tree Brownies",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1c47ae45edde6fa2abc1"
+    },
+    "2026-12-12T12": {
+      "title": "Eggnog Cheesecake Bars",
+      "idea": "Eggnog Cheesecake Bars",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1c67cd42bb3d1cb28148"
+    },
+    "2026-12-12T14": {
+      "title": "Cranberry Brie Bites",
+      "idea": "Cranberry Brie Bites",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1c87dec07ef9db9abd66",
+      "reel_post_id": "6b1c1ccfd5431eac9b40583f",
+      "reel": "09 h 30"
+    },
+    "2026-12-12T15": {
+      "title": "Melt-in-Your-Mouth Snowball Cookies",
+      "idea": "Snowball Cookies",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1c1ca7d5431eac9b405797"
+    },
+    "2026-12-12T16": {
+      "title": "Candy Cane Sugar Cookies",
+      "idea": "Candy Cane Cookies",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d05d5512a9df992dfb63a"
+    },
+    "2026-12-12T17": {
+      "title": "Christmas Morning Cinnamon Rolls",
+      "idea": "Christmas Morning Cinnamon Rolls",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d05f41bf1adeb763daf79",
+      "reel_post_id": "6b1d06e8dcbe015e673e038f",
+      "reel": "12 h 30"
+    },
+    "2026-12-12T18": {
+      "title": "Honey Glazed Christmas Ham",
+      "idea": "Honey Glazed Christmas Ham",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d06161bf1adeb763db02e"
+    },
+    "2026-12-12T20": {
+      "title": "Hot Chocolate Bombs in Minutes",
+      "idea": "Hot Chocolate Bombs",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d0637c99e9c87a69f328c"
+    },
+    "2026-12-12T22": {
+      "title": "Red Velvet Crinkle Cookies",
+      "idea": "Red Velvet Crinkle Cookies",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d0655c9a20cf97da8d7d0",
+      "reel_post_id": "6b1d06f8143ea753a379fa34",
+      "reel": "17 h 30"
+    },
+    "2026-12-12T23": {
+      "title": "Christmas Wreath Charcuterie Board",
+      "idea": "Christmas Wreath Charcuterie Board",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d06752eea364bd91977cd"
+    },
+    "2026-12-13T00": {
+      "title": "Gingerbread Cake with Cream Cheese Frosting",
+      "idea": "Gingerbread Cake with Cream Cheese Frosting",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d06979bd3fbdb870e86b4"
+    },
+    "2026-12-13T01": {
+      "title": "Peppermint Mocha Cupcakes",
+      "idea": "Peppermint Mocha Cupcakes",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d06b6512a9df992dfb8d1",
+      "reel_post_id": "6b1d0708143ea753a379fa7f",
+      "reel": "20 h 30"
+    },
+    "2026-12-13T02": {
+      "title": "Cranberry Orange Bread",
+      "idea": "Cranberry Orange Bread",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1d06d8143ea753a379f9a1"
+    },
+    "2026-12-13T12": {
+      "title": "No-Fail Yule Log Cake Roll",
+      "idea": "Yule Log Cake",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de8612ecf63355dbea9d4"
+    },
+    "2026-12-13T14": {
+      "title": "Easy Christmas Punch",
+      "idea": "Christmas Punch",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de880160aa1a0d78ece9e",
+      "reel_post_id": "6b1de994cb6fbc3dd80d1ff4",
+      "reel": "09 h 30"
+    },
+    "2026-12-13T15": {
+      "title": "Santa Hat Strawberry Brownie Bites",
+      "idea": "Santa Hat Strawberry Brownie Bites",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de8a0bfe5b4b0dc80e21f"
+    },
+    "2026-12-13T16": {
+      "title": "Melting Snowman Cookies",
+      "idea": "Melting Snowman Cookies",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de8c12b4129a5877b0e61"
+    },
+    "2026-12-13T17": {
+      "title": "Garlic Herb Prime Rib Roast",
+      "idea": "Prime Rib Roast with Garlic Herb Butter",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de8e1dfe42707f22de3ef",
+      "reel_post_id": "6b1de9a73c6dd48a1dabb8fc",
+      "reel": "12 h 30"
+    },
+    "2026-12-13T18": {
+      "title": "Christmas Tree Pull-Apart Bread",
+      "idea": "Christmas Tree Pull-Apart Bread",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de900dfe42707f22de495"
+    },
+    "2026-12-13T20": {
+      "title": "Classic Peanut Butter Blossoms",
+      "idea": "Peanut Butter Blossoms",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de920cb6fbc3dd80d1e6e"
+    },
+    "2026-12-13T22": {
+      "title": "Eggnog French Toast Casserole",
+      "idea": "Eggnog French Toast Casserole",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de9405d2dc22f12aeeb70",
+      "reel_post_id": "6b1de9bae0211674ef11e543",
+      "reel": "17 h 30"
+    },
+    "2026-12-13T23": {
+      "title": "White Chocolate Cranberry Cookies",
+      "idea": "White Chocolate Cranberry Cookies",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de960cb6fbc3dd80d1f4b"
+    },
+    "2026-12-14T00": {
+      "title": "Reindeer Chocolate Cupcakes",
+      "idea": "Reindeer Chocolate Cupcakes",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1de9812b4129a5877b112c"
+    },
+    "2026-12-14T01": {
+      "title": "Grandma’s Christmas Lasagna",
+      "idea": "Grandma's Old-Fashioned Lasagna",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1ea3ead51abf5253f3de52",
+      "reel_post_id": "6b1ea433d0b092bb9e8b0cb7",
+      "reel": "20 h 30"
+    },
+    "2026-12-14T02": {
+      "title": "Creamy Funeral Potatoes",
+      "idea": "Funeral Potatoes",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1ea408d51abf5253f3def9"
+    },
+    "2026-12-14T12": {
+      "title": "Christmas Pinwheel Sandwiches",
+      "idea": "Christmas Pinwheel Sandwiches",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1ea428ab9d7cb0d98a6563"
+    },
+    "2026-12-14T14": {
+      "title": "Old-Fashioned Meatloaf with Glaze",
+      "idea": "Old-Fashioned Meatloaf with Brown Sugar Glaze",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f00a0d65f0e6748d875de",
+      "reel_post_id": "6b1f0154b409c0162683d96e",
+      "reel": "09 h 30"
+    },
+    "2026-12-14T15": {
+      "title": "Candy Cane Fudge Swirl Bites",
+      "idea": "Candy Cane Fudge",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f00bf7d37e957eaf338ef"
+    },
+    "2026-12-14T16": {
+      "title": "Creamy Christmas Green Bean Casserole",
+      "idea": "Green Bean Casserole",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f00df7d37e957eaf33975"
+    },
+    "2026-12-14T17": {
+      "title": "Grandma’s Chicken and Dumplings",
+      "idea": "Grandma's Chicken and Dumplings",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f0100affab0280ea90f49",
+      "reel_post_id": "6b1f016ac165d84dee529332",
+      "reel": "12 h 30"
+    },
+    "2026-12-14T18": {
+      "title": "Holiday Spinach Artichoke Dip",
+      "idea": "Holiday Spinach Artichoke Dip",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f011fd65f0e6748d87775"
+    },
+    "2026-12-14T20": {
+      "title": "Festive Cabbage Roll Soup",
+      "idea": "Cabbage Roll Soup",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f0140c165d84dee529285"
+    },
+    "2026-12-14T22": {
+      "title": "Gingerbread Pancakes",
+      "idea": "Gingerbread Pancakes",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f5d49fadfb567bbf6feeb",
+      "reel_post_id": "6b1f5ddf3554d38a1cb9f977",
+      "reel": "17 h 30"
+    },
+    "2026-12-14T23": {
+      "title": "Christmas Pot Roast with Veggies",
+      "idea": "Old-Fashioned Pot Roast with Carrots and Potatoes",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f5d686a41ec7795142228"
+    },
+    "2026-12-15T00": {
+      "title": "Festive Corn Casserole",
+      "idea": "Corn Casserole",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f5d88fadfb567bbf6ffbd"
+    },
+    "2026-12-15T01": {
+      "title": "Christmas Crack Toffee",
+      "idea": "Christmas Crack Toffee",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f5da9fadfb567bbf70021",
+      "reel_post_id": "6b1f5df6f09a2d1277be3b6e",
+      "reel": "20 h 30"
+    },
+    "2026-12-15T02": {
+      "title": "Cozy Christmas Shepherd's Pie",
+      "idea": "Classic Shepherd's Pie",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b1f5dc83cf85de2c48c6705"
+    },
+    "2026-12-15T12": {
+      "title": "Cranberry Pecan Baked Brie",
+      "idea": "Cranberry Pecan Baked Brie",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b202a482209407b489a182c"
+    },
+    "2026-12-15T14": {
+      "title": "Christmas Watergate Salad Cups",
+      "idea": "Watergate Salad",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b202a664c9504cee6325171",
+      "reel_post_id": "6b202ad8fb54429d8275e042",
+      "reel": "09 h 30"
+    },
+    "2026-12-15T15": {
+      "title": "Grandma’s Festive Chicken Pot Pie",
+      "idea": "Grandma's Homemade Chicken Pot Pie",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b202a877cface3d5bba4b7a"
+    },
+    "2026-12-15T16": {
+      "title": "Easy Mint Chocolate Chip Cookies",
+      "idea": "Mint Chocolate Chip Christmas Cookies",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b202aaf01c46f6a7392ed88"
+    },
+    "2026-12-15T17": {
+      "title": "Fluffy Old-Fashioned Christmas Pancakes",
+      "idea": "Old-Fashioned Fluffy Pancakes",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b202ac917e9dbc87f5a226d",
+      "reel_post_id": "6b202ae88f2bdff5685598d1",
+      "reel": "12 h 30"
+    },
+    "2026-12-15T18": {
+      "title": "Roast Turkey Breast Cranberry Glaze",
+      "idea": "Roast Turkey Breast with Cranberry Glaze",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20aa6edc6b803196e5e905"
+    },
+    "2026-12-15T20": {
+      "title": "Old-Fashioned Scalloped Potatoes",
+      "idea": "Old-Fashioned Scalloped Potatoes",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20aa8e7914b6bce18b5180"
+    },
+    "2026-12-15T22": {
+      "title": "Crock Pot Christmas Mac and Cheese",
+      "idea": "Crock Pot Mac and Cheese",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20aaad7914b6bce18b5240",
+      "reel_post_id": "6b20ab4434dee736a59ad1c2",
+      "reel": "17 h 30"
+    },
+    "2026-12-15T23": {
+      "title": "Hot Cocoa Cookies",
+      "idea": "Hot Cocoa Cookies",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20aace7cf605fef260c303"
+    },
+    "2026-12-16T00": {
+      "title": "Grandma’s Baked Ziti for Christmas",
+      "idea": "Baked Ziti Like Grandma Made",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20aaeedc6b803196e5ead3"
+    },
+    "2026-12-16T01": {
+      "title": "Christmas Sugar Cookie Bars",
+      "idea": "Christmas Sugar Cookie Bars",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20ab0d7914b6bce18b52b8",
+      "reel_post_id": "6b20ab5a44c3bca24b09dc03",
+      "reel": "20 h 30"
+    },
+    "2026-12-16T02": {
+      "title": "Old-Fashioned Christmas Beef Stew",
+      "idea": "Old-Fashioned Beef Stew",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b20ab2fbf080418fb55e6c4"
+    },
+    "2026-12-16T12": {
+      "title": "Classic Salisbury Steak & Gravy",
+      "idea": "Classic Salisbury Steak with Onion Gravy",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b217bb27935ed65741b47f0"
+    },
+    "2026-12-16T14": {
+      "title": "Christmas Kitchen Sink Cookies",
+      "idea": "Christmas Kitchen Sink Cookies",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b217bd22aaf351fecc69ec7",
+      "reel_post_id": "6b217c457935ed65741b48ae",
+      "reel": "09 h 30"
+    },
+    "2026-12-16T15": {
+      "title": "Grandma’s Festive Stuffed Cabbage",
+      "idea": "Grandma's Stuffed Cabbage Rolls",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b217bf22aaf351fecc69f86"
+    },
+    "2026-12-16T16": {
+      "title": "Christmas Sugar Cookie Bars",
+      "idea": "Christmas Sugar Cookie Bars",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b217c127ae10da04d9e2911"
+    },
+    "2026-12-16T17": {
+      "title": "Old-Fashioned Baked Mac and Cheese",
+      "idea": "Old-Fashioned Baked Macaroni and Cheese",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b217c31e5c6ccbe1a9343b7",
+      "reel_post_id": "6b217c5a87eb8741a4caa707",
+      "reel": "12 h 30"
+    },
+    "2026-12-16T18": {
+      "title": "Easy Quebec Tourtière Meat Pie",
+      "idea": "Quebec Tourtiere Meat Pie",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b21dfebb2dd7030df98b614"
+    },
+    "2026-12-16T20": {
+      "title": "Rudolph Pretzel Bites",
+      "idea": "Rudolph Pretzel Bites",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b21e00bb2dd7030df98b687"
+    },
+    "2026-12-16T22": {
+      "title": "Southern Smothered Pork Chops",
+      "idea": "Southern Smothered Pork Chops",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b21e02acb10d99d251d8f57",
+      "reel_post_id": "6b21e07e74174beab6232424",
+      "reel": "17 h 30"
+    },
+    "2026-12-16T23": {
+      "title": "Snowflake Puff Pastry Appetizers",
+      "idea": "Snowflake Puff Pastry Appetizer",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b21e04bbb116086e9c727ee"
+    },
+    "2026-12-17T00": {
+      "title": "Christmas Chicken Fried Steak & Gravy",
+      "idea": "Old-Fashioned Chicken Fried Steak with Gravy",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "zernio_post_id": "6b21e06b01026d5b4fee854c"
+    },
+    "2026-12-17T01": {
+      "title": "Grandma’s Christmas Stuffed Peppers",
+      "idea": "Grandma's Stuffed Peppers",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b22967f807b052d7fc304e2",
+      "reel_post_id": "6b2296d0dd1570ff38ea8239",
+      "reel": "20 h 30"
+    },
+    "2026-12-17T02": {
+      "title": "Chocolate Peppermint Brownies",
+      "idea": "Chocolate Peppermint Brownies",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b22969f807b052d7fc305d0"
+    },
+    "2026-12-17T12": {
+      "title": "Festive Ham and Bean Soup",
+      "idea": "Old-Fashioned Ham and Bean Soup",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2296bfb4b95d9aa0f11de0"
+    },
+    "2026-12-17T14": {
+      "title": "Cinnamon Sugar Christmas Palmiers",
+      "idea": "Cinnamon Sugar Christmas Palmiers",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b22e16949efe9bc5df6cf39",
+      "reel_post_id": "6b22e202ba18d40f6c81bb47",
+      "reel": "09 h 30"
+    },
+    "2026-12-17T15": {
+      "title": "Classic Tuna Noodle Casserole",
+      "idea": "Classic Tuna Noodle Casserole",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b22e18944a9daa5d07ac7c1"
+    },
+    "2026-12-17T16": {
+      "title": "Creamy Christmas Ambrosia Salad",
+      "idea": "Ambrosia Salad",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b22e1a8fe3a03b037349807"
+    },
+    "2026-12-17T17": {
+      "title": "Maple Glazed Holiday Carrots",
+      "idea": "Maple Glazed Holiday Carrots",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b22e1c87fa659150b1b6770",
+      "reel_post_id": "6b22e21d2f2d23b15d715b44",
+      "reel": "12 h 30"
+    },
+    "2026-12-17T18": {
+      "title": "Grandma’s Swedish Meatballs",
+      "idea": "Grandma's Swedish Meatballs",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b22e1e9bfdce124a531d7f2"
+    },
+    "2026-12-17T20": {
+      "title": "Festive Christmas Rice Krispies",
+      "idea": "Christmas Rice Krispie Treats",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b230f9f77539bc82bc9fd3a"
+    },
+    "2026-12-17T22": {
+      "title": "Creamed Chipped Beef on Toast",
+      "idea": "Old-Fashioned Creamed Chipped Beef on Toast",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b230fc0fc689a3b0a665818"
+    },
+    "2026-12-17T23": {
+      "title": "Southern Chicken and Rice Casserole",
+      "idea": "Southern Chicken and Rice Casserole",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b234e602c8fb71005a0c02e"
+    },
+    "2026-12-18T00": {
+      "title": "Easy Eggnog Christmas Cookies",
+      "idea": "Eggnog Cookies",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b234e7f2c8fb71005a0c090"
+    },
+    "2026-12-18T01": {
+      "title": "Old-Fashioned Festive Goulash",
+      "idea": "Old-Fashioned Goulash",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b234e9ff513e31d3afdf817",
+      "reel_post_id": "6b234ecee34e57618b6032e4",
+      "reel": "20 h 30"
+    },
+    "2026-12-18T02": {
+      "title": "Grinch Cupcakes",
+      "idea": "Grinch Cupcakes",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b234ebf7047f68a0fe95c70"
+    },
+    "2026-12-18T12": {
+      "title": "Grandma’s Festive Baked Beans",
+      "idea": "Grandma's Baked Beans with Bacon",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b241f0c121aa26d02dc6c81"
+    },
+    "2026-12-18T14": {
+      "title": "Christmas Beef Stroganoff",
+      "idea": "Classic Beef Stroganoff",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b241f2b0f50b39cb8562845",
+      "reel_post_id": "6b241fa35ed733d7d274e642",
+      "reel": "09 h 30"
+    },
+    "2026-12-18T15": {
+      "title": "Holiday Christmas Cheese Ball",
+      "idea": "Holiday Cheese Ball",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b241f4c0f50b39cb85628da"
+    },
+    "2026-12-18T16": {
+      "title": "Old-Fashioned Christmas Chicken Soup",
+      "idea": "Old-Fashioned Chicken Noodle Soup",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b241f6b5ed733d7d274e585"
+    },
+    "2026-12-18T17": {
+      "title": "Gingerbread Latte in Minutes",
+      "idea": "Gingerbread Latte",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b241f8c7a384aaa0e30dd7d",
+      "reel_post_id": "6b241fbcacb8d138652af619",
+      "reel": "12 h 30"
+    },
+    "2026-12-18T18": {
+      "title": "Grandma’s Festive Cornbread Dressing",
+      "idea": "Grandma's Cornbread Dressing",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2424c6dc9002eae4cc8519"
+    },
+    "2026-12-18T20": {
+      "title": "Creamy Old-Fashioned Potato Soup",
+      "idea": "Old-Fashioned Potato Soup",
+      "source": "ia",
+      "local": "15 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b24630b9b520d435b89ee4b"
+    },
+    "2026-12-18T22": {
+      "title": "Cranberry Glazed Meatballs",
+      "idea": "Cranberry Meatballs",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b24632b9b520d435b89eec6"
+    },
+    "2026-12-18T23": {
+      "title": "Sweet Potato Casserole with Pecans",
+      "idea": "Sweet Potato Casserole with Pecan Topping",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b249130e74f0c9148c43c7f"
+    },
+    "2026-12-19T00": {
+      "title": "Christmas Tiramisu Cups",
+      "idea": "Christmas Tiramisu",
+      "source": "ia",
+      "local": "19 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b24914e5af89ab7343b3f20"
+    },
+    "2026-12-19T01": {
+      "title": "Classic Ricotta Stuffed Shells",
+      "idea": "Classic Stuffed Shells with Ricotta",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b24916f4840aa485c137066",
+      "reel_post_id": "6b24917cdd9735f2daf4507f",
+      "reel": "20 h 30"
+    },
+    "2026-12-19T02": {
+      "title": "Classic Pork Roast with Gravy",
+      "idea": "Old-Fashioned Pork Roast with Gravy",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b24f42756b122acfe4efccd"
+    },
+    "2026-12-19T12": {
+      "title": "Christmas Pecan Pie Bars",
+      "idea": "Pecan Pie Bars",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b25600040f442df0b760c80"
+    },
+    "2026-12-19T14": {
+      "title": "Grandma’s Festive Sloppy Joes",
+      "idea": "Grandma's Sloppy Joes",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b25601febedc6abafb83f11",
+      "reel_post_id": "6b25606e47969335d02c7161",
+      "reel": "09 h 30"
+    },
+    "2026-12-19T15": {
+      "title": "Sparkling Sugared Cranberries",
+      "idea": "Sugared Cranberries",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b25603f40f442df0b760e1f"
+    },
+    "2026-12-19T16": {
+      "title": "Crispy Southern Christmas Fried Chicken",
+      "idea": "Southern Fried Chicken",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b256060a88b1eba69f6f5e9"
+    },
+    "2026-12-19T17": {
+      "title": "Old-Fashioned Ham Scalloped Potatoes",
+      "idea": "Old-Fashioned Ham Scalloped Potatoes",
+      "source": "ia",
+      "local": "12 h",
+      "zernio_post_id": "6b259cb4f09a9a5dd23868fc",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-19T18": {
+      "title": "Christmas Morning Breakfast Casserole",
+      "idea": "Christmas Morning Breakfast Casserole",
+      "source": "ia",
+      "local": "13 h",
+      "zernio_post_id": "6b259cd2c4d8d4e98511a46f",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-19T20": {
+      "title": "Creamy Chicken a la King Bake",
+      "idea": "Creamy Chicken a la King Bake",
+      "source": "ia",
+      "local": "15 h",
+      "zernio_post_id": "6b259cf3eaba36462852d98e",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-19T22": {
+      "title": "Creamy Peppermint Hot Chocolate",
+      "idea": "Creamy Peppermint Hot Chocolate",
+      "source": "ia",
+      "local": "17 h",
+      "zernio_post_id": "6b25e1a7b6ff9f04b5a1bbf6",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-19T23": {
+      "title": "Festive Southern Collard Greens & Ham",
+      "idea": "Festive Southern Collard Greens & Ham",
+      "source": "ia",
+      "local": "18 h",
+      "zernio_post_id": "6b25e1c7d852f6328a2c756c",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T00": {
+      "title": "Holiday Stuffed Mushrooms",
+      "idea": "Holiday Stuffed Mushrooms",
+      "source": "ia",
+      "local": "19 h",
+      "zernio_post_id": "6b25e1e7cf4ce87537caa028",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T01": {
+      "title": "Christmas Broccoli Cheese Casserole",
+      "idea": "Christmas Broccoli Cheese Casserole",
+      "source": "ia",
+      "local": "20 h",
+      "zernio_post_id": "6b25e20831ab50b3e75effb7",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T02": {
+      "title": "Classic Corned Beef and Cabbage",
+      "idea": "Classic Corned Beef and Cabbage",
+      "source": "ia",
+      "local": "21 h",
+      "zernio_post_id": "6b2643a42fac50c4c970f236",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T12": {
+      "title": "Christmas Popcorn Mix",
+      "idea": "Christmas Popcorn Mix",
+      "source": "ia",
+      "local": "07 h",
+      "zernio_post_id": "6b2698de6f26a24b85bf6978",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T14": {
+      "title": "Christmas Pigs in a Blanket",
+      "idea": "Christmas Pigs in a Blanket",
+      "source": "ia",
+      "local": "09 h",
+      "zernio_post_id": "6b2698fe0ff56d82b4702026",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T15": {
+      "title": "Easy Christmas Cake Pops",
+      "idea": "Easy Christmas Cake Pops",
+      "source": "ia",
+      "local": "10 h",
+      "zernio_post_id": "6b26d40dcab97fe606c9611a",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T16": {
+      "title": "Festive Cabbage and Sausage Skillet",
+      "idea": "Festive Cabbage and Sausage Skillet",
+      "source": "ia",
+      "local": "11 h",
+      "zernio_post_id": "6b26d42d531c57ab88f10686",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T17": {
+      "title": "Herb-Crusted Christmas Tenderloin",
+      "idea": "Herb-Crusted Christmas Tenderloin",
+      "source": "ia",
+      "local": "12 h",
+      "zernio_post_id": "6b26d44d9caa54aaaea5a15e",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T18": {
+      "title": "Classic French Onion Soup",
+      "idea": "Classic French Onion Soup",
+      "source": "ia",
+      "local": "13 h",
+      "zernio_post_id": "6b26d470cf74826eb0db47c6",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T20": {
+      "title": "Grandma’s Cozy Chicken and Dumplings",
+      "idea": "Grandma’s Cozy Chicken and Dumplings",
+      "source": "ia",
+      "local": "15 h",
+      "zernio_post_id": "6b27160a6c1a765525989721",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec.",
+      "annule": "remplacee par le collage Ella du 20 dec. 15 h"
+    },
+    "2026-12-20T22": {
+      "title": "Festive Cabbage Roll Soup",
+      "idea": "Festive Cabbage Roll Soup",
+      "source": "ia",
+      "local": "17 h",
+      "zernio_post_id": "6b27162800ff0ded1c4762df",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-20T23": {
+      "title": "Holiday Green Bean Casserole",
+      "idea": "Holiday Green Bean Casserole",
+      "source": "ia",
+      "local": "18 h",
+      "zernio_post_id": "6b27164a3cb728521c876499",
+      "theme": "christmas",
+      "note": "repris apres le bug des doublons du 19 dec."
+    },
+    "2026-12-21T01": {
+      "title": "Old-Fashioned Christmas Pot Roast",
+      "idea": "Old-Fashioned Pot Roast with Carrots and Potatoes",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b276a84d3030f11b166651a"
+    },
+    "2026-12-21T02": {
+      "title": "Festive Christmas Cherry Pie",
+      "idea": "Christmas Cherry Pie",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b276aa31d1e13ff3d5cf20e"
+    },
+    "2026-12-21T12": {
+      "title": "Cozy Christmas Corn Casserole",
+      "idea": "Corn Casserole",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b27d02cfae4745bb77ab03f"
+    },
+    "2026-12-21T14": {
+      "title": "Classic Shepherd’s Pie Bake",
+      "idea": "Classic Shepherd's Pie",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2823eba924887c8cfa115b",
+      "reel_post_id": "6b282482710027aaf12d0c46",
+      "reel": "09 h 30"
+    },
+    "2026-12-21T15": {
+      "title": "Candy Cane Popcorn Bark",
+      "idea": "Candy Cane Popcorn Bark",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b28240b083e0b9e07798d93"
+    },
+    "2026-12-21T16": {
+      "title": "Festive Watergate Salad",
+      "idea": "Watergate Salad",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b28242c710027aaf12d0bb7"
+    },
+    "2026-12-21T17": {
+      "title": "Gingerbread Waffles for Christmas",
+      "idea": "Gingerbread Waffles",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b28244b710027aaf12d0c1d",
+      "reel_post_id": "6b2824985db7bc3135f8288b",
+      "reel": "12 h 30"
+    },
+    "2026-12-21T18": {
+      "title": "Grandma’s Cozy Chicken Pot Pie",
+      "idea": "Grandma's Homemade Chicken Pot Pie",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b28246c19ced6a422232009"
+    },
+    "2026-12-21T22": {
+      "title": "Fluffy Christmas Pancakes",
+      "idea": "Old-Fashioned Fluffy Pancakes",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b285cd43126edfd8eff61bd"
+    },
+    "2026-12-21T23": {
+      "title": "Christmas Morning Monkey Bread",
+      "idea": "Christmas Morning Monkey Bread",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b286a77e1454cdf6a7e6fbb"
+    },
+    "2026-12-22T01": {
+      "title": "Old-Fashioned Scalloped Potatoes",
+      "idea": "Old-Fashioned Scalloped Potatoes",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b28c58757fd077d1484f84a"
+    },
+    "2026-12-22T02": {
+      "title": "Festive Raspberry Thumbprints",
+      "idea": "Raspberry Thumbprint Cookies",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b28c5a7ce9905535561956f"
+    },
+    "2026-12-22T12": {
+      "title": "Slow Cooker Festive Mac and Cheese",
+      "idea": "Crock Pot Mac and Cheese",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2950fb23341370cfb56599"
+    },
+    "2026-12-22T14": {
+      "title": "Grandma-Style Baked Ziti",
+      "idea": "Baked Ziti Like Grandma Made",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b29511b9097035c3a9be0ac",
+      "reel_post_id": "6b29516dcc41dce1b7be0079",
+      "reel": "09 h 30"
+    },
+    "2026-12-22T15": {
+      "title": "Holiday Ham & Cheese Sliders",
+      "idea": "Holiday Ham and Cheese Sliders",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b29513bcc41dce1b7bdff2d"
+    },
+    "2026-12-22T16": {
+      "title": "Festive Old-Fashioned Beef Stew",
+      "idea": "Old-Fashioned Beef Stew",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b29515acc41dce1b7bdfff2"
+    },
+    "2026-12-22T17": {
+      "title": "Chocolate Orange Truffle Bites",
+      "idea": "Chocolate Orange Christmas Truffles",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b29b3b067abd7f476e1fc8a",
+      "reel_post_id": "6b29b4208e5ec73288c525e1",
+      "reel": "12 h 30"
+    },
+    "2026-12-22T18": {
+      "title": "Salisbury Steak in Onion Gravy",
+      "idea": "Classic Salisbury Steak with Onion Gravy",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b29b3d167abd7f476e1fd00"
+    },
+    "2026-12-22T22": {
+      "title": "Grandma’s Stuffed Cabbage Rolls",
+      "idea": "Grandma's Stuffed Cabbage Rolls",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b29b3f08e5ec73288c52515",
+      "reel_post_id": "6b29b4328e5ec73288c52651",
+      "reel": "17 h 30"
+    },
+    "2026-12-22T23": {
+      "title": "Festive Christmas Sangria Pitcher",
+      "idea": "Christmas Sangria",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b29b410761843d4d1f0c1a4"
+    }
+  },
+  "next_idea_christmas": 188,
+  "next_idea_prio": 83,
+  "compte_prio": 138
+}

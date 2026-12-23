@@ -1,0 +1,73 @@
+{
+ "eleven": {
+  "rima": "Laura",
+  "rami": "Liam",
+  "ramzo": "Jessica"
+ },
+ "eleven_reglages": {
+  "stability": 0.5,
+  "similarity_boost": 0.8
+ },
+ "repliques": [
+  [
+   "bon1",
+   "rima",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "rima",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "rima",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "rima",
+   "عَلَم"
+  ],
+  [
+   "bon1",
+   "rami",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "rami",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "rami",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "rami",
+   "عَلَم"
+  ],
+  [
+   "bon1",
+   "ramzo",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "ramzo",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "ramzo",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "ramzo",
+   "عَلَم"
+  ]
+ ]
+}

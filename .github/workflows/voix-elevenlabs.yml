@@ -1,0 +1,60 @@
+name: Voix ElevenLabs (voice changer et dialogues)
+
+# Redit tes enregistrements (voix/entrees) dans la voix d'un personnage, ou fait un dialogue eleven_v3.
+# Les fichiers faits arrivent dans voix/sorties et sont sauves dans le depot.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "changer (ta voix -> voix du personnage) ou dialogue"
+        default: "changer"
+      voix:
+        description: "Id de la voix ElevenLabs (mode changer). Sara = XTa3iQyMA6f1qrI4F6kZ, Haytham = IES4nrmZdUBHByLBde0P"
+        default: "XTa3iQyMA6f1qrI4F6kZ"
+      fichiers:
+        description: "Fichiers de voix/entrees a traiter, separes par des virgules (vide = tous)"
+        default: ""
+      dialogue:
+        description: "Mode dialogue : chemin du JSON (ex. voix/dialogues/egypte.json)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: voix-elevenlabs
+  cancel-in-progress: false
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q requests
+
+      - name: Faire les voix
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MODE: ${{ github.event.inputs.mode }}
+          VOIX: ${{ github.event.inputs.voix }}
+          FICHIERS: ${{ github.event.inputs.fichiers }}
+          DIALOGUE: ${{ github.event.inputs.dialogue }}
+        run: python robot/voix_elevenlabs.py
+
+      - name: Sauver les voix faites
+        if: success()
+        run: |
+          git config user.name "voix-robot"
+          git config user.email "voix-robot@users.noreply.github.com"
+          git add voix/sorties/
+          git commit -m "Voix ElevenLabs $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

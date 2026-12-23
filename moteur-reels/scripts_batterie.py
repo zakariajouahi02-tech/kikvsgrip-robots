@@ -1,0 +1,36 @@
+# Red Kop, style NUIT. Idee source : Salman « l'autruche, gentille avec les autres » (7,9M vues) : le meilleur pour les autres, les restes pour la famille.
+BATTERIE = [
+    (["+Everybody loves him at work.", "/", "-But his son made a drawing that broke him."],
+     "WHAT DID|HIS SON DRAW?", "hook"),
+    (["Meet Tony.", "+Every morning, he leaves home at one hundred percent."],
+     "TONY:|100%", "meet"),
+    (["+At work, he's patient with everyone.", "+He laughs at every joke.", "-He fixes everybody's problems."],
+     "THE BEST|COWORKER", "work"),
+    (["+After work, the boys need him.", "+One more game. One more drink.", "His battery keeps dropping."],
+     "ONE MORE|GAME, BRO", "friends"),
+    (["-He walks into his house at two percent.", "+His son wants to play.", "Not tonight, buddy."],
+     "HOME AT|2%", "home"),
+    (["But his son was keeping score", "/", "-in a way Tony never noticed."],
+     "HIS SON WAS|KEEPING SCORE", "score"),
+    (["+Every night, the same answer.", "+Not tonight. Maybe tomorrow. I'm tired."],
+     "NOT TONIGHT,|BUDDY", "nights"),
+    (["One day, the teacher sends home a drawing.", "/", "-My family."],
+     "MY|FAMILY", "drawing"),
+    (["+Mom, smiling. The dog, smiling.", "/", "-And Dad? Asleep on the couch, with his phone."],
+     "AND|DAD?", "reveal"),
+    (["He gave his best to people who forget him in a week.", "/", "-Who gets your one hundred percent?"],
+     "WHO GETS|YOUR 100%?", "end"),
+]
+
+FR = [
+    "Tout le monde l'adore au travail.", "Mais son fils a fait un dessin qui l'a brisé.",
+    "Voici Tony.", "Chaque matin, il part de chez lui à 100 %.",
+    "Au travail, il est patient avec tout le monde.", "Il rit de toutes les blagues.", "Il règle les problèmes de tout le monde.",
+    "Après le travail, les chums ont besoin de lui.", "Une autre partie. Un autre verre.", "Sa batterie baisse encore.",
+    "Il rentre chez lui à 2 %.", "Son fils veut jouer.", "« Pas ce soir, mon grand. »",
+    "Mais son fils tenait les comptes", "d'une façon que Tony avait jamais remarquée.",
+    "Chaque soir, la même réponse.", "« Pas ce soir. Peut-être demain. Je suis fatigué. »",
+    "Un jour, l'enseignante renvoie un dessin à la maison.", "Ma famille.",
+    "Maman, souriante. Le chien, souriant.", "Et papa ? Endormi sur le divan, avec son cell.",
+    "Il donnait son meilleur à des gens qui l'oublient en une semaine.", "Qui reçoit ton 100 % à toi ?",
+]

@@ -1,0 +1,723 @@
+{
+"_note": "Bibliotheque Anna Recipes. Chaque recette : textes courts a l'ecran (text), phrases completes pour la description (desc), dessin du plat (dish). Actions : mix, microwave, pour, bake, chill, fry, boil, blend, layer, shape, spread, top, arrange, serve.",
+"recipes": [
+{
+  "id": "christmas-bark", "season": "christmas",
+  "name": "CHRISTMAS CHOCOLATE BARK", "hook": "NO-BAKE", "time": "10 MIN",
+  "tags": ["christmas bark", "chocolate bark", "christmas candy", "christmas treats", "easy christmas desserts", "no bake", "christmas snacks", "peppermint bark"],
+  "ingredients": [
+    {"item": "chocolate", "label": "2 CUPS DARK CHOCOLATE"},
+    {"item": "white_chocolate", "label": "1 CUP WHITE CHOCOLATE"},
+    {"item": "candy_canes", "label": "3 CANDY CANES"},
+    {"item": "sprinkles", "label": "SPRINKLES"}
+  ],
+  "steps": [
+    {"action": "microwave", "text": "MELT THE CHOCOLATE", "seconds": 90, "from": [110, 60, 40], "color": [90, 45, 25],
+     "desc": "Melt the dark chocolate in the microwave in 30-second bursts, stirring each time."},
+    {"action": "spread", "text": "SPREAD ON A LINED TRAY", "color": [90, 45, 25], "color2": [250, 240, 220],
+     "desc": "Spread it on a parchment-lined tray, then swirl the melted white chocolate on top."},
+    {"action": "top", "text": "ADD CANDY CANES & SPRINKLES",
+     "desc": "Sprinkle crushed candy canes and sprinkles over the top."},
+    {"action": "chill", "text": "CHILL 1 HOUR & BREAK", "time": "1 HR",
+     "desc": "Chill for 1 hour, then break into pieces."}
+  ],
+  "dish": {"type": "bark", "color": [90, 45, 25], "color2": [250, 240, 220], "toppings": [[230, 50, 60], [255, 255, 255], [60, 170, 70]]}
+},
+{
+  "id": "christmas-shortbread", "season": "christmas",
+  "name": "CHRISTMAS SHORTBREAD COOKIES", "hook": "3-INGREDIENT", "time": "30 MIN",
+  "tags": ["christmas cookies", "easy christmas cookies", "christmas cookie recipes", "shortbread", "butter cookies", "easy cookie recipes", "christmas baking", "best christmas cookies", "christmas cookies 2026"],
+  "ingredients": [
+    {"item": "butter", "label": "1 CUP SOFT BUTTER"},
+    {"item": "sugar", "label": "1/2 CUP SUGAR"},
+    {"item": "flour", "label": "2 CUPS FLOUR"},
+    {"item": "sprinkles", "label": "SPRINKLES"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX BUTTER, SUGAR & FLOUR", "items": ["butter", "sugar", "flour"], "color": [245, 225, 170],
+     "desc": "Beat 1 cup soft butter with 1/2 cup sugar until creamy, then mix in 2 cups flour."},
+    {"action": "shape", "text": "ROLL BALLS & FLATTEN", "style": "flat", "count": 6, "color": [245, 225, 170],
+     "desc": "Roll into small balls, flatten them on a lined tray and add sprinkles."},
+    {"action": "bake", "text": "BAKE 12 MIN AT 350°F", "minutes": 12, "from": [245, 225, 170], "color": [238, 200, 130],
+     "desc": "Bake 12 to 14 minutes at 350°F (175°C), until the edges are just golden."},
+    {"action": "top", "text": "COOL & ENJOY",
+     "desc": "Let them cool on the tray for 10 minutes so they firm up."}
+  ],
+  "dish": {"type": "cookies", "color": [240, 205, 140], "toppings": [[230, 50, 60], [60, 170, 70], [255, 255, 255]]}
+},
+{
+  "id": "christmas-puppy-chow", "season": "christmas",
+  "name": "CHRISTMAS PUPPY CHOW", "hook": "NO-BAKE", "time": "15 MIN",
+  "tags": ["christmas puppy chow", "puppy chow", "muddy buddies", "christmas snacks", "christmas snack mix", "christmas party snacks", "easy christmas treats", "christmas snacks for kids"],
+  "ingredients": [
+    {"item": "cereal", "label": "9 CUPS RICE CEREAL"},
+    {"item": "chocolate_chips", "label": "1 CUP CHOCOLATE CHIPS"},
+    {"item": "peanut_butter", "label": "1/2 CUP PEANUT BUTTER"},
+    {"item": "butter", "label": "1/4 CUP BUTTER"},
+    {"item": "powdered_sugar", "label": "1 1/2 CUPS POWDERED SUGAR"},
+    {"item": "mms", "label": "RED & GREEN CANDIES"}
+  ],
+  "steps": [
+    {"action": "microwave", "text": "MELT CHOCOLATE, PB & BUTTER", "seconds": 60, "from": [110, 60, 40], "color": [125, 80, 48],
+     "desc": "Microwave the chocolate chips, peanut butter and butter for 1 minute, then stir until smooth."},
+    {"action": "mix", "text": "POUR OVER THE CEREAL", "items": ["cereal"], "color": [135, 88, 52],
+     "desc": "Pour it over 9 cups of rice cereal and stir gently to coat."},
+    {"action": "mix", "text": "TOSS IN POWDERED SUGAR", "items": ["powdered_sugar"], "color": [246, 242, 236],
+     "desc": "Toss with 1 1/2 cups powdered sugar in a big bag or bowl."},
+    {"action": "top", "text": "ADD THE CANDIES",
+     "desc": "Mix in red and green candies and serve."}
+  ],
+  "dish": {"type": "bowl", "style": "clusters", "color": [246, 240, 230], "bowl": [230, 60, 70], "toppings": [[230, 50, 60], [60, 170, 70]]}
+},
+{
+  "id": "cracker-toffee", "season": "christmas",
+  "name": "SALTINE CRACKER TOFFEE", "hook": "CHRISTMAS CRACK", "time": "20 MIN",
+  "tags": ["christmas cracker toffee recipe", "christmas crack", "cracker toffee", "saltine toffee", "christmas candy", "christmas treats", "easy christmas desserts"],
+  "ingredients": [
+    {"item": "crackers", "label": "40 SALTINE CRACKERS"},
+    {"item": "butter", "label": "1 CUP BUTTER"},
+    {"item": "brown_sugar", "label": "1 CUP BROWN SUGAR"},
+    {"item": "chocolate_chips", "label": "2 CUPS CHOCOLATE CHIPS"},
+    {"item": "sprinkles", "label": "SPRINKLES"}
+  ],
+  "steps": [
+    {"action": "shape", "text": "LINE A TRAY WITH CRACKERS", "style": "flat", "count": 6, "color": [236, 204, 140],
+     "desc": "Line a foil-lined baking sheet with saltine crackers."},
+    {"action": "boil", "text": "BOIL BUTTER & SUGAR 3 MIN", "items": ["butter", "brown_sugar"], "color": [200, 130, 50], "stir": true,
+     "desc": "Boil 1 cup butter with 1 cup brown sugar for 3 minutes, then pour it over the crackers."},
+    {"action": "bake", "text": "BAKE 5 MIN AT 400°F", "minutes": 5, "from": [210, 150, 70], "color": [185, 115, 45],
+     "desc": "Bake 5 minutes at 400°F (200°C) until bubbly."},
+    {"action": "spread", "text": "SPREAD CHOCOLATE ON TOP", "color": [85, 45, 28],
+     "desc": "Sprinkle chocolate chips on top, wait 3 minutes, spread, add sprinkles, then chill and break."}
+  ],
+  "dish": {"type": "bars", "color": [190, 120, 50], "color2": [85, 45, 28], "toppings": [[230, 50, 60], [60, 170, 70], [255, 255, 255]]}
+},
+{
+  "id": "christmas-tree-pancakes", "season": "christmas",
+  "name": "CHRISTMAS TREE PANCAKES", "hook": "CHRISTMAS MORNING", "time": "15 MIN",
+  "tags": ["christmas morning breakfast ideas", "christmas breakfast", "christmas pancakes", "pancakes", "breakfast for kids", "christmas snacks for kids", "easy breakfast ideas"],
+  "ingredients": [
+    {"item": "pancake_mix", "label": "1 CUP PANCAKE MIX"},
+    {"item": "milk", "label": "1/2 CUP MILK"},
+    {"item": "egg", "label": "1 EGG"},
+    {"item": "food_color", "label": "GREEN FOOD COLOR"},
+    {"item": "sprinkles", "label": "SPRINKLES"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX THE GREEN BATTER", "items": ["pancake_mix", "milk", "egg", "food_color"], "color": [110, 190, 90],
+     "desc": "Whisk 1 cup pancake mix, 1/2 cup milk, 1 egg and a few drops of green food coloring."},
+    {"action": "fry", "text": "COOK SMALL TO BIG", "shape": "pancake", "from": [130, 205, 100], "color": [90, 165, 70],
+     "desc": "Cook pancakes from big to small, about 1 minute per side on medium-low heat."},
+    {"action": "top", "text": "STACK INTO A TREE",
+     "desc": "Stack them from biggest to smallest and top with sprinkles and a star."}
+  ],
+  "dish": {"type": "tree", "color": [100, 180, 80], "toppings": [[230, 50, 60], [255, 210, 60], [255, 255, 255]]}
+},
+{
+  "id": "christmas-brownies", "season": "christmas",
+  "name": "CHRISTMAS BROWNIES", "hook": "BOX MIX HACK", "time": "35 MIN",
+  "tags": ["christmas brownies", "brownies", "christmas desserts", "christmas dessert recipes", "christmas party desserts", "easy christmas desserts", "box mix"],
+  "ingredients": [
+    {"item": "brownie_mix", "label": "1 BOX BROWNIE MIX"},
+    {"item": "egg", "label": "2 EGGS"},
+    {"item": "oil", "label": "1/2 CUP OIL"},
+    {"item": "mms", "label": "RED & GREEN CANDIES"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX THE BATTER", "items": ["brownie_mix", "egg", "oil"], "color": [90, 50, 35],
+     "desc": "Mix the brownie mix with 2 eggs, 1/2 cup oil and the water listed on the box."},
+    {"action": "pour", "text": "POUR INTO A PAN", "into": "tray", "color": [90, 50, 35],
+     "desc": "Pour into a lined 8x8 or 9x13 pan."},
+    {"action": "bake", "text": "BAKE 25 MIN AT 350°F", "minutes": 25, "from": [95, 55, 38], "color": [70, 40, 28],
+     "desc": "Bake about 25 minutes at 350°F (175°C), or as the box says."},
+    {"action": "top", "text": "ADD THE CANDIES",
+     "desc": "Press red and green candies on top while warm, then cut into squares."}
+  ],
+  "dish": {"type": "bars", "color": [75, 42, 30], "toppings": [[230, 50, 60], [60, 170, 70], [255, 255, 255]]}
+},
+{
+  "id": "cheesecake-cups", "season": "christmas",
+  "name": "NO-BAKE CHEESECAKE CUPS", "hook": "CHRISTMAS DESSERT", "time": "15 MIN",
+  "tags": ["christmas cheesecake", "cheesecake recipes easy", "no bake cheesecake", "cheesecake cups", "christmas desserts", "easy dessert recipes", "christmas party desserts"],
+  "ingredients": [
+    {"item": "graham", "label": "6 GRAHAM CRACKERS"},
+    {"item": "butter", "label": "3 TBSP MELTED BUTTER"},
+    {"item": "cream_cheese", "label": "8 OZ CREAM CHEESE"},
+    {"item": "sugar", "label": "1/3 CUP SUGAR"},
+    {"item": "heavy_cream", "label": "1 CUP HEAVY CREAM"},
+    {"item": "strawberry", "label": "STRAWBERRIES"}
+  ],
+  "steps": [
+    {"action": "blend", "text": "CRUSH CRACKERS + BUTTER", "items": ["graham", "butter"], "color": [200, 150, 90],
+     "desc": "Crush 6 graham crackers and mix with 3 tbsp melted butter."},
+    {"action": "mix", "text": "WHIP THE CREAM CHEESE", "items": ["cream_cheese", "sugar", "heavy_cream"], "color": [252, 248, 240],
+     "desc": "Beat 8 oz soft cream cheese with 1/3 cup sugar, then whip in 1 cup heavy cream until thick."},
+    {"action": "layer", "text": "LAYER IN CUPS", "layers": [[200, 150, 90], [252, 248, 240], [220, 40, 60]],
+     "desc": "Layer crumbs, cheesecake cream and chopped strawberries in small cups."},
+    {"action": "chill", "text": "CHILL 2 HOURS", "time": "2 HRS",
+     "desc": "Chill for 2 hours before serving."}
+  ],
+  "dish": {"type": "parfait", "layers": [[200, 150, 90], [252, 248, 240], [220, 40, 60], [252, 248, 240]], "toppings": [[220, 40, 60], [70, 170, 70]]}
+},
+{
+  "id": "christmas-punch", "season": "christmas",
+  "name": "CHRISTMAS PUNCH", "hook": "3-INGREDIENT", "time": "5 MIN",
+  "tags": ["christmas punch", "christmas drinks", "christmas drink", "christmas mocktail", "christmas drinks recipes", "punch", "christmas party", "non alcoholic"],
+  "ingredients": [
+    {"item": "cranberry_juice", "label": "4 CUPS CRANBERRY JUICE"},
+    {"item": "orange_juice", "label": "2 CUPS ORANGE JUICE"},
+    {"item": "soda", "label": "2 CUPS LEMON SODA"},
+    {"item": "cranberries", "label": "FRESH CRANBERRIES"},
+    {"item": "orange", "label": "ORANGE SLICES"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX IN A BIG BOWL", "items": ["cranberry_juice", "orange_juice", "soda"], "color": [210, 40, 60],
+     "desc": "Mix 4 cups cranberry juice, 2 cups orange juice and 2 cups cold lemon-lime soda."},
+    {"action": "pour", "text": "POUR OVER ICE", "into": "glass", "color": [210, 40, 60],
+     "desc": "Pour over ice."},
+    {"action": "top", "text": "ADD CRANBERRIES & ORANGE",
+     "desc": "Add fresh cranberries and orange slices. Serve right away."}
+  ],
+  "dish": {"type": "glass", "color": [210, 40, 60], "garnish": [255, 160, 40], "straw": [255, 255, 255], "toppings": [[200, 30, 50]]}
+},
+{
+  "id": "hot-chocolate", "season": "winter",
+  "name": "CREAMY HOT CHOCOLATE", "hook": "5-MINUTE", "time": "5 MIN",
+  "tags": ["hot chocolate", "hot cocoa", "christmas drinks", "winter drinks", "christmas drink", "christmas morning breakfast ideas", "cozy"],
+  "ingredients": [
+    {"item": "milk", "label": "2 CUPS MILK"},
+    {"item": "chocolate", "label": "1/2 CUP CHOPPED CHOCOLATE"},
+    {"item": "sugar", "label": "1 TBSP SUGAR"},
+    {"item": "vanilla", "label": "1/2 TSP VANILLA"},
+    {"item": "marshmallows", "label": "MARSHMALLOWS"}
+  ],
+  "steps": [
+    {"action": "boil", "text": "WARM THE MILK", "items": ["milk"], "color": [240, 235, 225],
+     "desc": "Warm 2 cups milk until steaming (don't let it boil)."},
+    {"action": "boil", "text": "STIR IN THE CHOCOLATE", "items": ["chocolate", "sugar"], "color": [120, 70, 45], "stir": true,
+     "desc": "Whisk in 1/2 cup chopped chocolate, 1 tbsp sugar and 1/2 tsp vanilla until smooth."},
+    {"action": "pour", "text": "POUR INTO MUGS", "into": "mug", "color": [120, 70, 45],
+     "desc": "Pour into mugs."},
+    {"action": "top", "text": "ADD MARSHMALLOWS",
+     "desc": "Top with marshmallows and enjoy."}
+  ],
+  "dish": {"type": "mug_drink", "color": [120, 70, 45], "mug": [220, 50, 60], "toppings": [[255, 250, 250], [255, 230, 235]]}
+},
+{
+  "id": "gingerbread-mug-cake", "season": "christmas",
+  "name": "GINGERBREAD MUG CAKE", "hook": "1-MINUTE", "time": "2 MIN",
+  "tags": ["gingerbread", "mug cake", "christmas desserts", "easy christmas desserts", "christmas dessert recipes", "dessert for one", "easy desserts"],
+  "ingredients": [
+    {"item": "flour", "label": "4 TBSP FLOUR"},
+    {"item": "brown_sugar", "label": "2 TBSP BROWN SUGAR"},
+    {"item": "ginger", "label": "1/2 TSP GINGER & CINNAMON"},
+    {"item": "molasses", "label": "1 TBSP MOLASSES"},
+    {"item": "milk", "label": "3 TBSP MILK"},
+    {"item": "oil", "label": "1 TBSP OIL"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX EVERYTHING", "items": ["flour", "brown_sugar", "molasses", "milk", "oil"], "color": [150, 95, 50],
+     "desc": "Mix 4 tbsp flour, 2 tbsp brown sugar, 1/4 tsp baking powder, 1/2 tsp ginger and cinnamon, 1 tbsp molasses, 3 tbsp milk and 1 tbsp oil."},
+    {"action": "pour", "text": "POUR INTO A MUG", "into": "mug", "color": [150, 95, 50],
+     "desc": "Pour into a large mug."},
+    {"action": "microwave", "text": "MICROWAVE 1 MINUTE", "seconds": 60, "container": "mug", "rise": true, "from": [160, 105, 60], "color": [140, 85, 45],
+     "desc": "Microwave about 60 to 70 seconds."},
+    {"action": "top", "text": "ADD WHIPPED CREAM",
+     "desc": "Top with whipped cream and a pinch of cinnamon."}
+  ],
+  "dish": {"type": "mug_cake", "color": [145, 88, 45], "color2": [255, 252, 245], "mug": [60, 150, 90], "toppings": [[150, 90, 40]]}
+},
+{
+  "id": "oreo-snowballs", "season": "christmas",
+  "name": "OREO SNOWBALL TRUFFLES", "hook": "3-INGREDIENT", "time": "20 MIN",
+  "tags": ["oreo truffles", "oreo balls", "christmas treats", "christmas desserts", "easy christmas treats", "no bake", "christmas party desserts", "christmas cookies"],
+  "ingredients": [
+    {"item": "oreos", "label": "36 OREO COOKIES"},
+    {"item": "cream_cheese", "label": "8 OZ CREAM CHEESE"},
+    {"item": "white_chocolate", "label": "2 CUPS WHITE CHOCOLATE"}
+  ],
+  "steps": [
+    {"action": "blend", "text": "CRUSH THE OREOS", "items": ["oreos"], "color": [60, 50, 48],
+     "desc": "Crush 36 Oreos into fine crumbs."},
+    {"action": "mix", "text": "MIX WITH CREAM CHEESE", "items": ["cream_cheese"], "color": [70, 60, 58],
+     "desc": "Mix with 8 oz soft cream cheese until it forms a dough."},
+    {"action": "shape", "text": "ROLL INTO BALLS", "count": 6, "color": [60, 50, 48],
+     "desc": "Roll into 1-inch balls and freeze for 15 minutes."},
+    {"action": "top", "text": "DIP IN WHITE CHOCOLATE",
+     "desc": "Dip in melted white chocolate, sprinkle crumbs on top and chill until set."}
+  ],
+  "dish": {"type": "balls", "color": [250, 248, 240], "toppings": [[60, 50, 48]]}
+},
+{
+  "id": "monkey-bread", "season": "winter",
+  "name": "EASY MONKEY BREAD", "hook": "CANNED BISCUIT HACK", "time": "45 MIN",
+  "tags": ["monkey bread with canned biscuits easy", "monkey bread", "canned biscuits", "christmas morning breakfast ideas", "christmas breakfast", "cinnamon", "pull apart bread"],
+  "ingredients": [
+    {"item": "biscuits", "label": "2 CANS BISCUIT DOUGH"},
+    {"item": "sugar", "label": "1/2 CUP SUGAR"},
+    {"item": "cinnamon", "label": "1 TBSP CINNAMON"},
+    {"item": "butter", "label": "1/2 CUP BUTTER"},
+    {"item": "brown_sugar", "label": "1/2 CUP BROWN SUGAR"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "CUT & TOSS IN CINNAMON SUGAR", "items": ["biscuits", "sugar", "cinnamon"], "color": [215, 165, 105],
+     "desc": "Cut the biscuits into quarters and toss them in 1/2 cup sugar mixed with 1 tbsp cinnamon."},
+    {"action": "boil", "text": "MELT BUTTER & BROWN SUGAR", "items": ["butter", "brown_sugar"], "color": [190, 120, 50], "stir": true,
+     "desc": "Melt 1/2 cup butter with 1/2 cup brown sugar."},
+    {"action": "bake", "text": "BAKE 35 MIN AT 350°F", "what": "bundt", "minutes": 35, "from": [230, 190, 130], "color": [170, 100, 45],
+     "desc": "Layer the dough in a greased bundt pan, pour the butter over and bake 35 minutes at 350°F (175°C)."},
+    {"action": "serve", "text": "FLIP & PULL APART",
+     "desc": "Cool 5 minutes, flip onto a plate and pull apart."}
+  ],
+  "dish": {"type": "bundt", "color": [175, 100, 45], "color2": [205, 135, 55]}
+},
+{
+  "id": "banana-bread", "season": "any",
+  "name": "BANANA BREAD", "hook": "THE EASIEST", "time": "1 HOUR",
+  "tags": ["easy banana bread recipe", "banana bread", "banana recipes", "quick bread", "easy baking", "breakfast", "snacks"],
+  "ingredients": [
+    {"item": "banana", "label": "3 RIPE BANANAS"},
+    {"item": "egg", "label": "1 EGG"},
+    {"item": "butter", "label": "1/3 CUP MELTED BUTTER"},
+    {"item": "sugar", "label": "3/4 CUP SUGAR"},
+    {"item": "flour", "label": "1 1/2 CUPS FLOUR"},
+    {"item": "baking_soda", "label": "1 TSP BAKING SODA"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MASH & MIX EVERYTHING", "items": ["banana", "egg", "butter", "sugar", "flour"], "color": [222, 190, 120],
+     "desc": "Mash 3 ripe bananas, then mix in 1/3 cup melted butter, 1 egg, 3/4 cup sugar, 1 tsp baking soda, a pinch of salt and 1 1/2 cups flour."},
+    {"action": "pour", "text": "POUR IN A LOAF PAN", "into": "loaf", "color": [222, 190, 120],
+     "desc": "Pour into a greased loaf pan."},
+    {"action": "bake", "text": "BAKE 55 MIN AT 350°F", "what": "loaf", "minutes": 55, "from": [230, 200, 130], "color": [170, 100, 45],
+     "desc": "Bake 55 to 60 minutes at 350°F (175°C), until a toothpick comes out clean."}
+  ],
+  "dish": {"type": "loaf", "color": [170, 100, 45], "crumb": [236, 200, 130]}
+},
+{
+  "id": "chocolate-mug-cake", "season": "any",
+  "name": "CHOCOLATE MUG CAKE", "hook": "1-MINUTE", "time": "2 MIN",
+  "tags": ["mug cake", "chocolate mug cake", "easy dessert recipes", "easy desserts", "easy dessert", "dessert for one", "microwave"],
+  "ingredients": [
+    {"item": "flour", "label": "4 TBSP FLOUR"},
+    {"item": "sugar", "label": "4 TBSP SUGAR"},
+    {"item": "cocoa", "label": "2 TBSP COCOA"},
+    {"item": "milk", "label": "3 TBSP MILK"},
+    {"item": "oil", "label": "2 TBSP OIL"},
+    {"item": "chocolate_chips", "label": "CHOCOLATE CHIPS"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX EVERYTHING", "items": ["flour", "sugar", "cocoa", "milk", "oil"], "color": [90, 50, 35],
+     "desc": "Mix 4 tbsp flour, 4 tbsp sugar, 2 tbsp cocoa, 1/4 tsp baking powder, 3 tbsp milk and 2 tbsp oil."},
+    {"action": "pour", "text": "POUR INTO A MUG", "into": "mug", "color": [90, 50, 35],
+     "desc": "Pour into a large mug and add a few chocolate chips."},
+    {"action": "microwave", "text": "MICROWAVE 70 SECONDS", "seconds": 70, "container": "mug", "rise": true, "from": [100, 58, 40], "color": [80, 45, 30],
+     "desc": "Microwave 60 to 80 seconds, until it rises and the top looks set."}
+  ],
+  "dish": {"type": "mug_cake", "color": [85, 48, 32], "mug": [90, 160, 220], "toppings": [[60, 35, 25]]}
+},
+{
+  "id": "peanut-butter-cookies", "season": "any",
+  "name": "PEANUT BUTTER COOKIES", "hook": "3-INGREDIENT", "time": "15 MIN",
+  "tags": ["easy cookie recipes", "peanut butter cookies", "3 ingredient cookies", "cookies", "easy desserts", "easy dessert recipes", "gluten free"],
+  "ingredients": [
+    {"item": "peanut_butter", "label": "1 CUP PEANUT BUTTER"},
+    {"item": "sugar", "label": "1 CUP SUGAR"},
+    {"item": "egg", "label": "1 EGG"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX ALL 3 INGREDIENTS", "items": ["peanut_butter", "sugar", "egg"], "color": [210, 150, 80],
+     "desc": "Mix 1 cup peanut butter, 1 cup sugar and 1 egg until smooth."},
+    {"action": "shape", "text": "ROLL & PRESS WITH A FORK", "style": "flat", "count": 6, "color": [210, 150, 80],
+     "desc": "Roll into balls, place on a lined tray and press a criss-cross with a fork."},
+    {"action": "bake", "text": "BAKE 10 MIN AT 350°F", "minutes": 10, "from": [215, 160, 90], "color": [190, 125, 60],
+     "desc": "Bake 10 minutes at 350°F (175°C). Let them cool before moving."}
+  ],
+  "dish": {"type": "cookies", "style": "criss", "color": [195, 130, 65]}
+},
+{
+  "id": "banana-pancakes", "season": "any",
+  "name": "BANANA PANCAKES", "hook": "2-INGREDIENT", "time": "10 MIN",
+  "tags": ["easy breakfast ideas", "banana pancakes", "2 ingredient pancakes", "healthy breakfast", "pancakes", "breakfast", "gluten free"],
+  "ingredients": [
+    {"item": "banana", "label": "1 RIPE BANANA"},
+    {"item": "egg", "label": "2 EGGS"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MASH & WHISK", "items": ["banana", "egg"], "color": [240, 210, 120],
+     "desc": "Mash 1 ripe banana and whisk in 2 eggs."},
+    {"action": "fry", "text": "COOK 1 MIN EACH SIDE", "shape": "pancake", "from": [240, 215, 130], "color": [205, 140, 60],
+     "desc": "Cook small pancakes on a buttered pan, about 1 minute per side on medium-low heat."},
+    {"action": "top", "text": "STACK & ADD BERRIES",
+     "desc": "Stack them up and add berries and a drizzle of syrup."}
+  ],
+  "dish": {"type": "pancakes", "color": [215, 150, 70], "color2": [190, 110, 30, 220], "toppings": [[70, 90, 200], [232, 48, 64]]}
+},
+{
+  "id": "one-pot-mac-and-cheese", "season": "any",
+  "name": "ONE-POT MAC & CHEESE", "hook": "15-MINUTE", "time": "15 MIN",
+  "tags": ["easy mac and cheese recipe", "mac and cheese", "one pot", "easy dinner", "easy dinner ideas", "quick easy dinner ideas", "easy pasta recipes", "kids dinner"],
+  "ingredients": [
+    {"item": "pasta", "label": "8 OZ ELBOW PASTA"},
+    {"item": "milk", "label": "2 CUPS MILK"},
+    {"item": "butter", "label": "2 TBSP BUTTER"},
+    {"item": "cheese", "label": "2 CUPS CHEDDAR"},
+    {"item": "salt", "label": "SALT & PEPPER"}
+  ],
+  "steps": [
+    {"action": "boil", "text": "COOK PASTA IN THE MILK", "items": ["pasta", "milk"], "color": [245, 235, 200], "stir": true,
+     "desc": "Simmer 8 oz elbow pasta in 2 cups milk and 1 cup water, stirring often, about 10 minutes."},
+    {"action": "boil", "text": "STIR IN BUTTER & CHEESE", "items": ["butter", "cheese"], "color": [255, 190, 60], "stir": true,
+     "desc": "Turn off the heat and stir in 2 tbsp butter and 2 cups shredded cheddar. Season with salt and pepper."},
+    {"action": "serve", "text": "CREAMY & READY",
+     "desc": "Serve right away."}
+  ],
+  "dish": {"type": "bowl", "style": "mac", "color": [255, 190, 60], "bowl": [60, 140, 220]}
+},
+{
+  "id": "tomato-soup", "season": "winter",
+  "name": "CREAMY TOMATO SOUP", "hook": "EASY", "time": "25 MIN",
+  "tags": ["easy soup recipes", "soup recipes easy", "tomato soup", "easy soup", "soup", "easy lunch ideas", "easy dinner", "cozy"],
+  "ingredients": [
+    {"item": "canned_tomatoes", "label": "28 OZ CANNED TOMATOES"},
+    {"item": "onion", "label": "1 ONION"},
+    {"item": "garlic", "label": "2 GARLIC CLOVES"},
+    {"item": "broth", "label": "2 CUPS BROTH"},
+    {"item": "heavy_cream", "label": "1/2 CUP CREAM"},
+    {"item": "butter", "label": "2 TBSP BUTTER"}
+  ],
+  "steps": [
+    {"action": "fry", "text": "COOK ONION & GARLIC", "shape": "garlic", "flip": false, "from": [250, 235, 190], "color": [225, 180, 100],
+     "desc": "Cook 1 chopped onion and 2 garlic cloves in 2 tbsp butter for 5 minutes."},
+    {"action": "boil", "text": "ADD TOMATOES & SIMMER", "items": ["canned_tomatoes", "broth"], "color": [220, 70, 40],
+     "desc": "Add a 28 oz can of tomatoes and 2 cups broth. Simmer 15 minutes."},
+    {"action": "blend", "text": "BLEND WITH THE CREAM", "items": ["heavy_cream"], "color": [225, 95, 60],
+     "desc": "Blend until smooth and stir in 1/2 cup cream. Season with salt and pepper."}
+  ],
+  "dish": {"type": "bowl", "style": "soup", "color": [225, 90, 55], "color2": [255, 250, 240], "toppings": [[70, 170, 70]]}
+},
+{
+  "id": "easy-chili", "season": "winter",
+  "name": "EASY BEEF CHILI", "hook": "ONE-POT", "time": "30 MIN",
+  "tags": ["chili recipe easy", "chili", "easy dinner recipes", "easy dinner ideas", "easy dinners", "one pot", "easy weeknight dinners", "cozy"],
+  "ingredients": [
+    {"item": "ground_beef", "label": "1 LB GROUND BEEF"},
+    {"item": "onion", "label": "1 ONION"},
+    {"item": "beans", "label": "2 CANS BEANS"},
+    {"item": "canned_tomatoes", "label": "1 CAN TOMATOES"},
+    {"item": "chili_powder", "label": "2 TBSP CHILI POWDER"},
+    {"item": "cheese", "label": "CHEDDAR TO TOP"}
+  ],
+  "steps": [
+    {"action": "fry", "text": "BROWN BEEF & ONION", "shape": "scramble", "flip": false, "from": [190, 80, 80], "color": [130, 80, 55], "color2": [240, 220, 170],
+     "desc": "Brown 1 lb ground beef with 1 chopped onion. Drain the fat."},
+    {"action": "boil", "text": "ADD THE REST & SIMMER", "items": ["beans", "canned_tomatoes", "chili_powder"], "color": [150, 50, 35], "stir": true,
+     "desc": "Add 2 cans drained beans, 1 can tomatoes, 2 tbsp chili powder, salt and pepper. Simmer 20 minutes."},
+    {"action": "top", "text": "TOP WITH CHEESE",
+     "desc": "Serve topped with shredded cheddar."}
+  ],
+  "dish": {"type": "bowl", "style": "chili", "color": [150, 55, 35], "bowl": [250, 250, 250], "toppings": [[255, 176, 40], [70, 170, 70]]}
+},
+{
+  "id": "honey-garlic-chicken", "season": "any",
+  "name": "HONEY GARLIC CHICKEN", "hook": "15-MINUTE", "time": "15 MIN",
+  "tags": ["easy chicken breast recipes", "easy chicken recipes", "chicken recipes easy", "honey garlic chicken", "easy dinner recipes", "quick easy dinner ideas", "easy dinner recipes for family"],
+  "ingredients": [
+    {"item": "chicken", "label": "2 CHICKEN BREASTS"},
+    {"item": "garlic", "label": "4 GARLIC CLOVES"},
+    {"item": "honey", "label": "1/3 CUP HONEY"},
+    {"item": "soy_sauce", "label": "3 TBSP SOY SAUCE"},
+    {"item": "butter", "label": "1 TBSP BUTTER"}
+  ],
+  "steps": [
+    {"action": "fry", "text": "SEAR THE CHICKEN BITES", "shape": "pieces", "from": [250, 200, 185], "color": [225, 160, 95],
+     "desc": "Cut 2 chicken breasts into bites and sear in 1 tbsp butter for 6 to 7 minutes until cooked through."},
+    {"action": "mix", "text": "MIX THE SAUCE", "items": ["honey", "soy_sauce", "garlic"], "color": [190, 120, 50],
+     "desc": "Mix 1/3 cup honey, 3 tbsp soy sauce and 4 minced garlic cloves."},
+    {"action": "fry", "text": "TOSS UNTIL STICKY", "shape": "pieces", "flip": false, "from": [225, 160, 95], "color": [180, 100, 40],
+     "desc": "Pour the sauce into the pan and cook 2 to 3 minutes until thick and sticky."}
+  ],
+  "dish": {"type": "chicken", "color": [190, 110, 40], "toppings": [[255, 255, 255], [80, 170, 70]]}
+},
+{
+  "id": "garlic-butter-pasta", "season": "any",
+  "name": "GARLIC BUTTER PASTA", "hook": "15-MINUTE", "time": "15 MIN",
+  "tags": ["easy pasta recipes", "garlic butter pasta", "pasta", "quick easy dinner ideas", "easy dinner", "easy meals", "easy weeknight dinners"],
+  "ingredients": [
+    {"item": "pasta", "label": "8 OZ SPAGHETTI"},
+    {"item": "butter", "label": "4 TBSP BUTTER"},
+    {"item": "garlic", "label": "4 GARLIC CLOVES"},
+    {"item": "parmesan", "label": "1/2 CUP PARMESAN"},
+    {"item": "basil", "label": "PARSLEY"}
+  ],
+  "steps": [
+    {"action": "boil", "text": "BOIL THE PASTA", "items": ["pasta"], "color": [245, 225, 160],
+     "desc": "Boil 8 oz spaghetti in salted water. Save 1/2 cup of the pasta water."},
+    {"action": "fry", "text": "SIZZLE GARLIC IN BUTTER", "shape": "garlic", "flip": false, "from": [250, 240, 210], "color": [235, 195, 110],
+     "desc": "Melt 4 tbsp butter and cook 4 minced garlic cloves for 1 minute."},
+    {"action": "top", "text": "TOSS WITH PARMESAN",
+     "desc": "Toss the pasta with the garlic butter, 1/2 cup parmesan, a splash of pasta water and parsley."}
+  ],
+  "dish": {"type": "bowl", "style": "pasta", "color": [245, 215, 140], "bowl": [250, 250, 250], "toppings": [[255, 255, 245], [70, 160, 70]]}
+},
+{
+  "id": "chicken-quesadilla", "season": "any",
+  "name": "CHEESY CHICKEN QUESADILLA", "hook": "5-MINUTE", "time": "10 MIN",
+  "tags": ["easy lunch ideas", "easy lunch", "quesadilla", "chicken quesadilla", "quick easy dinner ideas", "easy meals", "easy chicken recipes"],
+  "ingredients": [
+    {"item": "tortilla", "label": "2 TORTILLAS"},
+    {"item": "cheese", "label": "1 CUP SHREDDED CHEESE"},
+    {"item": "chicken", "label": "1 CUP COOKED CHICKEN"}
+  ],
+  "steps": [
+    {"action": "fry", "text": "FILL WITH CHEESE & CHICKEN", "shape": "tortilla", "flip": false, "from": [245, 215, 150], "color": [242, 208, 140],
+     "desc": "Lay a tortilla in a pan and cover it with cheese and shredded chicken. Top with the second tortilla."},
+    {"action": "fry", "text": "CRISP 2 MIN EACH SIDE", "shape": "tortilla", "from": [242, 208, 140], "color": [222, 160, 80],
+     "desc": "Cook on medium heat about 2 minutes per side, until golden and melty."},
+    {"action": "serve", "text": "SLICE & DIP",
+     "desc": "Slice into wedges and serve with salsa."}
+  ],
+  "dish": {"type": "quesadilla", "color": [225, 165, 85], "color2": [255, 200, 60]}
+},
+{
+  "id": "egg-muffins", "season": "any",
+  "name": "BREAKFAST EGG MUFFINS", "hook": "MEAL PREP", "time": "25 MIN",
+  "tags": ["easy breakfast ideas", "egg muffins", "meal prep", "easy meal prep", "healthy breakfast", "breakfast", "high protein"],
+  "ingredients": [
+    {"item": "egg", "label": "8 EGGS"},
+    {"item": "spinach", "label": "1 CUP SPINACH"},
+    {"item": "cherry_tomatoes", "label": "CHERRY TOMATOES"},
+    {"item": "cheese", "label": "1/2 CUP CHEESE"},
+    {"item": "salt", "label": "SALT & PEPPER"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "WHISK EGGS & VEGGIES", "items": ["egg", "spinach", "cherry_tomatoes", "cheese"], "color": [255, 210, 90],
+     "desc": "Whisk 8 eggs with salt and pepper, then add chopped spinach, cherry tomatoes and 1/2 cup cheese."},
+    {"action": "pour", "text": "POUR INTO A MUFFIN TIN", "into": "muffins", "color": [255, 210, 90],
+     "desc": "Pour into a greased 12-cup muffin tin."},
+    {"action": "bake", "text": "BAKE 20 MIN AT 350°F", "what": "muffins", "minutes": 20, "from": [255, 215, 100], "color": [240, 180, 70],
+     "desc": "Bake 18 to 20 minutes at 350°F (175°C) until set."}
+  ],
+  "dish": {"type": "muffins", "color": [245, 190, 70], "toppings": [[60, 150, 60], [230, 60, 50]]}
+},
+{
+  "id": "overnight-oats", "season": "any",
+  "name": "BERRY OVERNIGHT OATS", "hook": "NO-COOK", "time": "5 MIN",
+  "tags": ["easy breakfast ideas", "overnight oats", "healthy breakfast", "meal prep", "easy meal prep", "no cook", "breakfast"],
+  "ingredients": [
+    {"item": "oats", "label": "1/2 CUP OATS"},
+    {"item": "milk", "label": "1/2 CUP MILK"},
+    {"item": "yogurt", "label": "1/4 CUP YOGURT"},
+    {"item": "honey", "label": "1 TBSP HONEY"},
+    {"item": "blueberries", "label": "BERRIES"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX OATS, MILK & YOGURT", "items": ["oats", "milk", "yogurt", "honey"], "color": [235, 220, 190],
+     "desc": "Mix 1/2 cup oats, 1/2 cup milk, 1/4 cup yogurt and 1 tbsp honey."},
+    {"action": "layer", "text": "LAYER WITH BERRIES", "into": "jar", "layers": [[235, 220, 190], [110, 90, 190], [235, 220, 190]],
+     "desc": "Layer it in a jar with berries."},
+    {"action": "chill", "text": "CHILL OVERNIGHT", "time": "8 HRS",
+     "desc": "Refrigerate overnight and eat cold in the morning."}
+  ],
+  "dish": {"type": "parfait", "layers": [[235, 220, 190], [110, 90, 190], [235, 220, 190]], "toppings": [[70, 90, 200], [232, 48, 64]]}
+},
+{
+  "id": "pizza-toast", "season": "any",
+  "name": "PIZZA TOAST", "hook": "10-MINUTE", "time": "10 MIN",
+  "tags": ["easy appetizers", "pizza toast", "easy lunch ideas", "kids snacks", "easy appetizers for a party", "christmas appetizers easy", "easy meals"],
+  "ingredients": [
+    {"item": "bread", "label": "4 SLICES BREAD"},
+    {"item": "pizza_sauce", "label": "PIZZA SAUCE"},
+    {"item": "mozzarella", "label": "1 CUP MOZZARELLA"},
+    {"item": "pepperoni", "label": "PEPPERONI"}
+  ],
+  "steps": [
+    {"action": "spread", "text": "SPREAD THE SAUCE", "on": "bread", "color": [210, 50, 40],
+     "desc": "Spread pizza sauce on 4 slices of bread."},
+    {"action": "top", "text": "ADD CHEESE & PEPPERONI",
+     "desc": "Top with mozzarella and pepperoni."},
+    {"action": "bake", "text": "BAKE 8 MIN AT 400°F", "minutes": 8, "from": [250, 240, 220], "color": [245, 200, 110],
+     "desc": "Bake 8 to 10 minutes at 400°F (200°C) until the cheese bubbles."}
+  ],
+  "dish": {"type": "toast", "style": "pizza", "color": [210, 50, 40], "color2": [255, 225, 140], "toppings": [[200, 50, 40]]}
+},
+{
+  "id": "avocado-egg-toast", "season": "any",
+  "name": "AVOCADO EGG TOAST", "hook": "5-MINUTE", "time": "5 MIN",
+  "tags": ["easy breakfast ideas", "avocado toast", "healthy breakfast", "easy lunch", "breakfast", "high protein", "easy meals"],
+  "ingredients": [
+    {"item": "bread", "label": "2 SLICES BREAD"},
+    {"item": "avocado", "label": "1 AVOCADO"},
+    {"item": "egg", "label": "2 EGGS"},
+    {"item": "salt", "label": "SALT & CHILI FLAKES"}
+  ],
+  "steps": [
+    {"action": "spread", "text": "MASH & SPREAD AVOCADO", "on": "bread", "color": [150, 200, 90],
+     "desc": "Toast 2 slices of bread and spread with 1 mashed avocado."},
+    {"action": "fry", "text": "FRY 2 EGGS", "shape": "egg", "flip": false, "from": [255, 255, 255], "color": [255, 255, 255],
+     "desc": "Fry 2 eggs to your liking."},
+    {"action": "serve", "text": "TOP & SEASON",
+     "desc": "Place the eggs on the toast and season with salt and chili flakes."}
+  ],
+  "dish": {"type": "toast", "style": "avocado", "color": [150, 200, 90], "toppings": [[220, 60, 40]]}
+},
+{
+  "id": "french-toast", "season": "any",
+  "name": "FRENCH TOAST", "hook": "EASY", "time": "10 MIN",
+  "tags": ["easy breakfast ideas", "french toast", "breakfast", "christmas morning breakfast ideas", "brunch", "easy brunch"],
+  "ingredients": [
+    {"item": "bread", "label": "4 THICK SLICES BREAD"},
+    {"item": "egg", "label": "2 EGGS"},
+    {"item": "milk", "label": "1/2 CUP MILK"},
+    {"item": "cinnamon", "label": "1/2 TSP CINNAMON"},
+    {"item": "butter", "label": "BUTTER FOR THE PAN"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "WHISK EGGS, MILK & CINNAMON", "items": ["egg", "milk", "cinnamon"], "color": [245, 200, 100],
+     "desc": "Whisk 2 eggs, 1/2 cup milk and 1/2 tsp cinnamon."},
+    {"action": "fry", "text": "DIP & FRY 2 MIN EACH SIDE", "shape": "toast", "from": [245, 215, 150], "color": [205, 140, 60],
+     "desc": "Dip each slice of bread and fry in butter about 2 minutes per side."},
+    {"action": "top", "text": "ADD SYRUP & POWDERED SUGAR",
+     "desc": "Serve with maple syrup and a dusting of powdered sugar."}
+  ],
+  "dish": {"type": "toast", "style": "french", "color": [215, 150, 70], "toppings": [[255, 255, 255]]}
+},
+{
+  "id": "energy-balls", "season": "any",
+  "name": "NO-BAKE ENERGY BALLS", "hook": "4-INGREDIENT", "time": "10 MIN",
+  "tags": ["healthy snacks", "energy balls", "no bake", "easy snacks", "meal prep", "easy desserts", "kids snacks"],
+  "ingredients": [
+    {"item": "oats", "label": "1 CUP OATS"},
+    {"item": "peanut_butter", "label": "1/2 CUP PEANUT BUTTER"},
+    {"item": "honey", "label": "1/3 CUP HONEY"},
+    {"item": "chocolate_chips", "label": "1/2 CUP CHOCOLATE CHIPS"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "MIX EVERYTHING", "items": ["oats", "peanut_butter", "honey", "chocolate_chips"], "color": [190, 140, 80],
+     "desc": "Mix 1 cup oats, 1/2 cup peanut butter, 1/3 cup honey and 1/2 cup chocolate chips."},
+    {"action": "shape", "text": "ROLL INTO BALLS", "on": "plate", "count": 6, "color": [190, 140, 80],
+     "desc": "Roll into bite-size balls."},
+    {"action": "chill", "text": "CHILL 30 MIN", "time": "30 MIN",
+     "desc": "Chill 30 minutes. Keeps a week in the fridge."}
+  ],
+  "dish": {"type": "balls", "color": [190, 140, 80], "toppings": [[70, 40, 28]]}
+},
+{
+  "id": "strawberry-banana-smoothie", "season": "any",
+  "name": "STRAWBERRY BANANA SMOOTHIE", "hook": "3-MINUTE", "time": "3 MIN",
+  "tags": ["smoothie", "strawberry banana smoothie", "healthy breakfast", "easy breakfast ideas", "drinks", "healthy snacks"],
+  "ingredients": [
+    {"item": "strawberry", "label": "1 CUP STRAWBERRIES"},
+    {"item": "banana", "label": "1 BANANA"},
+    {"item": "milk", "label": "1 CUP MILK"},
+    {"item": "yogurt", "label": "1/2 CUP YOGURT"}
+  ],
+  "steps": [
+    {"action": "blend", "text": "BLEND EVERYTHING", "items": ["strawberry", "banana", "milk", "yogurt"], "color": [245, 130, 150],
+     "desc": "Blend 1 cup strawberries, 1 banana, 1 cup milk and 1/2 cup yogurt until smooth."},
+    {"action": "pour", "text": "POUR & ENJOY", "into": "glass", "color": [245, 130, 150],
+     "desc": "Pour into a glass and enjoy right away."}
+  ],
+  "dish": {"type": "glass", "color": [245, 130, 150], "garnish": [232, 48, 64], "straw": [60, 200, 170]}
+},
+{
+  "id": "egg-fried-rice", "season": "any",
+  "name": "EGG FRIED RICE", "hook": "10-MINUTE", "time": "10 MIN",
+  "tags": ["quick easy dinner ideas", "fried rice", "easy dinner", "easy dinner ideas", "leftover rice", "easy meals", "easy weeknight dinners"],
+  "ingredients": [
+    {"item": "rice", "label": "2 CUPS COOKED RICE"},
+    {"item": "egg", "label": "2 EGGS"},
+    {"item": "peas_carrots", "label": "1 CUP PEAS & CARROTS"},
+    {"item": "soy_sauce", "label": "2 TBSP SOY SAUCE"},
+    {"item": "oil", "label": "1 TBSP OIL"}
+  ],
+  "steps": [
+    {"action": "fry", "text": "SCRAMBLE THE EGGS", "shape": "scramble", "flip": false, "from": [255, 230, 140], "color": [255, 205, 80], "color2": [255, 220, 100],
+     "desc": "Scramble 2 eggs in 1 tbsp hot oil and set aside."},
+    {"action": "fry", "text": "FRY RICE & VEGGIES", "shape": "scramble", "flip": false, "from": [250, 245, 230], "color": [235, 200, 120], "color2": [110, 180, 80],
+     "desc": "Fry 2 cups cold cooked rice with 1 cup peas and carrots for 3 to 4 minutes."},
+    {"action": "top", "text": "ADD EGGS & SOY SAUCE",
+     "desc": "Stir in the eggs and 2 tbsp soy sauce."}
+  ],
+  "dish": {"type": "bowl", "style": "rice", "color": [232, 192, 112], "bowl": [250, 250, 250], "toppings": [[90, 170, 70], [255, 140, 40], [255, 210, 80]]}
+},
+{
+  "id": "potato-wedges", "season": "any",
+  "name": "CRISPY POTATO WEDGES", "hook": "OVEN-BAKED", "time": "35 MIN",
+  "tags": ["potato wedges", "easy appetizers", "side dishes", "christmas side dishes", "easy sides", "potato recipes", "christmas sides"],
+  "ingredients": [
+    {"item": "potato", "label": "4 POTATOES"},
+    {"item": "oil", "label": "3 TBSP OIL"},
+    {"item": "paprika", "label": "1 TSP PAPRIKA"},
+    {"item": "garlic", "label": "1 TSP GARLIC POWDER"},
+    {"item": "salt", "label": "SALT"}
+  ],
+  "steps": [
+    {"action": "mix", "text": "CUT & TOSS WITH SPICES", "items": ["potato", "oil", "paprika", "garlic"], "color": [225, 160, 80],
+     "desc": "Cut 4 potatoes into wedges and toss with 3 tbsp oil, 1 tsp paprika, 1 tsp garlic powder and salt."},
+    {"action": "shape", "text": "SPREAD ON A TRAY", "style": "flat", "count": 6, "color": [235, 185, 100],
+     "desc": "Spread on a lined tray in one layer."},
+    {"action": "bake", "text": "BAKE 30 MIN AT 425°F", "minutes": 30, "from": [240, 200, 130], "color": [205, 125, 50],
+     "desc": "Bake 30 to 35 minutes at 425°F (220°C), flipping halfway."}
+  ],
+  "dish": {"type": "wedges", "color": [215, 140, 60], "color2": [220, 60, 40]}
+},
+{
+  "id": "two-ingredient-fudge", "season": "christmas",
+  "name": "CHOCOLATE FUDGE", "hook": "2-INGREDIENT", "time": "5 MIN",
+  "tags": ["fudge", "2 ingredient fudge", "christmas candy", "christmas treats", "easy christmas treats", "christmas baked goods", "easy desserts"],
+  "ingredients": [
+    {"item": "chocolate_chips", "label": "3 CUPS CHOCOLATE CHIPS"},
+    {"item": "condensed_milk", "label": "1 CAN CONDENSED MILK"}
+  ],
+  "steps": [
+    {"action": "microwave", "text": "MELT TOGETHER", "seconds": 90, "from": [110, 60, 40], "color": [85, 45, 30],
+     "desc": "Microwave 3 cups chocolate chips with 1 can (14 oz) sweetened condensed milk in 30-second bursts, stirring."},
+    {"action": "pour", "text": "POUR INTO A LINED PAN", "into": "tray", "color": [85, 45, 30],
+     "desc": "Pour into an 8x8 pan lined with parchment."},
+    {"action": "chill", "text": "CHILL 2 HOURS & CUT", "time": "2 HRS",
+     "desc": "Chill 2 hours, then cut into squares."}
+  ],
+  "dish": {"type": "bars", "color": [85, 45, 30], "color2": [100, 55, 36]}
+},
+{
+  "id": "chicken-noodle-soup", "season": "winter",
+  "name": "CHICKEN NOODLE SOUP", "hook": "COZY", "time": "30 MIN",
+  "tags": ["easy soup recipes", "soup recipes easy", "chicken noodle soup", "easy soup", "soup", "easy dinner", "cozy", "easy chicken recipes"],
+  "ingredients": [
+    {"item": "broth", "label": "8 CUPS BROTH"},
+    {"item": "chicken", "label": "2 CUPS COOKED CHICKEN"},
+    {"item": "noodles", "label": "2 CUPS EGG NOODLES"},
+    {"item": "carrot", "label": "2 CARROTS"},
+    {"item": "celery", "label": "2 CELERY STALKS"},
+    {"item": "onion", "label": "1 ONION"}
+  ],
+  "steps": [
+    {"action": "boil", "text": "SIMMER THE VEGGIES", "items": ["carrot", "celery", "onion"], "color": [232, 190, 110],
+     "desc": "Simmer 2 sliced carrots, 2 celery stalks and 1 onion in 8 cups broth for 10 minutes."},
+    {"action": "boil", "text": "ADD NOODLES & CHICKEN", "items": ["noodles", "chicken"], "color": [235, 200, 120], "stir": true,
+     "desc": "Add 2 cups egg noodles and 2 cups cooked chicken. Cook 8 minutes. Season with salt and pepper."},
+    {"action": "serve", "text": "SERVE HOT",
+     "desc": "Serve hot."}
+  ],
+  "dish": {"type": "bowl", "style": "soup", "color": [235, 195, 110], "toppings": [[255, 140, 40], [120, 190, 80], [255, 240, 200]]}
+},
+{
+  "id": "caprese-wreath", "season": "christmas",
+  "name": "CAPRESE CHRISTMAS WREATH", "hook": "EASY APPETIZER", "time": "10 MIN",
+  "tags": ["christmas appetizers easy", "christmas appetizer", "christmas appetizer ideas", "christmas party appetizers", "christmas finger foods", "christmas party fingerfood ideas", "christmas charcuterie board ideas", "caprese"],
+  "ingredients": [
+    {"item": "mozzarella", "label": "MOZZARELLA BALLS"},
+    {"item": "cherry_tomatoes", "label": "CHERRY TOMATOES"},
+    {"item": "basil", "label": "FRESH BASIL"},
+    {"item": "balsamic", "label": "BALSAMIC GLAZE"}
+  ],
+  "steps": [
+    {"action": "arrange", "text": "ARRANGE IN A RING",
+     "desc": "Arrange basil, mozzarella balls and cherry tomatoes in a ring on a round plate."},
+    {"action": "top", "text": "DRIZZLE BALSAMIC",
+     "desc": "Drizzle with balsamic glaze, add a pinch of salt and a red bow."}
+  ],
+  "dish": {"type": "wreath", "toppings": [[60, 30, 30]]}
+}
+]
+}

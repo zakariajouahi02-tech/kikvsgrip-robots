@@ -1,0 +1,23 @@
+# Idee source : Salman, le renard qui conseille le lapin (1,7 M de vues). Notre version : un voyageur et six cartes.
+MAPS = [
+    (["He asked everyone for directions.", "-So why is he still lost?"],
+     "HE ASKED EVERYONE.|WHY IS HE STILL LOST?", "hook"),
+    (["+His uncle said: 'Go left. Trust me.'", "+His friend said: 'No. Go right.'"],
+     "GO LEFT.|NO, GO RIGHT.", "ask"),
+    (["+A guy online said: 'Go back.'", "-Everyone was sure."],
+     "EVERYONE|WAS SURE", "online"),
+    (["+Six people. Six maps.", "+Six different roads."],
+     "6 PEOPLE.|6 MAPS.", "maps"),
+    (["+He tried every map.", "-And walked in circles for years."],
+     "IN CIRCLES|FOR YEARS", "circle"),
+    (["+But the maps were never the real problem."],
+     "THE MAPS WEREN'T|THE PROBLEM", "twist"),
+    (["+One day, he asked them one simple question.", "-'Have you ever been there?'"],
+     "ONE SIMPLE|QUESTION", "question"),
+    (["+Silence.", "-Not one of them had ever made the trip."],
+     "NOT ONE OF THEM|HAD BEEN THERE", "silence"),
+    (["+Advice is free.", "-But only someone who arrived can show you the road."],
+     "ASK SOMEONE|WHO ARRIVED", "truth"),
+    (["/", "+Who gave you your map?", "-Have they ever been there?"],
+     "WHO GAVE YOU|YOUR MAP?", "end"),
+]

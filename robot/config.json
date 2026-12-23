@@ -1,0 +1,108 @@
+{
+  "format": "pays",
+  "platforms": [
+    "facebook"
+  ],
+  "platforms_en_pause": {
+    "tiktok": "Plus de tirs au but sur TikTok depuis le 10 decembre 2026 (tiktok.yml desactive). Zak publie a la main seulement les videos de pays, envoyees par rappels.yml.",
+    "youtube": "Le robot ne publie plus sur YouTube : Zak publie a la main. Depuis le 10 decembre 2026 au soir, plus de tirs au but sur YouTube ni TikTok : les workflows youtube.yml et tiktok.yml sont desactives dans GitHub (Actions > le workflow > Enable workflow pour les remettre). Les tirs au but restent sur Facebook (publier.yml). YouTube et TikTok = seulement les videos de pays (drapeaux 15-30 s, infos 50 s a 1 min) via rappels.yml."
+  },
+  "facebook_page_id": "61597314507233",
+  "youtube_category_id": "1",
+  "youtube_made_for_kids": true,
+  "hashtags": [
+    "#kikvsgrip",
+    "#kikworldtour",
+    "#soccer",
+    "#football",
+    "#animation",
+    "#cartoon",
+    "#funny",
+    "#goalkeeper"
+  ],
+  "zernio_usernames": {
+    "tiktok": "kik.vs.grip",
+    "youtube": "kikvsgrip",
+    "facebook": "Kik.vs.grip"
+  },
+  "tiktok_privacy": "PUBLIC_TO_EVERYONE",
+  "facebook_ai_label": false,
+  "creneaux_locaux": [
+    "10:07"
+  ],
+  "creneaux_etats_usa": [
+    "10:07"
+  ],
+  "tiktok_tournee": "usa",
+  "youtube_creneaux": [
+    "10:07"
+  ],
+  "youtube_tournees": [
+    "usa"
+  ],
+  "youtube_zones": [
+    ""
+  ],
+  "youtube_tirs": [
+    11
+  ],
+  "youtube_rattrapage_heures": 3,
+  "fuseau": "America/Toronto",
+  "horizon_heures": 26,
+  "rattrapage_heures": 4,
+  "max_par_passage": 3,
+  "pays_rpm": [
+    "usa",
+    "canada",
+    "england",
+    "scotland",
+    "ireland",
+    "australia",
+    "new_zealand",
+    "germany",
+    "netherlands",
+    "sweden",
+    "norway",
+    "denmark",
+    "finland",
+    "iceland",
+    "switzerland",
+    "austria",
+    "belgium",
+    "france"
+  ],
+  "pays_rpm_part": 1.0,
+  "tirs_par_video": 5,
+  "commentaires": {
+    "lire": true,
+    "repondre": false,
+    "premier_commentaire": false,
+    "jours": 7
+  },
+  "pays_fans": [],
+  "demandes_seulement_pays_rpm": true,
+  "pays_exclus": [
+    "iran",
+    "iraq",
+    "syria",
+    "syrian_arab_republic",
+    "afghanistan",
+    "russia",
+    "russian_federation",
+    "belarus",
+    "ukraine",
+    "north_korea",
+    "china",
+    "taiwan",
+    "cuba",
+    "venezuela",
+    "israel",
+    "palestine",
+    "serbia",
+    "kosovo",
+    "turkey",
+    "turkiye",
+    "pakistan"
+  ],
+  "pays_exclus_pourquoi": "Pays jamais faits ni promis (decision de Zak, 13 dec. 2026) : sujets politiques, surtout lies aux Etats-Unis, et pays en conflit que les plateformes freinent. Liste a ajuster au besoin."
+}

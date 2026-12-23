@@ -1,0 +1,562 @@
+[
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__c1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__c2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__c3.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__c4.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__c5.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__p1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__p2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__bon1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__bon2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-ZariyahNeural",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-ZariyahNeural__faux.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__c1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__c2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__c3.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__c4.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__c5.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__p1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__p2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__bon1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__bon2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-SA-HamedNeural",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-SA-HamedNeural__faux.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__c1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__c2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__c3.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__c4.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__c5.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__p1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__p2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__bon1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__bon2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-EG-SalmaNeural",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-EG-SalmaNeural__faux.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__c1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__c2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__c3.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__c4.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__c5.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__p1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__p2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__bon1.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__bon2.mp3"
+ },
+ {
+  "moteur": "edge",
+  "voix": "ar-JO-TaimNeural",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/edge__ar-JO-TaimNeural__faux.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__c1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__c2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__c3.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__c4.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__c5.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__p1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__p2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__bon1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__bon2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Roger__faux.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__c1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__c2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__c3.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__c4.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__c5.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__p1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__p2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__bon1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__bon2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Roger - Laid-Back, Casual, Resonant",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Roger__faux.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__c1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__c2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__c3.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__c4.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__c5.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__p1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__p2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__bon1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__bon2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_v3",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_v3__Sarah__faux.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c1",
+  "texte": "عَلَم",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__c1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c2",
+  "texte": "عَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__c2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c3",
+  "texte": "عَلَمٌ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__c3.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c4",
+  "texte": "عَلَمَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__c4.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "c5",
+  "texte": "عَـلَـمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__c5.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "p1",
+  "texte": "فِي عَلَمِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__p1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "p2",
+  "texte": "فِي رَايَةِ مِصْرَ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__p2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "bon1",
+  "texte": "قَلَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__bon1.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "bon2",
+  "texte": "عَالَمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__bon2.mp3"
+ },
+ {
+  "moteur": "eleven-eleven_multilingual_v2",
+  "voix": "Sarah - Mature, Reassuring, Confident",
+  "id": "faux",
+  "texte": "عِلْمْ",
+  "fichier": "voix/sorties/test_prononciation/eleven-eleven_multilingual_v2__Sarah__faux.mp3"
+ }
+]

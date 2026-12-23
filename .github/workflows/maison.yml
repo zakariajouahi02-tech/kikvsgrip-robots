@@ -1,0 +1,81 @@
+name: Cozy Home & Garden - une idee deco en photo toutes les 2 heures
+
+# Toutes les 6 heures, le robot prepare les photos des 24 prochaines heures (GitHub saute beaucoup de passages,
+# une journee complete d'avance evite les trous) :
+# titre et astuces ecrits par l'IA gratuite, photo IA gratuite, titre sur la photo,
+# puis il programme les publications dans Zernio (page Facebook Cozy Home & Garden).
+
+on:
+  schedule:
+    - cron: "13 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      heures:
+        description: "Combien d'heures a l'avance remplir"
+        default: "8"
+      maintenant:
+        description: "Publier aussi une photo dans 10 minutes (true ou false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cozy-home
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      HEURES: ${{ github.event.inputs.heures || '24' }}
+      MAINTENANT: ${{ github.event.inputs.maintenant || 'false' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q pillow numpy requests openpyxl
+
+      - name: Ecrire les idees, faire les photos et les programmer
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "$MAINTENANT" = "true" ]; then ARGS="--now"; fi
+          python maison/photos_maison.py --hours "$HEURES" --out build/maison $ARGS
+
+      - name: Garder les photos 7 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: maison-${{ github.run_id }}
+          path: build/maison/2*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Sauver l'historique
+        if: always()
+        run: |
+          git config user.name "cozy-home-robot"
+          git config user.email "cozy-home-robot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ] && [ -f build/maison/apercu.jpg ]; then
+            mkdir -p maison/apercu
+            cp build/maison/apercu.jpg maison/apercu/photo-test.jpg
+            git add maison/apercu
+          fi
+          git add state/
+          git commit -m "Cozy Home & Garden : historique $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

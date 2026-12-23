@@ -1,0 +1,79 @@
+name: Kik vs Grip - YouTube du jour sur Telegram
+
+# Le matin a 10 h 07 (heure de Montreal), une video de tirs au but (33 s) arrive sur Telegram avec son
+# titre et sa description : c'est le rappel, Zak publie a la main dans l'app YouTube. Le soir, la video
+# d'infos (serie Flags in Flag) est faite a part. Le robot passe a l'heure (en hiver et en ete), puis
+# repasse 30 minutes plus tard au cas ou GitHub aurait saute l'horaire. Il n'envoie jamais deux fois le
+# meme creneau.
+# Reglages : youtube_creneaux, youtube_tournees, youtube_zones, youtube_tirs dans robot/config.json.
+
+on:
+  schedule:
+    - cron: "7 14,15 * * *"
+    - cron: "37 14,15 * * *"
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Envoyer une video tout de suite, meme si le creneau est deja fait (true ou false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-youtube
+  cancel-in-progress: false
+
+jobs:
+  youtube:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Un creneau a faire?
+        id: plan
+        run: |
+          pip install -q requests
+          if [ "${{ github.event.inputs.forcer }}" = "true" ]; then F=--forcer; else F=; fi
+          python robot/youtube_jour.py --verifier $F | tee -a "$GITHUB_OUTPUT"
+
+      - name: Installer FFmpeg et les librairies
+        if: steps.plan.outputs.n == '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy requests
+
+      - name: Fabriquer et envoyer la video
+        if: steps.plan.outputs.n == '1'
+        env:
+          EPISODE_HISTORY: state/youtube.json
+          EPISODE_DEMANDES: "0"
+          EPISODE_TOURNEE: ${{ steps.plan.outputs.tournee }}
+          EPISODE_ZONE: ${{ steps.plan.outputs.zone }}
+          EPISODE_TIRS: ${{ steps.plan.outputs.tirs }}
+        run: |
+          d="build/yt"
+          python robot/generate_episode.py --out "$d" --seed "youtube-${{ github.run_id }}"
+          python kikgrip.py "$d/episode.json" -o "$d/episode.mp4" --work "$d/tmp" < /dev/null
+          python robot/youtube_jour.py --envoyer "$d" --numero "${{ steps.plan.outputs.numero }}" \
+            --total "${{ steps.plan.outputs.total }}" --creneau "${{ steps.plan.outputs.creneau }}"
+          rm -rf "$d/tmp"
+
+      - name: Sauver l'historique YouTube
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          git add state/
+          git commit -m "YouTube du jour $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

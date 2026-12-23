@@ -1,0 +1,53 @@
+name: Kik vs Grip - Titre et miniature YouTube
+
+# Change le titre et la miniature de videos deja envoyees par le robot (voir robot/youtube_metadata.py).
+
+
+
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: "noms des videos (recettes/a-publier) separes par ;"
+        default: ""
+      dry_run:
+        description: "Test sans rien envoyer (true ou false)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-youtube-metadata
+  cancel-in-progress: false
+
+jobs:
+  programmer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LISTE: ${{ github.event.inputs.liste }}
+      DRY_RUN: ${{ github.event.inputs.dry_run }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mettre a jour
+        run: |
+          pip install -q requests
+          python robot/youtube_metadata.py
+
+      - name: Sauver la trace
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          git add state/ || true
+          git commit -m "YouTube metadata $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done || echo "Rien a pousser"

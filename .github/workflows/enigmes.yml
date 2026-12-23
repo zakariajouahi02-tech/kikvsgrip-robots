@@ -1,0 +1,54 @@
+name: Kik vs Grip - photos-enigmes Facebook
+
+# Une photo-enigme par episode de drapeaux sur la page Facebook Kik vs Grip, une par jour a 11 h.
+# Tout est programme d'avance dans Zernio. Une nouvelle image dans recettes/a-publier/enigmes/
+# (avec sa ligne dans liste.json) est programmee toute seule au prochain jour libre.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "recettes/a-publier/enigmes/**"
+  schedule:
+    - cron: "17 13 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kik-enigmes
+  cancel-in-progress: false
+
+jobs:
+  enigmes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Programmer les enigmes
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          pip install -q requests
+          python robot/enigmes.py
+      - name: Sauver l'etat
+        if: always()
+        run: |
+          git config user.name "kik-robot"
+          git config user.email "kik-robot@users.noreply.github.com"
+          git add state/enigmes.json 2>/dev/null || true
+          git commit -m "Enigmes Kik vs Grip programmees $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

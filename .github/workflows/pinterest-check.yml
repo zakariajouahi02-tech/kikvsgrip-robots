@@ -1,0 +1,22 @@
+name: Outil - verifier Pinterest dans Zernio
+
+# Montre les comptes Pinterest branches et les tableaux que les robots Anna et Cozy vont prendre. Rien n'est publie.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verifier
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: |
+          pip install -q requests
+          python outils/pinterest_check.py

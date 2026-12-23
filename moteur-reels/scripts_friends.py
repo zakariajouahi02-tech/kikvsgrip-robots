@@ -1,0 +1,23 @@
+# Idee source : Code Humain, « La solitude peut exister meme entoure de monde » (1,7 M de vues). Notre version : 500 amis, une panne a 2 h du matin.
+FRIENDS = [
+    (["He had 500 friends online.", "-So why was there nobody to call?"],
+     "500 FRIENDS.|NOBODY TO CALL?", "hook"),
+    (["+Every weekend, a new party. New photos.", "-Hundreds of likes."],
+     "HUNDREDS|OF LIKES", "party"),
+    (["+His phone said he was the most popular guy in town."],
+     "THE MOST|POPULAR GUY", "popular"),
+    (["+Then one night, at 2 a.m., his car broke down on the highway."],
+     "2 A.M.|ON THE HIGHWAY", "night"),
+    (["+He scrolled through 500 names.", "-Not one he could wake up."],
+     "500 NAMES.|ZERO CALLS.", "scroll"),
+    (["+But the car was never the real problem."],
+     "THE CAR WASN'T|THE PROBLEM", "twist"),
+    (["+For years, he collected people who liked his photos.", "-Not people who would show up."],
+     "LIKES|AREN'T FRIENDS", "reveal"),
+    (["+Then he remembered one name. An old friend he hadn't called in years.", "-He picked up on the first ring."],
+     "ONE NAME.|FIRST RING.", "oldfriend"),
+    (["+You don't need 500 friends.", "-You need one who answers at 2 a.m."],
+     "YOU NEED|ONE WHO ANSWERS", "truth"),
+    (["/", "+Who would you call at 2 a.m.?"],
+     "WHO WOULD|YOU CALL?", "end"),
+]

@@ -1,0 +1,53 @@
+name: Repondre a un commentaire Facebook (Zernio)
+
+# Lit une publication et ses commentaires. Si "message" est rempli, repond a UN commentaire.
+
+on:
+  workflow_dispatch:
+    inputs:
+      page:
+        description: "Page Facebook dans Zernio"
+        default: "Anna Recipes"
+      post_id:
+        description: "Id Zernio de la publication"
+        required: true
+      cherche:
+        description: "Bout du texte du commentaire a qui repondre"
+        default: ""
+      message:
+        description: "Texte de la reponse (vide = lecture seulement)"
+        default: ""
+      forcer:
+        description: "1 = repondre meme si la page a deja repondu dans ce fil"
+        default: "0"
+      racine:
+        description: "1 = (cherche vide) publier message comme commentaire de la page sous la publication"
+        default: "0"
+
+permissions:
+  contents: read
+
+jobs:
+  repondre:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q requests
+
+      - name: Lire et repondre
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          PAGE: ${{ github.event.inputs.page }}
+          POST_ID: ${{ github.event.inputs.post_id }}
+          CHERCHE: ${{ github.event.inputs.cherche }}
+          MESSAGE: ${{ github.event.inputs.message }}
+          FORCER: ${{ github.event.inputs.forcer }}
+          RACINE: ${{ github.event.inputs.racine }}
+        run: python robot/repondre_commentaire.py

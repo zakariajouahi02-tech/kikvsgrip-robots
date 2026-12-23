@@ -1,0 +1,27 @@
+name: Outil - rattrapage Pinterest d'Anna
+
+# Programme sur Pinterest les photos et Reels d'Anna deja programmes sur Facebook avant que Pinterest soit branche.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans rien programmer (true ou false)"
+        default: "true"
+
+jobs:
+  rattrapage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rattraper
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          pip install -q requests
+          python outils/pinterest_rattrapage.py

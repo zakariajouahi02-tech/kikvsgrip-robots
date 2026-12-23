@@ -1,0 +1,51 @@
+{
+  "offset": 485852271,
+  "clips": [
+    {
+      "url": "recettes/clips-test/1-sapin.mp4",
+      "file_id": "",
+      "file_unique_id": "url:dcd5ed4a5d7d9cbb",
+      "row": 3,
+      "recipe": "christmas-tree-pancakes",
+      "date": 1796510151,
+      "size": 0,
+      "used": true
+    },
+    {
+      "url": "recettes/clips-test/2-poele.mp4",
+      "file_id": "",
+      "file_unique_id": "url:494c028e29b84982",
+      "row": 3,
+      "recipe": "christmas-tree-pancakes",
+      "date": 1796510151,
+      "size": 0,
+      "used": true
+    },
+    {
+      "url": "recettes/clips-anna/christmas-cookies-1.mp4",
+      "file_id": "",
+      "file_unique_id": "url:d54e425110323b6d",
+      "row": 5,
+      "recipe": "christmas-shortbread",
+      "date": 1796581387,
+      "size": 0,
+      "used": true
+    },
+    {
+      "url": "recettes/clips-anna/christmas-cookies-2.mp4",
+      "file_id": "",
+      "file_unique_id": "url:a0c0cf7918f6d981",
+      "row": 5,
+      "recipe": "christmas-shortbread",
+      "date": 1796581387,
+      "size": 0,
+      "used": true
+    }
+  ],
+  "briefed": [
+    3,
+    4,
+    5,
+    8
+  ]
+}

@@ -1,0 +1,75 @@
+name: Kik vs Grip - TikTok du jour sur Telegram
+
+# Chaque matin, 2 episodes TikTok (pays a gros RPM, une question pour faire commenter) arrivent sur
+# Telegram avec leur description. Zak les publie a la main vers 12 h et 19 h.
+# Le robot passe toutes les 3 heures et ne fait rien si les videos du jour sont deja envoyees
+# (GitHub saute souvent des horaires).
+
+on:
+  schedule:
+    - cron: "7 14,15 * * *"
+    - cron: "37 14,15,16 * * *"
+  workflow_dispatch:
+    inputs:
+      forcer:
+        description: "Renvoyer 2 videos meme si c'est deja fait aujourd'hui (true ou false)"
+        default: "false"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Deja fait aujourd'hui?
+        id: plan
+        run: |
+          pip install -q requests
+          if [ "${{ github.event.inputs.forcer }}" = "true" ]; then F=--forcer; else F=; fi
+          python robot/tiktok_jour.py --verifier $F | tee -a "$GITHUB_OUTPUT"
+
+      - name: Installer FFmpeg et les librairies
+        if: steps.plan.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy requests
+
+      - name: Fabriquer et envoyer les videos
+        if: steps.plan.outputs.n != '0'
+        env:
+          EPISODE_HISTORY: state/tiktok.json
+          EPISODE_DEMANDES: "0"
+        run: |
+          for i in $(seq 1 ${{ steps.plan.outputs.n }}); do
+            d="build/tt$i"
+            python robot/generate_episode.py --out "$d" --seed "tiktok-${{ github.run_id }}-$i"
+            python kikgrip.py "$d/episode.json" -o "$d/episode.mp4" --work "$d/tmp" < /dev/null
+            python robot/tiktok_jour.py --envoyer "$d" --numero "$i"
+            rm -rf "$d/tmp"
+          done
+
+      - name: Sauver l'historique TikTok
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          git add state/
+          git commit -m "TikTok du jour $(date -u +%F)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

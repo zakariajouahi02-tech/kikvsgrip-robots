@@ -1,0 +1,82 @@
+name: Kik vs Grip - Repondre aux commentaires YouTube, TikTok et Facebook
+
+# 4 passages par jour, toutes les 6 heures. Heure UTC fixe, minute 23 hors pointe.
+# Montreal hiver : 00 h 23, 06 h 23, 12 h 23, 18 h 23 ; ete : 01 h 23, 07 h 23, 13 h 23, 19 h 23.
+# Les cas complexes sont envoyes a Zak. Aucun flux de publication video.
+on:
+  schedule:
+    - cron: "23 5,11,17,23 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test : montre les reponses sans les publier (true ou false)"
+        default: "true"
+      plateforme:
+        description: "youtube, tiktok, facebook (separes par un espace)"
+        default: "youtube tiktok facebook"
+      tout:
+        description: "Lister tous les commentaires (rapport, rien n'est publie)"
+        default: "false"
+      manuel:
+        description: 'Reponses dictees, en JSON : {"bout du commentaire": "reponse"}'
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-commentaires
+  cancel-in-progress: false
+
+jobs:
+  commentaires:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      PLATEFORMES: ${{ github.event.inputs.plateforme || 'youtube tiktok facebook' }}
+      MAX_REPONSES: '150'  # quota commun aux trois plateformes
+      JOURS: '7'
+      TOUT: ${{ github.event.inputs.tout || 'false' }}
+      MANUEL: ${{ github.event.inputs.manuel }}
+      ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_ENVOI: ${{ github.event.inputs.dry_run == 'true' && 'false' || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Ne telecharge pas les rendus video ni les autres projets.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.py
+            /robot/*.py
+            /robot/config.json
+            /state/
+            /recettes/a-publier/*.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Repondre
+        run: |
+          pip install -q requests pillow numpy pycountry
+          python robot/youtube_commentaires.py
+
+      - name: Sauver la trace
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          for f in state/yt_commentaires.json state/tiktok_commentaires.json state/facebook_commentaires.json state/demandes.json; do
+            if [ -f "$f" ]; then git add -- "$f"; fi
+          done
+          if git diff --cached --quiet; then echo "Rien a sauver"; exit 0; fi
+          git commit -m "Commentaires $(date -u +%F_%H%M)"
+          for i in 1 2 3; do
+            if git pull --rebase -q && git push; then exit 0; fi
+            sleep 5
+          done
+          echo "::error::Impossible de sauver la trace des commentaires"
+          exit 1

@@ -1,0 +1,42 @@
+name: Outil - voix d'un dialogue (gratuit, prototypes)
+
+# Fait un mp3 par replique avec les voix neuronales Microsoft (edge-tts). Rien n'est publie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fichier:
+        description: "Fichier JSON du dialogue (chemin dans le depot)"
+        required: true
+      nom:
+        description: "Nom du dossier de sortie"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Faire les voix
+        env:
+          FICHIER: ${{ github.event.inputs.fichier }}
+          NOM: ${{ github.event.inputs.nom }}
+        run: |
+          pip install -q edge-tts
+          python robot/voix_edge.py
+      - name: Garder les voix dans le depot
+        if: always()
+        run: |
+          git config user.name "outils-robot"
+          git config user.email "outils-robot@users.noreply.github.com"
+          git add voix/sorties || true
+          git commit -m "Outil : voix d'un dialogue" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

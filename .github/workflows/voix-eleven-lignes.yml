@@ -1,0 +1,46 @@
+name: Outil - voix ElevenLabs v3, un mp3 par replique
+
+# Prototypes Rami & Rima : chaque replique du JSON devient un mp3 avec eleven_v3. Rien n'est publie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fichier:
+        description: "Fichier JSON du dialogue (chemin dans le depot)"
+        required: true
+      nom:
+        description: "Nom du dossier de sortie"
+        default: ""
+
+permissions:
+  contents: write
+
+jobs:
+  voix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Faire les voix
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          FICHIER: ${{ github.event.inputs.fichier }}
+          NOM: ${{ github.event.inputs.nom }}
+        run: |
+          pip install -q requests
+          python robot/voix_eleven_lignes.py
+      - name: Garder les voix dans le depot
+        if: always()
+        run: |
+          git config user.name "outils-robot"
+          git config user.email "outils-robot@users.noreply.github.com"
+          git add voix/sorties || true
+          git commit -m "Outil : voix ElevenLabs v3" || echo "Rien a sauver"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q && git push -q && break
+            echo "Envoi refuse, nouvel essai ($i)"
+            sleep $((5 + RANDOM % 10))
+          done

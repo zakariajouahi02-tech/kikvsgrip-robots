@@ -1,0 +1,380 @@
+#!/usr/bin/env python3
+"""
+Repond tout seul aux commentaires de la chaine YouTube Kik vs Grip (via Zernio, API v2), dans la voix de
+Kik et Grip, et envoie sur Telegram ceux qui ont besoin de Zak.
+
+Ce que le robot fait, pour les videos des derniers JOURS jours (toutes, meme celles publiees a la main) :
+  - « Poland » (la blague de la communaute)            -> reponse drole sur la Pologne
+  - un pays ou un Etat nomme                            -> « Noted! <nom> is on Kik's list 📝 » (et la demande
+                                                           va dans state/demandes.json pour un prochain episode)
+  - Messi                                               -> reponse sur Messi
+  - un compliment court (nice, love, 🔥, 😂...)         -> merci de Kik et Grip
+  - tout le reste (question, critique, long texte, lien) -> PAS de reponse : envoye a Zak sur Telegram.
+Jamais deux reponses au meme commentaire, jamais de reponse a la chaine elle-meme, au plus MAX_REPONSES
+par passage. Epingler : impossible pour un robot sur YouTube (Zak le fait a la main).
+
+Variables : ZERNIO_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DRY_RUN (true = rien n'est publie),
+JOURS (defaut 7), MAX_REPONSES (defaut 15).
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import sys
+import uuid
+
+import requests
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "robot"))
+import kikgrip as kg  # noqa: E402
+import publish as P  # noqa: E402
+from commentaires import country_names, find_country, norm  # noqa: E402
+from youtube_programmer import telegram  # noqa: E402
+
+API = "https://zernio.com/api/v1"
+PLATEFORME = os.environ.get("PLATEFORME") or "youtube"
+COMPTES = {"youtube": "kikvsgrip", "tiktok": "kik.vs.grip", "facebook": "Kik.vs.grip"}
+
+DEMANDES = os.path.join(ROOT, "state", "demandes.json")
+UTC = datetime.timezone.utc
+
+POLAND = ["Kik checked twice... no Poland in this one 😂🇵🇱", "Poland is everywhere, even when it's not 😂🇵🇱",
+          "Grip says: still not Poland 😂🇵🇱", "Kik is starting to see Poland in every flag too 😂🇵🇱"]
+NOTED = ["Noted! {x} is on Kik's list 📝", "{x}? Kik is writing it down 📝⚽", "Good one! {x} goes on the list 👀",
+         "Grip added {x} to the list 🧤📝"]
+MESSI = ["Messi's flag, Kik's favorite 🐐🇦🇷", "Kik says Messi is the GOAT 🐐⚽", "Grip still can't stop Messi 🧤🐐"]
+FOUND = ["You found it! 🔍✅", "Sharp eyes! 👀✅", "Yes! That one was hiding in there 🔍",
+         "Kik approves this find 🔍⚽"]
+THANKS = ["Thanks for watching! ⚽", "Glad you liked it! 🙌", "Kik and Grip say thanks! ⚽🧤",
+          "Thank you! More flags coming soon 🔍"]
+POSITIF = re.compile(r"\b(nice|love|loved|cool|great|amazing|awesome|best|funny|lol|lmao|good|wow|cute|fun|epic|"
+                     r"genius|smart|beautiful|perfect|goat|fire|insane)\b|[😂🤣🔥❤😍👏💯👍🥰😆]", re.I)
+NEGATIF = re.compile(r"\b(wrong|fake|bad|boring|hate|stupid|dumb|ai slop|slop|worst|cringe|dislike|incorrect|"
+                     r"mistake|error|not true|actually|official|that'?s not|that not|isn'?t|not the|not a)\b", re.I)
+
+
+def load(path, default):
+    if os.path.exists(path):
+        with open(path, encoding="utf-8") as fh:
+            return json.load(fh)
+    return default
+
+
+def save(path, data):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, indent=1, ensure_ascii=False)
+
+
+def pick(options, cid):
+    """Toujours la meme formule pour le meme commentaire, mais elles tournent d'un commentaire a l'autre."""
+    return options[int(hashlib.md5(cid.encode()).hexdigest(), 16) % len(options)]
+
+
+def episodes():
+    """(debut du titre YouTube, mots caches) de chaque video prete : pour savoir si un pays nomme sous une
+    video est une bonne reponse (un drapeau cache dedans) ou une demande pour un prochain episode."""
+    out = []
+    d = os.path.join(ROOT, "recettes", "a-publier")
+    for f in sorted(os.listdir(d)):
+        if f.endswith(".json"):
+            try:
+                with open(os.path.join(d, f), encoding="utf-8") as fh:
+                    m = json.load(fh)
+            except (OSError, ValueError):
+                continue
+            tags = {str(x).lower() for x in m.get("tags", []) + m.get("caches", [])}
+            for t, n in ((m.get("youtube_title") or m.get("title") or "", 28), (m.get("caption") or "", 60)):
+                t = t.replace("#shorts", "").strip().lower()
+                if t:
+                    out.append((t[:n], tags))
+    return out
+
+
+def hidden_for(post_text, eps, names):
+    """(cles des drapeaux caches, cle du sujet) de la video : le sujet est le pays/Etat du titre."""
+    low = (post_text or "").lower()
+    for needle, tags in sorted(eps, key=lambda e: -len(e[0])):
+        if needle and needle in low:
+            keys = {k for k in (find_country(x, names) for x in tags) if k}
+            mm = re.search(r"hidden in (?:the flag of )?([^.!?\n]{2,40}?)(?:'s)? flag", low[:120])
+            subj = find_country(mm.group(1), names) if mm else None
+            if "messi" in low[:80]:
+                subj = "argentina"
+            return keys - {subj}, subj
+    return set(), None
+
+
+def flag_names(text):
+    """Pays ecrits en emoji drapeau (🇵🇰 -> Pakistan)."""
+    try:
+        import pycountry
+    except ImportError:
+        return []
+    out = []
+    for a, b in re.findall(r"([\U0001F1E6-\U0001F1FF])([\U0001F1E6-\U0001F1FF])", text or ""):
+        code = chr(ord(a) - 0x1F1E6 + 65) + chr(ord(b) - 0x1F1E6 + 65)
+        c = pycountry.countries.get(alpha_2=code)
+        if c:
+            n = getattr(c, "common_name", None) or c.name.split(",")[0]
+            if n not in out:
+                out.append(n)
+    return out
+
+
+# Pays jamais faits ni promis (raisons politiques) : liste "pays_exclus" de robot/config.json
+with open(os.path.join(ROOT, "robot", "config.json"), encoding="utf-8") as _fh:
+    CONFIG = json.load(_fh)
+    EXCLUS = set(CONFIG.get("pays_exclus", []))
+# Reponses dictees par Zak : {"bout du commentaire": "reponse"} (variable MANUEL, en JSON)
+MANUEL = json.loads(os.environ.get("MANUEL") or "{}")
+EXTRA = {"turkiye": "turkey", "turkey": "turkey", "srpska": "serbia", "usa": "usa"}
+
+
+def all_countries(text, names):
+    t = norm(text)
+    for a, k in EXTRA.items():
+        if f" {a} " in t and k in kg.THEMES:
+            t += f" {kg.THEMES[k].get('name', k).lower()} "
+    keys = [key for n, key in names if f" {n} " in t]
+    for n in flag_names(text):
+        k = find_country(n, names) or n.lower().replace(" ", "_")
+        if k not in keys:
+            keys.append(k)
+    return keys
+
+
+def reponse(text, cid, names, hidden=frozenset(), subj=None):
+    """(reponse, theme) ou (None, raison) si Zak doit regarder lui-meme."""
+    t = text.strip()
+    low = t.lower()
+    if not t:
+        return None, "vide"
+    if "http" in low or "www." in low or "@" in t:
+        return None, "lien ou mention"
+    if len(t) > 160:
+        return None, "long texte"
+    if NEGATIF.search(t):
+        return None, "critique"
+    nommes = all_countries(t, names)
+    if any(k in hidden for k in nommes):
+        return pick(FOUND, cid), "trouve"
+    if re.search(r"\b(poland|polska|pologne)\b", low):
+        return pick(POLAND, cid), "poland"
+    if re.search(r"\bmessi\b", low):
+        return pick(MESSI, cid), "messi"
+    autres = [k for k in nommes if k != subj and k not in EXCLUS]
+    if not autres and any(k in EXCLUS for k in nommes):
+        # pays qu'on ne fera pas : on remercie sans rien promettre
+        return pick(THANKS, cid), "merci"
+    if autres:
+        k = autres[0]
+        th = kg.THEMES.get(k, {})
+        nom = th.get("label") or th.get("name") or k.replace("_", " ").title()
+        if nom.isupper() and len(nom) > 3:
+            nom = nom.title()
+        return pick(NOTED, cid).format(x=nom), k
+    if nommes and POSITIF.search(t + " 🔥") and len(t) <= 80:
+        return pick(THANKS, cid), "merci"
+    if "?" in t:
+        return None, "question"
+    if POSITIF.search(t) and len(t) <= 80:
+        return pick(THANKS, cid), "merci"
+    return None, "pas clair"
+
+
+def first_list(data):
+    if isinstance(data, list):
+        return data
+    for k in ("data", "posts", "items", "comments", "results"):
+        if isinstance(data.get(k), list):
+            return data[k]
+    return []
+
+
+def get(headers, path, **params):
+    r = requests.get(f"{API}{path}", headers=headers, params=params, timeout=60)
+    if not r.ok:
+        print(f"GET {path} {params} -> {r.status_code} {r.text[:300]}")
+        return None
+    return r.json()
+
+
+def traiter(PLATEFORME, dem, budget):
+    STATE = os.path.join(ROOT, "state", "yt_commentaires.json" if PLATEFORME == "youtube" else f"{PLATEFORME}_commentaires.json")
+    key = os.environ.get("ZERNIO_API_KEY")
+    if not key:
+        sys.exit("Il manque le secret ZERNIO_API_KEY.")
+    dry = os.environ.get("DRY_RUN", "true").lower() == "true"
+    jours = int(os.environ.get("JOURS") or 7)
+    headers = {"Authorization": f"Bearer {key}"}
+    acc = P.pick_accounts(headers, [PLATEFORME], {"zernio_usernames": COMPTES}).get(PLATEFORME)
+    if not acc:
+        sys.exit(f"Compte {PLATEFORME} introuvable dans Zernio.")
+    # Ne jamais utiliser le compte de secours de publish.pick_accounts pour repondre.
+    if PLATEFORME == "facebook":
+        if str(acc.get("_id")) != "6b144cc25fed0ee10bdd3acc" or P.norm(acc.get("username")) != P.norm(COMPTES["facebook"]):
+            sys.exit("Page Facebook non verifiee : aucune reponse envoyee.")
+    elif P.norm(COMPTES[PLATEFORME]) not in (P.norm(acc.get("username")), P.norm(acc.get("displayName"))):
+        sys.exit("Compte non verifie : aucune reponse envoyee.")
+    aid = acc["_id"]
+    mine = {str(i) for i in (acc.get("platformUserId"), aid) if i}
+    if PLATEFORME == "facebook":
+        mine.add(str(CONFIG["facebook_page_id"]))
+    names = country_names()
+    eps = episodes()
+    state = load(STATE, {"repondus": [], "signales": []})
+    since = datetime.datetime.now(UTC) - datetime.timedelta(days=jours)
+
+    data = get(headers, "/inbox/comments", accountId=aid, platform=PLATEFORME, limit=50)
+    if data is None:
+        sys.exit("Zernio ne donne pas la liste des videos commentees.")
+    posts = first_list(data)
+    print(f"{len(posts)} video(s) avec des commentaires")
+    if posts:
+        print("Exemple de video :", json.dumps(posts[0], ensure_ascii=False)[:700])
+    envoyees, pour_zak, shown = [], [], False
+    demandes_vues = []
+    demande_ids = {(x.get("platform"), str(x.get("comment_id"))) for x in dem["en_attente"] + dem["faits"] if isinstance(x, dict)}
+    incomplets = 0
+    def owner(c):
+        frm = c.get("from") or {}
+        return frm.get("isOwner") is True or str(frm.get("id")) in mine
+    def has_owner(replies):
+        return any(owner(r) or has_owner(r.get("replies") or []) for r in replies)
+    def text_of(c):
+        return c.get("message") or c.get("text") or c.get("content") or ""
+    for p in posts:
+        if p.get("platform") not in (None, PLATEFORME) or (p.get("accountId") not in (None, aid)):
+            continue
+        pid = p.get("postId") or p.get("id") or p.get("_id") or p.get("platformPostId")
+        created = (p.get("createdTime") or p.get("createdAt") or p.get("publishedAt") or "")[:19]
+        try:
+            if datetime.datetime.strptime(created, "%Y-%m-%dT%H:%M:%S").replace(tzinfo=UTC) < since:
+                continue
+        except ValueError:
+            pass
+        titre = (p.get("content") or "").split("\n")[0][:60]
+        hidden, subj = hidden_for((p.get("content") or "") + " " + (p.get("title") or ""), eps, names)
+        cm = get(headers, f"/inbox/comments/{pid}", accountId=aid)
+        if not cm:
+            continue
+        print(f"VIDEO {titre[:50]!r} : {len(first_list(cm))} commentaire(s)")
+        for c in first_list(cm):
+            if not shown:
+                print("Exemple :", json.dumps(c, ensure_ascii=False)[:700])
+                shown = True
+            cid = c.get("commentId") or c.get("id")
+            frm = c.get("from") or {}
+            tout = os.environ.get("TOUT") == "true"
+            if tout and cid and not owner(c):
+                tx = text_of(c)
+                print(f"TOUT | {titre[:30]} | {frm.get('name') or frm.get('username')} | {tx[:140]!r} | "
+                      f"{reponse(tx, cid, names, hidden, subj)[1]}")
+                continue
+            forcer = any(b.lower() in text_of(c).lower() for b in MANUEL)
+            if not cid or owner(c) or (not tout and (
+                    cid in state["repondus"] or (cid in state["signales"] and not forcer)
+                    or c.get("canReply") is False)):
+                continue
+            replies = c.get("replies") or []
+            if isinstance(replies, list) and has_owner(replies):
+                state["repondus"].append(cid)  # la chaine a deja repondu (a la main)
+                continue
+            # Un fil incomplet ou un auteur non identifiable ne permet pas de garantir l’absence de doublon.
+            if not frm.get("id") or not isinstance(replies, list) or (PLATEFORME == "facebook" and "replyCount" not in c and "replies" not in c) or c.get("replyCount", len(replies)) is None or int(c.get("replyCount", len(replies))) > len(replies) or any(not (r.get("from") or {}).get("id") and not (r.get("from") or {}).get("isOwner") for r in replies):
+                incomplets += 1
+                continue
+            text = text_of(c)
+            rep, why = reponse(text, cid, names, hidden, subj)
+            for bout, rep_m in MANUEL.items():
+                if bout.lower() in text.lower():
+                    rep, why = rep_m, "manuel"
+            if why not in ("trouve", "poland", "messi", "merci", "manuel", "vide", "lien ou mention", "long texte",
+                           "critique", "question", "pas clair"):
+                demandes_vues.append(why)
+            qui = frm.get("name") or frm.get("username") or "?"
+            if rep is None:
+                if why not in ("vide",):
+                    pour_zak.append(f"• {qui} ({titre}) : {text[:150]}  [{why}]")
+                    print(f"POUR ZAK {qui} : {text[:150]!r} [{why}]")
+                state["signales"].append(cid)
+                continue
+            if why not in ("trouve", "poland", "messi", "merci", "manuel") and (PLATEFORME, str(cid)) not in demande_ids:
+                demande_ids.add((PLATEFORME, str(cid)))
+                dem["en_attente"].append({"pays": why, "par": qui, "platform": PLATEFORME, "comment_id": cid,
+                                          "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
+            if not budget['reste']:
+                continue
+            print(f"{qui} : {text[:100]!r} -> {rep!r}")
+            # Reserver avant le POST : une coupure peut masquer une livraison.
+            budget["reste"] -= 1
+            if dry:
+                envoyees.append(f"• {qui} : {text[:80]} → {rep}")
+                yield
+                continue
+            h = dict(headers)
+            h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"yt-reply:{cid}" if PLATEFORME != "facebook" else f"kikvsgrip:reply:{cid}"))
+            r = requests.post(f"{API}/inbox/comments/{pid}", headers=h, timeout=60,
+                              json={"accountId": aid, "commentId": cid, "message": rep})
+            print("   ->", r.status_code, r.text[:200])
+            if r.ok:
+                state["repondus"].append(cid)
+                save(STATE, state)  # conserver chaque succes meme si un appel suivant echoue
+                envoyees.append(f"• {qui} : {text[:80]} → {rep}")
+                yield
+            elif r.status_code == 429:
+                budget["reste"] += 1
+                print("Trop d'appels pour l'instant, on reprend au prochain passage.")
+                break
+        else:
+            continue
+        break  # 429 : arreter cette plateforme, ne pas multiplier les appels
+    state["repondus"] = state["repondus"][-5000:]
+    state["signales"] = state["signales"][-5000:]
+    if not dry:
+        save(STATE, state)
+        save(DEMANDES, dem)
+    print(f"Reponses : {len(envoyees)}, pour Zak : {len(pour_zak)}, fils incomplets ignores : {incomplets}")
+    print("DEMANDES :", json.dumps(demandes_vues, ensure_ascii=False))
+    msg = []
+    if envoyees:
+        msg.append((f"💬 {PLATEFORME} : reponses " + ("PROPOSEES (test, rien publie)" if dry else "envoyees")
+                     + f" ({len(envoyees)})\n") + "\n".join(envoyees[:20]))
+    if pour_zak:
+        msg.append(f"👀 {PLATEFORME} : a regarder toi-meme ({len(pour_zak)})\n" + "\n".join(pour_zak[:20]))
+    if msg and os.environ.get("TELEGRAM_ENVOI", "true") == "true":
+        telegram("\n\n".join(msg))
+
+
+def main():
+    platforms = list(dict.fromkeys((os.getenv("PLATEFORME") or os.getenv("PLATEFORMES") or PLATEFORME).split()))
+    if not platforms or not set(platforms).issubset(COMPTES):
+        sys.exit("Plateformes invalides")
+    limit = min(150, max(0, int(os.environ.get("MAX_REPONSES") or 15)))
+    budget = {"reste": limit}
+    dem = load(DEMANDES, {"en_attente": [], "faits": []})
+    # Un tour = une reponse par plateforme encore active. Les files vides
+    # sortent du tour, les autres utilisent librement le solde commun.
+    active = {p: traiter(p, dem, budget) for p in platforms}
+    errors = []
+    while active:
+        for p, stream in list(active.items()):
+            try:
+                next(stream)
+            except StopIteration:
+                del active[p]
+            except (Exception, SystemExit) as exc:
+                print(f"::error::Echec {p}: {type(exc).__name__}")
+                errors.append(p)
+                del active[p]
+    print(f"Quota global utilise : {limit - budget['reste']}/{limit}")
+    if errors:
+        sys.exit("Echec : " + ", ".join(errors))
+
+
+if __name__ == "__main__":
+    main()

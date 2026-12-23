@@ -1,0 +1,492 @@
+{
+ "etapes": [
+  {
+   "label": "ROUND 1/8",
+   "sub": "FAN FAVORITES",
+   "pays": [
+    [
+     "gb",
+     "UK"
+    ],
+    [
+     "ph",
+     "PHILIPPINES"
+    ],
+    [
+     "id",
+     "INDONESIA"
+    ],
+    [
+     "de",
+     "GERMANY"
+    ],
+    [
+     "ca",
+     "CANADA"
+    ],
+    [
+     "my",
+     "MALAYSIA"
+    ],
+    [
+     "in",
+     "INDIA"
+    ],
+    [
+     "br",
+     "BRAZIL"
+    ]
+   ],
+   "seed": 16,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 2/8",
+   "sub": "WESTERN EUROPE",
+   "pays": [
+    [
+     "fr",
+     "FRANCE"
+    ],
+    [
+     "es",
+     "SPAIN"
+    ],
+    [
+     "it",
+     "ITALY"
+    ],
+    [
+     "nl",
+     "NETHERLANDS"
+    ],
+    [
+     "pt",
+     "PORTUGAL"
+    ],
+    [
+     "be",
+     "BELGIUM"
+    ],
+    [
+     "ie",
+     "IRELAND"
+    ],
+    [
+     "ch",
+     "SWITZERLAND"
+    ]
+   ],
+   "seed": 63,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 3/8",
+   "sub": "NORTH & EAST EUROPE",
+   "pays": [
+    [
+     "se",
+     "SWEDEN"
+    ],
+    [
+     "no",
+     "NORWAY"
+    ],
+    [
+     "dk",
+     "DENMARK"
+    ],
+    [
+     "fi",
+     "FINLAND"
+    ],
+    [
+     "pl",
+     "POLAND"
+    ],
+    [
+     "at",
+     "AUSTRIA"
+    ],
+    [
+     "gr",
+     "GREECE"
+    ],
+    [
+     "hr",
+     "CROATIA"
+    ]
+   ],
+   "seed": 100,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 4/8",
+   "sub": "ASIA-PACIFIC",
+   "pays": [
+    [
+     "jp",
+     "JAPAN"
+    ],
+    [
+     "kr",
+     "SOUTH KOREA"
+    ],
+    [
+     "vn",
+     "VIETNAM"
+    ],
+    [
+     "th",
+     "THAILAND"
+    ],
+    [
+     "sg",
+     "SINGAPORE"
+    ],
+    [
+     "au",
+     "AUSTRALIA"
+    ],
+    [
+     "nz",
+     "NEW ZEALAND"
+    ],
+    [
+     "bd",
+     "BANGLADESH"
+    ]
+   ],
+   "seed": 140,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 5/8",
+   "sub": "NORTH & CENTRAL AMERICA",
+   "pays": [
+    [
+     "us",
+     "USA"
+    ],
+    [
+     "mx",
+     "MEXICO"
+    ],
+    [
+     "jm",
+     "JAMAICA"
+    ],
+    [
+     "cr",
+     "COSTA RICA"
+    ],
+    [
+     "pa",
+     "PANAMA"
+    ],
+    [
+     "do",
+     "DOMINICAN REP."
+    ],
+    [
+     "gt",
+     "GUATEMALA"
+    ],
+    [
+     "hn",
+     "HONDURAS"
+    ]
+   ],
+   "seed": 187,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 6/8",
+   "sub": "SOUTH AMERICA",
+   "pays": [
+    [
+     "ar",
+     "ARGENTINA"
+    ],
+    [
+     "co",
+     "COLOMBIA"
+    ],
+    [
+     "cl",
+     "CHILE"
+    ],
+    [
+     "pe",
+     "PERU"
+    ],
+    [
+     "uy",
+     "URUGUAY"
+    ],
+    [
+     "ec",
+     "ECUADOR"
+    ],
+    [
+     "py",
+     "PARAGUAY"
+    ],
+    [
+     "bo",
+     "BOLIVIA"
+    ]
+   ],
+   "seed": 226,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 7/8",
+   "sub": "AFRICA",
+   "pays": [
+    [
+     "ma",
+     "MOROCCO"
+    ],
+    [
+     "eg",
+     "EGYPT"
+    ],
+    [
+     "ng",
+     "NIGERIA"
+    ],
+    [
+     "za",
+     "SOUTH AFRICA"
+    ],
+    [
+     "gh",
+     "GHANA"
+    ],
+    [
+     "sn",
+     "SENEGAL"
+    ],
+    [
+     "ke",
+     "KENYA"
+    ],
+    [
+     "dz",
+     "ALGERIA"
+    ]
+   ],
+   "seed": 265,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 8/8",
+   "sub": "WILD CARDS",
+   "pays": [
+    [
+     "sa",
+     "SAUDI ARABIA"
+    ],
+    [
+     "ae",
+     "UAE"
+    ],
+    [
+     "qa",
+     "QATAR"
+    ],
+    [
+     "jo",
+     "JORDAN"
+    ],
+    [
+     "cz",
+     "CZECHIA"
+    ],
+    [
+     "hu",
+     "HUNGARY"
+    ],
+    [
+     "ro",
+     "ROMANIA"
+    ],
+    [
+     "is",
+     "ICELAND"
+    ]
+   ],
+   "seed": 307,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "QUARTER-FINAL",
+   "sub": "8 WINNERS · 4 GO THROUGH",
+   "pays": [
+    [
+     "de",
+     "GERMANY"
+    ],
+    [
+     "es",
+     "SPAIN"
+    ],
+    [
+     "fi",
+     "FINLAND"
+    ],
+    [
+     "jp",
+     "JAPAN"
+    ],
+    [
+     "pa",
+     "PANAMA"
+    ],
+    [
+     "pe",
+     "PERU"
+    ],
+    [
+     "ke",
+     "KENYA"
+    ],
+    [
+     "hu",
+     "HUNGARY"
+    ]
+   ],
+   "seed": 701,
+   "reste": 4,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "SEMI-FINAL",
+   "sub": "4 LEFT · 2 GO THROUGH",
+   "pays": [
+    [
+     "es",
+     "SPAIN"
+    ],
+    [
+     "fi",
+     "FINLAND"
+    ],
+    [
+     "pa",
+     "PANAMA"
+    ],
+    [
+     "pe",
+     "PERU"
+    ]
+   ],
+   "seed": 805,
+   "reste": 2,
+   "g0": 15.0,
+   "ks0": 34.0
+  },
+  {
+   "label": "THE FINAL",
+   "sub": "1 GOAL DECIDES IT ALL",
+   "pays": [
+    [
+     "pa",
+     "PANAMA"
+    ],
+    [
+     "pe",
+     "PERU"
+    ]
+   ],
+   "seed": 943,
+   "reste": 1,
+   "g0": 20.0,
+   "ks0": 60.0
+  }
+ ],
+ "gagnants": [
+  [
+   "de",
+   "GERMANY"
+  ],
+  [
+   "es",
+   "SPAIN"
+  ],
+  [
+   "fi",
+   "FINLAND"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "pa",
+   "PANAMA"
+  ],
+  [
+   "pe",
+   "PERU"
+  ],
+  [
+   "ke",
+   "KENYA"
+  ],
+  [
+   "hu",
+   "HUNGARY"
+  ]
+ ],
+ "quatre": [
+  [
+   "es",
+   "SPAIN"
+  ],
+  [
+   "fi",
+   "FINLAND"
+  ],
+  [
+   "pa",
+   "PANAMA"
+  ],
+  [
+   "pe",
+   "PERU"
+  ]
+ ],
+ "deux": [
+  [
+   "pa",
+   "PANAMA"
+  ],
+  [
+   "pe",
+   "PERU"
+  ]
+ ],
+ "champion": [
+  "pe",
+  "PERU"
+ ]
+}

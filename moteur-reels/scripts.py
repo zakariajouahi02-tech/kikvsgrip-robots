@@ -1,0 +1,31 @@
+# Chaque ligne : (texte dit, titre a l'ecran, id de scene)
+PSY = [
+    ("Why are you always broke?", "WHY YOU'RE|ALWAYS BROKE", "wallet"),
+    ("It's not your paycheck. It's your brain.", "IT'S YOUR|BRAIN", "brain"),
+    ("When you pay with cash, your brain feels it. Scientists call it the pain of paying.", "THE PAIN|OF PAYING", "cashpain"),
+    ("In 2001, two professors at MIT auctioned basketball tickets to their students.", "MIT|2001", "tickets"),
+    ("Half of the bidders had to pay cash. The other half, a credit card.", "CASH|VS CARD", "split"),
+    ("The card group offered more than twice as much. Same seats. Same game.", "MORE THAN|TWICE AS MUCH", "bars"),
+    ("The card doesn't make you richer. It just turns off the pain.", "THE CARD TURNS|OFF THE PAIN", "painoff"),
+    ("Then there's the Diderot effect. In 1769, the French philosopher Denis Diderot got a beautiful new scarlet robe.", "THE DIDEROT|EFFECT", "robe"),
+    ("Next to it, his old chair looked cheap. So he bought a new one. Then a new desk. Then new art.", "UPGRADE.|UPGRADE.", "upgrades"),
+    ("One robe, and he ended up in debt.", "ONE ROBE.|IN DEBT.", "debt"),
+    ("Every new thing you buy quietly asks for another one.", "ONE THING LEADS|TO ANOTHER", "bags"),
+    ("So next time, wait twenty four hours before you buy something you didn't plan. You'll be surprised how often the urge is gone.", "THE 24-HOUR|RULE", "clock"),
+    ("Which one gets you the most: the card, or the upgrade? Tell us in the comments.", "THE CARD OR|THE UPGRADE?", "question"),
+    ("Follow for more psychology that explains your life.", "FOLLOW|FOR MORE", "follow"),
+]
+HIST = [
+    ("This small key may have sunk the Titanic.", "THE KEY THAT SANK|THE TITANIC?", "key"),
+    ("In April 1912, officer David Blair was ready to sail on the Titanic's first voyage.", "APRIL|1912", "officer"),
+    ("But at the last minute, he was taken off the crew.", "REPLACED AT THE|LAST MINUTE", "crewlist"),
+    ("He left the ship on April 9th, with a key still in his pocket.", "APRIL 9|THE KEY LEAVES", "leave"),
+    ("Many believe it opened the locker that held the lookouts' binoculars.", "THE BINOCULARS|LOCKER", "locker"),
+    ("Five days later, on April 14th, lookouts Frederick Fleet and Reginald Lee stood in the crow's nest, staring into the dark with only their eyes.", "APRIL 14|NO BINOCULARS", "nest"),
+    ("Just before 11:40 p.m., Fleet spotted the iceberg. It was too late.", "11:40|PM", "iceberg"),
+    ("More than fifteen hundred people died that night.", "1,500+|LIVES LOST", "lost"),
+    ("Later, Fleet was asked if binoculars would have helped. His answer: yes. In time for the ship to get out of the way.", "“IN TIME TO GET|OUT OF THE WAY”", "inquiry"),
+    ("Blair's family kept the key for decades. In 2007, it sold at auction for ninety thousand pounds.", "SOLD FOR|£90,000", "auction"),
+    ("Historians still argue about what that locker really held. Do you think binoculars would have saved the Titanic? Tell us in the comments.", "WOULD BINOCULARS|HAVE SAVED IT?", "question"),
+    ("Follow for more history stories.", "FOLLOW FOR|MORE HISTORY", "follow"),
+]

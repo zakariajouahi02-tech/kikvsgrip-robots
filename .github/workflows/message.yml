@@ -1,0 +1,44 @@
+name: Message Telegram a Zak
+
+on:
+  workflow_dispatch:
+    inputs:
+      texte:
+        description: "Message a envoyer (\\n = nouvelle ligne)"
+        required: true
+      photo:
+        description: "Lien d'une photo a joindre (facultatif)"
+        required: false
+        default: ""
+
+jobs:
+  envoyer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Envoyer le message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TEXTE: ${{ inputs.texte }}
+          PHOTO: ${{ inputs.photo }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+          if not chat:
+              with open("state/telegram.json", encoding="utf-8") as fh:
+                  chat = str(json.load(fh)["chat_id"])
+          text = os.environ["TEXTE"].replace("\\n", "\n")
+          photo = (os.environ.get("PHOTO") or "").strip()
+          if photo:
+              method = "sendPhoto"
+              fields = {"chat_id": chat, "photo": photo, "caption": text[:1024]}
+          else:
+              method = "sendMessage"
+              fields = {"chat_id": chat, "text": text, "disable_web_page_preview": "true"}
+          data = urllib.parse.urlencode(fields).encode()
+          with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/{method}", data, timeout=60) as r:
+              print("Telegram :", method, r.status)
+          PY

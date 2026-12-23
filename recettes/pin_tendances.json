@@ -1,0 +1,198 @@
+{
+ "_note": "Epingles tendance Pinterest seulement (Zak, 20 dec. 2026) : 3 par jour a 8 h, 12 h, 16 h (Toronto). Robot : recettes/pin_tendances.py",
+ "tableau": "Easy Homemade Recipes",
+ "epingles": [
+  {
+   "date": "2026-12-20",
+   "heure": 12,
+   "recette": "Christmas Tree Charcuterie Board",
+   "look": "a wooden board with cheese cubes, salami, rosemary sprigs, grapes and cherry tomatoes arranged in the shape of a Christmas tree, star-shaped cheese on top"
+  },
+  {
+   "date": "2026-12-20",
+   "heure": 16,
+   "recette": "Snowball Cookies",
+   "look": "round Russian tea cake cookies heavily coated in white powdered sugar, piled on a plate, one broken open"
+  },
+  {
+   "date": "2026-12-21",
+   "heure": 8,
+   "recette": "Christmas Tree Brownies",
+   "look": "triangle brownie slices decorated with green frosting garland zigzags, colorful sprinkles and a pretzel stick trunk"
+  },
+  {
+   "date": "2026-12-21",
+   "heure": 12,
+   "recette": "Grinch Punch",
+   "look": "bright green sherbet punch in a glass punch bowl and glasses with red sugar rims and a heart-shaped strawberry"
+  },
+  {
+   "date": "2026-12-21",
+   "heure": 16,
+   "recette": "Peppermint Bark",
+   "look": "pieces of layered dark and white chocolate bark topped with crushed red and white candy canes"
+  },
+  {
+   "date": "2026-12-22",
+   "heure": 8,
+   "recette": "Reindeer Cookies",
+   "look": "chocolate cookies decorated as reindeer faces with pretzel antlers, candy eyes and a red candy nose"
+  },
+  {
+   "date": "2026-12-22",
+   "heure": 12,
+   "recette": "Christmas Wreath Charcuterie",
+   "look": "a round board with salami roses, cheese, olives, rosemary and cranberries arranged in a wreath with a red bow"
+  },
+  {
+   "date": "2026-12-22",
+   "heure": 16,
+   "recette": "Cranberry Brie Bites",
+   "look": "golden puff pastry cups filled with melted brie and cranberry sauce, topped with rosemary"
+  },
+  {
+   "date": "2026-12-23",
+   "heure": 8,
+   "recette": "Hot Cocoa Bar Ideas",
+   "look": "a hot chocolate bar with mugs of cocoa, jars of marshmallows, candy canes, whipped cream and sprinkles"
+  },
+  {
+   "date": "2026-12-23",
+   "heure": 12,
+   "recette": "Christmas Morning Cinnamon Rolls",
+   "look": "a pan of soft cinnamon rolls dripping with cream cheese icing, one pulled out"
+  },
+  {
+   "date": "2026-12-23",
+   "heure": 16,
+   "recette": "Yule Log Cake",
+   "look": "a chocolate buche de noel log cake with bark-textured frosting, powdered sugar snow and meringue mushrooms"
+  },
+  {
+   "date": "2026-12-24",
+   "heure": 8,
+   "recette": "Christmas Eve Prime Rib",
+   "look": "a sliced herb-crusted prime rib roast, pink center, on a carving board with rosemary"
+  },
+  {
+   "date": "2026-12-24",
+   "heure": 12,
+   "recette": "Christmas Morning Breakfast Casserole",
+   "look": "a baking dish of egg, sausage and cheese breakfast casserole, a square lifted out"
+  },
+  {
+   "date": "2026-12-24",
+   "heure": 16,
+   "recette": "Santa Cookies and Milk",
+   "look": "a plate of chocolate chip cookies and a glass of milk by the fireplace for Santa"
+  },
+  {
+   "date": "2026-12-25",
+   "heure": 8,
+   "recette": "Eggnog French Toast",
+   "look": "a stack of golden eggnog french toast with powdered sugar, berries and maple syrup pouring"
+  },
+  {
+   "date": "2026-12-25",
+   "heure": 12,
+   "recette": "Honey Glazed Christmas Ham",
+   "look": "a glossy honey glazed spiral ham with cloves and orange slices on a platter"
+  },
+  {
+   "date": "2026-12-25",
+   "heure": 16,
+   "recette": "Christmas Poke Cake",
+   "look": "a slice of white poke cake with red and green jello stripes, topped with whipped cream and sprinkles"
+  },
+  {
+   "date": "2026-12-26",
+   "heure": 8,
+   "recette": "Leftover Ham and Potato Soup",
+   "look": "a bowl of creamy ham and potato soup with diced ham, chives and cheddar"
+  },
+  {
+   "date": "2026-12-26",
+   "heure": 12,
+   "recette": "Leftover Turkey Pot Pie",
+   "look": "a golden flaky turkey pot pie with one slice cut showing creamy turkey and vegetable filling"
+  },
+  {
+   "date": "2026-12-26",
+   "heure": 16,
+   "recette": "Leftover Ham Casserole",
+   "look": "a cheesy ham and pasta casserole in a baking dish, a spoonful lifted"
+  },
+  {
+   "date": "2026-12-27",
+   "heure": 8,
+   "recette": "Leftover Prime Rib Sandwiches",
+   "look": "toasted sandwiches stuffed with sliced prime rib, melted provolone and au jus dip on the side"
+  },
+  {
+   "date": "2026-12-27",
+   "heure": 12,
+   "recette": "Turkey Cranberry Sliders",
+   "look": "a tray of baked slider rolls with turkey, cranberry sauce and melted cheese, brushed with butter"
+  },
+  {
+   "date": "2026-12-27",
+   "heure": 16,
+   "recette": "Leftover Christmas Cookie Trifle",
+   "look": "a glass trifle bowl with layers of crumbled Christmas cookies, whipped cream and berries"
+  },
+  {
+   "date": "2026-12-28",
+   "heure": 8,
+   "recette": "New Year's Eve Charcuterie Board",
+   "look": "a black and gold party charcuterie board with cheeses, meats, grapes, crackers and champagne glasses"
+  },
+  {
+   "date": "2026-12-28",
+   "heure": 12,
+   "recette": "Champagne Punch",
+   "look": "sparkling pink champagne punch in a glass bowl with raspberries, orange slices and gold accents"
+  },
+  {
+   "date": "2026-12-28",
+   "heure": 16,
+   "recette": "New Year's Eve Appetizers",
+   "look": "a party spread of mini appetizers: stuffed mushrooms, shrimp cocktail cups and caprese skewers"
+  },
+  {
+   "date": "2026-12-29",
+   "heure": 8,
+   "recette": "Black-Eyed Peas for Good Luck",
+   "look": "a bowl of southern black-eyed peas with bacon and collard greens, cornbread on the side"
+  },
+  {
+   "date": "2026-12-29",
+   "heure": 12,
+   "recette": "Midnight Snack Board",
+   "look": "a dessert and snack board with popcorn, chocolate, pretzels, cookies and gold confetti"
+  },
+  {
+   "date": "2026-12-29",
+   "heure": 16,
+   "recette": "Champagne Cupcakes",
+   "look": "pink champagne cupcakes with swirled frosting, gold sprinkles and sugar pearls"
+  },
+  {
+   "date": "2026-12-30",
+   "heure": 8,
+   "recette": "New Year's Eve Party Meatballs",
+   "look": "glossy sweet and sour cocktail meatballs with toothpicks in a slow cooker"
+  },
+  {
+   "date": "2026-12-30",
+   "heure": 12,
+   "recette": "Sparkling Pomegranate Mocktail",
+   "look": "sparkling pomegranate mocktails in coupe glasses with pomegranate seeds and rosemary"
+  },
+  {
+   "date": "2026-12-30",
+   "heure": 16,
+   "recette": "New Year's Day Brunch Casserole",
+   "look": "a french toast brunch casserole with berries and powdered sugar in a baking dish"
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+name: Outil - reperer les doublons Anna dans Zernio
+
+# Lecture seule : liste les publications Facebook d'Anna par creneau. Rien n'est supprime.
+
+on:
+  workflow_dispatch:
+    inputs:
+      depuis:
+        description: "Depuis (UTC), ex. 2026-12-18T20:00"
+        default: "2026-12-18T20:00"
+
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lire
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DEPUIS: ${{ inputs.depuis }}
+        run: |
+          pip install -q requests
+          python outils/zernio_doublons.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: doublons-${{ github.run_id }}
+          path: build/doublons.json
+          retention-days: 7

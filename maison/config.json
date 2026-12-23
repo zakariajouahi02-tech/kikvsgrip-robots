@@ -1,0 +1,38 @@
+{
+  "zernio_usernames": {
+    "facebook": "Cozy Home & Garden"
+  },
+  "every_hours": 2,
+  "hashtags": [
+    "#homedecor",
+    "#cozyhome",
+    "#homeinspo",
+    "#interiordesign",
+    "#gardenideas",
+    "#decorideas"
+  ],
+  "hashtags_theme": [
+    "#christmasdecor",
+    "#cozychristmas"
+  ],
+  "max_hashtags": 6,
+  "facebook_ai_label": true,
+  "photo_hours_local": [
+    3,
+    9,
+    15,
+    21
+  ],
+  "reel_hours_local": [
+    0,
+    6,
+    12,
+    18
+  ],
+  "pinterest": {
+    "actif": true,
+    "compte": "cozyhomeandgardenideas",
+    "tableau": "Cozy Home Decor Ideas",
+    "tableau_reels": "Before and After Room Makeovers"
+  }
+}

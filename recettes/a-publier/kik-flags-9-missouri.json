@@ -1,0 +1,53 @@
+{
+ "page": "kikvsgrip",
+ "title": "Find the 4 flags hidden in Missouri's flag 🔍",
+ "caption": "4 flags are hiding in the flag of Missouri 🔍 Kik finds the Netherlands, France and Monaco... but one more is hiding. Can you find it? Tell us in the comments 👇 Then Grip tells Missouri's soccer story: the 5 St. Louis players who beat England in 1950, and St. Louis City's record first season. Follow for more hidden flags! #kikvsgrip #flags #flagquiz #geography #missouri #stlouis #soccer #football #flaganimation #cartoon #animation",
+ "description": "4 flags are hiding in the flag of Missouri 🔍 Kik finds the Netherlands, France and Monaco... but one more is hiding. Can you find it? Tell us in the comments 👇 Then Grip tells Missouri's soccer story: the 5 St. Louis players who beat England in 1950, and St. Louis City's record first season. Follow for more hidden flags! #kikvsgrip #flags #flagquiz #geography #missouri #stlouis #soccer #football #flaganimation #cartoon #animation #shorts",
+ "tags": [
+  "kikvsgrip",
+  "kik vs grip",
+  "flags",
+  "flag quiz",
+  "find the flag",
+  "hidden flags",
+  "geography",
+  "missouri",
+  "missouri flag",
+  "netherlands",
+  "france",
+  "monaco",
+  "st louis",
+  "st louis city",
+  "1950 world cup",
+  "cartoon",
+  "animation"
+ ],
+ "signature": "flags-9-missouri",
+ "ai_label": true,
+ "youtube_title": "Find the 4 Flags Hidden in the Missouri Flag #shorts",
+ "rappel": "🇺🇸 Missouri (65 s), avec la nouvelle fin ouverte : « one more is hiding », sans la reponse.\nYouTube : rien a faire, le robot l'a programme a 13 h. Apres la mise en ligne, epingle le premier commentaire (ecrit par le robot).\nTikTok : Part 1 a 13 h et Part 2 a 17 h, chacune arrive ici avec son texte. Mets l'etiquette AI-generated content.",
+ "rappels": [
+  {
+   "a": "2026-12-14 13:00",
+   "plateforme": "TikTok",
+   "fichier": "tiktok/missouri-tiktok-01.mp4",
+   "titre": "Missouri Part 1/2",
+   "texte": "4 flags are hiding in the flag of Missouri 🔍 Kik found 3 of them... can you spot the 4th one? 👇 Follow for Part 2! #kikvsgrip #flags #flagquiz #geography #missouri #hiddenflags"
+  },
+  {
+   "a": "2026-12-14 17:00",
+   "plateforme": "TikTok",
+   "fichier": "tiktok/missouri-tiktok-02.mp4",
+   "titre": "Missouri Part 2/2",
+   "texte": "Missouri Part 2 ⚽ The St. Louis players who beat England in 1950... and one more flag is still hiding! Which one? Tell us in the comments 👇 #kikvsgrip #flags #flagquiz #missouri #soccer #stlouis"
+  }
+ ],
+ "epingle": "Which flag is the 4th one hiding in the Missouri flag? 👇",
+ "caches": [
+  "netherlands",
+  "france",
+  "monaco",
+  "indonesia",
+  "poland"
+ ]
+}

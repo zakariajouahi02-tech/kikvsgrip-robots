@@ -1,0 +1,26 @@
+# Idee source : Mindset Therapy, « If the best part of your week is over in a blink » (1,2 M de vues). Notre version : l'homme qui vit pour le samedi.
+# Calcul : 5 jours sur 7 = 71 %. 40 ans x 5/7 = 28,6 ans.
+SAT = [
+    (["He lives for Saturdays.", "-So why does his life feel so short?"],
+     "HE LIVES|FOR SATURDAYS", "hook"),
+    (["+Monday to Friday, he just waits.", "-Grey days. Same desk. Same traffic."],
+     "MONDAY TO FRIDAY,|HE WAITS", "week"),
+    (["+Then Saturday comes. He finally feels alive."],
+     "SATURDAY.|FINALLY ALIVE.", "weekend"),
+    (["+And in a blink, it's Sunday night again.", "-The dread is back."],
+     "SUNDAY NIGHT|AGAIN", "blink"),
+    (["+But the weekend was never the problem."],
+     "THE WEEKEND ISN'T|THE PROBLEM", "twist"),
+    (["+One night, he did the math.", "-Five days out of seven, he's waiting."],
+     "5 DAYS|OUT OF 7", "math"),
+    (["+That's more than 70 percent of his life on hold.", "-Over 40 years of work, more than 28 years of waiting."],
+     "28 YEARS|OF WAITING", "years"),
+    (["+So he stopped saving all the good things for Saturday."],
+     "STOP SAVING IT|FOR SATURDAY", "reveal"),
+    (["+A walk on Tuesday. A call to his dad on Wednesday. Dinner with friends on Thursday.", "-His grey days started to glow."],
+     "GREY DAYS|START TO GLOW", "glow"),
+    (["+Your life isn't on the weekend.", "-It's the five days you keep skipping."],
+     "IT'S THE 5 DAYS|YOU SKIP", "truth"),
+    (["/", "+How many days a week do you actually live?"],
+     "HOW MANY DAYS|DO YOU LIVE?", "end"),
+]

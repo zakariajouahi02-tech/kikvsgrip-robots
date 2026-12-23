@@ -1,0 +1,116 @@
+[
+ {
+  "id": "test",
+  "perso": "rima",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/test_rima.mp3"
+ },
+ {
+  "id": "test",
+  "perso": "rami",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/test_rami.mp3"
+ },
+ {
+  "id": "test",
+  "perso": "ramzo",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/test_ramzo.mp3"
+ },
+ {
+  "id": "00",
+  "perso": "rima",
+  "texte": "[excited] فِي عَلَمِ مِصْرَ... أَرْبَعَةُ أَعْلَامٍ مُخَبَّأَة!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/00_rima.mp3"
+ },
+ {
+  "id": "01",
+  "perso": "rami",
+  "texte": "[surprised] أَرْبَعَة؟ مُسْتَحِيل!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/01_rami.mp3"
+ },
+ {
+  "id": "02",
+  "perso": "rima",
+  "texte": "[mischievously] رَمْزُو، تَحَوَّلْ!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/02_rima.mp3"
+ },
+ {
+  "id": "03",
+  "perso": "ramzo",
+  "texte": "[excited] عَدَسَةُ رَمْزُو... جَاهِزَة!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/03_ramzo.mp3"
+ },
+ {
+  "id": "04",
+  "perso": "rima",
+  "texte": "[excited] نَقُصُّ الأَحْمَرَ وَالأَبْيَضَ... إِنْدُونِيسْيَا!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/04_rima.mp3"
+ },
+ {
+  "id": "05",
+  "perso": "rami",
+  "texte": "[curious] نُصَغِّرُهُ قَلِيلًا... مُونَاكُو!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/05_rami.mp3"
+ },
+ {
+  "id": "06",
+  "perso": "ramzo",
+  "texte": "[laughs] تَوْأَمَان!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/06_ramzo.mp3"
+ },
+ {
+  "id": "07",
+  "perso": "rima",
+  "texte": "[mischievously] نَقْلِبُهُ رَأْسًا عَلَى عَقِب... بُولَنْدَا!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/07_rima.mp3"
+ },
+ {
+  "id": "08",
+  "perso": "ramzo",
+  "texte": "[sighs] دَاخَ رَأْسِي!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/08_ramzo.mp3"
+ },
+ {
+  "id": "09",
+  "perso": "rami",
+  "texte": "[curious] بَقِيَ عَلَمٌ وَاحِد... أَيْنَ هُوَ؟",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/09_rami.mp3"
+ },
+ {
+  "id": "10",
+  "perso": "rima",
+  "texte": "[shouting] النَّسْر! رَمْزُو، اِحْمِلْهُ!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/10_rima.mp3"
+ },
+ {
+  "id": "11",
+  "perso": "ramzo",
+  "texte": "[excited] هِيلَا... هُوب!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/11_ramzo.mp3"
+ },
+ {
+  "id": "12",
+  "perso": "rami",
+  "texte": "[shouting] إِنَّهُ اليَمَن!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/12_rami.mp3"
+ },
+ {
+  "id": "13",
+  "perso": "rima",
+  "texte": "[happy] وَجَدْنَا أَرْبَعَةَ أَعْلَام!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/13_rima.mp3"
+ },
+ {
+  "id": "14",
+  "perso": "rami",
+  "texte": "[curious] أَيَّ عَلَمٍ عَرَبِيٍّ نُفَتِّشُ غَدًا؟ اُكْتُبُوهُ فِي التَّعْلِيقَات!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/14_rami.mp3"
+ },
+ {
+  "id": "15",
+  "perso": "ramzo",
+  "texte": "[cheerfully] وَتَابِعُونَا!",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/rami_egypte_v3/15_ramzo.mp3"
+ }
+]

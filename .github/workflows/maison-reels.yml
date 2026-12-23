@@ -1,0 +1,69 @@
+name: Cozy Home & Garden - Reels Avant Apres (2 par jour)
+
+# Fait les Reels Avant / Apres de Cozy Home & Garden et les programme aux heures de maison/config.json
+# (reel_hours_local), avec une Story a la meme heure. Passe toutes les 6 heures et remplit les 30 prochaines heures.
+
+on:
+  schedule:
+    - cron: "27 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false) : envoie le Reel d'essai sur Telegram"
+        default: "true"
+      heures:
+        description: "Combien d'heures a l'avance remplir"
+        default: "30"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cozy-home
+  cancel-in-progress: false
+
+jobs:
+  reels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      HEURES: ${{ github.event.inputs.heures || '30' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        run: |
+          pip install -q pillow numpy requests
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - name: Faire les photos, les Reels et les programmer
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+        run: python maison/reels_avant_apres.py --hours "$HEURES" --out build/reels
+
+      - name: Garder les Reels 7 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cozy-reels-${{ github.run_id }}
+          path: build/reels/
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Sauver l'historique et l'apercu
+        if: always()
+        run: |
+          git config user.name "cozy-home-robot"
+          git config user.email "cozy-home-robot@users.noreply.github.com"
+          git add state/ maison/apercu/ || true
+          git commit -m "Cozy Home & Garden : Reels $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

@@ -1,0 +1,69 @@
+name: Kik vs Grip - pays a la demande sur Telegram
+
+# Fabrique les pays ou Etats que Zak demande (ex. colombia,austria,australia,scotland,serbia)
+# et envoie chaque video sur Telegram avec sa description TikTok et son titre YouTube.
+# Ces videos ont leur propre historique (state/manuel.json), elles ne touchent pas aux robots du jour.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pays:
+        description: "Pays ou Etats separes par des virgules (ex. colombia,austria,australia)"
+        default: "colombia,austria,australia,scotland,serbia"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-pays
+  cancel-in-progress: false
+
+jobs:
+  pays:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      EPISODE_HISTORY: state/manuel.json
+      EPISODE_DEMANDES: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer FFmpeg et les librairies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy requests
+
+      - name: Fabriquer et envoyer chaque pays
+        run: |
+          IFS=',' read -ra LISTE <<< "${{ github.event.inputs.pays }}"
+          total=${#LISTE[@]}
+          i=0
+          for p in "${LISTE[@]}"; do
+            p="$(echo "$p" | xargs | tr 'A-Z ' 'a-z_')"
+            [ -z "$p" ] && continue
+            i=$((i + 1))
+            d="build/p$i"
+            echo "::group::$p"
+            EPISODE_PAYS="$p" EPISODE_TOURNEE=monde python robot/generate_episode.py --out "$d" --seed "pays-${{ github.run_id }}-$i"
+            python kikgrip.py "$d/episode.json" -o "$d/episode.mp4" --work "$d/tmp" < /dev/null
+            python robot/envoyer_pays.py "$d" --numero "$i" --total "$total"
+            rm -rf "$d/tmp"
+            echo "::endgroup::"
+          done
+
+      - name: Sauver l'historique
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          git add state/ || true
+          git commit -m "Pays a la demande $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

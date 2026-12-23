@@ -1,0 +1,92 @@
+[
+ {
+  "id": "test",
+  "perso": "rima",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/test_rima.mp3"
+ },
+ {
+  "id": "test",
+  "perso": "rami",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/test_rami.mp3"
+ },
+ {
+  "id": "test",
+  "perso": "ramzo",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/test_ramzo.mp3"
+ },
+ {
+  "id": "bon1",
+  "perso": "rima",
+  "texte": "قَلَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon1_rima.mp3"
+ },
+ {
+  "id": "bon2",
+  "perso": "rima",
+  "texte": "عَالَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon2_rima.mp3"
+ },
+ {
+  "id": "faux",
+  "perso": "rima",
+  "texte": "عِلْمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/faux_rima.mp3"
+ },
+ {
+  "id": "c1",
+  "perso": "rima",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/c1_rima.mp3"
+ },
+ {
+  "id": "bon1",
+  "perso": "rami",
+  "texte": "قَلَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon1_rami.mp3"
+ },
+ {
+  "id": "bon2",
+  "perso": "rami",
+  "texte": "عَالَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon2_rami.mp3"
+ },
+ {
+  "id": "faux",
+  "perso": "rami",
+  "texte": "عِلْمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/faux_rami.mp3"
+ },
+ {
+  "id": "c1",
+  "perso": "rami",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/c1_rami.mp3"
+ },
+ {
+  "id": "bon1",
+  "perso": "ramzo",
+  "texte": "قَلَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon1_ramzo.mp3"
+ },
+ {
+  "id": "bon2",
+  "perso": "ramzo",
+  "texte": "عَالَمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/bon2_ramzo.mp3"
+ },
+ {
+  "id": "faux",
+  "perso": "ramzo",
+  "texte": "عِلْمْ",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/faux_ramzo.mp3"
+ },
+ {
+  "id": "c1",
+  "perso": "ramzo",
+  "texte": "عَلَم",
+  "fichier": "/home/runner/work/kikvsgrip/kikvsgrip/voix/sorties/temoins_v3/c1_ramzo.mp3"
+ }
+]

@@ -1,0 +1,40 @@
+# (segments, titre, scene). + rapide, - choc, / pause, // pause dramatique
+SALARY = [
+    (["Same salary.", "Same age.", "/", "+Ten years later, one of them is broke.", "/", "-Which one?"],
+     "10 YEARS LATER,|WHO'S BROKE?", "hook"),
+    (["Meet Leo and Max.", "/", "+Both twenty-five.", "+Both make three thousand a month."],
+     "SAME AGE.|SAME PAY.", "meet"),
+    (["+Leo buys a six-dollar coffee every morning.", "/", "Max makes his at home.", "/",
+      "-But the coffee isn't the real difference."],
+     "THE COFFEE?|NOT REALLY.", "coffee"),
+    (["+Leo upgrades his phone every year.", "Max keeps his for three.", "/",
+      "+Leo finances a new car.", "Max buys a used one."],
+     "NEW PHONE.|NEW CAR.", "stuff"),
+    (["Year one.", "+Year five.", "/", "From the outside, they look exactly the same."],
+     "YEAR 1...|YEAR 5...", "years"),
+    (["-Year ten.", "/", "Leo opens his account:", "+almost nothing, and a car loan."],
+     "YEAR 10.|LEO'S ACCOUNT", "leo10"),
+    (["Max opens his:", "/", "-thirty-six thousand, five hundred dollars."],
+     "MAX'S ACCOUNT|$36,500", "max10"),
+    (["+The real difference?", "/", "Max saved ten dollars a day,", "+automatically,",
+      "before spending anything.", "/", "-Ten dollars. For ten years."],
+     "THE REAL|DIFFERENCE", "first"),
+    (["Same salary.", "/", "-Different first move.", "/", "+Are you Leo or Max right now?"],
+     "LEO|OR MAX?", "end"),
+]
+
+# Sous-titres en francais : un par segment parle, dans le meme ordre
+FR = [
+    "Même salaire.", "Même âge.", "Dix ans plus tard, l'un des deux est fauché.", "Lequel ?",
+    "Voici Leo et Max.", "Tous les deux ont 25 ans.", "Tous les deux gagnent 3000$ par mois.",
+    "Leo s'achète un café à 6$ chaque matin.", "Max fait le sien à la maison.",
+    "Mais le café, c'est pas la vraie différence.",
+    "Leo change de téléphone chaque année.", "Max garde le sien trois ans.",
+    "Leo finance une auto neuve.", "Max en achète une usagée.",
+    "Année un.", "Année cinq.", "De l'extérieur, ils ont l'air exactement pareils.",
+    "Année dix.", "Leo ouvre son compte :", "presque rien, et un prêt auto.",
+    "Max ouvre le sien :", "36 500$.",
+    "La vraie différence ?", "Max mettait 10$ par jour de côté,", "automatiquement,",
+    "avant de dépenser quoi que ce soit.", "Dix dollars. Pendant dix ans.",
+    "Même salaire.", "Premier geste différent.", "T'es Leo ou Max, en ce moment ?",
+]

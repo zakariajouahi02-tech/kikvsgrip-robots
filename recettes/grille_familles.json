@@ -1,0 +1,169 @@
+{
+  "_note": "Familles pour la grille « Pick Three » : 9 variantes d'un meme plat, chacune dans le meme contenant. Noms courts en anglais. Style du modele de Zak (19 dec.) : bols en verre sur marbre blanc.",
+  "Puddings": {
+    "contenant": "a round clear glass bowl",
+    "plats": [
+      "Classic Chocolate Pudding",
+      "Classic Vanilla Pudding",
+      "Banana Pudding",
+      "Strawberry Cheesecake Pudding",
+      "Cookies & Cream Pudding",
+      "Salted Caramel Pudding",
+      "Mango Pudding",
+      "Lemon Pudding",
+      "Coconut Cream Pudding"
+    ],
+    "ordre_fixe": true,
+    "garnitures": {
+      "Classic Chocolate Pudding": "smooth glossy chocolate pudding filled to the rim, topped with a pile of dark chocolate shavings",
+      "Classic Vanilla Pudding": "smooth creamy pale yellow vanilla pudding with swirls, two vanilla bean pods laid on top",
+      "Banana Pudding": "creamy banana pudding layered with vanilla wafers visible through the glass, topped with banana slices and vanilla wafer cookies",
+      "Strawberry Cheesecake Pudding": "layers of graham cracker crumbs, white cheesecake cream and red strawberry sauce visible through the glass, topped with fresh strawberry pieces",
+      "Cookies & Cream Pudding": "white creamy pudding speckled with crushed chocolate sandwich cookies, topped with cookie crumbs and one whole chocolate sandwich cookie",
+      "Salted Caramel Pudding": "smooth golden caramel pudding with a glossy caramel drizzle and flakes of sea salt on top",
+      "Mango Pudding": "smooth bright orange mango pudding topped with fresh mango cubes and a mint sprig",
+      "Lemon Pudding": "smooth creamy pale yellow lemon pudding with swirls, topped with fine lemon zest curls and a mint leaf",
+      "Coconut Cream Pudding": "smooth white coconut cream pudding topped with a pile of toasted golden coconut flakes"
+    }
+  },
+  "Christmas Cookies": {
+    "contenant": "a small round white ceramic plate",
+    "plats": [
+      "Gingerbread Men",
+      "Sugar Cookies",
+      "Snickerdoodles",
+      "Peanut Butter Blossoms",
+      "Thumbprint Cookies",
+      "Chocolate Crinkles",
+      "Shortbread",
+      "Molasses Cookies",
+      "Pecan Sandies"
+    ]
+  },
+  "Pies": {
+    "contenant": "a glass pie dish with one slice cut out",
+    "plats": [
+      "Apple Pie",
+      "Pumpkin Pie",
+      "Pecan Pie",
+      "Cherry Pie",
+      "Lemon Meringue Pie",
+      "Chocolate Cream Pie",
+      "Sweet Potato Pie",
+      "Key Lime Pie",
+      "Coconut Cream Pie"
+    ]
+  },
+  "Soups": {
+    "contenant": "a white ceramic soup bowl",
+    "plats": [
+      "Chicken Noodle Soup",
+      "Tomato Soup",
+      "Potato Soup",
+      "Beef Stew",
+      "Split Pea Soup",
+      "French Onion Soup",
+      "Broccoli Cheddar Soup",
+      "Minestrone",
+      "Clam Chowder"
+    ]
+  },
+  "Casseroles": {
+    "contenant": "a white rectangular baking dish",
+    "plats": [
+      "Green Bean Casserole",
+      "Tuna Noodle Casserole",
+      "Chicken Broccoli Casserole",
+      "Shepherd's Pie",
+      "Baked Ziti",
+      "Tater Tot Casserole",
+      "Sweet Potato Casserole",
+      "King Ranch Chicken",
+      "Hashbrown Casserole"
+    ]
+  },
+  "Cheesecakes": {
+    "contenant": "a round white plate, one tall slice",
+    "plats": [
+      "New York Cheesecake",
+      "Strawberry Cheesecake",
+      "Chocolate Cheesecake",
+      "Pumpkin Cheesecake",
+      "Oreo Cheesecake",
+      "Turtle Cheesecake",
+      "Lemon Cheesecake",
+      "Raspberry Swirl Cheesecake",
+      "Caramel Apple Cheesecake"
+    ]
+  },
+  "Potato Sides": {
+    "contenant": "a white ceramic serving bowl",
+    "plats": [
+      "Mashed Potatoes",
+      "Scalloped Potatoes",
+      "Potato Salad",
+      "Roasted Potatoes",
+      "Twice Baked Potatoes",
+      "Funeral Potatoes",
+      "Potato Pancakes",
+      "Au Gratin Potatoes",
+      "Hasselback Potatoes"
+    ]
+  },
+  "Breakfast": {
+    "contenant": "a white ceramic plate",
+    "plats": [
+      "Biscuits and Gravy",
+      "French Toast",
+      "Pancakes",
+      "Eggs Benedict",
+      "Breakfast Casserole",
+      "Cinnamon Rolls",
+      "Waffles",
+      "Hash Browns and Eggs",
+      "Blueberry Muffins"
+    ]
+  },
+  "Cupcakes": {
+    "contenant": "a small white ceramic plate",
+    "plats": [
+      "Red Velvet Cupcake",
+      "Chocolate Cupcake",
+      "Vanilla Cupcake",
+      "Lemon Cupcake",
+      "Carrot Cake Cupcake",
+      "Peppermint Cupcake",
+      "Salted Caramel Cupcake",
+      "Strawberry Cupcake",
+      "Cookies and Cream Cupcake"
+    ]
+  },
+  "Hot Drinks": {
+    "contenant": "a clear glass mug",
+    "plats": [
+      "Hot Chocolate",
+      "Peppermint Mocha",
+      "Eggnog Latte",
+      "Chai Latte",
+      "Apple Cider",
+      "Gingerbread Latte",
+      "Caramel Macchiato",
+      "Pumpkin Spice Latte",
+      "White Hot Chocolate"
+    ]
+  },
+  "Comfort Dinners": {
+    "contenant": "a white ceramic dinner plate",
+    "plats": [
+      "Meatloaf",
+      "Pot Roast",
+      "Fried Chicken",
+      "Chicken and Dumplings",
+      "Mac and Cheese",
+      "Lasagna",
+      "Salisbury Steak",
+      "Chicken Pot Pie",
+      "Stuffed Peppers"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "published": [
+    {
+      "date": "2026-12-09 02:32",
+      "creneau": "2026-12-08 20:07",
+      "signature": "norway:goal_curve|norway:goal_nutmeg|norway:save_leap|norway:save_high|norway:goal_slip",
+      "title": "Today, Kik plays in Norway 🇳🇴",
+      "tournee": "monde"
+    },
+    {
+      "date": "2026-12-09 15:28",
+      "creneau": "2026-12-09 08:07",
+      "signature": "nevada:goal_curve|nevada:goal_panenka|nevada:save_high|nevada:save_leap|nevada:goal_corner",
+      "title": "Nevada 🇺🇸 Who wins, Kik or Grip?",
+      "tournee": "usa"
+    },
+    {
+      "date": "2026-12-10 04:04",
+      "creneau": "2026-12-09 20:07",
+      "signature": "denmark:save_high|denmark:goal_nutmeg|denmark:save_leap|denmark:goal_corner|denmark:goal_curve",
+      "title": "Kik plays in Denmark today 🇩🇰 ⚽",
+      "tournee": "monde"
+    }
+  ],
+  "envoyes": [
+    "2026-12-08 20:07",
+    "2026-12-09 08:07",
+    "2026-12-09 20:07",
+    "2026-12-10 19:07"
+  ]
+}

@@ -1,0 +1,36 @@
+name: Outil - texte propre des epingles d'Anna
+
+# Remplace le gros pave de texte des epingles Pinterest d'Anna (programmees, et publiees si Pinterest le permet)
+# par une description courte et lisible.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans rien changer (true ou false)"
+        default: "true"
+      publiees:
+        description: "Essayer aussi les epingles deja publiees (true ou false)"
+        default: "true"
+      limite:
+        description: "Combien d'epingles au plus (0 = toutes)"
+        default: "0"
+
+jobs:
+  retexte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refaire les textes
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
+          PUBLIEES: ${{ github.event.inputs.publiees }}
+          LIMITE: ${{ github.event.inputs.limite }}
+        run: |
+          pip install -q requests
+          python outils/pinterest_retexte.py

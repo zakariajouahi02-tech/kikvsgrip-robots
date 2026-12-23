@@ -1,0 +1,127 @@
+name: Publier une video prete (n'importe quelle page Facebook)
+
+# Publie tout de suite une video deja faite, decrite dans recettes/a-publier/<nom>.json :
+#   "page"       nom de la page Facebook dans Zernio (defaut : Anna Recipes)
+#   "video_url"  adresse de la video, si recettes/a-publier/<nom>.mp4 n'existe pas
+#   "title", "caption", "description", "tags", "signature"
+#   "row"        optionnel : ligne du fichier Excel Anna Recipes a passer a published
+#   "ai_label"   optionnel : false pour une video qui n'est pas faite avec l'IA (etiquette IA Facebook, oui par defaut)
+# Couverture : recettes/a-publier/<nom>.jpg, si le fichier existe (envoyee comme couverture du Reel)
+# Red Kop Daily : "page": "Red Kop Daily" (compte Zernio @Liverpool.RedKopdaily, branche le 19 dec. 2026)
+
+on:
+  workflow_dispatch:
+    inputs:
+      nom:
+        description: "Nom du fichier dans recettes/a-publier (sans .json)"
+        default: "christmas-bark-kids"
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      quand:
+        description: "Programmer a cette heure de Montreal (AAAA-MM-JJ HH:MM). Vide = tout de suite"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anna-recipes
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run }}
+      NOM: ${{ github.event.inputs.nom }}
+      PUBLISH_CONFIG: build/config.json
+      PROJECT_NAME: videoprete
+      ITEM_LABEL: nouvelle vidéo
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q requests openpyxl
+
+      - name: Preparer la video et la page
+        run: |
+          python - <<'EOF'
+          import json, os, shutil, requests
+          nom = os.environ["NOM"]
+          base = os.path.join("recettes", "a-publier", nom)
+          with open(base + ".json", encoding="utf-8") as fh:
+              meta = json.load(fh)
+          os.makedirs("build", exist_ok=True)
+          if os.path.exists(base + ".mp4"):
+              shutil.copy(base + ".mp4", "build/episode.mp4")
+          else:
+              r = requests.get(meta["video_url"], timeout=300)
+              r.raise_for_status()
+              with open("build/episode.mp4", "wb") as fh:
+                  fh.write(r.content)
+          print(f"Video : {os.path.getsize('build/episode.mp4') // 1024} Ko")
+          if os.path.exists(base + ".jpg"):
+              shutil.copy(base + ".jpg", "build/cover.jpg")
+              print("Couverture : " + base + ".jpg")
+          with open("build/meta.json", "w", encoding="utf-8") as fh:
+              json.dump(meta, fh, indent=2, ensure_ascii=False)
+          page = meta.get("page") or "Anna Recipes"
+          with open("build/config.json", "w", encoding="utf-8") as fh:
+              json.dump({"platforms": ["facebook"], "zernio_usernames": {"facebook": page},
+                     "facebook_ai_label": bool(meta.get("ai_label", True))}, fh, ensure_ascii=False)
+          hist = "state/recettes_history.json" if page.lower() == "anna recipes" else "state/videos_history.json"
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as fh:
+              fh.write(f"PROJECT_DISPLAY={page}\nPUBLISH_HISTORY={hist}\n")
+          print(f"Page Facebook : {page}")
+          EOF
+
+      - name: Heure de publication
+        env:
+          QUAND: ${{ github.event.inputs.quand }}
+        run: |
+          python - <<'EOF'
+          import datetime, os
+          from zoneinfo import ZoneInfo
+          q = os.environ.get("QUAND", "").strip()
+          if q:
+              local = datetime.datetime.strptime(q, "%Y-%m-%d %H:%M").replace(tzinfo=ZoneInfo("America/Toronto"))
+              slot = local.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+              with open(os.environ["GITHUB_ENV"], "a") as fh:
+                  fh.write(f"SLOT={slot}\n")
+              print("Programme pour", q, "heure de Montreal =", slot)
+          else:
+              print("Publication tout de suite")
+          EOF
+
+      - name: Publier sur Facebook (Zernio)
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: python robot/publish.py build
+
+      - name: Mettre a jour le fichier Excel
+        if: always()
+        run: python recettes/update_sheet.py build
+
+      - name: Notification Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          JOB_STATUS: ${{ job.status }}
+        run: python robot/notify.py build
+
+      - name: Sauver l'historique et le fichier Excel
+        if: always()
+        run: |
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          git add state/ recettes/mots-cles.xlsx
+          git commit -m "Video ${NOM} publiee $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

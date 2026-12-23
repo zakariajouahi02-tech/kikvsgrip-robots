@@ -1,0 +1,58 @@
+name: Outil - faire une image (photo de profil, couverture...)
+
+# Fait des images avec Pollinations et les garde dans apercu/images/. Rien n'est publie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Description de l'image (en anglais)"
+        required: true
+      modeles:
+        description: "Modeles, separes par des virgules"
+        default: "black-forest-labs/flux.2-klein-4b,tongyi-mai/z-image-turbo"
+      nombre:
+        description: "Combien d'images par modele"
+        default: "2"
+      nom:
+        description: "Nom du fichier"
+        default: "image"
+      taille:
+        description: "Taille (largeur x hauteur)"
+        default: "1024x1024"
+
+permissions:
+  contents: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Faire les images
+        env:
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          PROMPT: ${{ github.event.inputs.prompt }}
+          MODELES: ${{ github.event.inputs.modeles }}
+          NOMBRE: ${{ github.event.inputs.nombre }}
+          NOM: ${{ github.event.inputs.nom }}
+          TAILLE: ${{ github.event.inputs.taille }}
+        run: |
+          pip install -q requests
+          python outils/image.py
+
+      - name: Garder les images dans le depot
+        if: always()
+        run: |
+          git config user.name "outils-robot"
+          git config user.email "outils-robot@users.noreply.github.com"
+          git add apercu/images || true
+          git commit -m "Outil : nouvelles images" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

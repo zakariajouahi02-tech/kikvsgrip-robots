@@ -1,0 +1,57 @@
+name: Anna Recipes - epingles tendance Pinterest
+
+# Epingles de Noel et du Jour de l'An, Pinterest seulement, selon recettes/pin_tendances.json.
+# Chaque passage fait les epingles des 36 prochaines heures qui manquent.
+# Test (dry_run true) : les images vont dans recettes/apercu/tendances/, rien n'est programme.
+
+on:
+  schedule:
+    - cron: "27 */8 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      heures:
+        description: "Faire les epingles des N prochaines heures"
+        default: "36"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anna-pin-tendances
+  cancel-in-progress: false
+
+jobs:
+  tendances:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry_run || 'true' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les librairies
+        run: pip install -q pillow numpy requests openpyxl
+      - name: Faire les epingles
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+        run: python recettes/pin_tendances.py --out build/tendances --heures "${{ github.event.inputs.heures || '36' }}"
+      - name: Apercu du test
+        if: env.DRY_RUN == 'true'
+        run: mkdir -p recettes/apercu/tendances && cp build/tendances/*-*.jpg recettes/apercu/tendances/ 2>/dev/null; rm -f recettes/apercu/tendances/*-photo.jpg; true
+      - name: Sauver l'historique
+        if: always()
+        run: |
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          git add recettes/apercu state/ || true
+          git commit -m "Anna : epingles tendance $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q && git push -q && break
+            sleep $((5 + RANDOM % 10))
+          done

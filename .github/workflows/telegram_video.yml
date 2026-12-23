@@ -1,0 +1,29 @@
+name: Video prete sur Telegram (YouTube et TikTok a la main)
+
+# Envoie recettes/a-publier/<nom>.mp4 sur Telegram avec le rappel, la description TikTok,
+# le titre, la description et les tags YouTube (tout est dans <nom>.json).
+
+on:
+  workflow_dispatch:
+    inputs:
+      nom:
+        description: "Nom du fichier dans recettes/a-publier (sans .json)"
+        default: "kik-flags-1-pologne"
+
+permissions:
+  contents: read
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python robot/envoyer_video.py "${{ github.event.inputs.nom }}"

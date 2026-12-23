@@ -1,0 +1,50 @@
+name: Rappels Telegram (videos de pays, midi et soir)
+
+# Envoie a l'heure dite les rappels des videos de recettes/a-publier (champ "rappels" du .json) :
+# la video et les textes pour publier a la main sur YouTube et TikTok. Passe vers midi et le soir aux
+# minutes 7 et 37 (en hiver et en ete), et ne renvoie jamais le meme rappel.
+
+on:
+  schedule:
+    - cron: "7 16,17,23,0,1 * * *"
+    - cron: "37 16,17,23,0,1 * * *"
+  # Secours : GitHub saute souvent les horaires, alors on passe aussi apres les autres robots
+  workflow_run:
+    workflows:
+      - "Anna Recipes - une recette en photo chaque heure"
+      - "Anna Recipes - publication automatique"
+      - "Cozy Home & Garden - une idee deco en photo toutes les 2 heures"
+      - "Kik vs Grip - publication automatique"
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kikgrip-rappels
+  cancel-in-progress: false
+
+jobs:
+  rappels:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - run: python robot/rappels.py
+      - name: Sauver l'historique des rappels
+        if: always()
+        run: |
+          git config user.name "kikgrip-robot"
+          git config user.email "kikgrip-robot@users.noreply.github.com"
+          git add state/rappels.json
+          git commit -m "Rappels $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

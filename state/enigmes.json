@@ -1,0 +1,44 @@
+{
+  "programmes": {
+    "hawaii": {
+      "jour": "2026-12-14",
+      "lieu": "Hawaii",
+      "zernio_post_id": "6b1f6303e13fd6ae57c331f9"
+    },
+    "argentina": {
+      "jour": "2026-12-15",
+      "lieu": "Argentina",
+      "zernio_post_id": "6b1f63057c2664866d9f4a44"
+    },
+    "ohio": {
+      "jour": "2026-12-16",
+      "lieu": "Ohio",
+      "zernio_post_id": "6b1f6308ef6ccf3e91461e15"
+    },
+    "texas": {
+      "jour": "2026-12-17",
+      "lieu": "Texas",
+      "zernio_post_id": "6b1f630b7c2664866d9f4a5c"
+    },
+    "canada": {
+      "jour": "2026-12-18",
+      "lieu": "Canada",
+      "zernio_post_id": "6b1f630def6ccf3e91461e20"
+    },
+    "mexico": {
+      "jour": "2026-12-19",
+      "lieu": "Mexico",
+      "zernio_post_id": "6b1f630f7c2664866d9f4a6b"
+    },
+    "france": {
+      "jour": "2026-12-20",
+      "lieu": "France",
+      "zernio_post_id": "6b1f6312f09a2d1277be46cc"
+    },
+    "missouri": {
+      "jour": "2026-12-21",
+      "lieu": "Missouri",
+      "zernio_post_id": "6b1f66296a41ec77951434fe"
+    }
+  }
+}

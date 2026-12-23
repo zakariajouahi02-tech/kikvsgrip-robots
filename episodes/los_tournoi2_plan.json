@@ -1,0 +1,492 @@
+{
+ "etapes": [
+  {
+   "label": "ROUND 1/8",
+   "sub": "SMALL EUROPE",
+   "pays": [
+    [
+     "lu",
+     "LUXEMBOURG"
+    ],
+    [
+     "mt",
+     "MALTA"
+    ],
+    [
+     "cy",
+     "CYPRUS"
+    ],
+    [
+     "ee",
+     "ESTONIA"
+    ],
+    [
+     "lv",
+     "LATVIA"
+    ],
+    [
+     "lt",
+     "LITHUANIA"
+    ],
+    [
+     "si",
+     "SLOVENIA"
+    ],
+    [
+     "sk",
+     "SLOVAKIA"
+    ]
+   ],
+   "seed": 2024,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 2/8",
+   "sub": "SOUTH-EAST EUROPE",
+   "pays": [
+    [
+     "bg",
+     "BULGARIA"
+    ],
+    [
+     "al",
+     "ALBANIA"
+    ],
+    [
+     "mk",
+     "NORTH MACEDONIA"
+    ],
+    [
+     "me",
+     "MONTENEGRO"
+    ],
+    [
+     "ba",
+     "BOSNIA"
+    ],
+    [
+     "md",
+     "MOLDOVA"
+    ],
+    [
+     "ad",
+     "ANDORRA"
+    ],
+    [
+     "mc",
+     "MONACO"
+    ]
+   ],
+   "seed": 2060,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 3/8",
+   "sub": "CENTRAL & EAST ASIA",
+   "pays": [
+    [
+     "kz",
+     "KAZAKHSTAN"
+    ],
+    [
+     "uz",
+     "UZBEKISTAN"
+    ],
+    [
+     "mn",
+     "MONGOLIA"
+    ],
+    [
+     "kh",
+     "CAMBODIA"
+    ],
+    [
+     "la",
+     "LAOS"
+    ],
+    [
+     "bn",
+     "BRUNEI"
+    ],
+    [
+     "mv",
+     "MALDIVES"
+    ],
+    [
+     "bt",
+     "BHUTAN"
+    ]
+   ],
+   "seed": 2100,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 4/8",
+   "sub": "SOUTH & WEST ASIA",
+   "pays": [
+    [
+     "lk",
+     "SRI LANKA"
+    ],
+    [
+     "np",
+     "NEPAL"
+    ],
+    [
+     "om",
+     "OMAN"
+    ],
+    [
+     "bh",
+     "BAHRAIN"
+    ],
+    [
+     "kw",
+     "KUWAIT"
+    ],
+    [
+     "tl",
+     "TIMOR-LESTE"
+    ],
+    [
+     "kg",
+     "KYRGYZSTAN"
+    ],
+    [
+     "tj",
+     "TAJIKISTAN"
+    ]
+   ],
+   "seed": 2141,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 5/8",
+   "sub": "AFRICA NORTH & CENTRE",
+   "pays": [
+    [
+     "tn",
+     "TUNISIA"
+    ],
+    [
+     "cm",
+     "CAMEROON"
+    ],
+    [
+     "ci",
+     "IVORY COAST"
+    ],
+    [
+     "tz",
+     "TANZANIA"
+    ],
+    [
+     "ug",
+     "UGANDA"
+    ],
+    [
+     "ao",
+     "ANGOLA"
+    ],
+    [
+     "zm",
+     "ZAMBIA"
+    ],
+    [
+     "zw",
+     "ZIMBABWE"
+    ]
+   ],
+   "seed": 2183,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 6/8",
+   "sub": "AFRICA SOUTH & ISLANDS",
+   "pays": [
+    [
+     "rw",
+     "RWANDA"
+    ],
+    [
+     "mz",
+     "MOZAMBIQUE"
+    ],
+    [
+     "na",
+     "NAMIBIA"
+    ],
+    [
+     "bw",
+     "BOTSWANA"
+    ],
+    [
+     "mg",
+     "MADAGASCAR"
+    ],
+    [
+     "mu",
+     "MAURITIUS"
+    ],
+    [
+     "cv",
+     "CABO VERDE"
+    ],
+    [
+     "sc",
+     "SEYCHELLES"
+    ]
+   ],
+   "seed": 2224,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 7/8",
+   "sub": "CARIBBEAN & CO",
+   "pays": [
+    [
+     "sv",
+     "EL SALVADOR"
+    ],
+    [
+     "ni",
+     "NICARAGUA"
+    ],
+    [
+     "bz",
+     "BELIZE"
+    ],
+    [
+     "tt",
+     "TRINIDAD"
+    ],
+    [
+     "bs",
+     "BAHAMAS"
+    ],
+    [
+     "bb",
+     "BARBADOS"
+    ],
+    [
+     "gy",
+     "GUYANA"
+    ],
+    [
+     "sr",
+     "SURINAME"
+    ]
+   ],
+   "seed": 2262,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 8/8",
+   "sub": "PACIFIC ISLANDS",
+   "pays": [
+    [
+     "fj",
+     "FIJI"
+    ],
+    [
+     "pg",
+     "PAPUA NEW GUINEA"
+    ],
+    [
+     "ws",
+     "SAMOA"
+    ],
+    [
+     "to",
+     "TONGA"
+    ],
+    [
+     "vu",
+     "VANUATU"
+    ],
+    [
+     "sb",
+     "SOLOMON ISLANDS"
+    ],
+    [
+     "ki",
+     "KIRIBATI"
+    ],
+    [
+     "pw",
+     "PALAU"
+    ]
+   ],
+   "seed": 2301,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "QUARTER-FINAL",
+   "sub": "8 WINNERS · 4 GO THROUGH",
+   "pays": [
+    [
+     "lt",
+     "LITHUANIA"
+    ],
+    [
+     "ad",
+     "ANDORRA"
+    ],
+    [
+     "mn",
+     "MONGOLIA"
+    ],
+    [
+     "kg",
+     "KYRGYZSTAN"
+    ],
+    [
+     "tz",
+     "TANZANIA"
+    ],
+    [
+     "mz",
+     "MOZAMBIQUE"
+    ],
+    [
+     "gy",
+     "GUYANA"
+    ],
+    [
+     "ws",
+     "SAMOA"
+    ]
+   ],
+   "seed": 2700,
+   "reste": 4,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "SEMI-FINAL",
+   "sub": "4 LEFT · 2 GO THROUGH",
+   "pays": [
+    [
+     "ad",
+     "ANDORRA"
+    ],
+    [
+     "mn",
+     "MONGOLIA"
+    ],
+    [
+     "kg",
+     "KYRGYZSTAN"
+    ],
+    [
+     "mz",
+     "MOZAMBIQUE"
+    ]
+   ],
+   "seed": 2801,
+   "reste": 2,
+   "g0": 15.0,
+   "ks0": 34.0
+  },
+  {
+   "label": "THE FINAL",
+   "sub": "1 GOAL DECIDES IT ALL",
+   "pays": [
+    [
+     "mn",
+     "MONGOLIA"
+    ],
+    [
+     "kg",
+     "KYRGYZSTAN"
+    ]
+   ],
+   "seed": 3004,
+   "reste": 1,
+   "g0": 20.0,
+   "ks0": 60.0
+  }
+ ],
+ "gagnants": [
+  [
+   "lt",
+   "LITHUANIA"
+  ],
+  [
+   "ad",
+   "ANDORRA"
+  ],
+  [
+   "mn",
+   "MONGOLIA"
+  ],
+  [
+   "kg",
+   "KYRGYZSTAN"
+  ],
+  [
+   "tz",
+   "TANZANIA"
+  ],
+  [
+   "mz",
+   "MOZAMBIQUE"
+  ],
+  [
+   "gy",
+   "GUYANA"
+  ],
+  [
+   "ws",
+   "SAMOA"
+  ]
+ ],
+ "quatre": [
+  [
+   "ad",
+   "ANDORRA"
+  ],
+  [
+   "mn",
+   "MONGOLIA"
+  ],
+  [
+   "kg",
+   "KYRGYZSTAN"
+  ],
+  [
+   "mz",
+   "MOZAMBIQUE"
+  ]
+ ],
+ "deux": [
+  [
+   "mn",
+   "MONGOLIA"
+  ],
+  [
+   "kg",
+   "KYRGYZSTAN"
+  ]
+ ],
+ "champion": [
+  "kg",
+  "KYRGYZSTAN"
+ ]
+}

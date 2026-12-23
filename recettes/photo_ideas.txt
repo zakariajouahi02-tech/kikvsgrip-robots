@@ -1,0 +1,319 @@
+# Idees de recettes pour les publications photo d'Anna Recipes (une par ligne).
+# Le robot les prend dans l'ordre, puis recommence au debut. Ajoute ou enleve des lignes quand tu veux.
+# Une ligne qui commence par # est ignoree.
+Christmas Crinkle Cookies
+Garlic Butter Steak Bites
+Creamy Tuscan Chicken
+Cinnamon Roll Casserole
+One-Pan Lemon Herb Salmon
+Peppermint Brownies
+Cheesy Garlic Pull-Apart Bread
+Honey Garlic Shrimp
+Gingerbread Cookies
+Baked Feta Pasta
+Crispy Parmesan Potatoes
+Hot Chocolate Bombs
+French Onion Soup
+Chicken Alfredo Bake
+Strawberry Shortcake Cups
+Beef and Broccoli Stir Fry
+Snowball Cookies
+Loaded Baked Potato Soup
+Cranberry Brie Bites
+Chocolate Lava Cakes
+Teriyaki Chicken Rice Bowls
+Caramel Apple Crumble
+Spinach Artichoke Dip
+Classic Beef Lasagna
+Eggnog French Toast
+Garlic Parmesan Chicken Wings
+Red Velvet Cupcakes
+Creamy Mushroom Risotto
+Stuffed Bell Peppers
+Peanut Butter Blossoms
+Shrimp Scampi Linguine
+Banana Pudding
+Chicken Pot Pie
+Maple Glazed Carrots
+Pecan Pie Bars
+Butter Chicken
+Mini Cheesecakes
+Sausage Breakfast Casserole
+Chocolate Covered Strawberries
+Swedish Meatballs
+Lemon Blueberry Muffins
+Philly Cheesesteak Sliders
+Pumpkin Spice Cake
+Chicken Enchiladas
+Sugar Cookie Bars
+Creamy Tomato Basil Soup
+Brown Butter Chocolate Chip Cookies
+Korean Beef Bowls
+Apple Cinnamon Overnight Oats
+Baked Mac and Cheese
+Tiramisu
+Honey Mustard Chicken Thighs
+Buffalo Chicken Dip
+Raspberry Almond Thumbprint Cookies
+Shepherd's Pie
+Avocado Toast with Poached Egg
+Chocolate Peanut Butter Fudge
+Lemon Garlic Butter Shrimp
+Christmas Wreath Charcuterie Board
+Beef Stroganoff
+Blueberry Cheesecake Bars
+Cajun Chicken Pasta
+Cinnamon Sugar Donut Muffins
+Chicken Noodle Soup
+Oreo Cheesecake Cookies
+Garlic Herb Roasted Potatoes
+Coconut Shrimp
+Apple Pie Cookies
+Chili Mac
+Nutella Stuffed Crepes
+Pesto Chicken Pasta
+Cranberry Orange Bread
+Pulled Pork Sliders
+Molten Chocolate Mug Cake
+Greek Chicken Gyros
+Snickerdoodles
+Broccoli Cheddar Soup
+Caramel Pecan Sticky Buns
+Lemon Chicken Orzo
+Peppermint Bark Cookies
+Bacon Wrapped Jalapeno Poppers
+Chocolate Chip Banana Bread
+Chicken Fried Rice
+Mini Pecan Pies
+Smash Burgers
+Strawberry Cheesecake Dip
+Creamy Chicken and Gnocchi Soup
+Gingerbread Pancakes
+Baked Ziti
+Salted Caramel Brownies
+Crispy Chicken Tenders
+Holiday Punch
+Sheet Pan Chicken Fajitas
+Pumpkin Cheesecake Bars
+Garlic Butter Corn on the Cob
+Cherry Hand Pies
+Chicken Parmesan
+Cinnamon Apple Pancakes
+Hawaiian Roll Sliders
+Chocolate Mousse
+Beef Tacos
+Lemon Bars
+Potato Leek Soup
+Ham and Cheese Croissants
+Triple Chocolate Cookies
+Honey Sesame Chicken
+Christmas Tree Brownies
+Creamy Garlic Tuscan Shrimp
+Apple Cider Donuts
+Spaghetti Carbonara
+Coconut Macaroons
+Chicken Caesar Wraps
+Yule Log Cake
+Meatball Subs
+Strawberry Pretzel Salad
+Chicken Tortilla Soup
+Pecan Praline Cookies
+Garlic Bread Pizza
+Peach Cobbler
+Crispy Baked Falafel
+Funfetti Cookie Bars
+Chicken and Dumplings
+Cookies and Cream Fudge
+Mediterranean Quinoa Salad
+Churros with Chocolate Sauce
+Bacon Cheeseburger Casserole
+Mango Sticky Rice
+Lemon Pepper Wings
+Chocolate Pecan Pie
+Cream Cheese Stuffed Mushrooms
+Banana Foster
+Black Bean Burgers
+Raspberry White Chocolate Scones
+Orange Chicken
+Pistachio Pudding Cookies
+Cheesy Hashbrown Casserole
+Mini Pavlovas with Berries
+Jambalaya
+Chewy Ginger Molasses Cookies
+Caprese Stuffed Chicken
+S'mores Bars
+Clam Chowder
+Glazed Lemon Pound Cake
+Chicken Shawarma Bowls
+Hot Cocoa Cookies
+Loaded Nachos
+Cherry Cheesecake Cups
+Garlic Lemon Roast Chicken
+Cinnamon Swirl Bread
+Pad Thai
+Christmas Sugar Cookies
+Breakfast Burritos
+Chocolate Hazelnut Tart
+Sloppy Joes
+Key Lime Pie
+Creamy Spinach Chicken
+Monster Cookies
+Vegetable Lasagna
+Apple Crisp
+Fish Tacos with Mango Salsa
+Rocky Road Bars
+Chicken Marsala
+Biscoff Cheesecake
+Taco Soup
+Blueberry Pancakes
+Stuffed Shells
+Chocolate Truffles
+Bang Bang Shrimp
+Pumpkin Pie
+Chicken Quesadillas
+Brownie Cookies
+Beef Chili
+Strawberry Crepes
+Cheesy Chicken Broccoli Rice Casserole
+Almond Croissant Bake
+Mongolian Beef
+Candy Cane Cookies
+Egg Fried Rice
+Carrot Cake
+Turkey Meatloaf
+Coconut Cream Pie
+Margherita Flatbread
+Pumpkin Bread
+General Tso Chicken
+Chocolate Dipped Shortbread
+Cheeseburger Sliders
+Berry Trifle
+Minestrone Soup
+Maple Pecan Granola
+Chicken Teriyaki Skewers
+Chocolate Babka
+Garlic Butter Lobster Tails
+Cranberry Pistachio Biscotti
+Fettuccine Alfredo
+Apple Dumplings
+Crispy Pork Belly Bites
+Vanilla Bean Panna Cotta
+Zuppa Toscana
+Cinnamon Rolls
+Spicy Tuna Poke Bowls
+Gingerbread Cheesecake
+Roasted Butternut Squash Soup
+Chocolate Eclairs
+Sweet and Sour Chicken
+Christmas Rice Krispie Treats
+Eggs Benedict
+Raspberry Cheesecake Brownies
+
+# Soupers de viande, poulet et poisson (idees de plats reperees le 17 dec. 2026, niche qui marche ailleurs).
+# Seulement les noms de plats : le robot ecrit sa propre recette et fait sa propre photo.
+Baked Spaghetti
+Salisbury Steak with Mushrooms
+Taco Bake
+Unstuffed Cabbage Roll Skillet
+Sheet Pan Nachos
+Bolognese Sauce
+Easy Beef Enchiladas
+Classic Meatloaf
+Cheeseburger Quesadilla
+Hot Tamale Pie
+Cheese and Hamburger Macaroni
+Picadillo
+Crispy Sweet Chili Chicken
+Easy One Pan Roast Chicken and Vegetables
+Creamy Garlic Chicken
+Cranberry Sauce Meatballs
+Oven Baked Chicken and Rice
+Beef and Macaroni Hotdish
+Tater Tot Casserole
+Salmon Bites
+Creamy Seafood Pasta
+American Goulash
+Beef Stroganoff with Ground Beef
+Easy Shepherd's Pie
+Cheeseburger Macaroni
+Italian Baked Meatballs
+Amish Noodles
+Smoky Jalapeno Popper Meatloaf
+15 Minute Ground Beef and Broccoli
+Ground Beef Stroganoff
+30 Minute Skillet Lasagna
+Instant Pot Egg Roll in a Bowl
+Ground Beef Stir Fry
+Easy Fried Rice with Ground Beef
+One Pan Asian Ground Beef and Rice Skillet
+30 Minute Skillet Pastitsio
+Skillet Sloppy Joe Tater Tot Casserole
+Taco Pasta Skillet
+Baked Split Chicken Breast
+Reuben Crescent Bake
+Lemon Chicken Ricotta Meatballs
+Chicken Pasta with Garlic Butter
+Sour Cream Beef Noodle Casserole
+Buttered Chicken Noodles
+Christmas Taco Cheese Ball Wreath
+Air Fryer Garlic Parmesan Chicken Skewers
+One Pot Chicken Parmesan Pasta
+Taco Spaghetti
+Creamy Spinach Artichoke Chicken Bake
+Creamy Cajun Steak Alfredo
+Creamy Chicken Vol-au-Vent
+Bruschetta Chicken Pasta
+Crunchy Taco Salad
+Million Dollar Roast Beef Tenderloin
+Creamy Ground Beef Alfredo Pasta
+Creamy Chicken Alfredo Pasta
+Crispy Baked Chicken Wings
+Easy Salmon Patty
+Easy Pan Seared Round Steak
+Easy Crispy Baked Chicken
+Lamb Vindaloo
+Turkey Wings
+Cheesy Beef Bowtie Pasta in Garlic Butter
+Chipotle Honey Chicken
+Salmon and Pea Pasta
+Smoked Salmon Lemon Risotto
+Old Fashioned Salmon Patties
+Steak Quesadilla
+Tomahawk Steak
+Southern Salmon Patties
+Pink Salmon Cakes
+Easy Salmon Burgers
+Italian Meatloaf
+Lamb Lollipops
+Simple Ground Lamb Skillet
+Chicken Meatloaf
+Seafood Paella
+Grilled Salmon
+Stuffing Mix Meatloaf
+Southern Meatloaf
+Fresh Poke Bowl
+Thanksgiving Turkey
+Gluten Free Meatloaf
+Crispy Fish and Chips
+Lamb Loin Roast
+Zesty Lime Ceviche
+Smothered Turkey Wings
+Onion Soup Mix Meatloaf
+Creamy Lobster Thermidor
+Easy Homemade Sushi Rolls
+Spicy Shrimp Tacos
+Marry Me Chicken
+Honey Garlic Chicken Breast
+Turkey Cabbage Casserole with Rice
+Balsamic Chicken
+Marry Me Chicken Pasta
+Korean Ground Beef Bowl
+Cajun Turkey
+Spatchcock Chicken
+Smoked Whole Chicken
+Hearty Seafood Chowder
+Lemon Herb Chicken
+Chicken Parmesan Meatballs
+Honey Mustard Chicken
+Tuscan Chicken
+Oatmeal Meatloaf

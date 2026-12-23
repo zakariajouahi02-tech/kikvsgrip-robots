@@ -1,0 +1,116 @@
+name: Anna Recipes - publication automatique
+
+# Facon Nid Academy : tu fais les clips dans Google Flow et tu les envoies au bot Telegram.
+# A chaque passage, le robot lit tes clips, monte la video (titre, logo, musique), la publie sur
+# Facebook (Reel + Story), coche le fichier Excel et t'envoie la prochaine recette a faire.
+# Sans clip recu, il ne publie rien.
+
+on:
+  schedule:
+    # Heures en UTC : 8 h 37, 13 h 37 et 19 h 37 a Montreal (heure normale de l'Est)
+    - cron: "37 13 * * *"
+    - cron: "37 18 * * *"
+    - cron: "37 0 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      clips:
+        description: "Optionnel : adresses web de clips a monter tout de suite (separees par des espaces)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anna-recipes
+  cancel-in-progress: false
+
+jobs:
+  recette:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      PUBLISH_CONFIG: recettes/config.json
+      PUBLISH_HISTORY: state/recettes_history.json
+      PROJECT_NAME: annarecipes
+      PROJECT_DISPLAY: Anna Recipes
+      ITEM_LABEL: nouvelle recette
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer FFmpeg et les librairies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q pillow numpy requests openpyxl
+
+      - name: Choisir le mot-cle et la recette (fichier Excel)
+        run: python recettes/generate_recipe.py --out build
+
+      - name: Lire les clips recus sur Telegram
+        env:
+          CLIP_URLS: ${{ github.event.inputs.clips }}
+        run: python recettes/clips.py intake --meta build/meta.json
+
+      - name: Monter la video avec tes clips
+        id: monter
+        run: python recettes/clips.py build --out build
+
+      - name: Publier sur Facebook, Reel et Story (Zernio)
+        if: steps.monter.outputs.ready == 'true'
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+        run: python robot/publish.py build
+
+      - name: Mettre a jour le fichier Excel
+        if: always() && steps.monter.outputs.ready == 'true'
+        run: python recettes/update_sheet.py build
+
+      - name: Ranger les clips publies
+        if: steps.monter.outputs.ready == 'true'
+        run: python recettes/clips.py done --out build
+
+      - name: Garder la video 7 jours
+        if: always() && steps.monter.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: recette-${{ github.run_id }}
+          path: |
+            build/episode.mp4
+            build/preview.jpg
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Notification Telegram
+        if: always() && (steps.monter.outputs.ready == 'true' || failure())
+        env:
+          JOB_STATUS: ${{ job.status }}
+        run: python robot/notify.py build
+
+      - name: Envoyer la prochaine recette a faire
+        if: always()
+        run: python recettes/clips.py brief --out build
+
+      - name: Sauver l'historique et le fichier Excel
+        if: always()
+        run: |
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ] && [ -f build/preview.jpg ]; then
+            mkdir -p recettes/apercu
+            cp build/preview.jpg recettes/apercu/dernier-test.jpg
+            git add recettes/apercu
+          fi
+          git add state/ recettes/mots-cles.xlsx
+          git commit -m "Anna Recipes : historique $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

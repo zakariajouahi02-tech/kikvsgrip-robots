@@ -1,0 +1,40 @@
+{
+  "title": [
+    "CAN KIK SCORE IN",
+    "EVERY COUNTRY?"
+  ],
+  "levels": [
+    {
+      "theme": "japan",
+      "gag": "save_clones"
+    },
+    {
+      "theme": "brazil",
+      "gag": "goal_corner"
+    },
+    {
+      "theme": "france",
+      "gag": "save_baguette"
+    },
+    {
+      "theme": "egypt",
+      "gag": "goal_wind"
+    },
+    {
+      "theme": "england",
+      "gag": "save_umbrella"
+    },
+    {
+      "theme": "canada",
+      "gag": "goal_slip"
+    },
+    {
+      "theme": "morocco",
+      "gag": "goal_panenka"
+    },
+    {
+      "theme": "moon",
+      "gag": "cliffhanger_float"
+    }
+  ]
+}

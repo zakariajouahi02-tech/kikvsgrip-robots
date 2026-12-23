@@ -1,0 +1,60 @@
+name: Anna Recipes - comparer les modeles de photos (test)
+
+# Fait le meme plat avec chaque modele d'images de Pollinations, en texte seul et avec la photo
+# d'inspiration (recettes/inspiration/), puis envoie les planches numerotees sur Telegram.
+# Rien n'est publie. Les planches sont aussi gardees dans recettes/apercu/.
+
+on:
+  workflow_dispatch:
+    inputs:
+      modeles:
+        description: "Modeles a essayer, separes par des virgules (+inspi = avec la photo d'inspiration). Vide = tous."
+        default: "flux.1-schnell,z-image-turbo,flux.2-klein-4b,flux.2-klein-4b+inspi,flux.1-kontext-pro+inspi"
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q pillow numpy requests
+
+      - name: Faire les photos avec chaque modele
+        env:
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          MODELES: ${{ github.event.inputs.modeles }}
+        run: python recettes/test_modeles.py --out build/modeles
+
+      - name: Garder les photos 7 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modeles-${{ github.run_id }}
+          path: build/modeles/*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Garder les planches dans le depot
+        if: always()
+        run: |
+          mkdir -p recettes/apercu
+          cp build/modeles/planche_*.jpg build/modeles/resultats.json recettes/apercu/ 2>/dev/null || true
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          git add recettes/apercu
+          git commit -m "Anna Recipes : comparaison des modeles de photos" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

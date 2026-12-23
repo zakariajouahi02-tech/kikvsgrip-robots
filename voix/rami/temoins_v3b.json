@@ -1,0 +1,114 @@
+{
+ "eleven": {
+  "sarah": "Sarah",
+  "charlie": "Charlie",
+  "will": "Will",
+  "roger": "Roger"
+ },
+ "eleven_reglages": {
+  "stability": 0.5,
+  "similarity_boost": 0.8
+ },
+ "repliques": [
+  [
+   "bon1",
+   "sarah",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "sarah",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "sarah",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "sarah",
+   "عَلَم"
+  ],
+  [
+   "p1",
+   "sarah",
+   "فِي عَلَمِ مِصْرَ"
+  ],
+  [
+   "bon1",
+   "charlie",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "charlie",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "charlie",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "charlie",
+   "عَلَم"
+  ],
+  [
+   "p1",
+   "charlie",
+   "فِي عَلَمِ مِصْرَ"
+  ],
+  [
+   "bon1",
+   "will",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "will",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "will",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "will",
+   "عَلَم"
+  ],
+  [
+   "p1",
+   "will",
+   "فِي عَلَمِ مِصْرَ"
+  ],
+  [
+   "bon1",
+   "roger",
+   "قَلَمْ"
+  ],
+  [
+   "bon2",
+   "roger",
+   "عَالَمْ"
+  ],
+  [
+   "faux",
+   "roger",
+   "عِلْمْ"
+  ],
+  [
+   "c1",
+   "roger",
+   "عَلَم"
+  ],
+  [
+   "p1",
+   "roger",
+   "فِي عَلَمِ مِصْرَ"
+  ]
+ ]
+}

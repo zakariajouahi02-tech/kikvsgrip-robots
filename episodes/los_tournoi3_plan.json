@@ -1,0 +1,492 @@
+{
+ "etapes": [
+  {
+   "label": "ROUND 1/8",
+   "sub": "GROUP A",
+   "pays": [
+    [
+     "gb",
+     "UK"
+    ],
+    [
+     "es",
+     "SPAIN"
+    ],
+    [
+     "dk",
+     "DENMARK"
+    ],
+    [
+     "th",
+     "THAILAND"
+    ],
+    [
+     "pa",
+     "PANAMA"
+    ],
+    [
+     "ec",
+     "ECUADOR"
+    ],
+    [
+     "ke",
+     "KENYA"
+    ],
+    [
+     "is",
+     "ICELAND"
+    ]
+   ],
+   "seed": 4029,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 2/8",
+   "sub": "GROUP B",
+   "pays": [
+    [
+     "fr",
+     "FRANCE"
+    ],
+    [
+     "no",
+     "NORWAY"
+    ],
+    [
+     "vn",
+     "VIETNAM"
+    ],
+    [
+     "cr",
+     "COSTA RICA"
+    ],
+    [
+     "uy",
+     "URUGUAY"
+    ],
+    [
+     "sn",
+     "SENEGAL"
+    ],
+    [
+     "ro",
+     "ROMANIA"
+    ],
+    [
+     "br",
+     "BRAZIL"
+    ]
+   ],
+   "seed": 4060,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 3/8",
+   "sub": "GROUP C",
+   "pays": [
+    [
+     "se",
+     "SWEDEN"
+    ],
+    [
+     "kr",
+     "SOUTH KOREA"
+    ],
+    [
+     "jm",
+     "JAMAICA"
+    ],
+    [
+     "pe",
+     "PERU"
+    ],
+    [
+     "gh",
+     "GHANA"
+    ],
+    [
+     "hu",
+     "HUNGARY"
+    ],
+    [
+     "in",
+     "INDIA"
+    ],
+    [
+     "ch",
+     "SWITZERLAND"
+    ]
+   ],
+   "seed": 4100,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 4/8",
+   "sub": "GROUP D",
+   "pays": [
+    [
+     "jp",
+     "JAPAN"
+    ],
+    [
+     "mx",
+     "MEXICO"
+    ],
+    [
+     "cl",
+     "CHILE"
+    ],
+    [
+     "za",
+     "SOUTH AFRICA"
+    ],
+    [
+     "cz",
+     "CZECHIA"
+    ],
+    [
+     "my",
+     "MALAYSIA"
+    ],
+    [
+     "ie",
+     "IRELAND"
+    ],
+    [
+     "hr",
+     "CROATIA"
+    ]
+   ],
+   "seed": 4140,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 5/8",
+   "sub": "GROUP E",
+   "pays": [
+    [
+     "us",
+     "USA"
+    ],
+    [
+     "co",
+     "COLOMBIA"
+    ],
+    [
+     "ng",
+     "NIGERIA"
+    ],
+    [
+     "jo",
+     "JORDAN"
+    ],
+    [
+     "ca",
+     "CANADA"
+    ],
+    [
+     "be",
+     "BELGIUM"
+    ],
+    [
+     "gr",
+     "GREECE"
+    ],
+    [
+     "bd",
+     "BANGLADESH"
+    ]
+   ],
+   "seed": 4186,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 6/8",
+   "sub": "GROUP F",
+   "pays": [
+    [
+     "ar",
+     "ARGENTINA"
+    ],
+    [
+     "eg",
+     "EGYPT"
+    ],
+    [
+     "qa",
+     "QATAR"
+    ],
+    [
+     "de",
+     "GERMANY"
+    ],
+    [
+     "pt",
+     "PORTUGAL"
+    ],
+    [
+     "at",
+     "AUSTRIA"
+    ],
+    [
+     "nz",
+     "NEW ZEALAND"
+    ],
+    [
+     "hn",
+     "HONDURAS"
+    ]
+   ],
+   "seed": 4220,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 7/8",
+   "sub": "GROUP G",
+   "pays": [
+    [
+     "ma",
+     "MOROCCO"
+    ],
+    [
+     "ae",
+     "UAE"
+    ],
+    [
+     "id",
+     "INDONESIA"
+    ],
+    [
+     "nl",
+     "NETHERLANDS"
+    ],
+    [
+     "pl",
+     "POLAND"
+    ],
+    [
+     "au",
+     "AUSTRALIA"
+    ],
+    [
+     "gt",
+     "GUATEMALA"
+    ],
+    [
+     "bo",
+     "BOLIVIA"
+    ]
+   ],
+   "seed": 4268,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "ROUND 8/8",
+   "sub": "GROUP H",
+   "pays": [
+    [
+     "sa",
+     "SAUDI ARABIA"
+    ],
+    [
+     "ph",
+     "PHILIPPINES"
+    ],
+    [
+     "it",
+     "ITALY"
+    ],
+    [
+     "fi",
+     "FINLAND"
+    ],
+    [
+     "sg",
+     "SINGAPORE"
+    ],
+    [
+     "do",
+     "DOMINICAN REP."
+    ],
+    [
+     "py",
+     "PARAGUAY"
+    ],
+    [
+     "dz",
+     "ALGERIA"
+    ]
+   ],
+   "seed": 4301,
+   "reste": 1,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "QUARTER-FINAL",
+   "sub": "8 WINNERS · 4 GO THROUGH",
+   "pays": [
+    [
+     "gb",
+     "UK"
+    ],
+    [
+     "br",
+     "BRAZIL"
+    ],
+    [
+     "se",
+     "SWEDEN"
+    ],
+    [
+     "jp",
+     "JAPAN"
+    ],
+    [
+     "bd",
+     "BANGLADESH"
+    ],
+    [
+     "eg",
+     "EGYPT"
+    ],
+    [
+     "nl",
+     "NETHERLANDS"
+    ],
+    [
+     "py",
+     "PARAGUAY"
+    ]
+   ],
+   "seed": 4702,
+   "reste": 4,
+   "g0": 12.0,
+   "ks0": 26.0
+  },
+  {
+   "label": "SEMI-FINAL",
+   "sub": "4 LEFT · 2 GO THROUGH",
+   "pays": [
+    [
+     "gb",
+     "UK"
+    ],
+    [
+     "se",
+     "SWEDEN"
+    ],
+    [
+     "bd",
+     "BANGLADESH"
+    ],
+    [
+     "nl",
+     "NETHERLANDS"
+    ]
+   ],
+   "seed": 4802,
+   "reste": 2,
+   "g0": 15.0,
+   "ks0": 34.0
+  },
+  {
+   "label": "THE FINAL",
+   "sub": "1 GOAL DECIDES IT ALL",
+   "pays": [
+    [
+     "se",
+     "SWEDEN"
+    ],
+    [
+     "nl",
+     "NETHERLANDS"
+    ]
+   ],
+   "seed": 5123,
+   "reste": 1,
+   "g0": 20.0,
+   "ks0": 60.0
+  }
+ ],
+ "gagnants": [
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "br",
+   "BRAZIL"
+  ],
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "bd",
+   "BANGLADESH"
+  ],
+  [
+   "eg",
+   "EGYPT"
+  ],
+  [
+   "nl",
+   "NETHERLANDS"
+  ],
+  [
+   "py",
+   "PARAGUAY"
+  ]
+ ],
+ "quatre": [
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "bd",
+   "BANGLADESH"
+  ],
+  [
+   "nl",
+   "NETHERLANDS"
+  ]
+ ],
+ "deux": [
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "nl",
+   "NETHERLANDS"
+  ]
+ ],
+ "champion": [
+  "se",
+  "SWEDEN"
+ ]
+}

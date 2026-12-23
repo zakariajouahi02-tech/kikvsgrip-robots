@@ -1,0 +1,197 @@
+{
+ "mode": "pays",
+ "country": "mexico",
+ "cover_line1": "THE FINAL, PENALTY BY PENALTY",
+ "cover_pill": "10 KICKS. 1 MISS. WHO?",
+ "hud_line1": "THE FINAL ON PENALTIES",
+ "score_names": [
+  "CHIVAS",
+  "CRUZ AZUL"
+ ],
+ "score_cols": [
+  [
+   255,
+   90,
+   90
+  ],
+  [
+   110,
+   170,
+   255
+  ]
+ ],
+ "outro_line1": "CHAMPIONS ON PENALTIES",
+ "outro_kik_wins": true,
+ "outro_question": [
+  "WOULD YOU TAKE",
+  "THE 5TH PENALTY?"
+ ],
+ "cta_chip": "YES OR NO?",
+ "levels": [
+  {
+   "gag": "goal_corner",
+   "score": [
+    1,
+    0
+   ],
+   "chip": "CHIVAS  KICK 1/5",
+   "chip_col": [
+    255,
+    90,
+    90
+   ],
+   "hat_kik": "tuque_red",
+   "hat_grip": "tuque_blue",
+   "tag": "PENALTY 1 OF 10"
+  },
+  {
+   "gag": "goal_top_corner",
+   "score": [
+    1,
+    1
+   ],
+   "chip": "CRUZ AZUL  KICK 1/5",
+   "chip_col": [
+    110,
+    170,
+    255
+   ],
+   "hat_kik": "tuque_blue",
+   "hat_grip": "tuque_red",
+   "tag": "PENALTY 2 OF 10"
+  },
+  {
+   "gag": "miss_wide",
+   "score": [
+    1,
+    1
+   ],
+   "chip": "CHIVAS  KICK 2/5",
+   "chip_col": [
+    255,
+    90,
+    90
+   ],
+   "hat_kik": "tuque_red",
+   "hat_grip": "tuque_blue",
+   "tag": "THE ONLY MISS OF THE NIGHT",
+   "label": "WIDE!"
+  },
+  {
+   "gag": "goal_curve",
+   "score": [
+    1,
+    2
+   ],
+   "chip": "CRUZ AZUL  KICK 2/5",
+   "chip_col": [
+    110,
+    170,
+    255
+   ],
+   "hat_kik": "tuque_blue",
+   "hat_grip": "tuque_red",
+   "tag": "PENALTY 4 OF 10"
+  },
+  {
+   "gag": "goal_curve",
+   "score": [
+    2,
+    2
+   ],
+   "chip": "CHIVAS  KICK 3/5",
+   "chip_col": [
+    255,
+    90,
+    90
+   ],
+   "hat_kik": "tuque_red",
+   "hat_grip": "tuque_blue",
+   "tag": "PENALTY 5 OF 10"
+  },
+  {
+   "gag": "goal_corner",
+   "score": [
+    2,
+    3
+   ],
+   "chip": "CRUZ AZUL  KICK 3/5",
+   "chip_col": [
+    110,
+    170,
+    255
+   ],
+   "hat_kik": "tuque_blue",
+   "hat_grip": "tuque_red",
+   "tag": "PENALTY 6 OF 10"
+  },
+  {
+   "gag": "goal_top_corner",
+   "score": [
+    3,
+    3
+   ],
+   "chip": "CHIVAS  KICK 4/5",
+   "chip_col": [
+    255,
+    90,
+    90
+   ],
+   "hat_kik": "tuque_red",
+   "hat_grip": "tuque_blue",
+   "tag": "PENALTY 7 OF 10"
+  },
+  {
+   "gag": "goal_curve",
+   "score": [
+    3,
+    4
+   ],
+   "chip": "CRUZ AZUL  KICK 4/5",
+   "chip_col": [
+    110,
+    170,
+    255
+   ],
+   "hat_kik": "tuque_blue",
+   "hat_grip": "tuque_red",
+   "tag": "PENALTY 8 OF 10"
+  },
+  {
+   "gag": "goal_corner",
+   "score": [
+    4,
+    4
+   ],
+   "chip": "CHIVAS  KICK 5/5",
+   "chip_col": [
+    255,
+    90,
+    90
+   ],
+   "hat_kik": "tuque_red",
+   "hat_grip": "tuque_blue",
+   "tag": "PENALTY 9 OF 10"
+  },
+  {
+   "gag": "goal_top_corner",
+   "score": [
+    4,
+    5
+   ],
+   "chip": "CRUZ AZUL  KICK 5/5",
+   "chip_col": [
+    110,
+    170,
+    255
+   ],
+   "hat_kik": "tuque_blue",
+   "hat_grip": "tuque_red",
+   "tag": "THIS ONE FOR THE TITLE"
+  }
+ ],
+ "cover_name": "CHIVAS vs CRUZ AZUL",
+ "cover_hat_grip": "tuque_blue",
+ "hud_name": "CHIVAS vs CRUZ AZUL",
+ "outro_name": "CRUZ AZUL!"
+}

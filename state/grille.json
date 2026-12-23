@@ -1,0 +1,52 @@
+{
+  "grilles": [
+    {
+      "date": "2026-12-13 13:03",
+      "plats": [
+        "Chicken Fried Steak",
+        "Apple Pie",
+        "Tuna Noodle Casserole",
+        "Stuffed Peppers",
+        "Corn Casserole",
+        "Potato Salad",
+        "Scalloped Potatoes",
+        "Baked Beans"
+      ],
+      "zernio_post_id": "6b1e96e2d9aa62d6b3034540"
+    },
+    {
+      "date": "2026-12-21 00:00",
+      "style": "pick3",
+      "famille": "Puddings",
+      "plats": [
+        "Classic Chocolate Pudding",
+        "Classic Vanilla Pudding",
+        "Banana Pudding",
+        "Strawberry Cheesecake Pudding",
+        "Cookies & Cream Pudding",
+        "Salted Caramel Pudding",
+        "Mango Pudding",
+        "Lemon Pudding",
+        "Coconut Cream Pudding"
+      ],
+      "zernio_post_id": "6b2723f902e064efeaf15a62"
+    },
+    {
+      "date": "2026-12-22 00:00",
+      "style": "pick3",
+      "famille": "Comfort Dinners",
+      "plats": [
+        "Pot Roast",
+        "Lasagna",
+        "Mac and Cheese",
+        "Meatloaf",
+        "Salisbury Steak",
+        "Fried Chicken",
+        "Chicken and Dumplings",
+        "Stuffed Peppers",
+        "Chicken Pot Pie"
+      ],
+      "zernio_post_id": "6b2951b073c121a8a16c7c94"
+    }
+  ]
+}

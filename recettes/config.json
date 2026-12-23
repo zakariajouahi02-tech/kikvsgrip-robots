@@ -1,0 +1,143 @@
+{
+  "platforms": [
+    "facebook"
+  ],
+  "zernio_usernames": {
+    "facebook": "Anna Recipes"
+  },
+  "hashtags": [
+    "#easyrecipes",
+    "#recipe",
+    "#homemade",
+    "#foodie",
+    "#cooking"
+  ],
+  "max_hashtags": 9,
+  "theme": {
+    "name": "christmas",
+    "until": "2026-12-26",
+    "words": [
+      "christmas",
+      "xmas",
+      "holiday",
+      "gingerbread",
+      "peppermint",
+      "candy cane",
+      "eggnog",
+      "snowball",
+      "snowman",
+      "yule",
+      "cranberry",
+      "santa",
+      "reindeer",
+      "festive",
+      "winter",
+      "grinch",
+      "mulled",
+      "wreath",
+      "hot chocolate",
+      "hot cocoa",
+      "sugar cookie",
+      "crinkle",
+      "fudge",
+      "toffee",
+      "bark"
+    ]
+  },
+  "hashtags_theme": [
+    "#christmasrecipes",
+    "#holidaybaking"
+  ],
+  "facebook_ai_label": true,
+  "photo_style": "bande",
+  "photo_model": "zimage",
+  "photo_inspiration": false,
+  "brand_hashtag": "#annarecipes",
+  "reel_hours_local": [
+    9,
+    12,
+    17,
+    20
+  ],
+  "reel_offset_minutes": 30,
+  "reel_mode": "diaporama",
+  "photo_conseils": [
+    "Real photo taken with a phone at home, not a 3D render, not AI looking: natural imperfections, uneven edges, real crumbs",
+    "Tight close-up like a home food blogger's phone photo: one serving fills the frame, background softly blurred",
+    "No decorations at all, nothing added to make it pretty",
+    "Only ingredients that are in this recipe"
+  ],
+  "photo_hours_local": [
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    17,
+    18,
+    20,
+    21
+  ],
+  "test_idees": [
+    "Gingerbread Cake with Cream Cheese Frosting",
+    "Cranberry Orange Bread",
+    "Peppermint Brownies",
+    "Peppermint Mocha Cupcakes",
+    "Christmas Sugar Cookies"
+  ],
+  "priorite": {
+    "fichier": "photo_ideas_old_fashioned.txt",
+    "motif": [
+      1,
+      1,
+      0,
+      1,
+      0
+    ],
+    "until": "2027-12-31",
+    "pourquoi": "Old fashioned = 60 % des photos (3 sur 5), le reste = desserts et la liste du moment. Decision de Zak le 13 dec. 2026, apres le succes de la lasagne."
+  },
+  "pinterest": {
+    "actif": true,
+    "compte": "annarecipeskitchen",
+    "tableau": "Easy Homemade Recipes",
+    "tableau_reels": "Easy Recipe Videos",
+    "heures_local": [
+      7,
+      9,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21
+    ],
+    "pourquoi_rythme": "Pinterest : 8 photos aux heures impaires (7 h a 21 h) et 4 Reels entre elles (10 h, 14 h, 18 h, 20 h), 12 par jour (Zak, 18 dec. 2026). Facebook garde son rythme.",
+    "heures_reels_local": [
+      10,
+      14,
+      18,
+      20
+    ]
+  },
+  "photo_glam_hours_local": [
+    7,
+    10,
+    12,
+    18,
+    20
+  ],
+  "reel_style": "plein",
+  "premier_commentaire": {
+    "texte": "🎄 Want all our Christmas favorites in one place? Grab the FREE printable cookbook, 15 recipes: https://payhip.com/b/bhKu2",
+    "until": "2026-12-26",
+    "pourquoi": "Lien du site Payhip en premier commentaire de TOUTES les photos (Zak, 17 dec. 2026). Texte de Noel jusqu'au 26 dec., puis texte general 'ensuite'.",
+    "ensuite": "📖 Want our recipes in one place, ready to print? Grab the free cookbook here: https://payhip.com/AnnaRecipes"
+  },
+  "etapes_heure_local": 15,
+  "etapes_style": "ella",
+  "grille_heure_local": 19,
+  "grille_style": "pick3",
+  "pourquoi_collage_grille": "Zak, 19 dec. 2026 : collage etape par etape style Ella chaque jour a 15 h et grille Pick Three a 19 h, a la place des photos de 15 h et 19 h."
+}

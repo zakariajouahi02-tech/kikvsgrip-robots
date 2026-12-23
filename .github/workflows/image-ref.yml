@@ -1,0 +1,67 @@
+name: Outil - refaire une image avec l'IA (autre style)
+
+# Part d'une image du depot et la refait dans un autre rendu (ex. 3D). Garde le resultat dans apercu/images/.
+# Rien n'est publie.
+
+on:
+  workflow_dispatch:
+    inputs:
+      fichier:
+        description: "Image du depot a refaire (chemin)"
+        required: true
+      prompt:
+        description: "Ce qu'il faut faire (en anglais)"
+        required: true
+      modeles:
+        description: "Modeles, separes par des virgules (attention : chaque modele peut couter du pollen)"
+        default: "microsoft/mai-image-2.7"
+      nombre:
+        description: "Combien d'images par modele"
+        default: "1"
+      nom:
+        description: "Nom du fichier"
+        default: "ref"
+      taille:
+        description: "Taille (largeur x hauteur)"
+        default: "1536x1024"
+
+permissions:
+  contents: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Refaire l'image
+        env:
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          FICHIER: ${{ github.event.inputs.fichier }}
+          PROMPT: ${{ github.event.inputs.prompt }}
+          MODELES: ${{ github.event.inputs.modeles }}
+          NOMBRE: ${{ github.event.inputs.nombre }}
+          NOM: ${{ github.event.inputs.nom }}
+          TAILLE: ${{ github.event.inputs.taille }}
+        run: |
+          pip install -q requests
+          python outils/image_ref.py
+
+      - name: Garder les images dans le depot
+        if: always()
+        run: |
+          git config user.name "outils-robot"
+          git config user.email "outils-robot@users.noreply.github.com"
+          git add apercu/images || true
+          git commit -m "Outil : images refaites" || echo "Rien a sauver"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q && git push -q && break
+            echo "Envoi refuse, nouvel essai ($i)"
+            sleep $((5 + RANDOM % 10))
+          done

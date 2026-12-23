@@ -1,0 +1,69 @@
+{
+ "voix": {
+  "1-andrew": {
+   "voice": "en-US-AndrewMultilingualNeural",
+   "rate": "+15%"
+  },
+  "2-brian": {
+   "voice": "en-US-BrianMultilingualNeural",
+   "rate": "+15%"
+  },
+  "3-christopher": {
+   "voice": "en-US-ChristopherNeural",
+   "rate": "+15%"
+  },
+  "4-guy": {
+   "voice": "en-US-GuyNeural",
+   "rate": "+15%"
+  },
+  "5-ryan-uk": {
+   "voice": "en-GB-RyanNeural",
+   "rate": "+15%"
+  },
+  "6-luke-afriquedusud": {
+   "voice": "en-ZA-LukeNeural",
+   "rate": "+15%"
+  },
+  "7-abeo-nigeria": {
+   "voice": "en-NG-AbeoNeural",
+   "rate": "+15%"
+  }
+ },
+ "repliques": [
+  [
+   "01",
+   "1-andrew",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "02",
+   "2-brian",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "03",
+   "3-christopher",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "04",
+   "4-guy",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "05",
+   "5-ryan-uk",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "06",
+   "6-luke-afriquedusud",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ],
+  [
+   "07",
+   "7-abeo-nigeria",
+   "He laughed at his neighbor all summer. But who laughed last? Meet Jay. For him, summer means one thing: his lawn chair. And this is Sam. For Sam, summer means work."
+  ]
+ ]
+}

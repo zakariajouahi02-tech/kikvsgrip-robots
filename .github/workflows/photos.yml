@@ -1,0 +1,96 @@
+name: Anna Recipes - une recette en photo chaque heure
+
+# Toutes les 2 heures, le robot prepare les photos des 24 prochaines heures qui manquent encore (sans doublon).
+# GitHub saute beaucoup de passages programmes : remplir une journee complete d'avance evite les trous.
+# recette ecrite par l'IA gratuite, photo IA gratuite d'apres le nom, titre sur la photo,
+# puis il programme une publication par heure dans Zernio (page Facebook Anna Recipes),
+# plus un Reel gros plan de 7 s a 9 h, 12 h, 17 h et 20 h (30 min apres la photo).
+
+on:
+  schedule:
+    - cron: "43 */2 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      heures:
+        description: "Combien d'heures a l'avance remplir"
+        default: "24"
+      refaire:
+        description: "Refaire toutes les photos deja programmees (true ou false)"
+        default: "false"
+      une:
+        description: "Optionnel : UNE recette choisie a la main (nom en anglais)"
+        default: ""
+      quand:
+        description: "Avec une : heure de Montreal, ex. 2026-12-11 18:30"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anna-photos
+  cancel-in-progress: false
+
+jobs:
+  photos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
+      HEURES: ${{ github.event.inputs.heures || '24' }}
+      REFAIRE: ${{ github.event.inputs.refaire || 'false' }}
+      UNE: ${{ github.event.inputs.une || '' }}
+      QUAND: ${{ github.event.inputs.quand || '' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: |
+          pip install -q pillow numpy requests openpyxl
+          which ffmpeg || (sudo apt-get update -q && sudo apt-get install -y -q ffmpeg)
+
+      - name: Ecrire les recettes, faire les photos et les programmer
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+        run: |
+          ARGS=""
+          if [ "$REFAIRE" = "true" ]; then ARGS="--refaire"; fi
+          if [ -n "$UNE" ]; then
+            python recettes/photos.py --hours 1 --out build/photos --une "$UNE" --quand "$QUAND"
+          else
+            python recettes/photos.py --hours "$HEURES" --out build/photos $ARGS
+          fi
+
+      - name: Garder les photos 7 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: photos-${{ github.run_id }}
+          path: build/photos/2*
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Sauver l'historique
+        if: always()
+        run: |
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ] && [ -f build/photos/apercu.jpg ]; then
+            mkdir -p recettes/apercu
+            cp build/photos/apercu.jpg recettes/apercu/photo-test.jpg
+            git add recettes/apercu
+          fi
+          git add state/
+          git commit -m "Anna Recipes photos : historique $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

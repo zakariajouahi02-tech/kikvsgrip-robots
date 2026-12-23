@@ -1,0 +1,111 @@
+# Idees de recettes de Noel pour les publications photo d'Anna Recipes (une par ligne).
+# Utilisees tant que le theme "christmas" est actif dans recettes/config.json (jusqu'au 26 decembre).
+Gingerbread Cookies
+Peppermint Bark
+Christmas Tree Brownies
+Eggnog Cheesecake Bars
+Cranberry Brie Bites
+Snowball Cookies
+Candy Cane Cookies
+Christmas Morning Cinnamon Rolls
+Honey Glazed Christmas Ham
+Hot Chocolate Bombs
+Red Velvet Crinkle Cookies
+Christmas Wreath Charcuterie Board
+Gingerbread Cake with Cream Cheese Frosting
+Peppermint Mocha Cupcakes
+Cranberry Orange Bread
+Yule Log Cake
+Christmas Punch
+Santa Hat Strawberry Brownie Bites
+Melting Snowman Cookies
+Prime Rib Roast with Garlic Herb Butter
+Christmas Tree Pull-Apart Bread
+Peanut Butter Blossoms
+Eggnog French Toast Casserole
+White Chocolate Cranberry Cookies
+Reindeer Chocolate Cupcakes
+Christmas Pinwheel Sandwiches
+Candy Cane Fudge
+Holiday Spinach Artichoke Dip
+Gingerbread Pancakes
+Christmas Crack Toffee
+Cranberry Pecan Baked Brie
+Mint Chocolate Chip Christmas Cookies
+Roast Turkey Breast with Cranberry Glaze
+Hot Cocoa Cookies
+Christmas Kitchen Sink Cookies
+Christmas Sugar Cookie Bars
+Rudolph Pretzel Bites
+Snowflake Puff Pastry Appetizer
+Chocolate Peppermint Brownies
+Cinnamon Sugar Christmas Palmiers
+Maple Glazed Holiday Carrots
+Christmas Rice Krispie Treats
+Eggnog Cookies
+Grinch Cupcakes
+Holiday Cheese Ball
+Gingerbread Latte
+Cranberry Meatballs
+Christmas Tiramisu
+Pecan Pie Bars
+Sugared Cranberries
+Christmas Morning Breakfast Casserole
+Linzer Cookies
+Peppermint Hot Chocolate
+Stuffed Mushrooms for the Holidays
+Christmas Fruitcake Cookies
+Garlic Parmesan Christmas Potatoes
+Chocolate Dipped Shortbread Stars
+Holiday Brie and Cranberry Crostini
+Gingerbread House Cookies
+Snowman Cheese Ball
+Christmas Popcorn Mix
+Mulled Wine
+Cranberry Orange Scones
+Spiced Christmas Nuts
+Christmas Cake Pops
+Herb Crusted Beef Tenderloin
+Eggnog Bread Pudding
+Christmas Tree Cupcakes
+White Christmas Mojito
+Peppermint Meringue Cookies
+Holiday Green Bean Casserole
+Christmas Cherry Pie
+Candy Cane Popcorn Bark
+Gingerbread Waffles
+Christmas Morning Monkey Bread
+Raspberry Thumbprint Cookies
+Holiday Ham and Cheese Sliders
+Chocolate Orange Christmas Truffles
+Christmas Sangria
+Pistachio Cranberry Biscotti
+Santa Claus Pancakes
+Cinnamon Star Cookies
+Holiday Mashed Potato Casserole
+Christmas Tree Cheese Board
+Snickerdoodle Christmas Cookies
+Peppermint Cheesecake
+Christmas Wreath Bread
+Gingerbread Cheesecake Bars
+Hot Buttered Rum
+Holiday Stuffed Pork Tenderloin
+Christmas Puppy Chow
+Chocolate Crinkle Cookies
+Cranberry Apple Crisp
+Christmas Eve Lasagna
+Eggnog Panna Cotta
+Holiday Shrimp Cocktail Wreath
+Christmas Ornament Cupcakes
+Maple Pecan Sticky Buns
+Holiday Bacon Wrapped Dates
+Gingerbread Hot Chocolate
+Christmas Cookie Dough Truffles
+Roasted Brussels Sprouts with Cranberries
+Snowy Coconut Christmas Cake
+Christmas Morning Quiche
+Peppermint Patty Brownies
+Holiday Sweet Potato Casserole
+Christmas Tree Pizza
+Spiced Apple Cider
+Christmas Cornflake Wreaths

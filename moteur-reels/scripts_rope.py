@@ -1,0 +1,21 @@
+# Idee source : Abou Alia, « Did you understand » (couple, la corde ; 2,1K j'aime, 174 partages, vues non vues). Format sans voix, comme la source.
+ROPE = [
+    (["She held the rope for 10 years.", "-Does she deserve half?"],
+     "SHE HELD THE ROPE|FOR 10 YEARS.", "hook"),
+    (["+He climbed. Work.", "+Then business. Then promotion."],
+     "HE CLIMBED.|SHE HELD ON.", "climb"),
+    (["-She never let go."],
+     "SHE NEVER|LET GO", "hold"),
+    (["+One day, another man came with flowers.", "-'Let go of the rope. Come with me.'"],
+     "'LET GO.|COME WITH ME.'", "flowers"),
+    (["-She stayed."],
+     "SHE|STAYED.", "refuse"),
+    (["+He made it to the top.", "-House. Money. Success."],
+     "HE MADE IT|TO THE TOP", "top"),
+    (["+Up there, everyone wanted him.", "-Would he look down?"],
+     "WOULD HE|LOOK DOWN?", "phone"),
+    (["+He looked down.", "-And pulled her up."],
+     "HE PULLED|HER UP", "pull"),
+    (["/", "-10 years holding the rope.", "+Does she deserve half?"],
+     "DOES SHE|DESERVE HALF?", "end"),
+]

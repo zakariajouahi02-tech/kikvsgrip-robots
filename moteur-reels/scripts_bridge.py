@@ -1,0 +1,21 @@
+# Idee source : Mindset Therapy, « Every new chapter starts with a gap » (9,5 M de vues, sans voix). Format sans voix.
+BRIDGE = [
+    (["No bridge.", "-Would you step?"],
+     "NO BRIDGE.|WOULD YOU STEP?", "hook"),
+    (["+He waited years for a bridge."],
+     "HE WAITED|FOR A BRIDGE", "wait"),
+    (["-'Too far. Stay safe.'"],
+     "TOO FAR.|STAY SAFE.", "warn"),
+    (["-His safe island got smaller."],
+     "THE BRIDGE|NEVER CAME", "shrink"),
+    (["+But the bridge was never missing."],
+     "THE BRIDGE WAS|NEVER MISSING", "twist"),
+    (["+He stepped into the gap.", "-A plank appeared."],
+     "ONE|STEP", "step"),
+    (["+Then another."],
+     "THEN|ANOTHER", "planks"),
+    (["-It only appears when you walk."],
+     "IT APPEARS|WHEN YOU WALK", "truth"),
+    (["/", "-What are you still waiting for?"],
+     "WHAT ARE YOU|WAITING FOR?", "end"),
+]

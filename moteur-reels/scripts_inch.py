@@ -1,0 +1,21 @@
+# Idee source : Salman, le chameau dans la tente (558K vues). Notre version : un chat qui prend le lit petit a petit.
+INCH = [
+    (["He woke up on the floor.", "-Of his own bedroom.", "How did it start?"],
+     "HE WOKE UP ON THE FLOOR|OF HIS OWN BEDROOM", "hook"),
+    (["+It started with a tiny kitten.", "+It only wanted one corner of the bed."],
+     "JUST ONE|CORNER", "corner"),
+    (["+A month later, it took half.", "+He moved over. 'It's just half.'"],
+     "IT'S JUST|HALF", "half"),
+    (["+Then the pillow.", "+Then the blanket."],
+     "THEN THE PILLOW.|THEN THE BLANKET.", "pillow"),
+    (["+Each time, it felt too small to fight about."],
+     "TOO SMALL|TO FIGHT ABOUT", "small"),
+    (["+But the cat was never the real problem."],
+     "THE CAT WASN'T|THE PROBLEM", "twist"),
+    (["+He never said no.", "-Not once."],
+     "HE NEVER|SAID NO", "never"),
+    (["+Nobody takes your bed in one night.", "-They take it one inch at a time."],
+     "ONE INCH|AT A TIME", "inch"),
+    (["/", "-What did you give up, one inch at a time?"],
+     "WHAT DID YOU|GIVE UP?", "end"),
+]

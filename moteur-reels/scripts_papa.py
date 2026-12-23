@@ -1,0 +1,23 @@
+# Idee source : Dee MotivaToon « Same child. Two ways to help » (29,8K j'aime). Notre version : deux peres, un sac d'ecole.
+PAPA = [
+    (["Two boys. Same street. Same school.", "/", "-At thirty, only one of them could stand alone."],
+     "SAME STREET. SAME SCHOOL.|WHO STANDS ALONE AT 30?", "hook"),
+    (["+One father carried his son's bag every morning.", "'Leave it to me.'"],
+     "LEAVE IT|TO ME", "bag"),
+    (["+The other father let his son carry his own.", "+When the boy fell, he waited.", "-'Try again. I'm right here.'"],
+     "HE FELL.|DAD WAITED.", "fall"),
+    (["+The neighbors talked.", "-'What kind of father just watches?'"],
+     "WHAT KIND|OF FATHER?", "mock"),
+    (["+Age ten. Age fifteen. Age twenty.", "+One boy never carried anything heavy.", "The other carried a little more every year."],
+     "AGE 10. 15. 20.|SAME HABIT", "years"),
+    (["+But the bag was never the real lesson."],
+     "THE BAG WASN'T|THE LESSON", "twist"),
+    (["+At thirty, the first son still called his father for every problem.", "-And his father was getting tired."],
+     "AT 30:|STILL CALLING DAD", "thirtya"),
+    (["+The second son?", "-He was carrying his father's bag now."],
+     "AND THE|OTHER SON?", "thirtyb"),
+    (["+One father carried the weight.", "-The other built the back that carries it."],
+     "CARRY THE WEIGHT|OR BUILD THE BACK?", "truth"),
+    (["Helping is not doing it for them.", "/", "-Which father did you have?"],
+     "WHICH FATHER|DID YOU HAVE?", "end"),
+]

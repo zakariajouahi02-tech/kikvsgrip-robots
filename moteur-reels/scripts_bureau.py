@@ -1,0 +1,37 @@
+# Red Kop, style NUIT. Idee source : Code Humain « Ne sous-estime jamais celui qui n'a plus rien a perdre » (200K vues).
+BUREAU = [
+    (["+For a whole year, he stole the quiet guy's ideas.", "/", "Then the boss asked one question.", "/", "-What was it?"],
+     "ONE QUESTION.|WHAT WAS IT?", "hook"),
+    (["Meet Rico.", "+Loud. Funny. Everybody's friend.", "/", "And this is Ben.", "+Quiet. Always the last one in the office."],
+     "LOUD RICO.|QUIET BEN.", "meet"),
+    (["+Ben shares his ideas with Rico at lunch.", "/", "+The next day, Rico shows them to the boss.", "-As his own."],
+     "HIS IDEA?|NOT REALLY.", "steal"),
+    (["When Ben looks at him, Rico just laughs:", "-Relax, bro. We're a team."],
+     "WE'RE A|TEAM, BRO", "mock"),
+    (["+Rico gets the praise.", "+The bonus.", "+The big office.", "/", "Ben gets nothing.", "-And he never says a word."],
+     "BIG BONUS.|BIG OFFICE.", "promo"),
+    (["But Ben was not sleeping.", "/", "-He was getting ready."],
+     "BEN WAS|GETTING READY", "ready"),
+    (["-Then came the biggest meeting of the year.", "+The boss turns to Rico:", "-Your plan. Explain how it works."],
+     "EXPLAIN|HOW IT WORKS", "meeting"),
+    (["Rico opens his mouth.", "/", "-Nothing comes out.", "+He never knew how it worked."],
+     "NOTHING|COMES OUT", "fail"),
+    (["Ben stands up.", "/", "+He explains every step, without a single note.", "-The room goes silent."],
+     "BEN|STANDS UP", "ben"),
+    (["The boss looks at Rico.", "/", "-What should the boss do now?"],
+     "WHAT SHOULD|THE BOSS DO?", "end"),
+]
+
+FR = [
+    "Pendant un an, il a volé les idées du gars tranquille.", "Puis le boss a posé une seule question.", "Laquelle ?",
+    "Voici Rico.", "Bruyant. Drôle. L'ami de tout le monde.", "Et voici Ben.", "Tranquille. Toujours le dernier au bureau.",
+    "Ben partage ses idées avec Rico le midi.", "Le lendemain, Rico les présente au boss.", "Comme si c'étaient les siennes.",
+    "Quand Ben le regarde, Rico rit :", "« Relaxe, bro. On est une équipe. »",
+    "Rico reçoit les compliments.", "Le bonus.", "Le grand bureau.", "Ben reçoit rien.", "Et il dit jamais un mot.",
+    "Mais Ben dormait pas.", "Il se préparait.",
+    "Puis est arrivée la plus grosse réunion de l'année.", "Le boss se tourne vers Rico :",
+    "« Ton plan. Explique comment ça marche. »",
+    "Rico ouvre la bouche.", "Rien sort.", "Il a jamais su comment ça marchait.",
+    "Ben se lève.", "Il explique chaque étape, sans une seule note.", "La salle devient silencieuse.",
+    "Le boss regarde Rico.", "Qu'est-ce que le boss devrait faire ?",
+]

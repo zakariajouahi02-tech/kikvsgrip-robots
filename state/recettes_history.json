@@ -1,0 +1,50 @@
+{
+  "published": [
+    {
+      "date": "2026-12-05 21:26",
+      "signature": {
+        "keyword": "christmas bark",
+        "recipe": "christmas-bark",
+        "row": 2,
+        "video": "christmas-bark-kids"
+      },
+      "title": "Christmas Bark With Your Kids 🎄 Écorce de Noël avec vos enfants",
+      "zernio_post_id": "6b1481506ea96dda57140c82",
+      "status": "published",
+      "urls": {
+        "facebook": "https://www.facebook.com/reel/2055528532032855"
+      }
+    },
+    {
+      "date": "2026-12-05 22:53",
+      "signature": {
+        "keyword": "christmas morning breakfast ideas",
+        "recipe": "christmas-tree-pancakes",
+        "row": 3
+      },
+      "title": "Christmas Morning Breakfast Ideas: Christmas Tree Pancakes 🎄",
+      "zernio_post_id": "6b1495be9dfca510f8ffe206",
+      "status": "published",
+      "urls": {
+        "facebook": "https://www.facebook.com/reel/2057186361644486"
+      }
+    },
+    {
+      "date": "2026-12-06 18:40",
+      "signature": {
+        "keyword": "easy christmas cookies",
+        "recipe": "christmas-shortbread",
+        "row": 5
+      },
+      "title": "3-Ingredient Christmas Shortbread Cookies 🎄",
+      "zernio_post_id": "6b15abfc3e1aa29aae4f2c3a",
+      "status": "published",
+      "urls": {
+        "facebook": "https://www.facebook.com/reel/1178019084699428"
+      },
+      "slot": null,
+      "scheduled_for": null,
+      "story_post_id": "6b15ac143e1aa29aae4f2ce4"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+ "voix": {
+  "n": {
+   "voice": "ar-EG-ShakirNeural",
+   "secours": [],
+   "rate": "+4%",
+   "pitch": "+0Hz"
+  },
+  "f": {
+   "voice": "ar-EG-ShakirNeural",
+   "secours": [],
+   "rate": "+14%",
+   "pitch": "+2Hz"
+  },
+  "p": {
+   "voice": "ar-EG-ShakirNeural",
+   "secours": [],
+   "rate": "-8%",
+   "pitch": "-3Hz"
+  }
+ },
+ "repliques": [
+  [
+   "L07S0",
+   "f",
+   "وفيه كمان حاجة اسمها تأثير ديدرو."
+  ],
+  [
+   "L08S2",
+   "f",
+   "وبعدين مكتب جديد."
+  ]
+ ]
+}

@@ -1,0 +1,55 @@
+name: Cozy Home & Garden - publication carrousel
+
+# etape faire : fait les photos et les range dans maison/carrousels/<nom>/ (rien n'est publie)
+# etape publier : programme la publication avec ces photos
+
+on:
+  workflow_dispatch:
+    inputs:
+      nom:
+        description: "Nom du carrousel (fichier maison/carrousels/<nom>.json)"
+        required: true
+      etape:
+        description: "faire ou publier"
+        default: "faire"
+      quand:
+        description: "Heure de Montreal AAAA-MM-JJ HH:MM (vide = tout de suite)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cozy-home
+  cancel-in-progress: false
+
+jobs:
+  carrousel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q pillow numpy requests openpyxl
+
+      - name: Carrousel
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+          QUAND: ${{ github.event.inputs.quand }}
+        run: python maison/carrousel.py "${{ github.event.inputs.etape }}" "${{ github.event.inputs.nom }}"
+
+      - name: Sauver les photos
+        if: github.event.inputs.etape == 'faire'
+        run: |
+          git config user.name "cozy-home-robot"
+          git config user.email "cozy-home-robot@users.noreply.github.com"
+          git add maison/carrousels/
+          git commit -m "Carrousel ${{ github.event.inputs.nom }} : photos" || echo "Rien a sauver"
+          git pull --rebase -q || true
+          git push || echo "Rien a pousser"

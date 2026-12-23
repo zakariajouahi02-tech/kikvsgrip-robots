@@ -1,0 +1,37 @@
+# Red Kop, style JOUR. Idee source : Mindset Therapy « Hard things hurt briefly… » (30M vues) : facile maintenant ou dur maintenant.
+PORTES = [
+    (["Two friends stood in front of two doors.", "/", "-One of them would regret his choice for ten years."],
+     "TWO DOORS.|WHICH ONE?", "hook"),
+    (["The first door says: easy now.", "+Big. Golden. Music inside.", "/", "The second says: hard now.", "+Small. Heavy. Silent."],
+     "EASY NOW|OR HARD NOW?", "doors"),
+    (["+Mike runs straight through the golden door.", "/", "-Dre pushes the heavy one."],
+     "MIKE: EASY.|DRE: HARD.", "choose"),
+    (["+Behind Mike's door: parties, shopping, sleeping in.", "-Bro, why make life hard?"],
+     "WHY MAKE|LIFE HARD?", "mike"),
+    (["+Behind Dre's door: early alarms, night classes, saving every dollar.", "/", "-Nobody claps for him."],
+     "NOBODY|CLAPS", "dre"),
+    (["But both doors had a secret", "/", "-written on the other side."],
+     "THE DOORS HAD|A SECRET", "secret"),
+    (["-Year after year, Mike's hallway gets narrower.", "+The ceiling drops. The bills pile up."],
+     "THE HALLWAY|SHRINKS", "narrow"),
+    (["+Dre's hallway keeps getting wider,", "-until it opens onto the sky."],
+     "AND DRE'S|HALLWAY?", "wide"),
+    (["On the back of Mike's door: hard later.", "/", "-On the back of Dre's: easy later."],
+     "HARD LATER.|EASY LATER.", "backs"),
+    (["Same day. Same choice.", "/", "-Which door are you standing in front of right now?"],
+     "WHICH DOOR|ARE YOU AT?", "end"),
+]
+
+FR = [
+    "Deux amis devant deux portes.", "L'un des deux allait regretter son choix pendant dix ans.",
+    "La première porte dit : facile maintenant.", "Grande. Dorée. De la musique dedans.",
+    "La deuxième dit : difficile maintenant.", "Petite. Lourde. Silencieuse.",
+    "Mike fonce dans la porte dorée.", "Dre pousse la lourde.",
+    "Derrière la porte de Mike : partys, magasinage, grasses matinées.", "« Bro, pourquoi te compliquer la vie ? »",
+    "Derrière celle de Dre : réveils tôt, cours du soir, chaque dollar épargné.", "Personne l'applaudit.",
+    "Mais les deux portes avaient un secret", "écrit de l'autre côté.",
+    "Année après année, le couloir de Mike rétrécit.", "Le plafond descend. Les factures s'empilent.",
+    "Le couloir de Dre s'élargit,", "jusqu'à s'ouvrir sur le ciel.",
+    "Derrière la porte de Mike : difficile plus tard.", "Derrière celle de Dre : facile plus tard.",
+    "Même jour. Même choix.", "Toi, t'es devant quelle porte en ce moment ?",
+]

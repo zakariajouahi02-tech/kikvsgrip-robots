@@ -1,0 +1,74 @@
+name: Anna Recipes - collage etape par etape
+
+# Une image : 9 photos des etapes d'une recette, la plaque et le plat fini, avec la recette complete en texte.
+# Test (dry_run true) : l'image arrive sur Telegram et dans recettes/apercu/etapes-test.jpg, rien n'est publie.
+# Sinon : programmee sur la page Facebook Anna Recipes (Zernio) a l'heure demandee (heure de Montreal).
+
+on:
+  schedule:
+    # chaque nuit vers 1 h (Toronto) : programme le collage du jour a son heure (config), s'il n'y est pas deja
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Test sans publier (true ou false)"
+        default: "true"
+      recette:
+        description: "Optionnel : nom de la recette (sinon le robot pige dans les idees du moment)"
+        default: ""
+      quand:
+        description: "Optionnel : heure de Montreal, ex. 2026-12-14 19:00 (sinon dans 3 min)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anna-etapes
+  cancel-in-progress: false
+
+jobs:
+  etapes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || github.event.inputs.dry_run || 'true' }}
+      AUTO: ${{ github.event_name == 'schedule' && '--auto' || '' }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les librairies
+        run: pip install -q pillow numpy requests openpyxl
+
+      - name: Faire le collage
+        env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
+        run: python recettes/etapes.py $AUTO --out build/etapes --recette "${{ github.event.inputs.recette }}" --quand "${{ github.event.inputs.quand }}"
+
+      - name: Garder les photos 7 jours
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: etapes-${{ github.run_id }}
+          path: build/etapes
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Sauver l'apercu et l'historique
+        if: always()
+        run: |
+          git config user.name "anna-robot"
+          git config user.email "anna-robot@users.noreply.github.com"
+          git add recettes/apercu state/ || true
+          git commit -m "Anna : collage etapes $(date -u +%F_%H%M)" || echo "Rien a sauver"
+          for i in 1 2 3 4 5 6; do
+            git pull --rebase -q && git push -q && break
+            sleep $((5 + RANDOM % 10))
+          done

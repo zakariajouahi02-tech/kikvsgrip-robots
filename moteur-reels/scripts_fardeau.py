@@ -1,0 +1,36 @@
+# Red Kop, style CLAIR, couple. Idee source : Piggie Stick « the right partner » (2,6M vues) : le poids que l'homme porte, partage par la bonne partenaire.
+FARDEAU = [
+    (["+Every day, he smiled at her.", "/", "-She had no idea what he was carrying."],
+     "WHAT WAS HE|CARRYING?", "hook"),
+    (["Meet Malik and Nia.", "+Holding hands. Always laughing."],
+     "MALIK|AND NIA", "meet"),
+    (["+But on his back:", "+the rent.", "+His mother's hospital bills.", "-The dream he put on pause."],
+     "THE WEIGHT|NOBODY SEES", "rocks"),
+    (["When she asks if he's okay,", "-he always says: I'm fine, babe."],
+     "I'M FINE,|BABE.", "smile"),
+    (["+Every month, one more rock.", "+Work. Family. Expectations.", "His legs start to shake."],
+     "ONE MORE|ROCK", "more"),
+    (["But Nia had noticed something", "/", "-he thought he was hiding."],
+     "SHE NOTICED|SOMETHING", "noticed"),
+    (["-One night, Malik falls to his knees.", "+The rocks hit the ground."],
+     "HE|FALLS", "fall"),
+    (["Nia doesn't walk away.", "/", "+She picks up the biggest rock,", "-and puts it on her own back."],
+     "SHE DOESN'T|WALK AWAY", "twist"),
+    (["+Same road. Same rocks.", "Now they're half as heavy."],
+     "HALF AS|HEAVY", "together"),
+    (["He thought being strong meant carrying it alone.", "/", "-Who helps you carry yours?"],
+     "WHO HELPS YOU|CARRY YOURS?", "end"),
+]
+
+FR = [
+    "Chaque jour, il lui souriait.", "Elle avait aucune idée de ce qu'il portait.",
+    "Voici Malik et Nia.", "Main dans la main. Toujours en train de rire.",
+    "Mais sur son dos :", "le loyer.", "Les factures d'hôpital de sa mère.", "Le rêve qu'il a mis sur pause.",
+    "Quand elle lui demande si ça va,", "il répond toujours : « Ça va, bébé. »",
+    "Chaque mois, une roche de plus.", "Le travail. La famille. Les attentes.", "Ses jambes commencent à trembler.",
+    "Mais Nia avait remarqué quelque chose", "qu'il pensait bien cacher.",
+    "Un soir, Malik tombe à genoux.", "Les roches tombent par terre.",
+    "Nia s'en va pas.", "Elle ramasse la plus grosse roche,", "et la met sur son propre dos.",
+    "Même chemin. Mêmes roches.", "Maintenant, elles sont deux fois moins lourdes.",
+    "Il pensait qu'être fort, c'était tout porter seul.", "Qui t'aide à porter les tiennes ?",
+]
