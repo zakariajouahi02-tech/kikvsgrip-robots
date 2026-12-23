@@ -130,7 +130,33 @@ def c4():  # Odd flag Algerie, un faux
     sauver(s, "couv_04_of_algerie.jpg")
 
 
+def c5():  # Guess the Flag rapide (6 drapeaux x 2 s), on montre le dernier (Eswatini) sans le nom
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+    fond_comic(c, hx("#FF5A3C"), hx("#7A0A1E"))
+    titre(c, "6 FLAGS.", "2 SECONDS EACH!", s1=150, s2=118)
+    carte_drapeau(c, "SZ", 560, 880, 720, -0.05, LVL_COL["IMPOSSIBLE"])
+    tampon(c, "IMPOSSIBLE?", 300, 1260, -0.18, 74)
+    vexo.vexo(c, 820, 1540, 1.0, "choc", t=1.0, accent=rk.RED)
+    eclairs(c, 820, 1260, 220)
+    sauver(s, "couv_05_gf_rapide.jpg")
+
+
+def c6():  # Odd flag rapide, sosies du monde (Italie / Irlande)
+    s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H); c = cairo.Context(s)
+    fond_comic(c, hx("#2BD576"), hx("#064A2A"))
+    titre(c, "ONE OF THESE", "ISN'T ITALY!", s1=120, s2=150)
+    for k, (x, y, code) in enumerate([(300, 780, "IT"), (720, 780, "IE"), (300, 1110, "IT"), (720, 1110, "IT")]):
+        carte_drapeau(c, code, x, y, 360, (-1) ** k * 0.05)
+    tampon(c, "3 SECONDS!", 540, 950, -0.12, 88)
+    vexo.vexo(c, 250, 1620, 0.95, "pense", t=1.0, accent=LVL_COL["EASY"])
+    eclairs(c, 250, 1360, 210, a0=-2.4, a1=-0.8)
+    sauver(s, "couv_06_of_rapide.jpg")
+
+
 if __name__ == "__main__":
+    import sys
+    if "rapide" in sys.argv:
+        c5(); c6(); print("ok"); sys.exit()
     for f in (c1, c2, c3, c4):
         f()
     ims = [Image.open(os.path.join(OUT, n)).resize((405, 720)) for n in

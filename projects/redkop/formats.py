@@ -5,6 +5,9 @@ et renvoie (draw, total, son). Le son est synchronise par evenements (core/audio
   guess_flag   GUESS THE FLAG : gros drapeau, 4 choix, 3 s par drapeau, niveaux EASY -> IMPOSSIBLE
   odd_flag     FIND THE ODD FLAG : grille du meme drapeau, un seul est faux (couleurs, miroir, nuance)
 
+Mode rapide (spec "rapide": true, 23 dec.) : vise 70 % de retention : moins de 25 s, pas de CTA au milieu,
+un seul carton (niveau 4), texte d'accroche en haut, fin courte avec Follow, fondu qui boucle sur la 1re image.
+
 Rythme : premier drapeau visible des l'image 0, carton plein ecran a chaque nouveau niveau, CTA « follow »
 entre MEDIUM et HARD (spec "cta": false pour le tester sans), fin sur une vraie question (le score).
 """
@@ -40,8 +43,9 @@ def nom(c):
     return PAYS[c]["name"]
 
 
-def plan(rounds, per, cta=True):
-    """Segments du temps : manches, cartons de niveau, CTA du milieu, fin."""
+def plan(rounds, per, cta=True, slams="all", slam=SLAM, fin_d=FIN):
+    """Segments du temps : manches, cartons de niveau, CTA du milieu, fin.
+    slams = "all" (carton a chaque niveau), "last" (seulement avant le niveau 4, mode rapide) ou "none"."""
     segs, t, prev = [], 0.0, None
     cta_fait = not cta
     for i, r in enumerate(rounds):
@@ -51,13 +55,47 @@ def plan(rounds, per, cta=True):
                 segs.append(("cta", t, CTA, i))
                 t += CTA
                 cta_fait = True
-            segs.append(("slam", t, SLAM, i))
-            t += SLAM
+            if slams == "all" or (slams == "last" and TIER.get(lvl, 1) >= 4):
+                segs.append(("slam", t, slam, i))
+                t += slam
         segs.append(("round", t, per, i))
         t += per
         prev = lvl
-    segs.append(("fin", t, FIN, len(rounds)))
-    return segs, t + FIN
+    segs.append(("fin", t, fin_d, len(rounds)))
+    return segs, t + fin_d
+
+
+def rythme(spec, think, reveal, intro):
+    """Mode « rapide » (spec "rapide": true) : pense pour la retention (moins de 25 s, pas de CTA au milieu,
+    un seul carton de niveau avant le niveau 4, fin courte, boucle vers le debut)."""
+    rap = spec.get("rapide", False)
+    return dict(
+        think=spec.get("think", think), reveal=spec.get("reveal", reveal), intro=spec.get("intro", intro),
+        cta=spec.get("cta", not rap), slams=spec.get("slams", "last" if rap else "all"),
+        slam=0.6 if rap else SLAM, fin_d=1.7 if rap else FIN, boucle=spec.get("boucle", rap), rapide=rap)
+
+
+def boucler(ctx, draw, u, fin_d):
+    """Dernieres 0,3 s : fondu vers la premiere image, la video repart sans coupure (relectures)."""
+    a = rk.prog(u, fin_d - 0.3, 0.3)
+    if a > 0:
+        ctx.push_group()
+        draw(ctx, 0.0)
+        ctx.pop_group_to_source()
+        ctx.paint_with_alpha(a)
+
+
+def accroche(ctx, t, texte_):
+    """Texte d'accroche en haut de l'ecran pendant les 2,5 premieres secondes."""
+    if not texte_ or t > 2.6:
+        return
+    p = 1 + 0.06 * math.sin(t * 9)  # visible des l'image 0 (c'est l'accroche), petit battement
+    a = 1 - rk.prog(t, 2.3, 0.3)
+    ctx.save()
+    ctx.translate(W / 2, 165)
+    ctx.scale(p, p)
+    rk.texte(ctx, texte_, 0, 0, 54, GOLD, TITLE, stroke=9, alpha=a, maxw=W - 80)
+    ctx.restore()
 
 
 def seg_at(segs, t):
@@ -87,7 +125,7 @@ def cta_milieu(ctx, u, col, n_ok):
     rk.bouton_follow(ctx, W / 2, 1180, s * pulse)
 
 
-def fin(ctx, t, u, n, question, seed):
+def fin(ctx, t, u, n, question, seed, follow=False):
     rk.logo(ctx)
     p = max(0.02, rk.ease_back(rk.prog(u, 0, 0.45)))
     ctx.save()
@@ -101,7 +139,10 @@ def fin(ctx, t, u, n, question, seed):
     ctx.restore()
     rk.confettis(ctx, t, t - u, W / 2, 900, n=90, seed=seed)
     a = rk.prog(u, 0.6, 0.4)
-    if a > 0:
+    if follow:
+        s = max(0.02, rk.ease_back(rk.prog(u, 0.3, 0.3)))
+        rk.bouton_follow(ctx, W / 2, 1290, s * 0.85)
+    elif a > 0:
         rk.texte(ctx, "New challenge every day", W / 2, 1300, 44, WHITE, BODY, alpha=a)
 
 
@@ -110,10 +151,12 @@ def guess_flag(spec):
     """spec = {"title": "GUESS THE FLAG", "cta": true,
                "rounds": [{"code": "MA", "options": ["MA","TN","DZ","LY"], "level": "EASY"}, ...]}"""
     rounds = spec["rounds"]
-    THINK, REVEAL, IN = spec.get("think", 3.0), 1.5, 0.35
+    R = rythme(spec, 3.0, 1.5, 0.35)
+    THINK, REVEAL, IN = R["think"], R["reveal"], R["intro"]
     per = IN + THINK + REVEAL
     n = len(rounds)
-    segs, total = plan(rounds, per, spec.get("cta", True))
+    segs, total = plan(rounds, per, R["cta"], R["slams"], R["slam"], R["fin_d"])
+    carton_avant_dernier = any(k == "slam" and i == n - 1 for k, _, _, i in segs)
     FW, FH, FCY = 760, 570, 845
     opt_pos = [(290, 1325), (790, 1325), (290, 1457), (790, 1457)]
     titre = spec.get("title", "GUESS THE FLAG")
@@ -131,11 +174,11 @@ def guess_flag(spec):
             dire(son, t0 + 0.1, "fixe_17")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
-            dire(son, t0 + 0.5, "fixe_18")
+            dire(son, t0 + (0.15 if R["rapide"] else 0.5), "fixe_18")
         else:
             lvl = rounds[i].get("level", "EASY")
             son.evenement(t0 + 0.02, "apparition")
-            if i == len(rounds) - 1:
+            if i == len(rounds) - 1 and not carton_avant_dernier:
                 dire(son, t0 + 0.05, "fixe_15")
             if lvl in DURS:
                 son.evenement(t0 + IN + THINK - 2.0, "suspense")
@@ -149,7 +192,9 @@ def guess_flag(spec):
         u = t - t0
         if kind == "fin":
             rk.fond_anime(ctx, t, GOLD)
-            fin(ctx, t, u, n, ("WHAT'S", "YOUR SCORE?"), 99)
+            fin(ctx, t, u, n, ("WHAT'S", "YOUR SCORE?"), 99, follow=R["rapide"])
+            if R["boucle"]:
+                boucler(ctx, draw, u, d)
             return
         r = rounds[min(i, n - 1)]
         lvl = r.get("level", "EASY")
@@ -157,7 +202,7 @@ def guess_flag(spec):
         if kind == "slam":
             prevc = LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED)
             rk.fond_anime(ctx, t, rk.lerp(prevc, col, rk.ease_out(u / 0.3)))
-            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, SLAM)
+            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, d)
             return
         if kind == "cta":
             rk.fond_anime(ctx, t, LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED))
@@ -238,6 +283,7 @@ def guess_flag(spec):
             rk.flash(ctx, u, t_rev, 0.16, WHITE, 0.45)
         if not reveal and THINK - (u - IN) < 1.0 and u > IN:
             rk.flash(ctx, (u - IN) % 1.0, 0.0, 0.25, RED, 0.18)
+        accroche(ctx, t, spec.get("hook_text"))
 
     return draw, total, son
 
@@ -251,10 +297,12 @@ def odd_flag(spec):
     « odd » = un vrai drapeau d'un autre pays qui ressemble (on dit lequel a la revelation : « IT'S ROMANIA, NOT CHAD! »).
     Ancien mode sans « odd » : « mode » swap / mirror / shade (faux drapeau invente)."""
     rounds = spec["rounds"]
-    THINK, REVEAL, IN = spec.get("think", 5.0), 1.6, 0.45
+    R = rythme(spec, 5.0, 1.6, 0.45)
+    THINK, REVEAL, IN = R["think"], R["reveal"], R["intro"]
     per = IN + THINK + REVEAL
     n = len(rounds)
-    segs, total = plan(rounds, per, spec.get("cta", True))
+    segs, total = plan(rounds, per, R["cta"], R["slams"], R["slam"], R["fin_d"])
+    apres_carton = {i for k, _, _, i in segs if k == "slam"}  # en rapide, la voix du niveau suffit
     GCY = 940
 
     son = SONS.Mixeur(total, "redkop")
@@ -269,10 +317,10 @@ def odd_flag(spec):
             dire(son, t0 + 0.1, "fixe_17")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
-            dire(son, t0 + 0.5, "fixe_19")
+            dire(son, t0 + (0.15 if R["rapide"] else 0.5), "fixe_19")
         else:
             lvl = rounds[i].get("level", "EASY")
-            if "odd" in rounds[i]:
+            if "odd" in rounds[i] and not (R["rapide"] and i in apres_carton):
                 dire(son, t0 + 0.1, "pasca_" + rounds[i]["code"])
             for k in range(rounds[i]["n"]):
                 if k < 4:
@@ -299,7 +347,10 @@ def odd_flag(spec):
         u = t - t0
         if kind == "fin":
             rk.fond_anime(ctx, t, GOLD)
-            fin(ctx, t, u, n, ("HOW MANY FAKES", "DID YOU SPOT?"), 77)
+            fin(ctx, t, u, n, ("HOW MANY", "DID YOU SPOT?") if R["rapide"] else ("HOW MANY FAKES", "DID YOU SPOT?"), 77,
+                follow=R["rapide"])
+            if R["boucle"]:
+                boucler(ctx, draw, u, d)
             return
         r = rounds[min(i, n - 1)]
         lvl = r.get("level", "EASY")
@@ -307,7 +358,7 @@ def odd_flag(spec):
         if kind == "slam":
             prevc = LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED)
             rk.fond_anime(ctx, t, rk.lerp(prevc, col, rk.ease_out(u / 0.3)))
-            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, SLAM)
+            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, d)
             return
         if kind == "cta":
             rk.fond_anime(ctx, t, LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED))
@@ -376,6 +427,7 @@ def odd_flag(spec):
             rk.flash(ctx, u, t_rev, 0.16, WHITE, 0.4)
         if not reveal and THINK - (u - IN) < 1.0 and u > IN:
             rk.flash(ctx, (u - IN) % 1.0, 0.0, 0.25, RED, 0.18)
+        accroche(ctx, t, spec.get("hook_text"))
 
     return draw, total, son
 
