@@ -412,6 +412,20 @@
       "slot": "2026-12-23T05:30:00Z",
       "scheduled_for": "2026-12-23T05:30:00Z",
       "story_post_id": "6b2b40150c468fa04b39cb51"
+    },
+    {
+      "date": "2026-12-23 03:51",
+      "signature": {
+        "projet": "redkop",
+        "video": "redkop-quiz-01-gf-voix"
+      },
+      "title": "Guess the Flag: can you pass all 4 levels?",
+      "zernio_post_id": "6b2b454444f67778d67d9a6f",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-23T06:00:00Z",
+      "scheduled_for": "2026-12-23T06:00:00Z",
+      "story_post_id": "6b2b454604377ad633c98c8b"
     }
   ]
 }
