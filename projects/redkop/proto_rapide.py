@@ -3,8 +3,8 @@ python3 proto_rapide.py stills | video"""
 import os, sys, rk, formats
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "out")
 
-GF = {"rapide": True, "think": 2.0, "reveal": 1.05, "intro": 0.25, "hook": "fixe_00",
-      "hook_text": "LAST ONE IS IMPOSSIBLE!", "rounds": [
+GF = {"rapide": True, "think": 5.0, "reveal": 1.4, "intro": 0.35, "hook": "fixe_00",
+      "hook_text": "5 SECONDS EACH. LAST ONE IS IMPOSSIBLE!", "rounds": [
     {"code": "KE", "options": ["SS", "KE", "MW", "UG"], "level": "EASY"},
     {"code": "NG", "options": ["NG", "NE", "CM", "GH"], "level": "EASY"},
     {"code": "EG", "options": ["YE", "SD", "EG", "LY"], "level": "MEDIUM"},
@@ -12,11 +12,13 @@ GF = {"rapide": True, "think": 2.0, "reveal": 1.05, "intro": 0.25, "hook": "fixe
     {"code": "TZ", "options": ["ZM", "TZ", "MZ", "UG"], "level": "HARD"},
     {"code": "SZ", "options": ["LS", "BW", "SZ", "NA"], "level": "IMPOSSIBLE"}]}
 
-OF = {"rapide": True, "think": 3.0, "reveal": 1.2, "intro": 0.3,
-      "hook_text": "ONLY 3 SECONDS EACH!", "rounds": [
+OF = {"rapide": True, "think": 5.0, "reveal": 1.5, "intro": 0.4,
+      "hook_text": "LAST ONE IS IMPOSSIBLE!", "rounds": [
     {"code": "IT", "odd": "IE", "n": 4, "fake": 1, "level": "EASY"},
-    {"code": "NO", "odd": "IS", "n": 6, "fake": 3, "level": "MEDIUM"},
-    {"code": "AU", "odd": "NZ", "n": 6, "fake": 4, "level": "HARD"},
+    {"code": "NO", "odd": "IS", "n": 6, "fake": 3, "level": "EASY"},
+    {"code": "SI", "odd": "SK", "n": 6, "fake": 0, "level": "MEDIUM"},
+    {"code": "QA", "odd": "BH", "n": 6, "fake": 5, "level": "HARD"},
+    {"code": "AU", "odd": "NZ", "n": 9, "fake": 4, "level": "HARD"},
     {"code": "NL", "odd": "LU", "n": 9, "fake": 7, "level": "IMPOSSIBLE"}]}
 
 mode = sys.argv[1] if len(sys.argv) > 1 else "stills"
