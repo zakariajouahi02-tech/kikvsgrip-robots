@@ -49,9 +49,9 @@ REGLES = [
 ]
 
 
-def decode(path, sr=SR):
-    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
-                         capture_output=True, check=True).stdout
+def decode(path, sr=SR, af=None):
+    cmd = ["ffmpeg", "-loglevel", "error", "-i", path] + (["-af", af] if af else []) + ["-f", "f32le", "-ac", "1", "-ar", str(sr), "-"]
+    raw = subprocess.run(cmd, capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.float32).copy()
 
 
@@ -204,6 +204,24 @@ def musique(duree, bpm=128, energie=1.0, seed=7):
     return y[:end]
 
 
+def robot(x, force=0.45, sr=SR):
+    """Voix d'annonceur robotisee (code maison) : modulation en anneau, peigne metallique, grain.
+    force 0 = voix naturelle, 0.3 = leger, 0.5 = net, 0.8 = tres robot."""
+    if force <= 0:
+        return x
+    t = np.arange(len(x)) / sr
+    ring = x * np.sin(2 * np.pi * 52 * t)
+    y = (1 - 0.55 * force) * x + 0.55 * force * ring
+    z = y.copy()
+    for d_ms, g in ((4.0, 0.45), (8.5, 0.25)):
+        d = int(d_ms / 1000 * sr)
+        z[d:] += g * force * y[:-d]
+    if force > 0.6:
+        q = 2 ** (10 - int(4 * (force - 0.6) / 0.4))
+        z = np.round(z * q) / q
+    return (z / (np.abs(z).max() + 1e-9) * 0.95).astype(np.float32)
+
+
 # ----------------------------------------------------------------- banque + mixeur
 class Banque:
     def __init__(self):
@@ -241,6 +259,8 @@ class Mixeur:
         self.profil = json.load(open(os.path.join(ICI, "profils", profil + ".json")))
         self.compte = {}
         self.journal = []
+        self.vox = np.zeros_like(self.fx)
+        self._vcache = {}
 
     def _place(self, buf, t, s, g):
         i = int(t * SR)
@@ -260,6 +280,20 @@ class Mixeur:
             self._place(self.fx, t + couche.get("decalage", 0.0), s, gain * couche.get("gain", 1.0))
             self.journal.append((round(t, 3), nom, cle))
 
+    def parole(self, t, path, robot_force=None, tempo=None, gain=1.0):
+        """Ligne de voix (fichier de la banque de voix de la marque), acceleree et robotisee selon le profil."""
+        v = self.profil.get("voix", {})
+        rf = v.get("robot", 0.45) if robot_force is None else robot_force
+        tp = v.get("tempo", 1.08) if tempo is None else tempo
+        k = (path, rf, tp)
+        if k not in self._vcache:
+            x = decode(path, af=f"atempo={tp}" if tp != 1 else None)
+            x = x / (np.abs(x).max() + 1e-9)
+            self._vcache[k] = robot(x, rf)
+        self._place(self.vox, t, self._vcache[k], gain * v.get("gain", 1.0))
+        self.journal.append((round(t, 3), "voix", os.path.basename(path)))
+        return len(self._vcache[k]) / SR
+
     def musique(self, bpm=None, energie=None, gain=None):
         m = self.profil.get("musique", {})
         x = musique(self.duree, bpm or m.get("bpm", 128), energie or m.get("energie", 1.0))
@@ -267,11 +301,13 @@ class Mixeur:
 
     def ecrire(self, path):
         # ducking : la musique baisse de ~6 dB quand un effet joue
-        env = np.abs(self.fx)
         k = int(0.08 * SR)
-        env = np.convolve(env, np.ones(k, np.float32) / k, "same")
+        env = np.convolve(np.abs(self.fx), np.ones(k, np.float32) / k, "same")
         duck = 1.0 - 0.5 * np.clip(env / (env.max() + 1e-9) * 3, 0, 1)
-        y = self.fx + self.mus * duck
+        envv = np.convolve(np.abs(self.vox), np.ones(k, np.float32) / k, "same")
+        dv = np.clip(envv / (envv.max() + 1e-9) * 4, 0, 1)
+        # sous la voix : musique -9 dB, effets -4 dB, pour qu'on comprenne chaque mot
+        y = self.fx * (1 - 0.35 * dv) + self.mus * duck * (1 - 0.65 * dv) + self.vox
         y = y[:int(self.duree * SR)]
         y = y / max(1.0, float(np.abs(y).max()) / 0.89)
         st = np.stack([y, y], 1)

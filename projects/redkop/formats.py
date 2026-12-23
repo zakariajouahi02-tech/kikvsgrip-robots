@@ -22,7 +22,18 @@ from rk import BODY, BODY2, GOLD, GREEN, INK, LVL_COL, MUTED, RED, TITLE, WHITE,
 HERE = os.path.dirname(os.path.abspath(__file__))
 PAYS = json.load(open(os.path.join(HERE, "data", "pays.json")))["pays"]
 DURS = ("HARD", "EXPERT", "IMPOSSIBLE")
-SLAM, CTA, FIN = 0.75, 1.9, 3.8
+TIER = {"EASY": 1, "MEDIUM": 2, "HARD": 3, "EXPERT": 4, "IMPOSSIBLE": 4}
+VOIX = os.path.join(HERE, "voix")  # banque de voix (annonceur Adam, data/voix_lignes.json)
+V_NIVEAU = {"EASY": "fixe_06", "MEDIUM": "fixe_07", "HARD": "fixe_08", "EXPERT": "fixe_09", "IMPOSSIBLE": "fixe_09"}
+
+
+def dire(son, t, cle, gain=1.0):
+    """Place une ligne de la banque de voix si elle existe (sinon rien : le reel reste correct sans voix)."""
+    f = os.path.join(VOIX, cle + ".ogg")
+    if os.path.exists(f):
+        return son.parole(t, f, gain=gain)
+    return 0.0
+SLAM, CTA, FIN = 0.75, 3.3, 3.8
 
 
 def nom(c):
@@ -59,7 +70,7 @@ def seg_at(segs, t):
 def hud(ctx, t, titre, i, n, lvl, col):
     rk.segments(ctx, n, i, col, t, y=250)
     rk.titre_sport(ctx, titre, 370, col)
-    rk.pastille(ctx, f"LEVEL {i + 1}  ·  {lvl}", W / 2, 465, 34, INK, col, padx=30)
+    rk.pastille(ctx, f"LEVEL {TIER.get(lvl, 1)}  ·  {lvl}", W / 2, 465, 34, INK, col, padx=30)
 
 
 def cta_milieu(ctx, u, col, n_ok):
@@ -99,7 +110,7 @@ def guess_flag(spec):
     """spec = {"title": "GUESS THE FLAG", "cta": true,
                "rounds": [{"code": "MA", "options": ["MA","TN","DZ","LY"], "level": "EASY"}, ...]}"""
     rounds = spec["rounds"]
-    THINK, REVEAL, IN = spec.get("think", 3.0), 1.15, 0.35
+    THINK, REVEAL, IN = spec.get("think", 3.0), 1.5, 0.35
     per = IN + THINK + REVEAL
     n = len(rounds)
     segs, total = plan(rounds, per, spec.get("cta", True))
@@ -109,22 +120,29 @@ def guess_flag(spec):
 
     son = SONS.Mixeur(total, "redkop")
     son.musique()
+    dire(son, 0.05, spec.get("hook", "fixe_02"))
     for kind, t0, d, i in segs:
         if kind == "slam":
             son.evenement(t0, "transition")
             son.evenement(t0 + 0.12, "niveau_suivant")
+            dire(son, t0 + 0.1, V_NIVEAU.get(rounds[i].get("level", "EASY"), "fixe_16"))
         elif kind == "cta":
             son.evenement(t0 + 0.05, "cta")
+            dire(son, t0 + 0.1, "fixe_17")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
+            dire(son, t0 + 0.5, "fixe_18")
         else:
             lvl = rounds[i].get("level", "EASY")
             son.evenement(t0 + 0.02, "apparition")
+            if i == len(rounds) - 1:
+                dire(son, t0 + 0.05, "fixe_15")
             if lvl in DURS:
                 son.evenement(t0 + IN + THINK - 2.0, "suspense")
             for k in range(int(THINK)):
                 son.evenement(t0 + IN + k, "tic_final" if k == int(THINK) - 1 else "tic")
             son.evenement(t0 + IN + THINK, "bonne_reponse")
+            dire(son, t0 + IN + THINK + 0.12, "cest_" + rounds[i]["code"])
 
     def draw(ctx, t):
         kind, t0, d, i = seg_at(segs, t)
@@ -139,7 +157,7 @@ def guess_flag(spec):
         if kind == "slam":
             prevc = LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED)
             rk.fond_anime(ctx, t, rk.lerp(prevc, col, rk.ease_out(u / 0.3)))
-            rk.carton_niveau(ctx, u, i + 1, lvl, col, SLAM)
+            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, SLAM)
             return
         if kind == "cta":
             rk.fond_anime(ctx, t, LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED))
@@ -245,12 +263,17 @@ def odd_flag(spec):
         if kind == "slam":
             son.evenement(t0, "transition")
             son.evenement(t0 + 0.12, "niveau_suivant")
+            dire(son, t0 + 0.1, V_NIVEAU.get(rounds[i].get("level", "EASY"), "fixe_16"))
         elif kind == "cta":
             son.evenement(t0 + 0.05, "cta")
+            dire(son, t0 + 0.1, "fixe_17")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
+            dire(son, t0 + 0.5, "fixe_19")
         else:
             lvl = rounds[i].get("level", "EASY")
+            if "odd" in rounds[i]:
+                dire(son, t0 + 0.1, "pasca_" + rounds[i]["code"])
             for k in range(rounds[i]["n"]):
                 if k < 4:
                     son.evenement(t0 + 0.03 + 0.06 * k, "apparition", 0.6)
@@ -259,6 +282,8 @@ def odd_flag(spec):
             for k in range(int(THINK)):
                 son.evenement(t0 + IN + k, "tic_final" if k >= int(THINK) - 2 else "tic")
             son.evenement(t0 + IN + THINK, "faux_trouve")
+            if "odd" in rounds[i]:
+                dire(son, t0 + IN + THINK + 0.3, "cest_" + rounds[i]["odd"])
 
     def layout(r):
         cols, rows, cw = GRILLES[r["n"]]
@@ -282,7 +307,7 @@ def odd_flag(spec):
         if kind == "slam":
             prevc = LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED)
             rk.fond_anime(ctx, t, rk.lerp(prevc, col, rk.ease_out(u / 0.3)))
-            rk.carton_niveau(ctx, u, i + 1, lvl, col, SLAM)
+            rk.carton_niveau(ctx, u, TIER.get(lvl, i + 1), lvl, col, SLAM)
             return
         if kind == "cta":
             rk.fond_anime(ctx, t, LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED))
