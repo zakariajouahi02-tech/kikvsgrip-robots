@@ -31,11 +31,14 @@ concurrency:
 jobs:
   commentaires:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 150
     env:
       DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
       PLATEFORMES: ${{ github.event.inputs.plateforme || 'youtube tiktok facebook' }}
       MAX_REPONSES: '150'  # quota commun aux trois plateformes
+      MAX_PAR_PLATEFORME: '25'  # par passage et par plateforme
+      PAUSE_MIN: '30'
+      PAUSE_MAX: '90'
       JOURS: '7'
       TOUT: ${{ github.event.inputs.tout || 'false' }}
       MANUEL: ${{ github.event.inputs.manuel }}

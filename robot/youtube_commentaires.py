@@ -14,14 +14,17 @@ Jamais deux reponses au meme commentaire, jamais de reponse a la chaine elle-mem
 par passage. Epingler : impossible pour un robot sur YouTube (Zak le fait a la main).
 
 Variables : ZERNIO_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID, DRY_RUN (true = rien n'est publie),
-JOURS (defaut 7), MAX_REPONSES (defaut 15).
+JOURS (defaut 7), MAX_REPONSES (defaut 15, quota commun), MAX_PAR_PLATEFORME (defaut 25),
+PAUSE_MIN / PAUSE_MAX (secondes au hasard entre deux reponses, defaut 30 a 90).
 """
 import datetime
 import hashlib
 import json
 import os
+import random
 import re
 import sys
+import time
 import uuid
 
 import requests
@@ -44,12 +47,27 @@ UTC = datetime.timezone.utc
 POLAND = ["Kik checked twice... no Poland in this one 😂🇵🇱", "Poland is everywhere, even when it's not 😂🇵🇱",
           "Grip says: still not Poland 😂🇵🇱", "Kik is starting to see Poland in every flag too 😂🇵🇱"]
 NOTED = ["Noted! {x} is on Kik's list 📝", "{x}? Kik is writing it down 📝⚽", "Good one! {x} goes on the list 👀",
-         "Grip added {x} to the list 🧤📝"]
+         "Grip added {x} to the list 🧤📝", "{x}, nice pick! Kik saved it 📝", "Ooh, {x}! That one could be tricky 👀",
+         "{x} is going on the board 📋⚽", "Kik loves that idea: {x} 🌍", "Grip says {x} won't survive 😏🧤",
+         "{x}? Challenge accepted 💪⚽"]
 MESSI = ["Messi's flag, Kik's favorite 🐐🇦🇷", "Kik says Messi is the GOAT 🐐⚽", "Grip still can't stop Messi 🧤🐐"]
 FOUND = ["You found it! 🔍✅", "Sharp eyes! 👀✅", "Yes! That one was hiding in there 🔍",
-         "Kik approves this find 🔍⚽"]
+         "Kik approves this find 🔍⚽", "Nailed it! 🎯", "Grip is impressed... a little 😏🧤",
+         "Correct! Not many people spot that one 👀", "Detective mode: ON 🔍✅", "Boom, found! 💥🔍"]
 THANKS = ["Thanks for watching! ⚽", "Glad you liked it! 🙌", "Kik and Grip say thanks! ⚽🧤",
-          "Thank you! More flags coming soon 🔍"]
+          "Thank you! More flags coming soon 🔍", "Appreciate you! 🙏⚽", "Kik is blushing right now ⚽😊",
+          "Grip pretends he doesn't care, but he does 🧤😄", "That made our day! 🌍", "You're the best! ⚽🧤"]
+# Appel a s'abonner : environ une reponse sur trois, jamais deux fois la meme phrase de suite sous une video.
+CTA = {
+    "youtube": ["Subscribe for more! 🔔", "Subscribe so you don't miss the next rule 👀",
+                "New challenge every day, subscribe! ⚽🧤", "Subscribe for Part 2! 🔥"],
+    "tiktok": ["Follow for more flag challenges! 🌍", "Follow so you don't miss the next rule 👀",
+               "New challenge every day, follow Kik & Grip ⚽🧤", "Follow for Part 2! 🔥",
+               "Follow, tomorrow's rule is even harder 😏"],
+}
+CTA["facebook"] = CTA["tiktok"]
+CTA_DEMANDE = {"youtube": "Subscribe so you don't miss it 👀", "tiktok": "Follow so you don't miss it 👀",
+               "facebook": "Follow so you don't miss it 👀"}
 POSITIF = re.compile(r"\b(nice|love|loved|cool|great|amazing|awesome|best|funny|lol|lmao|good|wow|cute|fun|epic|"
                      r"genius|smart|beautiful|perfect|goat|fire|insane)\b|[😂🤣🔥❤😍👏💯👍🥰😆]", re.I)
 NEGATIF = re.compile(r"\b(wrong|fake|bad|boring|hate|stupid|dumb|ai slop|slop|worst|cringe|dislike|incorrect|"
@@ -69,9 +87,13 @@ def save(path, data):
         json.dump(data, fh, indent=1, ensure_ascii=False)
 
 
-def pick(options, cid):
+def pick(options, cid, decalage=0):
     """Toujours la meme formule pour le meme commentaire, mais elles tournent d'un commentaire a l'autre."""
-    return options[int(hashlib.md5(cid.encode()).hexdigest(), 16) % len(options)]
+    return options[(int(hashlib.md5(cid.encode()).hexdigest(), 16) + decalage) % len(options)]
+
+
+def hache(cid, sel):
+    return int(hashlib.md5(f"{sel}:{cid}".encode()).hexdigest(), 16)
 
 
 def episodes():
@@ -147,12 +169,15 @@ def all_countries(text, names):
     return keys
 
 
-def reponse(text, cid, names, hidden=frozenset(), subj=None):
+def reponse(text, cid, names, hidden=frozenset(), subj=None, d=0):
     """(reponse, theme) ou (None, raison) si Zak doit regarder lui-meme."""
     t = text.strip()
     low = t.lower()
     if not t:
         return None, "vide"
+    if not re.search(r"[^\W\d_]", t):
+        # emojis seuls : un vrai createur ne repond pas a tout, on remercie environ une fois sur trois
+        return (pick(THANKS, cid, d), "merci") if hache(cid, "emoji") % 3 == 0 else (None, "vide")
     if "http" in low or "www." in low or "@" in t:
         return None, "lien ou mention"
     if len(t) > 160:
@@ -161,28 +186,28 @@ def reponse(text, cid, names, hidden=frozenset(), subj=None):
         return None, "critique"
     nommes = all_countries(t, names)
     if any(k in hidden for k in nommes):
-        return pick(FOUND, cid), "trouve"
+        return pick(FOUND, cid, d), "trouve"
     if re.search(r"\b(poland|polska|pologne)\b", low):
-        return pick(POLAND, cid), "poland"
+        return pick(POLAND, cid, d), "poland"
     if re.search(r"\bmessi\b", low):
-        return pick(MESSI, cid), "messi"
+        return pick(MESSI, cid, d), "messi"
     autres = [k for k in nommes if k != subj and k not in EXCLUS]
     if not autres and any(k in EXCLUS for k in nommes):
         # pays qu'on ne fera pas : on remercie sans rien promettre
-        return pick(THANKS, cid), "merci"
+        return pick(THANKS, cid, d), "merci"
     if autres:
         k = autres[0]
         th = kg.THEMES.get(k, {})
         nom = th.get("label") or th.get("name") or k.replace("_", " ").title()
         if nom.isupper() and len(nom) > 3:
             nom = nom.title()
-        return pick(NOTED, cid).format(x=nom), k
+        return pick(NOTED, cid, d).format(x=nom), k
     if nommes and POSITIF.search(t + " 🔥") and len(t) <= 80:
-        return pick(THANKS, cid), "merci"
+        return pick(THANKS, cid, d), "merci"
     if "?" in t:
         return None, "question"
     if POSITIF.search(t) and len(t) <= 80:
-        return pick(THANKS, cid), "merci"
+        return pick(THANKS, cid, d), "merci"
     return None, "pas clair"
 
 
@@ -240,6 +265,8 @@ def traiter(PLATEFORME, dem, budget):
     demandes_vues = []
     demande_ids = {(x.get("platform"), str(x.get("comment_id"))) for x in dem["en_attente"] + dem["faits"] if isinstance(x, dict)}
     incomplets = 0
+    utilisees, envoyes_ici = {}, 0
+    cap = int(os.environ.get("MAX_PAR_PLATEFORME") or 25)
     def owner(c):
         frm = c.get("from") or {}
         return frm.get("isOwner") is True or str(frm.get("id")) in mine
@@ -263,7 +290,9 @@ def traiter(PLATEFORME, dem, budget):
         if not cm:
             continue
         print(f"VIDEO {titre[:50]!r} : {len(first_list(cm))} commentaire(s)")
-        for c in first_list(cm):
+        def date_de(c):
+            return str(c.get("createdTime") or c.get("createdAt") or c.get("timestamp") or "")
+        for c in sorted(first_list(cm), key=date_de, reverse=True):  # les plus recents d'abord
             if not shown:
                 print("Champs commentaire :", sorted(c.keys()))  # jamais de nom ni de texte : depot public
                 shown = True
@@ -290,6 +319,11 @@ def traiter(PLATEFORME, dem, budget):
                 continue
             text = text_of(c)
             rep, why = reponse(text, cid, names, hidden, subj)
+            deja = utilisees.setdefault(pid, set())
+            for d in range(1, 12):  # jamais la meme reponse deux fois sous la meme video
+                if rep is None or rep not in deja:
+                    break
+                rep, why = reponse(text, cid, names, hidden, subj, d)
             for bout, rep_m in MANUEL.items():
                 if bout.lower() in text.lower():
                     rep, why = rep_m, "manuel"
@@ -307,8 +341,12 @@ def traiter(PLATEFORME, dem, budget):
                 demande_ids.add((PLATEFORME, str(cid)))
                 dem["en_attente"].append({"pays": why, "platform": PLATEFORME, "comment_id": cid,
                                           "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
-            if not budget['reste']:
+            if not budget['reste'] or envoyes_ici >= cap:
                 continue
+            if rep and why != "manuel" and hache(cid, "cta") % 3 == 0:
+                fin = CTA_DEMANDE[PLATEFORME] if why not in ("trouve", "poland", "messi", "merci") else pick(CTA[PLATEFORME], cid)
+                rep = f"{rep} {fin}"
+            deja.add(rep)
             print(f"commentaire ...{str(cid)[-6:]} -> {rep!r}")
             # Reserver avant le POST : une coupure peut masquer une livraison.
             budget["reste"] -= 1
@@ -322,9 +360,12 @@ def traiter(PLATEFORME, dem, budget):
                               json={"accountId": aid, "commentId": cid, "message": rep})
             print("   ->", r.status_code, "" if r.ok else r.text[:200])
             if r.ok:
+                envoyes_ici += 1
                 state["repondus"].append(cid)
                 save(STATE, state)  # conserver chaque succes meme si un appel suivant echoue
                 envoyees.append(f"• {qui} : {text[:80]} → {rep}")
+                # pause au hasard : jamais un rythme regulier de robot
+                time.sleep(random.uniform(float(os.environ.get("PAUSE_MIN") or 30), float(os.environ.get("PAUSE_MAX") or 90)))
                 yield
             elif r.status_code == 429:
                 budget["reste"] += 1
