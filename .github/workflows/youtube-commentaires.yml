@@ -80,4 +80,4 @@ jobs:
           done
           echo "::error::Impossible de sauver la trace des commentaires"
           exit 1
-# Horaires reenregistres le 23 dec. 2026 (depot public).
+# Horaires reenregistres le 23 dec. 2026 (depot public). OK
