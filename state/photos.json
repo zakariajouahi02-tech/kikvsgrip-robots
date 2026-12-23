@@ -1,40 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-09T12": {
-      "title": "Raspberry Thumbprint Christmas Cookies",
-      "idea": "Raspberry Thumbprint Cookies",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18094b5dd5f7f030a06e5f"
-    },
-    "2026-12-09T14": {
-      "title": "Holiday Ham and Cheese Sliders",
-      "idea": "Holiday Ham and Cheese Sliders",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a7ff5ffeb40ba320b63f",
-      "reel_post_id": "6b18a912fde1f053ecf56bd0",
-      "reel": "09 h 30"
-    },
-    "2026-12-09T15": {
-      "title": "Chocolate Orange Truffles",
-      "idea": "Chocolate Orange Christmas Truffles",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a81efde1f053ecf569fa"
-    },
-    "2026-12-09T16": {
-      "title": "Easy Christmas Sangria Pitcher",
-      "idea": "Christmas Sangria",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a83e5ffeb40ba320b72d"
-    },
     "2026-12-09T17": {
       "title": "Pistachio Cranberry Biscotti",
       "idea": "Pistachio Cranberry Biscotti",
@@ -1554,9 +1520,58 @@
       "theme": "christmas",
       "style": "bande",
       "zernio_post_id": "6b2b904719dc667721643175"
+    },
+    "2026-12-24T12": {
+      "title": "Christmas Tuna Noodle Casserole",
+      "idea": "Classic Tuna Noodle Casserole",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2c068b6955ff8a26d57e67"
+    },
+    "2026-12-24T14": {
+      "title": "Christmas Tree Cheese Board",
+      "idea": "Christmas Tree Cheese Board",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2c06ab2f04e019be00bf94",
+      "reel_post_id": "6b2c07195f646c1ab70086a5",
+      "reel": "09 h 30"
+    },
+    "2026-12-24T15": {
+      "title": "Christmas Ambrosia Salad",
+      "idea": "Ambrosia Salad",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2c06cb54ce62f6defa4e66"
+    },
+    "2026-12-24T16": {
+      "title": "Grandma’s Swedish Meatballs",
+      "idea": "Grandma's Swedish Meatballs",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2c06ea5f646c1ab7008620"
+    },
+    "2026-12-24T17": {
+      "title": "Festive Snickerdoodle Christmas Cookies",
+      "idea": "Snickerdoodle Christmas Cookies",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2c070a0436922e62095457",
+      "reel_post_id": "6b2c07286955ff8a26d57f34",
+      "reel": "12 h 30"
     }
   },
-  "next_idea_christmas": 192,
-  "next_idea_prio": 89,
-  "compte_prio": 148
+  "next_idea_christmas": 194,
+  "next_idea_prio": 92,
+  "compte_prio": 153
 }
