@@ -47,6 +47,23 @@
         "Chicken Pot Pie"
       ],
       "zernio_post_id": "6b2951b073c121a8a16c7c94"
+    },
+    {
+      "date": "2026-12-24 00:00",
+      "style": "pick3",
+      "famille": "Cheesecakes",
+      "plats": [
+        "Turtle Cheesecake",
+        "Pumpkin Cheesecake",
+        "Caramel Apple Cheesecake",
+        "Raspberry Swirl Cheesecake",
+        "Oreo Cheesecake",
+        "Chocolate Cheesecake",
+        "Strawberry Cheesecake",
+        "Lemon Cheesecake",
+        "New York Cheesecake"
+      ],
+      "zernio_post_id": "6b2bdab7d9883db119b1c7cb"
     }
   ]
 }
