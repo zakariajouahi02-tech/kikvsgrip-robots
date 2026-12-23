@@ -1,0 +1,394 @@
+{
+ "_doc": "Banque de voix Red Kop (annonceur, voix Adam de vidIQ / ElevenLabs, effet robot ajoute en code). Generee une fois, reutilisee dans tous les reels.",
+ "voix": "Adam (pNInz6obpgDQGcFmaJgB)",
+ "lignes": [
+  {
+   "id": "fixe_00",
+   "texte": "Guess the flag!"
+  },
+  {
+   "id": "fixe_01",
+   "texte": "Find the odd flag!"
+  },
+  {
+   "id": "fixe_02",
+   "texte": "Can you pass all four levels?"
+  },
+  {
+   "id": "fixe_03",
+   "texte": "Easy at first... impossible at the end!"
+  },
+  {
+   "id": "fixe_04",
+   "texte": "Think you know African flags?"
+  },
+  {
+   "id": "fixe_05",
+   "texte": "Only true flag experts can beat level four!"
+  },
+  {
+   "id": "fixe_06",
+   "texte": "Level one. Easy!"
+  },
+  {
+   "id": "fixe_07",
+   "texte": "Level two. Medium!"
+  },
+  {
+   "id": "fixe_08",
+   "texte": "Level three. Hard!"
+  },
+  {
+   "id": "fixe_09",
+   "texte": "Level four. Impossible!"
+  },
+  {
+   "id": "fixe_10",
+   "texte": "Three!"
+  },
+  {
+   "id": "fixe_11",
+   "texte": "Two!"
+  },
+  {
+   "id": "fixe_12",
+   "texte": "One!"
+  },
+  {
+   "id": "fixe_13",
+   "texte": "Correct!"
+  },
+  {
+   "id": "fixe_14",
+   "texte": "Too easy?"
+  },
+  {
+   "id": "fixe_15",
+   "texte": "Last one!"
+  },
+  {
+   "id": "fixe_16",
+   "texte": "Next!"
+  },
+  {
+   "id": "fixe_17",
+   "texte": "Still perfect? Follow! The hard flags are coming!"
+  },
+  {
+   "id": "fixe_18",
+   "texte": "What's your score?"
+  },
+  {
+   "id": "fixe_19",
+   "texte": "How many did you spot?"
+  },
+  {
+   "id": "cest_ZA",
+   "texte": "It's South Africa!"
+  },
+  {
+   "id": "cest_KE",
+   "texte": "It's Kenya!"
+  },
+  {
+   "id": "cest_NG",
+   "texte": "It's Nigeria!"
+  },
+  {
+   "id": "cest_GH",
+   "texte": "It's Ghana!"
+  },
+  {
+   "id": "cest_ZM",
+   "texte": "It's Zambia!"
+  },
+  {
+   "id": "cest_FR",
+   "texte": "It's France!"
+  },
+  {
+   "id": "cest_GB",
+   "texte": "It's the United Kingdom!"
+  },
+  {
+   "id": "cest_DE",
+   "texte": "It's Germany!"
+  },
+  {
+   "id": "cest_ES",
+   "texte": "It's Spain!"
+  },
+  {
+   "id": "cest_PT",
+   "texte": "It's Portugal!"
+  },
+  {
+   "id": "cest_MA",
+   "texte": "It's Morocco!"
+  },
+  {
+   "id": "cest_EG",
+   "texte": "It's Egypt!"
+  },
+  {
+   "id": "cest_DZ",
+   "texte": "It's Algeria!"
+  },
+  {
+   "id": "cest_TN",
+   "texte": "It's Tunisia!"
+  },
+  {
+   "id": "cest_SN",
+   "texte": "It's Senegal!"
+  },
+  {
+   "id": "cest_CM",
+   "texte": "It's Cameroon!"
+  },
+  {
+   "id": "cest_CI",
+   "texte": "It's Ivory Coast!"
+  },
+  {
+   "id": "cest_IT",
+   "texte": "It's Italy!"
+  },
+  {
+   "id": "cest_BE",
+   "texte": "It's Belgium!"
+  },
+  {
+   "id": "cest_NL",
+   "texte": "It's the Netherlands!"
+  },
+  {
+   "id": "cest_CH",
+   "texte": "It's Switzerland!"
+  },
+  {
+   "id": "cest_SE",
+   "texte": "It's Sweden!"
+  },
+  {
+   "id": "cest_HR",
+   "texte": "It's Croatia!"
+  },
+  {
+   "id": "cest_BW",
+   "texte": "It's Botswana!"
+  },
+  {
+   "id": "cest_AO",
+   "texte": "It's Angola!"
+  },
+  {
+   "id": "cest_MZ",
+   "texte": "It's Mozambique!"
+  },
+  {
+   "id": "cest_RW",
+   "texte": "It's Rwanda!"
+  },
+  {
+   "id": "cest_UG",
+   "texte": "It's Uganda!"
+  },
+  {
+   "id": "cest_TZ",
+   "texte": "It's Tanzania!"
+  },
+  {
+   "id": "cest_SS",
+   "texte": "It's South Sudan!"
+  },
+  {
+   "id": "cest_OM",
+   "texte": "It's Oman!"
+  },
+  {
+   "id": "cest_BH",
+   "texte": "It's Bahrain!"
+  },
+  {
+   "id": "cest_SI",
+   "texte": "It's Slovenia!"
+  },
+  {
+   "id": "cest_SK",
+   "texte": "It's Slovakia!"
+  },
+  {
+   "id": "cest_LS",
+   "texte": "It's Lesotho!"
+  },
+  {
+   "id": "cest_SZ",
+   "texte": "It's Eswatini!"
+  },
+  {
+   "id": "cest_KM",
+   "texte": "It's Comoros!"
+  },
+  {
+   "id": "cest_DJ",
+   "texte": "It's Djibouti!"
+  },
+  {
+   "id": "cest_ER",
+   "texte": "It's Eritrea!"
+  },
+  {
+   "id": "cest_SC",
+   "texte": "It's Seychelles!"
+  },
+  {
+   "id": "cest_ST",
+   "texte": "It's Sao Tome and Principe!"
+  },
+  {
+   "id": "cest_IE",
+   "texte": "It's Ireland!"
+  },
+  {
+   "id": "cest_GN",
+   "texte": "It's Guinea!"
+  },
+  {
+   "id": "cest_ML",
+   "texte": "It's Mali!"
+  },
+  {
+   "id": "cest_SL",
+   "texte": "It's Sierra Leone!"
+  },
+  {
+   "id": "cest_IN",
+   "texte": "It's India!"
+  },
+  {
+   "id": "cest_YE",
+   "texte": "It's Yemen!"
+  },
+  {
+   "id": "cest_KW",
+   "texte": "It's Kuwait!"
+  },
+  {
+   "id": "cest_RO",
+   "texte": "It's Romania!"
+  },
+  {
+   "id": "cest_MC",
+   "texte": "It's Monaco!"
+  },
+  {
+   "id": "cest_LU",
+   "texte": "It's Luxembourg!"
+  },
+  {
+   "id": "cest_IS",
+   "texte": "It's Iceland!"
+  },
+  {
+   "id": "cest_NZ",
+   "texte": "It's New Zealand!"
+  },
+  {
+   "id": "cest_GA",
+   "texte": "It's Gabon!"
+  },
+  {
+   "id": "cest_NE",
+   "texte": "It's Niger!"
+  },
+  {
+   "id": "cest_AE",
+   "texte": "It's the UAE!"
+  },
+  {
+   "id": "cest_QA",
+   "texte": "It's Qatar!"
+  },
+  {
+   "id": "cest_TD",
+   "texte": "It's Chad!"
+  },
+  {
+   "id": "cest_ID",
+   "texte": "It's Indonesia!"
+  },
+  {
+   "id": "cest_NO",
+   "texte": "It's Norway!"
+  },
+  {
+   "id": "cest_AU",
+   "texte": "It's Australia!"
+  },
+  {
+   "id": "pasca_IT",
+   "texte": "Which one isn't Italy?"
+  },
+  {
+   "id": "pasca_CI",
+   "texte": "Which one isn't Ivory Coast?"
+  },
+  {
+   "id": "pasca_ML",
+   "texte": "Which one isn't Mali?"
+  },
+  {
+   "id": "pasca_SN",
+   "texte": "Which one isn't Senegal?"
+  },
+  {
+   "id": "pasca_CM",
+   "texte": "Which one isn't Cameroon?"
+  },
+  {
+   "id": "pasca_GA",
+   "texte": "Which one isn't Gabon?"
+  },
+  {
+   "id": "pasca_NE",
+   "texte": "Which one isn't Niger?"
+  },
+  {
+   "id": "pasca_EG",
+   "texte": "Which one isn't Egypt?"
+  },
+  {
+   "id": "pasca_AE",
+   "texte": "Which one isn't the UAE?"
+  },
+  {
+   "id": "pasca_QA",
+   "texte": "Which one isn't Qatar?"
+  },
+  {
+   "id": "pasca_TD",
+   "texte": "Which one isn't Chad?"
+  },
+  {
+   "id": "pasca_ID",
+   "texte": "Which one isn't Indonesia?"
+  },
+  {
+   "id": "pasca_SI",
+   "texte": "Which one isn't Slovenia?"
+  },
+  {
+   "id": "pasca_NL",
+   "texte": "Which one isn't the Netherlands?"
+  },
+  {
+   "id": "pasca_NO",
+   "texte": "Which one isn't Norway?"
+  },
+  {
+   "id": "pasca_AU",
+   "texte": "Which one isn't Australia?"
+  }
+ ]
+}

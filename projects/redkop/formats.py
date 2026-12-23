@@ -229,7 +229,9 @@ GRILLES = {4: (2, 2, 440), 6: (2, 3, 340), 9: (3, 3, 300)}
 
 
 def odd_flag(spec):
-    """spec = {"cta": true, "rounds": [{"code": "MA", "n": 4, "mode": "swap", "fake": 2, "level": "EASY"}, ...]}"""
+    """spec = {"cta": true, "rounds": [{"code": "TD", "odd": "RO", "n": 6, "fake": 4, "level": "HARD"}, ...]}
+    « odd » = un vrai drapeau d'un autre pays qui ressemble (on dit lequel a la revelation : « IT'S ROMANIA, NOT CHAD! »).
+    Ancien mode sans « odd » : « mode » swap / mirror / shade (faux drapeau invente)."""
     rounds = spec["rounds"]
     THINK, REVEAL, IN = spec.get("think", 5.0), 1.6, 0.45
     per = IN + THINK + REVEAL
@@ -299,12 +301,16 @@ def odd_flag(spec):
             zoom += 0.14 * k
             cx, cy = W / 2 + (fx - W / 2) * k, GCY + (fy - GCY) * k
         dx, dy = rk.secousse(u, t_rev, 18)
-        hud(ctx, t, "FIND THE ODD FLAG", i, n, lvl, col)
+        sosie = "odd" in r
+        hud(ctx, t, f"WHICH ONE ISN'T {nom(r['code']).upper()}?" if sosie else "FIND THE ODD FLAG", i, n, lvl, col)
         ctx.save()
         rk.camera(ctx, zoom, dx, dy, cx=cx, cy=cy)
         real = rk.flag_surface(r["code"], int(cw), int(ch))
-        force = {"HARD": 0.32, "EXPERT": 0.22, "IMPOSSIBLE": 0.16}.get(lvl, 0.45)
-        fake = rk.flag_surface(r["code"], int(cw), int(ch), r["mode"], force)
+        if sosie:  # un vrai drapeau d'un autre pays qui ressemble (on peut dire lequel a la revelation)
+            fake = rk.flag_surface(r["odd"], int(cw), int(ch))
+        else:
+            force = {"HARD": 0.32, "EXPERT": 0.22, "IMPOSSIBLE": 0.16}.get(lvl, 0.45)
+            fake = rk.flag_surface(r["code"], int(cw), int(ch), r["mode"], force)
         for k, (x, y) in enumerate(pos):
             if i == 0 and u < IN:
                 s, rot = 1.0, 0.0
@@ -329,7 +335,7 @@ def odd_flag(spec):
                 ctx.translate(fx, fy - ch / 2 - 40)
                 ctx.rotate(-0.08)
                 ctx.scale(sc, sc)
-                rk.pastille(ctx, "FAKE!", 0, 0, 42, RED, WHITE)
+                rk.pastille(ctx, (nom(r["odd"]).upper() + "!") if sosie else "FAKE!", 0, 0, 42, RED, WHITE)
                 ctx.restore()
         ctx.restore()
         rk.logo(ctx)
@@ -337,8 +343,11 @@ def odd_flag(spec):
             left = THINK - max(0.0, u - IN)
             rk.barre_temps(ctx, min(1, left / THINK), str(max(1, math.ceil(left - 1e-6))), y=1450, t=max(0.0, u - IN))
         else:
-            hint = {"swap": "COLORS SWAPPED", "mirror": "FLIPPED", "shade": "WRONG SHADE"}[r["mode"]]
-            rk.pastille(ctx, hint, W / 2, 1450, 42, WHITE, INK)
+            if sosie:
+                hint = f"IT'S {nom(r['odd']).upper()}, NOT {nom(r['code']).upper()}!"
+            else:
+                hint = {"swap": "COLORS SWAPPED", "mirror": "FLIPPED", "shade": "WRONG SHADE"}[r["mode"]]
+            rk.pastille(ctx, hint, W / 2, 1450, 40 if len(hint) < 30 else 32, WHITE, INK)
             rk.flash(ctx, u, t_rev, 0.16, WHITE, 0.4)
         if not reveal and THINK - (u - IN) < 1.0 and u > IN:
             rk.flash(ctx, (u - IN) % 1.0, 0.0, 0.25, RED, 0.18)

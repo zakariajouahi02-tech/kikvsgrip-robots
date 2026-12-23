@@ -625,6 +625,54 @@
    "regions": [
     "africa"
    ]
+  },
+  "HR": {
+   "name": "Croatia",
+   "regions": [
+    "world"
+   ]
+  },
+  "SI": {
+   "name": "Slovenia",
+   "regions": [
+    "world"
+   ]
+  },
+  "SK": {
+   "name": "Slovakia",
+   "regions": [
+    "world"
+   ]
+  },
+  "LU": {
+   "name": "Luxembourg",
+   "regions": [
+    "world"
+   ]
+  },
+  "MC": {
+   "name": "Monaco",
+   "regions": [
+    "world"
+   ]
+  },
+  "BO": {
+   "name": "Bolivia",
+   "regions": [
+    "world"
+   ]
+  },
+  "IS": {
+   "name": "Iceland",
+   "regions": [
+    "world"
+   ]
+  },
+  "RO": {
+   "name": "Romania",
+   "regions": [
+    "world"
+   ]
   }
  }
 }
