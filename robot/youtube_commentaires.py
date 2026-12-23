@@ -61,11 +61,14 @@ THANKS = ["Thanks for watching! ⚽", "Glad you liked it! 🙌", "Kik and Grip s
 CTA = {
     "youtube": ["Subscribe for more! 🔔", "Subscribe so you don't miss the next rule 👀",
                 "New challenge every day, subscribe! ⚽🧤", "Subscribe for Part 2! 🔥"],
-    "tiktok": ["Follow for more flag challenges! 🌍", "Follow so you don't miss the next rule 👀",
-               "New challenge every day, follow Kik & Grip ⚽🧤", "Follow for Part 2! 🔥",
-               "Follow, tomorrow's rule is even harder 😏"],
+    "facebook": ["Follow for more flag challenges! 🌍", "Follow so you don't miss the next rule 👀",
+                 "New challenge every day, follow Kik & Grip ⚽🧤", "Follow for Part 2! 🔥",
+                 "Follow, tomorrow's rule is even harder 😏"],
+    # TikTok : on fait passer l'audience vers YouTube (lien non cliquable : on dit quoi chercher)
+    "tiktok": ["Full version on YouTube: search Kik vs Grip 🔍", "Follow for more flag challenges! 🌍",
+               "All the rules in one video on YouTube, search Kik vs Grip 🔍", "Follow so you don't miss the next rule 👀",
+               "The full tournament is on YouTube: Kik vs Grip ⚽🧤", "Follow for Part 2! 🔥"],
 }
-CTA["facebook"] = CTA["tiktok"]
 CTA_DEMANDE = {"youtube": "Subscribe so you don't miss it 👀", "tiktok": "Follow so you don't miss it 👀",
                "facebook": "Follow so you don't miss it 👀"}
 POSITIF = re.compile(r"\b(nice|love|loved|cool|great|amazing|awesome|best|funny|lol|lmao|good|wow|cute|fun|epic|"
