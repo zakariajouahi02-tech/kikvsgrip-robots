@@ -261,6 +261,7 @@ class Mixeur:
         self.journal = []
         self.vox = np.zeros_like(self.fx)
         self._vcache = {}
+        self._fin_voix = -1.0  # une seule voix a la fois : une phrase attend que la precedente soit finie
 
     def _place(self, buf, t, s, g):
         i = int(t * SR)
@@ -290,7 +291,9 @@ class Mixeur:
             x = decode(path, af=f"atempo={tp}" if tp != 1 else None)
             x = x / (np.abs(x).max() + 1e-9)
             self._vcache[k] = robot(x, rf)
+        t = max(t, self._fin_voix + 0.08)
         self._place(self.vox, t, self._vcache[k], gain * v.get("gain", 1.0))
+        self._fin_voix = t + len(self._vcache[k]) / SR
         self.journal.append((round(t, 3), "voix", os.path.basename(path)))
         return len(self._vcache[k]) / SR
 

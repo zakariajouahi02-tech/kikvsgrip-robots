@@ -223,9 +223,9 @@
   }
  },
  "voix": {
-  "robot": 0.45,
+  "robot": 0.3,
   "tempo": 1.08,
   "gain": 1.15,
-  "_doc": "Annonceur Adam (vidIQ), effet robot fait en code. robot 0 = naturel, 0.3 leger, 0.5 net, 0.8 tres robot."
+  "_doc": "Annonceur Adam (vidIQ), effet robot fait en code. robot 0 = naturel, 0.3 leger (actuel, plus clair), 0.5 net, 0.8 tres robot. Une seule phrase a la fois (file d'attente dans Mixeur.parole)."
  }
 }
