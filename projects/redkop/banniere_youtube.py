@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Banniere YouTube 2560x1440 de la chaine VEXO Flag Quiz.
+"""Banniere YouTube 2560x1440 de la chaine VEXO (jeux de drapeaux, plusieurs jeux).
 Zone sure (visible partout, cell compris) : 1546x423 au centre. Le texte et VEXO restent dedans,
 les drapeaux de deco debordent sur les cotes (ordi, tele)."""
 import math, os
@@ -51,9 +51,20 @@ def banniere(guide=False):
     # zone sure : VEXO a gauche, texte a droite
     vexo.vexo(c, SX0 + 175, SY0 + 238, 0.42, "montre", t=1.2, accent=rk.RED, bouche=0.6)
     cx = SX0 + 950
-    texte(c, "GUESS THE FLAG", cx, SY0 + 112, 112, WHITE, TITLE, stroke=14)
-    rk.pastille(c, "EASY  >  MEDIUM  >  HARD  >  IMPOSSIBLE", cx, SY0 + 238, 40, GOLD, INK, padx=34)
-    texte(c, "NEW SHORTS EVERY DAY  ·  CAN YOU BEAT LEVEL 4?", cx, SY0 + 345, 40, WHITE, BODY, stroke=6)
+    texte(c, "FLAG GAMES", cx, SY0 + 92, 140, WHITE, TITLE, stroke=16)
+    # les jeux de la chaine, aux couleurs des niveaux
+    rangees = [[("GUESS THE FLAG", "EASY"), ("ODD ONE OUT", "MEDIUM"), ("ELIMINATION", "HARD")],
+               [("LAST ONE STANDING", "IMPOSSIBLE"), ("+ MORE GAMES", None)]]
+    for i, rang in enumerate(rangees):
+        taille, pad, gap = 34, 28, 22
+        c.select_font_face(BODY); c.set_font_size(taille)
+        larg = [c.text_extents(t)[2] + 2 * pad for t, _ in rang]
+        x = cx - (sum(larg) + gap * (len(rang) - 1)) / 2
+        for (t, lvl), w in zip(rang, larg):
+            bg = LVL_COL[lvl] if lvl else GOLD
+            rk.pastille(c, t, x + w / 2, SY0 + 212 + i * 74, taille, bg, WHITE if lvl else INK, padx=pad)
+            x += w + gap
+    texte(c, "NEW GAMES EVERY DAY  ·  CAN YOU BEAT LEVEL 4?", cx, SY0 + 372, 36, WHITE, BODY, stroke=6)
 
     if guide:  # controle : zone sure et bande de l'ordi
         c.set_line_width(4); c.set_source_rgba(0, 1, 1, 0.9)
