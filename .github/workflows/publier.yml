@@ -113,3 +113,4 @@ jobs:
           git commit -m "Robot : historique $(date -u +%F_%H%M)" || echo "Rien a sauver"
           git pull --rebase -q || true
           git push || echo "Rien a pousser"
+# Horaires reenregistres le 23 dec. 2026 (depot public).

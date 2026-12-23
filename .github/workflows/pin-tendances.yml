@@ -55,3 +55,4 @@ jobs:
             git pull --rebase -q && git push -q && break
             sleep $((5 + RANDOM % 10))
           done
+# Horaires reenregistres le 23 dec. 2026 (depot public).
