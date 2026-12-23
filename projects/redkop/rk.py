@@ -663,3 +663,103 @@ def bouton_follow(ctx, cx, cy, s=1.0):
     ctx.fill()
     texte(ctx, "+  FOLLOW", 0, 0, 56, WHITE, TITLE)
     ctx.restore()
+
+
+# =====================================================================================
+# ANIMATEUR : robot presentateur (original, propre a la marque). Il se cache derriere le drapeau,
+# sa visiere s'allume quand il parle (barres qui suivent la voix), il cligne, reagit (content, choque).
+# =====================================================================================
+CYAN = hx("#3DF5FF")
+ACIER, ACIER2 = hx("#2A3142"), hx("#3A4358")
+
+
+def robot_tete(ctx, cx, cy, s=1.0, t=0.0, bouche=0.0, humeur="neutre", accent=RED, regard=0.0):
+    """Tete du robot (dessinee AVANT le drapeau pour qu'il soit derriere). bouche 0..1 = volume de la voix."""
+    ctx.save()
+    ctx.translate(cx, cy + 6 * math.sin(t * 2.2))
+    ctx.scale(s, s)
+    ctx.rotate(0.04 * math.sin(t * 1.3))
+    # antenne
+    ctx.set_source_rgb(*ACIER2)
+    ctx.set_line_width(10)
+    ctx.move_to(0, -120)
+    ctx.line_to(8 * math.sin(t * 3), -185)
+    ctx.stroke()
+    glow = 0.6 + 0.4 * abs(math.sin(t * 4))
+    ctx.set_source_rgba(*accent, glow)
+    ctx.arc(8 * math.sin(t * 3), -192, 20, 0, 2 * math.pi)
+    ctx.fill()
+    # oreilles
+    for sx in (-1, 1):
+        ctx.set_source_rgb(*ACIER2)
+        rrect(ctx, sx * 170 - 22, -50, 44, 100, 18)
+        ctx.fill()
+        ctx.set_source_rgb(*accent)
+        rrect(ctx, sx * 170 - 10, -30, 20, 60, 8)
+        ctx.fill()
+    # tete
+    g = cairo.LinearGradient(0, -130, 0, 130)
+    g.add_color_stop_rgb(0, *ACIER2)
+    g.add_color_stop_rgb(1, *ACIER)
+    ctx.set_source(g)
+    rrect(ctx, -160, -125, 320, 250, 60)
+    ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.12)
+    rrect(ctx, -140, -112, 280, 40, 20)
+    ctx.fill()
+    # visiere
+    ctx.set_source_rgb(0.02, 0.03, 0.05)
+    rrect(ctx, -125, -75, 250, 160, 40)
+    ctx.fill()
+    ex = 14 * regard
+    # yeux
+    cligne = 1.0
+    ph = t % 3.7
+    if ph < 0.12:
+        cligne = max(0.1, abs(ph - 0.06) / 0.06)
+    ctx.set_source_rgb(*CYAN)
+    for sx in (-1, 1):
+        x = sx * 52 + ex
+        if humeur == "content":
+            ctx.set_line_width(12)
+            ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+            ctx.arc_negative(x, -10, 26, -0.2, math.pi + 0.2) if False else ctx.arc(x, 0, 26, math.pi + 0.3, 2 * math.pi - 0.3)
+            ctx.stroke()
+        elif humeur == "choc":
+            ctx.arc(x, -15, 30, 0, 2 * math.pi)
+            ctx.fill()
+            ctx.set_source_rgb(0.02, 0.03, 0.05)
+            ctx.arc(x, -15, 12, 0, 2 * math.pi)
+            ctx.fill()
+            ctx.set_source_rgb(*CYAN)
+        else:
+            h = 46 * cligne
+            rrect(ctx, x - 20, -15 - h / 2, 40, h, 14)
+            ctx.fill()
+    # bouche : barres d'egaliseur qui suivent la voix
+    n = 7
+    for k in range(n):
+        amp = bouche * (0.45 + 0.55 * abs(math.sin(t * 23 + k * 1.7)))
+        hh = 6 + 34 * amp
+        x = -60 + k * 20
+        ctx.set_source_rgba(*CYAN, 0.55 + 0.45 * min(1, bouche * 2))
+        rrect(ctx, x - 6, 52 - hh / 2, 12, hh, 5)
+        ctx.fill()
+    ctx.restore()
+
+
+def robot_main(ctx, x, y, s=1.0, cote=1, t=0.0):
+    """Main du robot qui tient le bord du drapeau (dessinee APRES le drapeau)."""
+    ctx.save()
+    ctx.translate(x, y + 3 * math.sin(t * 2.2))
+    ctx.scale(s * cote, s)
+    ctx.set_source_rgb(*ACIER2)
+    rrect(ctx, -34, -30, 68, 56, 20)
+    ctx.fill()
+    for k in range(3):
+        rrect(ctx, -30 + k * 22, 14, 18, 40, 9)
+        ctx.fill()
+    ctx.set_source_rgba(1, 1, 1, 0.15)
+    rrect(ctx, -26, -24, 52, 12, 6)
+    ctx.fill()
+    ctx.restore()
