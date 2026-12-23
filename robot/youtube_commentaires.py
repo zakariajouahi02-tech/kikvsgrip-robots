@@ -235,7 +235,7 @@ def traiter(PLATEFORME, dem, budget):
     posts = first_list(data)
     print(f"{len(posts)} video(s) avec des commentaires")
     if posts:
-        print("Exemple de video :", json.dumps(posts[0], ensure_ascii=False)[:700])
+        print("Champs video :", sorted(posts[0].keys()))  # jamais de contenu : depot public
     envoyees, pour_zak, shown = [], [], False
     demandes_vues = []
     demande_ids = {(x.get("platform"), str(x.get("comment_id"))) for x in dem["en_attente"] + dem["faits"] if isinstance(x, dict)}
@@ -265,15 +265,15 @@ def traiter(PLATEFORME, dem, budget):
         print(f"VIDEO {titre[:50]!r} : {len(first_list(cm))} commentaire(s)")
         for c in first_list(cm):
             if not shown:
-                print("Exemple :", json.dumps(c, ensure_ascii=False)[:700])
+                print("Champs commentaire :", sorted(c.keys()))  # jamais de nom ni de texte : depot public
                 shown = True
             cid = c.get("commentId") or c.get("id")
             frm = c.get("from") or {}
             tout = os.environ.get("TOUT") == "true"
             if tout and cid and not owner(c):
                 tx = text_of(c)
-                print(f"TOUT | {titre[:30]} | {frm.get('name') or frm.get('username')} | {tx[:140]!r} | "
-                      f"{reponse(tx, cid, names, hidden, subj)[1]}")
+                print(f"TOUT | {titre[:30]} | commentaire ...{str(cid)[-6:]} | "
+                      f"{reponse(tx, cid, names, hidden, subj)[1]}")  # detail seulement sur Telegram
                 continue
             forcer = any(b.lower() in text_of(c).lower() for b in MANUEL)
             if not cid or owner(c) or (not tout and (
@@ -300,16 +300,16 @@ def traiter(PLATEFORME, dem, budget):
             if rep is None:
                 if why not in ("vide",):
                     pour_zak.append(f"• {qui} ({titre}) : {text[:150]}  [{why}]")
-                    print(f"POUR ZAK {qui} : {text[:150]!r} [{why}]")
+                    print(f"POUR ZAK : commentaire ...{str(cid)[-6:]} [{why}]")  # nom et texte : Telegram seulement
                 state["signales"].append(cid)
                 continue
             if why not in ("trouve", "poland", "messi", "merci", "manuel") and (PLATEFORME, str(cid)) not in demande_ids:
                 demande_ids.add((PLATEFORME, str(cid)))
-                dem["en_attente"].append({"pays": why, "par": qui, "platform": PLATEFORME, "comment_id": cid,
+                dem["en_attente"].append({"pays": why, "platform": PLATEFORME, "comment_id": cid,
                                           "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
             if not budget['reste']:
                 continue
-            print(f"{qui} : {text[:100]!r} -> {rep!r}")
+            print(f"commentaire ...{str(cid)[-6:]} -> {rep!r}")
             # Reserver avant le POST : une coupure peut masquer une livraison.
             budget["reste"] -= 1
             if dry:
@@ -320,7 +320,7 @@ def traiter(PLATEFORME, dem, budget):
             h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"yt-reply:{cid}" if PLATEFORME != "facebook" else f"kikvsgrip:reply:{cid}"))
             r = requests.post(f"{API}/inbox/comments/{pid}", headers=h, timeout=60,
                               json={"accountId": aid, "commentId": cid, "message": rep})
-            print("   ->", r.status_code, r.text[:200])
+            print("   ->", r.status_code, "" if r.ok else r.text[:200])
             if r.ok:
                 state["repondus"].append(cid)
                 save(STATE, state)  # conserver chaque succes meme si un appel suivant echoue

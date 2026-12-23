@@ -76,8 +76,8 @@ def main():
     tous = list(walk(comment_list(r.json())))
     page_ids = {str(acc.get("platformUserId")), str(acc.get("_id"))}
     for c, parent in tous:
-        frm = c.get("from") or {}
-        print(f"- {'  (reponse) ' if parent else ''}{frm.get('name')}: {text_of(c)[:200]}  [id {c.get('commentId') or c.get('id')}]")
+        # Pas de nom d'auteur dans les journaux (depot public). Texte court pour retrouver le bon commentaire.
+        print(f"- {'  (reponse) ' if parent else ''}{text_of(c)[:80]}  [id {c.get('commentId') or c.get('id')}]")
 
     if not cherche:
         if message and os.environ.get("RACINE") == "1":  # commentaire de la page sur la publication elle-meme

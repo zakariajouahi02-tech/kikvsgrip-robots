@@ -176,7 +176,7 @@ def main():
             continue
         comments = list(walk(comment_list(r.json())))
         if comments and not shown_shape:
-            print("Exemple de commentaire :", json.dumps(comments[0], ensure_ascii=False)[:600])
+            print("Champs commentaire :", sorted(comments[0].keys()))  # jamais de nom ni de texte : depot public
             shown_shape = True
         for c in comments:
             cid = c.get("commentId") or c.get("id")
@@ -191,11 +191,10 @@ def main():
             country = find_country(text, names)
             if not country or country in set(cfg.get("pays_exclus", [])):
                 continue  # pas de pays, ou un pays qu'on ne fera jamais (raisons politiques)
-            who = frm.get("name") or frm.get("username") or ""
-            dem["en_attente"].append({"pays": country, "par": who, "platform": "facebook", "comment_id": cid,
+            dem["en_attente"].append({"pays": country, "platform": "facebook", "comment_id": cid,
                                       "post_id": pid, "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
             new_req += 1
-            print(f"Demande : {who} veut {country}")
+            print(f"Demande : {country}")
             if opts["repondre"] and c.get("canReply", True):
                 h = dict(headers)
                 h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"kikvsgrip:reply:{cid}"))

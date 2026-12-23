@@ -5,7 +5,7 @@ Envoie un message Telegram apres chaque passage du robot Kik vs Grip.
 Variables d'environnement :
   TELEGRAM_BOT_TOKEN  jeton du bot donne par @BotFather (secret GitHub)
   TELEGRAM_CHAT_ID    optionnel. Sinon, le robot trouve la conversation tout seul
-                      (il faut avoir envoye /start au bot) et la garde dans state/telegram.json
+                      (il faut avoir envoye /start au bot). Rien n est garde dans le depot (public).
   JOB_STATUS          success, failure ou cancelled (fourni par GitHub Actions)
   DRY_RUN             true si c'etait un test sans publication
   PROJECT_DISPLAY     nom affiche (defaut : Kik vs Grip)
@@ -52,10 +52,8 @@ def find_chat_id(token):
     if chat_id is None:
         warn("Aucune conversation trouvee. Ouvre ton bot dans Telegram et envoie-lui /start.")
         return None
-    os.makedirs(os.path.dirname(CHAT_FILE), exist_ok=True)
-    with open(CHAT_FILE, "w", encoding="utf-8") as fh:
-        json.dump({"chat_id": chat_id}, fh, indent=2)
-    print(f"Conversation Telegram trouvee et gardee dans state/telegram.json")
+    # Depot public : on ne garde plus la conversation dans un fichier. Le secret TELEGRAM_CHAT_ID suffit.
+    print("Conversation Telegram trouvee (non enregistree). Mets-la dans le secret TELEGRAM_CHAT_ID.")
     return str(chat_id)
 
 
