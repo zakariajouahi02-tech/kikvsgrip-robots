@@ -1,0 +1,32 @@
+name: Kik vs Grip - Tests de fiabilite (hors ligne)
+on:
+  pull_request:
+    paths:
+      - 'robot/**'
+      - 'tests/test_robot_reliability.py'
+      - '.github/workflows/kik-reliability-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'robot/**'
+      - 'tests/test_robot_reliability.py'
+      - '.github/workflows/kik-reliability-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            /robot/
+            /tests/test_robot_reliability.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow
+      - run: python -m unittest discover -s tests -p test_robot_reliability.py -v
