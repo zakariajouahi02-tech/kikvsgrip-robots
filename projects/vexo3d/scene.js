@@ -417,38 +417,26 @@ window.renderScene = (nom, t = 0) => {
   document.getElementById('hud').innerHTML = hud;
   return true;
 };
-Promise.all([...['ma', 'ng', 'br', 'eg', 'jp', 'fr', 'ca', 'de'].map(loadFlag), document.fonts.load('100px ArchivoBlack')]).then(() => { window.pret = true; });
 
 // =====================================================================
 // JEU : « IF YOUR FLAG HAS... YOU FALL » (arene a trappes, un seul pays reste)
 // =====================================================================
-const EP = {
-  pays: [['ma', 'MOROCCO'], ['fr', 'FRANCE'], ['ng', 'NIGERIA'], ['eg', 'EGYPT'], ['ca', 'CANADA'], ['br', 'BRAZIL'], ['jp', 'JAPAN'], ['de', 'GERMANY']],
-  manches: [
-    { mot: 'BLUE', puce: '#2D7DF6', tombent: ['fr', 'br'], out: 'FRANCE + BRAZIL OUT!' },
-    { mot: 'BLACK', puce: '#10131A', tombent: ['eg', 'de'], out: 'EGYPT + GERMANY OUT!' },
-    { mot: 'A LEAF', puce: '#E63946', tombent: ['ca'], out: 'BYE BYE CANADA!' },
-    { mot: 'A CIRCLE', puce: '#7B5CFF', tombent: ['jp'], out: 'JAPAN IS OUT!' },
-    { mot: 'A STAR', puce: '#FF8A3D', tombent: ['ma'], out: 'MOROCCO FALLS!', finale: true },
-  ],
-  gagnant: 'ng', nomGagnant: 'NIGERIA',
-  // durees des lignes de voix (s), deja accelerees (tempo du profil)
-  voix: [3.160816, 2.925714, 2.194286, 2.925714, 2.35102, 2.76898, 1.645714, 2.925714, 1.802449, 4.127347, 3.552653, 4.127347].map((d) => d / 1.08),
-};
-const HOOK = 3.0, MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3, SORTIE = 4.5;
-const S = EP.manches.map((_, i) => HOOK + i * MANCHE);
-const F = S.map((s) => s + CHUTE);
-const OUT = S[4] + FINALE, DUREE = OUT + SORTIE, VICT = F[4] + 1.6, RETOUR = DUREE - 1.3;
-const chuteDe = {}; EP.manches.forEach((m, i) => m.tombent.forEach((c) => { chuteDe[c] = F[i]; }));
-// horaire des voix (meme regle de file d'attente que core/audio : une phrase attend la precedente)
-const PAROLES = []; {
-  const dem = [[0.05, 0]]; S.forEach((s, i) => { dem.push([s, 1 + 2 * i]); dem.push([F[i] + 0.05, 2 + 2 * i]); }); dem.push([OUT + 0.1, 11]);
+let EP, S, F, OUT, DUREE, VICT, RETOUR, NM, chuteDe, PAROLES, EVTS;
+const HOOK = 3.0, MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3;
+function initEpisode(ep) {
+  EP = ep; EP.voix = EP.voix.map((d) => d / 1.08); NM = EP.manches.length;
+  S = EP.manches.map((_, i) => HOOK + i * MANCHE); F = S.map((s) => s + CHUTE);
+  OUT = S[NM - 1] + FINALE; DUREE = OUT + (EP.sortie ?? 4.5); VICT = F[NM - 1] + 1.6; RETOUR = DUREE - 1.3;
+  chuteDe = {}; EP.manches.forEach((m, i) => m.tombent.forEach((c) => { chuteDe[c] = F[i]; }));
+  // horaire des voix (meme regle de file d'attente que core/audio : une phrase attend la precedente)
+  PAROLES = [];
+  const dem = [[0.05, 0]]; S.forEach((s, i) => { dem.push([s, 1 + 2 * i]); dem.push([F[i] + 0.05, 2 + 2 * i]); }); dem.push([OUT + 0.1, 2 * NM + 1]);
   let fin = -1; for (const [t, l] of dem) { const d = Math.max(t, fin + 0.08); PAROLES.push({ t: d, ligne: l, fin: d + EP.voix[l] }); fin = d + EP.voix[l]; }
+  EVTS = [{ t: 0, nom: 'apparition' }];
+  S.forEach((s, i) => { EVTS.push({ t: s, nom: 'transition' }); for (let k = 0; k < 5; k++) EVTS.push({ t: s + PENSE + k, nom: k === 4 ? 'tic_final' : 'tic' }); EVTS.push({ t: F[i], nom: 'elimination' }); });
+  EVTS.push({ t: VICT, nom: 'victoire' }, { t: OUT, nom: 'cta' });
+  window.jeuInfo = { nom: EP.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES };
 }
-const EVTS = [{ t: 0, nom: 'apparition' }];
-S.forEach((s, i) => { EVTS.push({ t: s, nom: 'transition' }); for (let k = 0; k < 5; k++) EVTS.push({ t: s + PENSE + k, nom: k === 4 ? 'tic_final' : 'tic' }); EVTS.push({ t: F[i], nom: 'elimination' }); });
-EVTS.push({ t: VICT, nom: 'victoire' }, { t: OUT, nom: 'cta' });
-window.jeuInfo = { duree: DUREE, evenements: EVTS, paroles: PAROLES };
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lisse = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
@@ -510,7 +498,7 @@ function majJeu(t) {
   for (const f of F) { const d = t - f - 0.55; if (d > 0 && d < 0.6) { const k = 0.28 * Math.exp(-6 * d); sx += k * Math.sin(d * 70); sy += k * Math.cos(d * 55); } }
   cam.position.set(Math.sin(a) * Rc + sx, hc + sy, Math.cos(a) * Rc);
   cam.lookAt(gagn.x * z * 0.7, 2.3 - 0.6 * z, gagn.z * z * 0.7);
-  const mi = S.findIndex((s, i) => t >= s && t < (i < 4 ? S[i + 1] : OUT));
+  const mi = S.findIndex((s, i) => t >= s && t < (i < NM - 1 ? S[i + 1] : OUT));
   const pense = mi >= 0 && t >= S[mi] + PENSE && t < F[mi];
   for (const j of joueurs) {
     const lac = Math.atan2(cam.position.x - j.x, cam.position.z - j.z);
@@ -585,16 +573,16 @@ function hudJeu(t, o = {}) {
   }
   if (o.couverture) { txt('WHICH FLAG', W / 2, 235, 128, { rot: -0.03 }); txt('SURVIVES?', W / 2, 375, 150, { c: '#FFD23F', rot: -0.03 }); return; }
   const reste = joueurs.filter((j) => j.tc === null || t < j.tc + 0.7 || t > RETOUR + 0.6).length;
-  const mi = S.findIndex((s, i) => t >= s && t < (i < 4 ? S[i + 1] : OUT));
+  const mi = S.findIndex((s, i) => t >= s && t < (i < NM - 1 ? S[i + 1] : OUT));
   if (t < HOOK) {
     const k = rebond(t / 0.01 > 1 ? 1 : 1); // la premiere image est deja complete
-    txt('ONLY 1 FLAG', W / 2, 235, 124, { s: k }); txt('SURVIVES!', W / 2, 370, 150, { s: k, c: '#FFD23F' });
+    txt(EP.accroche[0], W / 2, 235, 124, { s: k }); txt(EP.accroche[1], W / 2, 370, 150, { s: k, c: '#FFD23F' });
     if (t > 1.3) puce('IS IT YOURS?', W / 2, 1420, 84, '#E63946', { s: rebond((t - 1.3) / 0.3) });
   } else if (mi >= 0) {
     const m = EP.manches[mi], ts = t - S[mi];
     if (t < F[mi]) {
       txt(m.finale ? 'FINAL! IF YOUR FLAG HAS' : 'IF YOUR FLAG HAS', W / 2, 215, m.finale ? 66 : 78, { s: rebond(ts / 0.25) });
-      puce(m.mot, W / 2, 365, 150, m.puce, { s: rebond((ts - 0.12) / 0.3), rot: -0.02 });
+      puce(m.mot, W / 2, 365, m.mot.length > 9 ? 104 : 150, m.puce, { s: rebond((ts - 0.12) / 0.3), rot: -0.02 });
       if (ts > 0.5) txt('...YOU FALL!', W / 2, 520, 78, { c: '#FFD23F', s: rebond((ts - 0.5) / 0.25) });
       if (ts >= PENSE) { // chrono 5 s
         const tau = ts - PENSE, n = 5 - Math.floor(tau), fr = tau % 1, s = 1 + 0.22 * Math.exp(-9 * fr);
@@ -635,3 +623,12 @@ window.imageJeu = (t, o = {}) => {
   hudJeu(t, o);
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 };
+
+const QS = new URLSearchParams(location.search);
+(async () => {
+  const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();
+  initEpisode(ep);
+  const codes = [...new Set(['ma', 'ng', 'br', 'eg', 'jp', 'fr', ...ep.pays.map((p) => p[0])])];
+  await Promise.all([...codes.map(loadFlag), document.fonts.load('100px ArchivoBlack')]);
+  window.pret = true;
+})();

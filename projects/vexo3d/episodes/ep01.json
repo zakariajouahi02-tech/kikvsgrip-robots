@@ -1,0 +1,103 @@
+{
+ "nom": "vexo-ep01-fall",
+ "accroche": [
+  "ONLY 1 FLAG",
+  "SURVIVES!"
+ ],
+ "pays": [
+  [
+   "ma",
+   "MOROCCO"
+  ],
+  [
+   "fr",
+   "FRANCE"
+  ],
+  [
+   "ng",
+   "NIGERIA"
+  ],
+  [
+   "eg",
+   "EGYPT"
+  ],
+  [
+   "ca",
+   "CANADA"
+  ],
+  [
+   "br",
+   "BRAZIL"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "de",
+   "GERMANY"
+  ]
+ ],
+ "manches": [
+  {
+   "mot": "BLUE",
+   "puce": "#2D7DF6",
+   "tombent": [
+    "fr",
+    "br"
+   ],
+   "out": "FRANCE + BRAZIL OUT!"
+  },
+  {
+   "mot": "BLACK",
+   "puce": "#10131A",
+   "tombent": [
+    "eg",
+    "de"
+   ],
+   "out": "EGYPT + GERMANY OUT!"
+  },
+  {
+   "mot": "A LEAF",
+   "puce": "#E63946",
+   "tombent": [
+    "ca"
+   ],
+   "out": "BYE BYE CANADA!"
+  },
+  {
+   "mot": "A CIRCLE",
+   "puce": "#7B5CFF",
+   "tombent": [
+    "jp"
+   ],
+   "out": "JAPAN IS OUT!"
+  },
+  {
+   "mot": "A STAR",
+   "puce": "#FF8A3D",
+   "tombent": [
+    "ma"
+   ],
+   "out": "MOROCCO FALLS!",
+   "finale": true
+  }
+ ],
+ "gagnant": "ng",
+ "nomGagnant": "NIGERIA",
+ "sortie": 4.5,
+ "voix": [
+  3.160816,
+  2.925714,
+  2.194286,
+  2.925714,
+  2.35102,
+  2.76898,
+  1.645714,
+  2.925714,
+  1.802449,
+  4.127347,
+  3.552653,
+  4.127347
+ ]
+}

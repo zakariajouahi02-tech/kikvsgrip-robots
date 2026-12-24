@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Short « IF YOUR FLAG HAS... YOU FALL » (VEXO Flag Quiz, monde 3D).
+"""Shorts « IF YOUR FLAG HAS... YOU FALL » (VEXO Flag Quiz, monde 3D). Un episode = episodes/<ep>.json.
 
-  python3 jeu.py stills 0 4.5 9.3 10.1 43 45.5   -> planche out/planche_jeu.jpg
-  python3 jeu.py                                 -> out/vexo-ep01-fall.mp4 (+ couverture .jpg)
+  python3 jeu.py ep02 stills 0 6.5 9.4 25 44.5   -> planche out/ep02/planche.jpg
+  python3 jeu.py ep02                            -> video complete (2 navigateurs en parallele) + couverture
+  python3 jeu.py ep02 part 3 6                   -> seulement le morceau 3 sur 6 des images (GitHub Actions)
+  python3 jeu.py ep02 assemble                   -> video + son a partir des images deja rendues
 """
-import base64, functools, http.server, io, json, os, subprocess, sys, threading, time
-
-from playwright.sync_api import sync_playwright
+import base64, functools, http.server, io, os, subprocess, sys, threading, time
 
 ICI = os.path.dirname(os.path.abspath(__file__))
 RACINE = os.path.dirname(ICI)
 sys.path.insert(0, os.path.dirname(RACINE))
 CHROME = os.environ.get("CHROME", "/usr/bin/google-chrome")
-NOM = "vexo-ep01-fall"
 FPS = 30
 
 
-def page_3d(p):
+def page_3d(p, ep):
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=RACINE)
     h.log_message = lambda *a: None
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
@@ -24,7 +23,7 @@ def page_3d(p):
     nav = p.chromium.launch(executable_path=CHROME, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
     page = nav.new_page(viewport={"width": 1080, "height": 1920})
     page.on("pageerror", lambda e: print("[erreur]", e))
-    page.goto(f"http://127.0.0.1:{srv.server_address[1]}/vexo3d/index.html")
+    page.goto(f"http://127.0.0.1:{srv.server_address[1]}/vexo3d/index.html?ep={ep}")
     page.wait_for_function("window.pret === true", timeout=60000)
     return nav, page
 
@@ -33,50 +32,85 @@ def image(page, t, opts=None):
     return base64.b64decode(page.evaluate("([t, o]) => window.imageJeu(t, o)", [t, opts or {}]).split(",", 1)[1])
 
 
-def son(info, sortie):
+def son(info, ep, sortie):
     from core.audio import sons
     m = sons.Mixeur(info["duree"], "redkop")
     m.musique()
     for e in info["evenements"]:
         m.evenement(e["t"], e["nom"])
     for p in info["paroles"]:
-        m.parole(p["t"], os.path.join(ICI, "voix", "ep01", f"{p['ligne']:02d}.mp3"))
+        m.parole(p["t"], os.path.join(ICI, "voix", ep, f"{p['ligne']:02d}.mp3"))
     return m.ecrire(sortie)
 
 
-def main():
-    os.makedirs(os.path.join(ICI, "out"), exist_ok=True)
+def rendre(ep, k, n_parts, dos):
+    """Rend le morceau k (0..n_parts-1) des images. Une image deja ecrite n'est pas refaite."""
+    from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
-        nav, page = page_3d(p)
-        info = page.evaluate("window.jeuInfo")
-        if sys.argv[1:2] == ["stills"]:
-            from PIL import Image
-            ts = [float(x) for x in sys.argv[2:]]
-            ims = [Image.open(io.BytesIO(image(page, t))).resize((432, 768)) for t in ts]
-            pl = Image.new("RGB", (432 * len(ims), 768))
-            for i, im in enumerate(ims):
-                pl.paste(im, (432 * i, 0))
-            pl.save(os.path.join(ICI, "out", "planche_jeu.jpg"), quality=85)
-            print("planche", ts, "duree", info["duree"])
-        else:
-            open(os.path.join(ICI, "out", NOM + ".jpg"), "wb").write(image(page, 1.2, {"couverture": True, "q": 0.93}))
-            n = round(info["duree"] * FPS)
-            muet = os.path.join(ICI, "out", NOM + ".muet.mp4")
-            dos = os.path.join(ICI, "out", "images"); os.makedirs(dos, exist_ok=True)
-            t0 = time.time()
-            for i in range(n):  # reprise possible : une image deja ecrite n'est pas refaite
-                f = os.path.join(dos, f"{i:05d}.jpg")
-                if not os.path.exists(f):
-                    open(f + ".tmp", "wb").write(image(page, i / FPS)); os.replace(f + ".tmp", f)
-                if i % 100 == 0:
-                    print(f"{i}/{n} {time.time() - t0:.0f}s", flush=True)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(dos, "%05d.jpg"),
-                            "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p", muet], check=True)
-            wav = son(info, os.path.join(ICI, "out", NOM + ".wav"))
-            final = os.path.join(ICI, "out", NOM + ".mp4")
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", final], check=True)
-            print(final)
+        nav, page = page_3d(p, ep)
+        n = round(page.evaluate("window.jeuInfo.duree") * FPS)
+        a, b = n * k // n_parts, n * (k + 1) // n_parts
+        t0 = time.time()
+        for i in range(a, b):
+            f = os.path.join(dos, f"{i:05d}.jpg")
+            if not os.path.exists(f):
+                open(f + ".tmp", "wb").write(image(page, i / FPS))
+                os.replace(f + ".tmp", f)
+            if (i - a) % 100 == 0:
+                print(f"[{k + 1}/{n_parts}] {i - a}/{b - a} {time.time() - t0:.0f}s", flush=True)
         nav.close()
+
+
+def assembler(ep, dos, out):
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        nav, page = page_3d(p, ep)
+        info = page.evaluate("window.jeuInfo")
+        open(os.path.join(out, info["nom"] + ".jpg"), "wb").write(image(page, 1.2, {"couverture": True, "q": 0.93}))
+        nav.close()
+    n = round(info["duree"] * FPS)
+    manque = [i for i in range(n) if not os.path.exists(os.path.join(dos, f"{i:05d}.jpg"))]
+    if manque:
+        sys.exit(f"il manque {len(manque)} images (ex. {manque[:5]})")
+    muet = os.path.join(out, info["nom"] + ".muet.mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", os.path.join(dos, "%05d.jpg"), "-frames:v", str(n),
+                    "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", muet], check=True)
+    wav = son(info, ep, os.path.join(out, info["nom"] + ".wav"))
+    final = os.path.join(out, info["nom"] + ".mp4")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", muet, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "160k", "-shortest", "-movflags", "+faststart", final], check=True)
+    os.remove(muet); os.remove(wav)
+    print(final)
+
+
+def main():
+    ep = sys.argv[1] if len(sys.argv) > 1 else "ep01"
+    cmd = sys.argv[2:]
+    out = os.path.join(ICI, "out", ep)
+    dos = os.path.join(out, "images")
+    os.makedirs(dos, exist_ok=True)
+    if cmd[:1] == ["stills"]:
+        from PIL import Image
+        from playwright.sync_api import sync_playwright
+        with sync_playwright() as p:
+            nav, page = page_3d(p, ep)
+            ims = [Image.open(io.BytesIO(image(page, float(t)))).resize((432, 768)) for t in cmd[1:]]
+            nav.close()
+        pl = Image.new("RGB", (432 * len(ims), 768))
+        for i, im in enumerate(ims):
+            pl.paste(im, (432 * i, 0))
+        pl.save(os.path.join(out, "planche.jpg"), quality=85)
+        print(os.path.join(out, "planche.jpg"))
+    elif cmd[:1] == ["part"]:
+        rendre(ep, int(cmd[1]) - 1, int(cmd[2]), dos)
+    elif cmd[:1] == ["assemble"]:
+        assembler(ep, dos, out)
+    else:  # tout, en local : un navigateur par coeur
+        n = max(2, os.cpu_count() or 2)
+        ps = [subprocess.Popen([sys.executable, __file__, ep, "part", str(k + 1), str(n)]) for k in range(n)]
+        if any(p.wait() for p in ps):
+            sys.exit("un morceau du rendu a plante (relancer : les images faites sont gardees)")
+        assembler(ep, dos, out)
 
 
 if __name__ == "__main__":

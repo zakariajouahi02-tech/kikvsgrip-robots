@@ -1,0 +1,103 @@
+{
+ "nom": "vexo-ep02-fall",
+ "accroche": [
+  "ONLY 1 FLAG",
+  "SURVIVES!"
+ ],
+ "pays": [
+  [
+   "fr",
+   "FRANCE"
+  ],
+  [
+   "br",
+   "BRAZIL"
+  ],
+  [
+   "es",
+   "SPAIN"
+  ],
+  [
+   "de",
+   "GERMANY"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "it",
+   "ITALY"
+  ],
+  [
+   "ar",
+   "ARGENTINA"
+  ],
+  [
+   "ca",
+   "CANADA"
+  ]
+ ],
+ "manches": [
+  {
+   "mot": "A CROWN",
+   "puce": "#FF8A3D",
+   "tombent": [
+    "es"
+   ],
+   "out": "SPAIN IS OUT!"
+  },
+  {
+   "mot": "GREEN",
+   "puce": "#1FA84A",
+   "tombent": [
+    "br",
+    "it"
+   ],
+   "out": "BRAZIL + ITALY OUT!"
+  },
+  {
+   "mot": "BLACK",
+   "puce": "#10131A",
+   "tombent": [
+    "de"
+   ],
+   "out": "BYE BYE GERMANY!"
+  },
+  {
+   "mot": "A FACE",
+   "puce": "#7B5CFF",
+   "tombent": [
+    "ar"
+   ],
+   "out": "ARGENTINA IS OUT!"
+  },
+  {
+   "mot": "ONLY 2 COLORS",
+   "puce": "#E63946",
+   "tombent": [
+    "jp",
+    "ca"
+   ],
+   "out": "JAPAN + CANADA FALL!",
+   "finale": true
+  }
+ ],
+ "gagnant": "fr",
+ "nomGagnant": "FRANCE",
+ "sortie": 4.9,
+ "voix": [
+  3.63102,
+  3.082449,
+  1.802449,
+  2.925714,
+  2.194286,
+  2.847347,
+  1.645714,
+  2.925714,
+  1.959184,
+  4.754286,
+  3.970612,
+  4.127347
+ ]
+}

@@ -1,0 +1,84 @@
+name: VEXO 3D - rendre un Short (6 machines en parallele)
+
+# Rend un episode de projects/vexo3d (episodes/<ep>.json) : 6 machines font chacune un sixieme des images,
+# puis une derniere monte la video avec le son. Rien n'est publie : la video et sa couverture sont dans
+# l'artefact « vexo3d-<ep> » de l'execution (et sur Telegram si les secrets sont la).
+
+on:
+  workflow_dispatch:
+    inputs:
+      ep:
+        description: "Episode (nom du fichier dans projects/vexo3d/episodes, sans .json)"
+        required: true
+        default: "ep02"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vexo3d-${{ inputs.ep }}
+  cancel-in-progress: true
+
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outils
+        run: |
+          pip install -q playwright
+          cd projects/vexo3d && npm install --silent --no-audit --no-fund
+      - name: Rendre le morceau ${{ matrix.part }} sur 6
+        run: cd projects/vexo3d && python3 jeu.py "${{ inputs.ep }}" part ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: images-${{ matrix.part }}
+          path: projects/vexo3d/out/${{ inputs.ep }}/images
+          retention-days: 1
+
+  video:
+    needs: images
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Outils
+        run: |
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q playwright numpy pillow
+          cd projects/vexo3d && npm install --silent --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: images-*
+          merge-multiple: true
+          path: projects/vexo3d/out/${{ inputs.ep }}/images
+      - name: Monter la video et le son
+        run: |
+          cd projects/vexo3d && python3 jeu.py "${{ inputs.ep }}" assemble
+          rm -rf "out/${{ inputs.ep }}/images"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vexo3d-${{ inputs.ep }}
+          path: projects/vexo3d/out/${{ inputs.ep }}
+          retention-days: 14
+      - name: Envoyer sur Telegram (si les secrets sont la)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -z "$TELEGRAM_BOT_TOKEN" ] && exit 0
+          cd "projects/vexo3d/out/${{ inputs.ep }}"
+          v=$(ls *.mp4 | head -1)
+          ffmpeg -y -loglevel error -i "$v" -vf scale=720:1280 -c:v libx264 -crf 25 -maxrate 2500k -bufsize 5000k -c:a aac -b:a 128k tg.mp4
+          curl -sS -o /dev/null -F chat_id="$TELEGRAM_CHAT_ID" -F caption="VEXO 3D ${{ inputs.ep }} (pas publie)" -F video=@tg.mp4 "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/sendVideo" || true
