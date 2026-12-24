@@ -1035,30 +1035,36 @@ function imageSon(t, o = {}) {
   }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
-// ---------- miniature 16:9 « devine le drapeau au son » : un seul groupe a gauche (boule mystere + 2 countryballs), un seul bloc de texte a droite ----------
+// ---------- miniature 16:9 des longues, gabarit fixe : bandeau titre en haut, un visuel a gauche, 2e ligne du titre a droite, pastille du nombre, VEXO en bas a droite ----------
 window.couvertureLongue = (o = {}) => {
-  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H; const cx = 452, cy = 540;
-  { const g = fond.getContext('2d'); const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#2A0FD0'); gr.addColorStop(0.55, '#8A12E8'); gr.addColorStop(1, '#FF2A8D'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(cx, cy); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(2400, -200); g.lineTo(2400, 200); g.fill(); } g.restore();
-    const rg = g.createRadialGradient(cx, cy, 150, cx, cy, 700); rg.addColorStop(0, 'rgba(255,235,60,0.75)'); rg.addColorStop(1, 'rgba(255,235,60,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
-    const om = g.createLinearGradient(820, 0, W, 0); om.addColorStop(0, 'rgba(10,4,50,0)'); om.addColorStop(0.35, 'rgba(10,4,50,0.5)'); om.addColorStop(1, 'rgba(10,4,50,0.62)'); g.fillStyle = om; g.fillRect(0, 0, W, H); }
+  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H;
+  { const g = fond.getContext('2d'); g.fillStyle = '#6A1BFF'; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(960, 640); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = '#8D45FF'; g.beginPath(); g.moveTo(0, 0); g.lineTo(2400, -270); g.lineTo(2400, 270); g.fill(); } g.restore();
+    const vg = g.createRadialGradient(960, 640, 500, 960, 640, 1300); vg.addColorStop(0, 'rgba(20,0,80,0)'); vg.addColorStop(1, 'rgba(20,0,80,0.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#0B0B2E'; g.fillRect(0, 0, W, 210); g.fillStyle = '#FFE600'; g.fillRect(0, 210, W, 14); // bandeau
+    g.save(); g.translate(490, 655); g.rotate(-0.035); g.scale(0.9, 0.9); // carte sombre : le drapeau se trace en neon
+    g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 22; g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(-452, -322, 904, 644, 44); g.fill(); g.shadowColor = 'transparent';
+    g.fillStyle = '#0A0A22'; g.beginPath(); g.roundRect(-432, -302, 864, 604, 30); g.fill();
+    g.lineJoin = 'round'; g.lineCap = 'round';
+    const neon = (trace) => { for (const [lw, c, b] of [[30, 'rgba(61,245,255,0.35)', 40], [12, '#3DF5FF', 18], [5, '#FFFFFF', 0]]) { g.strokeStyle = c; g.lineWidth = lw; g.shadowColor = '#3DF5FF'; g.shadowBlur = b; g.beginPath(); trace(); g.stroke(); } g.shadowBlur = 0; };
+    neon(() => g.roundRect(-330, -220, 660, 440, 10));
+    neon(() => { const a = 52, b = 150; g.moveTo(-a, -b); g.lineTo(a, -b); g.lineTo(a, -a); g.lineTo(b, -a); g.lineTo(b, a); g.lineTo(a, a); g.lineTo(a, b); g.lineTo(-a, b); g.lineTo(-a, a); g.lineTo(-b, a); g.lineTo(-b, -a); g.lineTo(-a, -a); g.closePath(); });
+    const pt = g.createRadialGradient(52, -150, 0, 52, -150, 60); pt.addColorStop(0, '#FFFFFF'); pt.addColorStop(0.3, '#FFE600'); pt.addColorStop(1, 'rgba(255,230,0,0)'); g.fillStyle = pt; g.fillRect(-10, -212, 124, 124);
+    g.restore();
+    g.lineCap = 'round'; [[70, 22], [132, 18], [194, 14]].forEach(([R, lw]) => { for (const [c, e] of [['#0B0B2E', 14], ['#FFE600', 0]]) { g.strokeStyle = c; g.lineWidth = lw + e; g.beginPath(); g.arc(925, 640, R, -0.55, 0.55); g.stroke(); } }); }
   const tx = new THREE.CanvasTexture(fond); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a5cff, 1.6));
-  const cle = new THREE.DirectionalLight(0xffffff, 2.6); cle.position.set(-3, 6, 9); scene.add(cle);
-  const codes = o.codes ?? ['jp', 'gb'], U = 1080 / (2 * 14.5 * Math.tan(17.5 * Math.PI / 180));
-  const m = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48), toy(0x2A22B8, { roughness: 0.22 })); m.position.set((cx - 960) / U, (540 - cy) / U, 0); scene.add(m);
-  { const l = new THREE.PointLight(0x7FE3FF, 500, 40); l.position.set(-9, 5, 5); scene.add(l); }
-  [[codes[0], -6.35, -2.85, 0.6, 1.18, 0.12, 'peur', [0.45, 0.45]], [codes[1], -2.15, -2.85, 0.6, 1.18, -0.12, 'peur', [-0.45, 0.45]]].forEach(([c, x, y, z, r, rz, humeur, regard]) => { const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, 0, rz); scene.add(b); });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a5cff, 1.7));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.4); cle.position.set(-3, 6, 9); scene.add(cle);
+  const v = vexo({ humeur: 'wow', mainD: V(-1.25, 2.55, 0.3), mainG: V(1.05, 1.0, 0.35), tete: [-0.05, -0.1, 0.04] });
+  v.children[0].visible = false; v.position.set(6.95, -4.8, 0); v.scale.setScalar(0.8); v.rotation.y = -0.2; scene.add(v);
   const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = '';
   g2.drawImage(canvas, 0, 0);
-  g2.save(); g2.lineCap = 'round'; // ondes sonores serrees autour de la boule
-  [[340, 24, '#FFE600'], [402, 18, '#FFFFFF']].forEach(([R, lw, c]) => { for (const [col, e] of [['#0B0B1E', 12], [c, 0]]) { g2.strokeStyle = col; g2.lineWidth = lw + e; for (const a of [-0.5, Math.PI + 0.5]) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.36, a + 0.36); g2.stroke(); } } });
-  g2.restore();
-  txt('?', cx, cy - 40, 420, { c: '#FFE600' });
-  txt('GUESS THE FLAG', 936, 310, 94, { align: 'left' }); txt('BY SOUND', 930, 490, 156, { align: 'left', c: '#FFE600' });
-  puce(o.tag ?? '32 FLAGS · EASY TO IMPOSSIBLE', 1408, 690, 50, '#E01E37');
+  g2.font = '132px ArchivoBlack'; const l1 = o.l1 ?? 'GUESS THE ', l1b = o.l1b ?? 'FLAG', w1 = g2.measureText(l1).width, w2 = g2.measureText(l1b).width, x0 = 960 - (w1 + w2) / 2;
+  txt(l1, x0, 108, 132, { align: 'left' }); txt(l1b, x0 + w1, 108, 132, { align: 'left', c: '#FFE600' });
+  txt(o.l2 ?? 'BY ITS', 1170, 420, 120, { align: 'left' }); txt(o.l3 ?? 'SOUND', 1164, 590, 166, { align: 'left', c: '#FFE600' });
+  puce(o.tag ?? '32 FLAGS', 1400, 810, 84, '#E01E37', { rot: -0.03 });
   return sortie.toDataURL('image/jpeg', 0.94);
 };
 // ---------- jeu « carte du monde » : si ton drapeau a telle couleur, ton pays s'eteint sur la carte ----------
