@@ -26,6 +26,7 @@ import uuid
 from zoneinfo import ZoneInfo
 
 import requests
+from reliability import atomic_json, confirmed_deleted
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, os.environ.get("PUBLISH_HISTORY") or os.path.join("state", "history.json"))
@@ -259,7 +260,7 @@ def publish_story(headers, account, video, video_url, meta, run, sig, when=None)
     h = dict(headers)
     h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{PROJECT}:{run}:story:{sig}"))
     r = requests.post(f"{API}/posts", headers=h, json=payload, timeout=600)
-    print("Story, reponse Zernio :", r.status_code, r.text[:800])
+    print("Story, reponse Zernio :", r.status_code)
     if r.status_code == 409:
         return "déjà publiée"
     if r.status_code not in (200, 201, 207):
@@ -328,6 +329,48 @@ def main():
     slot, when = slot_time()
     if slot:
         run = f"{run}-{slot[:13].replace('-', '').replace('T', '')}"
+    # Prepared Kik/Red Kop videos: same account + signature + slot is one
+    # publication, independent of the GitHub run number.
+    stable = PROJECT == "videoprete" and norm(cfg.get("zernio_usernames", {}).get("facebook")) in {
+        "kik.vs.grip", "kikvsgrip", "red kop daily", "liverpool.redkopdaily"
+    }
+    sig = json.dumps(meta["signature"], sort_keys=True, ensure_ascii=False)
+    prior = []
+    if stable:
+        from reliability import verify_media
+        verify_media(video, os.path.join(build, "cover.jpg"))
+        existing = {"published": []}
+        if os.path.exists(HISTORY):
+            with open(HISTORY, encoding="utf-8") as f:
+                existing = json.load(f)
+        aid = accounts["facebook"]["_id"]
+        def same(e):
+            return e.get("signature") == meta["signature"] and (e.get("slot") or None) == slot and (
+                not e.get("account_id") or e.get("account_id") == aid)
+        prior = [e for e in existing.get("published", []) if same(e)]
+        for e in prior:
+            pid = e.get("zernio_post_id")
+            if e.get("status") == "annulee":
+                if not pid or not confirmed_deleted(requests, API, headers, pid) or (
+                    e.get("story_post_id") and not confirmed_deleted(requests, API, headers, e["story_post_id"])
+                ):
+                    sys.exit("Annulation precedente non confirmee. Aucune republication.")
+                continue
+            if not pid:
+                sys.exit("Trace existante sans identifiant. Verifier Zernio, aucune republication.")
+            r = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=60)
+            post = r.json().get("post", {}) if r.ok else {}
+            if post.get("status") in ("scheduled", "published", "pending", "processing", "publishing"):
+                if story_on and not e.get("story_post_id"):
+                    sys.exit("Reel deja transmis, Story non confirmee: verifier Zernio. Aucun renvoi.")
+                save_result(build, {"title": meta["title"], "status": post["status"], "urls": e.get("urls", {}),
+                                    "story": "deja enregistree", "duplicate_skipped": True})
+                print("Publication existante confirmee dans Zernio; aucun renvoi.")
+                return
+            sys.exit("Trace existante non confirmee par Zernio. Aucune republication.")
+        # A prior verified cancellation gets a distinct but stable replay key.
+        run = str(uuid.uuid5(uuid.NAMESPACE_URL, json.dumps(
+            [aid, meta["signature"], slot, sorted(e.get("zernio_post_id") for e in prior)], sort_keys=True)))
     secs = video_seconds(video)
     if secs and secs > REEL_MAX_SECONDS and not meta.get("facebook_format"):
         meta["facebook_format"] = "video"
@@ -335,6 +378,8 @@ def main():
     video_url = upload_video(headers, video, f"{PROJECT}-{run}.mp4")
     payload = build_payload(meta, cfg, accounts, video_url)
     cover_url = upload_cover(headers, build, run)
+    if stable and not cover_url:
+        sys.exit("Couverture non envoyee, aucune publication.")
     if cover_url:
         # Couverture personnalisee : Zernio la passe aux Reels et aux videos Facebook
         payload["mediaItems"][0]["thumbnail"] = cover_url
@@ -344,19 +389,18 @@ def main():
     local = when.astimezone(LOCAL_TZ).strftime("%d/%m à %Hh%M") if when else None
     print(f"Programme pour le {local} (heure de Montreal)" if when else "Publication tout de suite")
     # Meme cle si GitHub relance l'etape : Zernio ne publie pas deux fois
-    sig = json.dumps(meta["signature"], sort_keys=True, ensure_ascii=False)
     post_headers = dict(headers)
     post_headers["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"{PROJECT}:{run}:{sig}"))
 
     r = requests.post(f"{API}/posts", headers=post_headers, json=payload, timeout=900)
-    print("Reponse Zernio :", r.status_code, r.text[:2000])
+    print("Reponse Zernio :", r.status_code)
     if r.status_code in (400, 422) and "isAiGenerated" in r.text:
         warn("Zernio refuse l'etiquette IA automatique : publication sans elle, ajoute-la a la main dans Facebook.")
         for e in payload["platforms"]:
             e.get("platformSpecificData", {}).pop("isAiGenerated", None)
         post_headers["Idempotency-Key"] += "-sans-ia"
         r = requests.post(f"{API}/posts", headers=post_headers, json=payload, timeout=900)
-        print("Reponse Zernio :", r.status_code, r.text[:2000])
+        print("Reponse Zernio :", r.status_code)
     if r.status_code == 409:
         sys.exit("Zernio refuse un doublon (409). Rien de nouveau n'est publie.")
     if r.status_code not in (200, 201, 207):
@@ -364,6 +408,20 @@ def main():
     post = r.json().get("post", {})
     post_id = post.get("_id") or post.get("id")
 
+    if not post_id:
+        sys.exit("Zernio n'a pas confirme l'identifiant du post. Verifier avant toute relance.")
+    if stable:
+        existing["published"].append({
+            "date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+            "signature": meta["signature"], "title": meta["title"], "zernio_post_id": post_id,
+            "status": post.get("status"), "urls": {}, "slot": slot,
+            "scheduled_for": when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else None,
+            "story_post_id": None, "account_id": aid})
+        atomic_json(HISTORY, existing)
+        # An acknowledged but ambiguous status is not a success.
+        if post.get("status") not in ("scheduled", "pending", "processing", "uploading",
+                                     "publishing", "published"):
+            sys.exit("Zernio: statut partiel ou non confirme; trace conservee.")
     deadline = time.time() + (0 if when else POLL_MAX_MINUTES * 60)  # programme : rien a attendre
     while post_id and post_is_waiting(post) and time.time() < deadline:
         time.sleep(POLL_SECONDS)
@@ -408,15 +466,23 @@ def main():
     if os.path.exists(HISTORY):
         with open(HISTORY, encoding="utf-8") as fh:
             hist = json.load(fh)
-    hist["published"].append({"date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
+    entry = {"date": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M"),
                               "signature": meta["signature"], "title": meta["title"],
                               "zernio_post_id": post_id, "status": status, "urls": urls,
                               "slot": slot, "scheduled_for": when.strftime("%Y-%m-%dT%H:%M:%SZ") if when else None,
-                              "story_post_id": STORY_ID.get("id")})
-    with open(HISTORY, "w", encoding="utf-8") as fh:
-        json.dump(hist, fh, indent=2, ensure_ascii=False)
+                              "story_post_id": STORY_ID.get("id")}
+    if stable:
+        entry["account_id"] = aid
+    previous = next((e for e in hist["published"] if e.get("zernio_post_id") == post_id), None)
+    if previous is not None:
+        previous.update(entry)
+    else:
+        hist["published"].append(entry)
+    atomic_json(HISTORY, hist)
     print("Episode note dans l'historique.")
     mark_request_done(meta, post_id)
+    if stable and (failed or (story and story.startswith("ratée"))):
+        sys.exit("Publication partielle: trace sauvegardee, verifier Zernio. Ne pas relancer.")
 
 
 if __name__ == "__main__":
