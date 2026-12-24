@@ -91,7 +91,9 @@ def main():
             continue
         url = P.upload_video(headers, base + ".mp4", os.path.basename(nom) + ".mp4")
         h = dict(headers)
-        h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tiktok-programmer:{cle}"))
+        import hashlib  # la cle change si la couverture change : un post annule puis refait n'est pas rejoue tel quel
+        empreinte = hashlib.sha1(open(cov, "rb").read()).hexdigest()[:12]
+        h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tiktok-programmer:{cle}:{empreinte}"))
         from youtube_metadata import upload_image
         cover_url = upload_image(headers, cov)
         r = requests.post(f"{API}/posts", headers=h, json=payload(meta, acc["_id"], url, when, cover_url), timeout=900)
