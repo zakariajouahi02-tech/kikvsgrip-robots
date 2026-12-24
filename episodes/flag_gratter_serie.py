@@ -174,7 +174,8 @@ LIGNES = ["Easy level! Scratch the card. Guess the flag before I do!", "White. J
           "Red! And it's curved!", "Still guessing?", "A big red circle! Three, two, one...",
           "It's Japan! Too easy? Try all twenty-five in the full game!"]
 FIN_MOT = "Japan!"
-TENUE = {3: 0.2, 4: 1.1, 5: 0.3}
+COMPTE = 5                       # secondes de reflexion avant la reponse
+TENUE = {1: 0.6, 2: 0.6, 3: 0.8, 4: 1.1, 5: COMPTE + 0.2}
 
 
 def frac(i, mot):
@@ -197,20 +198,24 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
     for i in range(7):
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{VOIX}/l{i + 1}.mp3", "-af", f"atempo={TEMPO}", "-f", "f32le",
                               "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
-        pistes.append(np.frombuffer(raw, dtype=np.float32))
+        p_ = np.frombuffer(raw, dtype=np.float32)
+        if i == 5:  # on coupe le « three, two, one » parle : le compte a rebours devient visuel, 1 par seconde
+            p_ = p_[:int(len(p_) * frac(5, "circle!")) + int(0.15 * SR)].copy()
+            p_[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR), dtype=np.float32)
+        pistes.append(p_)
         durs.append(len(pistes[-1]) / SR)
     t0, t = [], 0.15
     for i, dd in enumerate(durs):
         t0.append(t)
         t += dd + GAP + TENUE.get(i, 0.0)
     fin_voix = t0[6] + durs[6]
-    total = fin_voix + 1.4
+    total = fin_voix + 2.6
     T = lambda i, f: t0[i] + durs[i] * f  # noqa: E731
     # grattage : (etape, debut, fin)
     gr = [(0, t0[1] - 0.05, T(1, 0.75)), (1, t0[2] - 0.05, T(2, 0.45)), (2, t0[3] - 0.05, T(3, 0.55)),
           (3, t0[5] - 0.05, T(5, frac(5, "circle!")))]
     revele = t0[6] - 0.05
-    bip = [T(5, frac(5, "Three,")) - 0.15, T(5, frac(5, "two,")) - 0.15, T(5, frac(5, "one...")) - 0.2]
+    bip = [t0[5] + durs[5] + 0.1 + j for j in range(COMPTE)]
     abonne = T(4, 0.9)
     voix = np.zeros(int((total + 1) * SR), dtype=np.float32)
     for p, s0 in zip(pistes, t0):
@@ -303,16 +308,23 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
                 V.colle_sc(im, V.pilule_sp(cta, 120), W / 2, 1460, V.pop(u * 4) * (1 - 0.06 * (0.5 + 0.5 * math.sin(u * 14))))
                 V.colle_sc(im, V.txt_sprite("DING!", 64, V.YEL), W / 2 + 300, 1360, V.pop((u - 0.25) * 5), rot=int(12 * math.sin(u * 20)))
         for j, tb in enumerate(bip):
-            if tb <= t < (bip[j + 1] if j < 2 else revele):
-                V.colle_sc(im, V.pilule_sp(str(3 - j), 120, V.WHITE, V.RED), 930, 1290, V.pop((t - tb) * 6))
+            if tb <= t < (bip[j + 1] if j < COMPTE - 1 else revele):
+                V.colle_sc(im, V.pilule_sp(str(COMPTE - j), 130, V.WHITE, V.RED), W / 2, 1700, V.pop((t - tb) * 6))
         if t >= revele + 0.6:
             u = t - revele - 0.6
             V.colle_sc(im, st_rep, W / 2, 1290, V.pop(u * 4))
             if t >= T(6, frac(6, "easy?")):
                 V.colle_sc(im, V.txt_sprite("TOO EASY? TRY ALL 25!", 64, V.YEL, 10), W / 2, 1395, V.pop((t - T(6, frac(6, "easy?"))) * 5))
             if t >= T(6, frac(6, "twenty-five")):
-                lien = "TAP THE LINK: FULL GAME!" if cta == "SUBSCRIBE" else "FULL GAME ON YOUTUBE!"
-                V.colle_sc(im, V.pilule_sp(lien, 50, V.WHITE, V.RED), W / 2, 1478, V.pop((t - T(6, frac(6, "twenty-five"))) * 5) * (1 + 0.04 * math.sin(t * 9)))
+                lien = "TAP THE VIDEO LINK BELOW!"
+                ul = t - T(6, frac(6, "twenty-five"))
+                V.colle_sc(im, V.pilule_sp(lien, 50, V.WHITE, V.RED), W / 2, 1478, V.pop(ul * 5) * (1 + 0.04 * math.sin(t * 9)))
+                if ul > 0.3:  # fleche qui rebondit vers le lien sous le Short
+                    yb = 1560 + 22 * abs(math.sin(ul * 6))
+                    df = ImageDraw.Draw(im)
+                    for c_, g_ in ((V.BLACK, 10), (V.YEL, 0)):
+                        df.rectangle((W / 2 - 18 - g_, yb - 10 - g_, W / 2 + 18 + g_, yb + 60), fill=c_)
+                        df.polygon([(W / 2 - 60 - g_, yb + 50 - g_ / 2), (W / 2 + 60 + g_, yb + 50 - g_ / 2), (W / 2, yb + 120 + g_)], fill=c_)
             d = ImageDraw.Draw(im)
             for x, y0, v, ph, col in confettis:
                 y = y0 + v * u
@@ -332,7 +344,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
         d.rounded_rectangle((40, 1868, W - 40, 1896), radius=14, fill=(0, 0, 0, 160))
         d.rounded_rectangle((46, 1873, 46 + (W - 92) * u, 1891), radius=9, fill=V.YEL)
         V.colle_sc(im, kik_mini, 46 + (W - 92) * u, 1882)
-        if 1.0 <= t < revele and s != 4:
+        if 1.0 <= t < min(revele, bip[0]) and s != 4:
             V.colle_sc(im, etiquette, W / 2, 1655 + 6 * math.sin(t * 6), 1 + 0.04 * math.sin(t * 9))
         return im.convert("RGB")
 
@@ -372,7 +384,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
         add(revele + 0.6 + j * 0.09, ton(f, 0.5, 0.3, 6))
     add(abonne, ton(1568, 0.5, 0.25, 7) + ton(2093, 0.5, 0.12, 7))
     for j, tb in enumerate(bip):
-        add(tb, ton(1175 if j == 2 else 880, 0.22, 0.35, 12))
+        add(tb, ton(1175 if j == COMPTE - 1 else 880, 0.22, 0.35, 12))
     sys.path.insert(0, os.path.join(os.path.dirname(HERE), "archives-code/ff"))
     import flags_in_flag as F
     mus = (0.09 * F.parkour_music(total + 1)).astype(np.float32)[:len(buf)]
