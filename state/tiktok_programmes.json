@@ -718,5 +718,40 @@
   "post_id": "6b2cccb483210cad4fcbb30e",
   "statut": "scheduled",
   "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-sun|2026-12-25 07:00": {
+  "post_id": "6b2d5b175222271c1f06fd30",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-stripes|2026-12-25 12:00": {
+  "post_id": "6b2d5b1c730f95aa5ebdea42",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-bird|2026-12-25 17:00": {
+  "post_id": "6b2d5b21425dd8bddcca7955",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-plant|2026-12-26 07:00": {
+  "post_id": "6b2d5b25730f95aa5ebdea6d",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-triangle|2026-12-26 12:00": {
+  "post_id": "6b2d5b2a149ab7efc02922fe",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-weapon|2026-12-26 17:00": {
+  "post_id": "6b2d5b2efff982be11e96d56",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
+ },
+ "youtube/flag-v3-circle|2026-12-27 12:00": {
+  "post_id": "6b2d5b33730f95aa5ebdeaa3",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T17:49:07Z"
  }
 }
