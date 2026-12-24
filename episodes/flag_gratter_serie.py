@@ -32,10 +32,10 @@ ARGENT = (192, 198, 210)
 
 # les zones grattees a chaque etape : listes de traits (x0, y0, x1, y1) en coordonnees de la carte, en zigzag
 ETAPES = [
-    dict(zone=(30, 30, 225, 180), cap=("WHITE...", "JUST WHITE?")),
-    dict(zone=(675, 495, 870, 645), cap=("STILL WHITE", "SO MANY FLAGS!")),
-    dict(zone=(560, 220, 720, 460), cap=("RED!", "AND CURVED!")),
-    dict(zone=(380, 270, 520, 400), cap=("A BIG RED", "CIRCLE!")),
+    dict(zone=(30, 30, 225, 180), cap=("JUST WHITE?", "")),
+    dict(zone=(675, 495, 870, 645), cap=("STILL WHITE...", "")),
+    dict(zone=(560, 220, 720, 460), cap=("RED AND CURVED!", "")),
+    dict(zone=(380, 270, 520, 400), cap=("A BIG RED CIRCLE!", "")),
 ]
 
 
@@ -174,6 +174,8 @@ LIGNES = ["Easy level! Scratch the card. Guess the flag before I do!", "White. J
           "Red! And it's curved!", "Still guessing?", "A big red circle! Three, two, one...",
           "It's Japan! Too easy? Try all twenty-five in the full game!"]
 FIN_MOT = "Japan!"
+LIEN_MOT = "twenty-five"   # le bouton « lien » apparait quand Grip prononce ce mot
+COUPE_6 = 1.71             # fin de « A big red circle! » dans l6 (secondes, avant tempo), mesuree au silence
 COMPTE = 5                       # secondes de reflexion avant la reponse
 TENUE = {1: 0.6, 2: 0.6, 3: 0.8, 4: 1.1, 5: COMPTE + 0.2}
 
@@ -200,7 +202,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
                               "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
         p_ = np.frombuffer(raw, dtype=np.float32)
         if i == 5:  # on coupe le « three, two, one » parle : le compte a rebours devient visuel, 1 par seconde
-            p_ = p_[:int(len(p_) * frac(5, "circle!")) + int(0.15 * SR)].copy()
+            p_ = p_[:int((COUPE_6 / TEMPO + 0.12) * SR)].copy()
             p_[-int(0.08 * SR):] *= np.linspace(1, 0, int(0.08 * SR), dtype=np.float32)
         pistes.append(p_)
         durs.append(len(pistes[-1]) / SR)
@@ -270,8 +272,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
             carte.d = ImageDraw.Draw(carte.masque)
             pos[0] = (CW * u, CH / 2 + 220 * math.sin(u * 18))
         im = bg.copy()
-        V.colle_sc(im, V.txt_sprite("SCRATCH THE CARD", 84, V.WHITE), W / 2, 150, V.pop(t * 5))
-        V.colle_sc(im, V.txt_sprite("GUESS THE FLAG!", 100, V.YEL), W / 2, 260, V.pop(t * 5 - 0.6) * (1 + 0.04 * math.sin(t * 8)))
+        V.colle_sc(im, V.txt_sprite("GUESS THE FLAG!", 112, V.YEL), W / 2, 200, V.pop(t * 5) * (1 + 0.03 * math.sin(t * 8)))
         sc = 1.0
         if t >= revele:
             sc = 1 + 0.04 * math.sin((t - revele) * 9)
@@ -280,7 +281,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
             V.colle_sc(im, lueur.filter(ImageFilter.GaussianBlur(60)), CX, CY)
             V.eclats(im, CX, CY, 500, 18)
         V.colle_sc(im, carte.image(), CX, CY, sc)
-        V.colle_sc(im, pastille, W / 2, 380, V.pop(t * 5 - 1.0))
+        V.colle_sc(im, pastille, W / 2, 345, V.pop(t * 5 - 0.6))
         gratte = any(a <= t <= b for k, a, b in gr) or revele <= t <= revele + 0.6
         px, py = pos[0]
         if t < revele + 0.6:
@@ -298,29 +299,25 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
             a = t0[s] - 0.2
             l1, l2 = ETAPES[k]["cap"]
             V.colle_sc(im, V.pilule_sp(f"STEP {k + 1}/4", 56, V.WHITE, V.RED), W / 2, 1290, V.pop((t - a) * 5))
-            V.colle_sc(im, V.txt_sprite(l1, 90, V.WHITE), W / 2, 1410, V.pop((t - a - 0.1) * 5))
-            V.colle_sc(im, V.txt_sprite(l2, 80, V.YEL), W / 2, 1495, V.pop((t - a - 0.3) * 5))
+            V.colle_sc(im, V.txt_sprite(l1, 88, V.WHITE), W / 2, 1420, V.pop((t - a - 0.1) * 5))
         if s == 4:
             a = t0[4] - 0.2
             V.colle_sc(im, V.txt_sprite("STILL GUESSING?", 96, V.WHITE), W / 2, 1300, V.pop((t - a) * 5))
             if t >= abonne:
                 u = t - abonne
                 V.colle_sc(im, V.pilule_sp(cta, 120), W / 2, 1460, V.pop(u * 4) * (1 - 0.06 * (0.5 + 0.5 * math.sin(u * 14))))
-                V.colle_sc(im, V.txt_sprite("DING!", 64, V.YEL), W / 2 + 300, 1360, V.pop((u - 0.25) * 5), rot=int(12 * math.sin(u * 20)))
         for j, tb in enumerate(bip):
             if tb <= t < (bip[j + 1] if j < COMPTE - 1 else revele):
                 V.colle_sc(im, V.pilule_sp(str(COMPTE - j), 130, V.WHITE, V.RED), W / 2, 1700, V.pop((t - tb) * 6))
         if t >= revele + 0.6:
             u = t - revele - 0.6
             V.colle_sc(im, st_rep, W / 2, 1290, V.pop(u * 4))
-            if t >= T(6, frac(6, "easy?")):
-                V.colle_sc(im, V.txt_sprite("TOO EASY? TRY ALL 25!", 64, V.YEL, 10), W / 2, 1395, V.pop((t - T(6, frac(6, "easy?"))) * 5))
-            if t >= T(6, frac(6, "twenty-five")):
+            if t >= T(6, frac(6, LIEN_MOT)):
                 lien = "TAP THE VIDEO LINK BELOW!"
-                ul = t - T(6, frac(6, "twenty-five"))
-                V.colle_sc(im, V.pilule_sp(lien, 50, V.WHITE, V.RED), W / 2, 1478, V.pop(ul * 5) * (1 + 0.04 * math.sin(t * 9)))
+                ul = t - T(6, frac(6, LIEN_MOT))
+                V.colle_sc(im, V.pilule_sp(lien, 56, V.WHITE, V.RED), W / 2, 1455, V.pop(ul * 5) * (1 + 0.04 * math.sin(t * 9)))
                 if ul > 0.3:  # fleche qui rebondit vers le lien sous le Short
-                    yb = 1560 + 22 * abs(math.sin(ul * 6))
+                    yb = 1535 + 22 * abs(math.sin(ul * 6))
                     df = ImageDraw.Draw(im)
                     for c_, g_ in ((V.BLACK, 10), (V.YEL, 0)):
                         df.rectangle((W / 2 - 18 - g_, yb - 10 - g_, W / 2 + 18 + g_, yb + 60), fill=c_)
@@ -344,8 +341,6 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
         d.rounded_rectangle((40, 1868, W - 40, 1896), radius=14, fill=(0, 0, 0, 160))
         d.rounded_rectangle((46, 1873, 46 + (W - 92) * u, 1891), radius=9, fill=V.YEL)
         V.colle_sc(im, kik_mini, 46 + (W - 92) * u, 1882)
-        if 1.0 <= t < min(revele, bip[0]) and s != 4:
-            V.colle_sc(im, etiquette, W / 2, 1655 + 6 * math.sin(t * 6), 1 + 0.04 * math.sin(t * 9))
         return im.convert("RGB")
 
     n = int(total * FPS)
