@@ -53,6 +53,9 @@ def merge(base, remote, local, path=()):
             if val is not MISSING:
                 out.append(val)
         return out
+    if path and path[-1] == "date" and any(x in path for x in ("en_attente", "faits")) and isinstance(remote, str) and isinstance(local, str):
+        # The same comment may be detected by both read-only scanners.
+        return min(remote, local)
     raise ValueError("conflit non resolu: " + "/".join(path))
 
 
