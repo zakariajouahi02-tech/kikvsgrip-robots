@@ -630,6 +630,17 @@
       "slot": "2026-12-26T22:00:00Z",
       "scheduled_for": "2026-12-26T22:00:00Z",
       "story_post_id": "6b2cce84602a4f6014ef7ede"
+    },
+    {
+      "date": "2026-12-24 17:15",
+      "signature": "vexo-ep03-grille",
+      "title": "Will Your Flag Survive? 25 Flags, Only 1 Is Left #shorts",
+      "zernio_post_id": "6b2d5333095e2ee2a51d512b",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-25T00:00:00Z",
+      "scheduled_for": "2026-12-25T00:00:00Z",
+      "story_post_id": "6b2d5336a418d40c5dfcd7be"
     }
   ]
 }
