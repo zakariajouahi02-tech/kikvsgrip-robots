@@ -64,6 +64,23 @@
         "New York Cheesecake"
       ],
       "zernio_post_id": "6b2bdab7d9883db119b1c7cb"
+    },
+    {
+      "date": "2026-12-25 00:00",
+      "style": "pick3",
+      "famille": "Hot Drinks",
+      "plats": [
+        "Caramel Macchiato",
+        "Hot Chocolate",
+        "Pumpkin Spice Latte",
+        "Apple Cider",
+        "Chai Latte",
+        "Eggnog Latte",
+        "Gingerbread Latte",
+        "White Hot Chocolate",
+        "Peppermint Mocha"
+      ],
+      "zernio_post_id": "6b2d2c5c7a6433369981d31b"
     }
   ]
 }
