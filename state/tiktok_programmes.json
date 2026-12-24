@@ -638,5 +638,20 @@
   "post_id": "6b2c17da3441d0fbfebb9cec",
   "statut": "scheduled",
   "programme_le": "2026-12-23T18:49:58Z"
+ },
+ "youtube/flag-v3-black|2026-12-24 07:00": {
+  "post_id": "6b2ca2d9c9b52ddfe0918e8f",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T04:43:03Z"
+ },
+ "youtube/flag-v3-yellow|2026-12-24 12:00": {
+  "post_id": "6b2ca2dc4256104ff19ef7d5",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T04:43:03Z"
+ },
+ "youtube/flag-v3-sun|2026-12-24 17:00": {
+  "post_id": "6b2ca2df4256104ff19ef7e3",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T04:43:03Z"
  }
 }
