@@ -1,0 +1,6 @@
+{
+  "name": "vexo3d",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "^0.170.0", "flag-icons": "^7.2.3" }
+}

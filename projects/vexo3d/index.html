@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>VEXO 3D</title>
+<style>
+@font-face { font-family: ArchivoBlack; src: url(../redkop/fonts/ArchivoBlack-Regular.ttf); }
+html, body { margin: 0; background: #000; }
+#cadre { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: ArchivoBlack, sans-serif; }
+canvas { display: block; width: 1080px; height: 1920px; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.titre { position: absolute; top: 170px; left: 0; right: 0; text-align: center; color: #fff; font-size: 98px; line-height: 1.02;
+  -webkit-text-stroke: 22px #10131A; paint-order: stroke fill; letter-spacing: 1px; text-shadow: 0 10px 0 #10131A; }
+.chrono { position: absolute; top: 500px; left: 64px; width: 190px; height: 190px; border-radius: 50%; background: #E63946;
+  border: 14px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 10px #10131A, 0 14px 0 10px #10131A; display: flex; align-items: center; justify-content: center; }
+.chrono b { color: #fff; font-size: 120px; font-weight: normal; margin-top: 6px; }
+.reste { position: absolute; top: 470px; right: 60px; background: #FFD23F; color: #10131A; font-size: 66px;
+  padding: 10px 44px 4px; border-radius: 60px; border: 10px solid #10131A; box-shadow: 0 10px 0 #10131A; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./node_modules/three/build/three.module.js", "three/addons/": "./node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="cadre"><canvas id="c" width="1080" height="1920"></canvas><div id="hud"></div></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
