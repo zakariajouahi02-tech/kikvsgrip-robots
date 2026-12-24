@@ -47,7 +47,10 @@ jobs:
           python-version: "3.12"
 
       - name: Installer les librairies
-        run: pip install -q requests openpyxl
+        run: pip install -q requests openpyxl pillow
+
+      - name: Verifier FFprobe
+        run: command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
 
       - name: Preparer la video et la page
         run: |
@@ -71,6 +74,8 @@ jobs:
               raise SystemExit("Pas de couverture (champ miniature ou " + nom + ".jpg) : chaque video a une couverture. Rien n'est publie.")
           shutil.copy(cov, "build/cover.jpg")
           print("Couverture : " + cov)
+          from robot.reliability import verify_media
+          verify_media("build/episode.mp4", "build/cover.jpg")
           with open("build/meta.json", "w", encoding="utf-8") as fh:
               json.dump(meta, fh, indent=2, ensure_ascii=False)
           page = meta.get("page")
@@ -123,9 +128,4 @@ jobs:
       - name: Sauver l'historique et le fichier Excel
         if: always()
         run: |
-          git config user.name "anna-robot"
-          git config user.email "anna-robot@users.noreply.github.com"
-          git add state/ recettes/mots-cles.xlsx
-          git commit -m "Video ${NOM} publiee $(date -u +%F_%H%M)" || echo "Rien a sauver"
-          git pull --rebase -q || true
-          git push || echo "Rien a pousser"
+          python robot/save_state.py "Video prete historique $(date -u +%F_%H%M)" state/videos_history.json state/recettes_history.json state/demandes.json recettes/mots-cles.xlsx
