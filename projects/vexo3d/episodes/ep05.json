@@ -1,0 +1,127 @@
+{
+ "nom": "vexo-ep05-red",
+ "style": "carte",
+ "couleur": "red",
+ "mot": "RED",
+ "teinte": "#FF2A3C",
+ "seuil": 0.05,
+ "forces": [
+  "ni",
+  "gt",
+  "sv"
+ ],
+ "piege": "gt",
+ "exclus": [
+  "ir",
+  "iq",
+  "sy",
+  "af",
+  "ru",
+  "by",
+  "ua",
+  "kp",
+  "cn",
+  "tw",
+  "cu",
+  "ve",
+  "il",
+  "ps",
+  "rs",
+  "xk",
+  "tr",
+  "pk",
+  "us",
+  "aq"
+ ],
+ "accroche": "jp",
+ "saufs": [
+  "in",
+  "ie"
+ ],
+ "enigme": "",
+ "grille": [
+  "ar",
+  "br",
+  "gr",
+  "se",
+  "fi",
+  "jm",
+  "ng",
+  "ls",
+  "kz",
+  "so",
+  "uy",
+  "bw",
+  "ee",
+  "bs",
+  "ga"
+ ],
+ "segs": [
+  {
+   "d": 2.6,
+   "txt": "If your flag has red, it's out!"
+  },
+  {
+   "d": 2.6,
+   "txt": "And red is almost everywhere."
+  },
+  {
+   "d": 2.4,
+   "txt": "Europe? Africa? Gone."
+  },
+  {
+   "d": 2.2,
+   "txt": "Asia? Gone."
+  },
+  {
+   "d": 2.4,
+   "txt": "The Americas? Nearly all gone."
+  },
+  {
+   "d": 4.6,
+   "txt": "Guatemala looks safe. But look at the bird. Red chest. Out!"
+  },
+  {
+   "d": 2.6,
+   "txt": "Only a few survive."
+  },
+  {
+   "d": 3.0,
+   "txt": "India and Ireland? That's orange. Safe!"
+  },
+  {
+   "d": 4.2,
+   "txt": "Now the hard one. Only one survivor has a hat on its flag."
+  },
+  {
+   "d": 3.2,
+   "txt": "Look closely. Which one? Comment!"
+  }
+ ],
+ "pays": [
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "gt",
+   "GUATEMALA"
+  ],
+  [
+   "in",
+   "INDIA"
+  ],
+  [
+   "ie",
+   "IRELAND"
+  ]
+ ],
+ "surs": [
+  "bt"
+ ],
+ "cible": [
+  648,
+  372,
+  58
+ ]
+}

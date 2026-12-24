@@ -427,6 +427,7 @@ const MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3;
 function initEpisode(ep) {
   if (ep.style === 'grille') return initGrille(ep);
   if (ep.style === 'son') return initSon(ep);
+  if (ep.style === 'carte') return initCarte(ep);
   EP = ep; EP.voix = EP.voix.map((d) => d / 1.08); NM = EP.manches.length;
   if (EP.direct) { // pas d'intro : la regle des la premiere image, premiere chute avant 4 s, balles plus grosses
     HOOK = 0; RB = 1.22;
@@ -624,6 +625,7 @@ function hudJeu(t, o = {}) {
 window.imageJeu = (t, o = {}) => {
   if (EP.style === 'grille') return imageGrilleT(t, o);
   if (EP.style === 'son') return imageSon(t, o);
+  if (EP.style === 'carte') return imageCarte(t, o);
   if (!J) construireJeu();
   majJeu(t);
   renderer.render(J.scene, J.cam);
@@ -1031,6 +1033,182 @@ function imageSon(t, o = {}) {
       if (to > 1) txt('COMMENT YOUR SCORE', C.x + C.w / 2, C.y + C.h * 0.72, 54, { s: rebond((to - 1) / 0.3) }); }
     g2.globalAlpha = 1;
   }
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+}
+// ---------- miniature 16:9 « devine le drapeau au son » : boule mystere qui vibre, countryballs, VEXO ----------
+window.couvertureLongue = (o = {}) => {
+  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H;
+  { const g = fond.getContext('2d'); fondVif(g, 2.4); const rg = g.createRadialGradient(560, 560, 80, 560, 560, 760); rg.addColorStop(0, 'rgba(255,240,120,0.55)'); rg.addColorStop(1, 'rgba(255,240,120,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(560, 560); for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1500, -110); g.lineTo(1500, 110); g.fill(); } g.restore(); }
+  const tx = new THREE.CanvasTexture(fond); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a5cff, 1.6));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.4); cle.position.set(-3, 6, 9); scene.add(cle);
+  const codes = o.codes ?? ['jp', 'br', 'gb'];
+  const m = ball(codes[0], { r: 2.05, humeur: 'normal', regard: [0.25, 0.1], cache: true }); m.position.set(-3.75, -0.35, 0); m.rotation.set(0.04, 0.12, -0.05); scene.add(m);
+  [[codes[1], -6.75, -2.55, 1.2, 1.25, 0.14, 'peur', [0.5, 0.3]], [codes[2], -0.85, -2.75, 1.0, 1.2, -0.12, 'fonce', [-0.5, 0.35]], [codes[0], -6.6, 2.55, -0.6, 1.0, -0.1, 'normal', [0.4, -0.4]]].forEach(([c, x, y, z, r, rz, humeur, regard]) => { const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, -x * 0.03, rz); scene.add(b); });
+  const v = vexo({ humeur: 'wow', mainD: V(-1.05, 2.3, 0.3), mainG: V(1.5, 3.3, 0.2), doigtG: true, tete: [-0.05, -0.25, 0.06] });
+  v.children[0].visible = false; v.position.set(6.2, -5.0, 2); v.scale.setScalar(1.05); v.rotation.y = -0.35; scene.add(v);
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  const cx = 517, cy = 581; g2.save(); g2.lineCap = 'round'; // ondes sonores autour de la boule mystere
+  [[300, 22, '#FFE600'], [372, 18, '#FFFFFF'], [444, 14, '#FFE600']].forEach(([R, lw, c], k) => { const cotes = k < 2 ? [0, Math.PI] : [Math.PI]; g2.strokeStyle = '#0B0B1E'; g2.lineWidth = lw + 12; for (const a of cotes) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.42, a + 0.42); g2.stroke(); } g2.strokeStyle = c; g2.lineWidth = lw; for (const a of cotes) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.42, a + 0.42); g2.stroke(); } });
+  g2.restore();
+  txt('?', cx, cy + 20, 330, { c: '#FFE600' });
+  txt('GUESS THE FLAG', 1400, 190, 104); txt('BY SOUND', 1400, 380, 170, { c: '#FFE600' });
+  puce(o.tag ?? '32 FLAGS', 1250, 590, 92, '#E01E37', { rot: -0.04 });
+  puce('EASY → IMPOSSIBLE', 1300, 740, 54, '#12B76A', { rot: 0.02 });
+  return sortie.toDataURL('image/jpeg', 0.94);
+};
+// ---------- jeu « carte du monde » : si ton drapeau a telle couleur, ton pays s'eteint sur la carte ----------
+let CA = null;
+function decoderCarte(topo) { // TopoJSON -> pays avec leurs polygones [lon, lat] (code maison, pas de dependance)
+  const { scale: [sx, sy], translate: [tx, ty] } = topo.transform;
+  const arcs = topo.arcs.map((a) => { let x = 0, y = 0; return a.map(([dx, dy]) => { x += dx; y += dy; return [x * sx + tx, y * sy + ty]; }); });
+  const anneau = (ids) => { const r = []; for (const i of ids) { const a = i >= 0 ? arcs[i] : arcs[~i].slice().reverse(); r.push(...(r.length ? a.slice(1) : a)); }
+    let dec = 0; return r.map((p, i) => { if (i) { const d = p[0] - r[i - 1][0]; if (d > 180) dec -= 360; else if (d < -180) dec += 360; } return [p[0] + dec, p[1]]; }); }; // deroule les anneaux qui traversent l'antimeridien
+  return topo.objects.countries.geometries.filter((gm) => gm.id !== '010').map((gm) => ({ id: gm.id, polys: (gm.type === 'MultiPolygon' ? gm.arcs : [gm.arcs]).map((pl) => pl.map(anneau)) }));
+}
+const aireAnneau = (r) => { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return Math.abs(a / 2); };
+const merc = (lat) => Math.log(Math.tan(Math.PI / 4 + clamp(lat, -84, 84) * Math.PI / 360));
+async function initCarte(ep) {
+  EP = ep;
+  const J = (u) => fetch(u).then((r) => r.json());
+  const [topo, codes, coul] = await Promise.all([J('node_modules/world-atlas/countries-110m.json'), J('node_modules/i18n-iso-countries/codes.json'), J('couleurs_drapeaux.json')]);
+  const n2a = {}; for (const c of codes) n2a[c[2]] = c[0].toLowerCase();
+  const excl = new Set(ep.exclus), img = {}, ras = {};
+  const charge = async (c) => { if (ras[c]) return; const im = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => ok(null); i.src = `node_modules/flag-icons/flags/4x3/${c}.svg`; }); if (!im) return; img[c] = im; const k = document.createElement('canvas'); k.width = 240; k.height = 180; k.getContext('2d').drawImage(im, 0, 0, 240, 180); ras[c] = k; };
+  const pays = [];
+  for (const f of decoderCarte(topo)) {
+    const code = n2a[f.id]; let etat = 'neutre';
+    if (code && !excl.has(code) && coul[code]) { await charge(code); etat = (ep.surs ?? []).includes(code) ? 'sauf' : (coul[code][ep.couleur] >= ep.seuil || ep.forces.includes(code)) ? 'out' : 'sauf'; }
+    const parts = f.polys.slice().sort((a, b) => aireAnneau(b[0]) - aireAnneau(a[0])).slice(0, 4), r0 = parts[0][0];
+    pays.push({ code, etat, c: [r0.reduce((x, p) => x + p[0], 0) / r0.length, r0.reduce((x, p) => x + p[1], 0) / r0.length], parts });
+  }
+  for (const c of [ep.accroche, ...ep.saufs, ...ep.grille]) await charge(c);
+  // debut de chaque segment
+  const ST = []; let t = 0; for (const s of ep.segs) { ST.push(t); t += s.d; } DUREE = Math.round(t * 30) / 30; OUT = ST[9]; RETOUR = DUREE - 0.6;
+  // heure ou chaque pays « out » s'allume : Europe + Afrique, puis Asie, puis Ameriques ; le pays piege attend son moment
+  const out = pays.filter((p) => p.etat === 'out' && p.code !== ep.piege);
+  const g = [out.filter((p) => p.c[0] >= -25 && p.c[0] < 60), out.filter((p) => p.c[0] >= 60), out.filter((p) => p.c[0] < -25)];
+  const fen = [[ST[1] + 0.35, ST[3] - 0.25], [ST[3] + 0.3, ST[4] - 0.2], [ST[4] + 0.3, ST[5] - 0.3]];
+  g.forEach((gr, i) => { gr.sort((a, b) => b.c[1] - a.c[1]); gr.forEach((p, k) => { p.tr = fen[i][0] + (fen[i][1] - fen[i][0]) * k / Math.max(1, gr.length - 1); }); });
+  const piege = pays.find((p) => p.code === ep.piege); if (piege) piege.tr = ST[5] + 3.3;
+  const nOut = pays.filter((p) => p.etat === 'out').length, nSauf = pays.filter((p) => p.etat === 'sauf').length;
+  PAROLES = []; EVTS = [{ t: 0, nom: 'apparition' }];
+  ST.forEach((s, i) => { if (i) EVTS.push({ t: s, nom: 'transition', gain: 0.6 }); });
+  for (let k = 0; k < 14; k++) EVTS.push({ t: ST[1] + 0.4 + k * (ST[5] - ST[1] - 0.8) / 13, nom: 'tic', gain: 0.35 });
+  EVTS.push({ t: ST[5] + 3.3, nom: 'elimination' }, { t: ST[6] + 0.2, nom: 'victoire', gain: 0.6 }, { t: ST[7] + 1.6, nom: 'bonne_reponse' }, { t: ST[8], nom: 'niveau_suivant' }, { t: ST[9] + 1.2, nom: 'cta' });
+  (ep.voix ?? []).forEach((d, i) => PAROLES.push({ t: ST[i] + 0.05, ligne: i, fin: ST[i] + 0.05 + d }));
+  for (const [i, s] of ep.segs.entries()) { const mots = s.txt.split(' '), w = mots.map((x) => x.length + 2 + (/[.!?]$/.test(x) ? 3 : 0)), tot = w.reduce((a, b) => a + b, 0); let c = ST[i] + 0.05; s.mots = mots.map((x, k) => { const a = c; c += (s.d - 0.25) * w[k] / tot; return { a, m: x.replace(/[.,]/g, '').toUpperCase() }; }); }
+  window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tempo: ep.tempo ?? 1.08, compte: { out: nOut, sauf: nSauf, saufs: pays.filter((p) => p.etat === 'sauf').map((p) => p.code) } };
+  const gros = document.createElement('canvas'); gros.width = 1280; gros.height = 960; if (img[ep.piege]) gros.getContext('2d').drawImage(img[ep.piege], 0, 0, 1280, 960);
+  const cible = ep.cible ?? [640, 480, 62]; // ou se cache la couleur dans le drapeau piege (x, y, demi-cote sur 1280 x 960)
+  CA = { pays, img, ras, ST, nOut, nSauf, gros, cible };
+}
+function construireCarte() {
+  const scene = new THREE.Scene();
+  const dyn = document.createElement('canvas'); dyn.width = W; dyn.height = H;
+  const tex = new THREE.CanvasTexture(dyn); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x9aa8ff, 1.7));
+  const l = new THREE.DirectionalLight(0xffffff, 2.0); l.position.set(-300, 500, 900); scene.add(l);
+  const mk = (o) => { const v = vexo(o); v.children[0].visible = false; v.scale.setScalar(92); v.rotation.y = 0.3; scene.add(v); return v; };
+  const poses = { repos: mk({ humeur: 'normal', mainD: V(-0.95, 1.0, 0.35), mainG: V(1.05, 2.4, 0.35), doigtG: true, tete: [-0.05, 0.2, 0.05] }), joie: mk({ humeur: 'wow', mainD: V(-1.1, 2.5, 0.25), mainG: V(1.1, 2.5, 0.25), tete: [-0.1, 0.15, 0] }) };
+  const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 4000); cam.position.set(0, 0, 2000); cam.lookAt(0, 0, 0);
+  CA.sc = { scene, cam, dyn, tex, poses, bouches: { normal: visageTex('normal'), parle: visageTex('parle') }, };
+}
+const VUES = [null, [15, 24, 205], [18, 24, 430], [96, 26, 400], [-82, 6, 330], [-90.3, 15.7, 3000], [15, 24, 205], [15, 24, 205], [15, 24, 205], [15, 24, 205]];
+function carteDrapeau(g, c, x, y, w, rot = 0, a = 1) { // un drapeau en carte (bord blanc, ombre)
+  const h = w * 0.75; g.save(); g.globalAlpha = a; g.translate(x, y); g.rotate(rot);
+  g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 30; g.shadowOffsetY = 12; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-w / 2 - 10, -h / 2 - 10, w + 20, h + 20, 18); g.fill();
+  g.shadowColor = 'transparent'; g.drawImage(CA.img[c] ?? CA.ras[c], -w / 2, -h / 2, w, h); g.restore();
+}
+function tampon(g, s, x, y, px, col, rot, k = 1) { // tampon OUT / SAFE
+  g.save(); g.translate(x, y); g.rotate(rot); g.scale(k, k); g.font = `${px}px ArchivoBlack`; const w = g.measureText(s).width + px * 0.7, h = px * 1.35;
+  g.fillStyle = 'rgba(8,6,30,0.88)'; g.strokeStyle = col; g.lineWidth = px * 0.12; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, px * 0.2); g.fill(); g.stroke();
+  g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s, 0, px * 0.06); g.restore();
+}
+function imageCarte(t, o = {}) {
+  if (!CA.sc) construireCarte();
+  const { scene, cam, dyn, tex, poses, bouches } = CA.sc, { pays, ras, img, ST, nOut, nSauf } = CA;
+  if (o.couverture) t = ST[4] + 1.6;
+  const si = Math.max(0, ST.findLastIndex((s) => t >= s)), ts = t - ST[si], seg = EP.segs[si];
+  const g = dyn.getContext('2d');
+  { const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#070B2E'); gr.addColorStop(0.5, '#0E1A5C'); gr.addColorStop(1, '#070B2E'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    const rg = g.createRadialGradient(W / 2, H * 0.47, 60, W / 2, H * 0.47, 900); rg.addColorStop(0, 'rgba(70,110,255,0.35)'); rg.addColorStop(1, 'rgba(70,110,255,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H); }
+  if (si >= 1) { // la carte
+    const a = VUES[si], b = VUES[Math.max(1, si - 1)], k = si === 1 ? 1 : lisse(ts / 0.65);
+    const lon = b[0] + (a[0] - b[0]) * k, lat = b[1] + (a[1] - b[1]) * k, sc = Math.exp(Math.log(b[2]) + (Math.log(a[2]) - Math.log(b[2])) * k);
+    const m0 = merc(lat), P = (p) => [W / 2 + sc * (p[0] - lon) * Math.PI / 180, H * 0.47 - sc * (merc(p[1]) - m0)];
+    const survie = si >= 6, sombre = si >= 8 ? 0.62 : 0;
+    g.lineJoin = 'round';
+    for (const p of pays) {
+      const age = p.tr === undefined ? -1 : t - p.tr, allume = p.etat === 'out' && age >= 0, vert = p.etat === 'sauf' && survie;
+      for (const part of p.parts) {
+        const pr = part.map((r) => r.map(P)), bb = [[1e9, 1e9], [-1e9, -1e9]]; for (const q of pr[0]) { bb[0][0] = Math.min(bb[0][0], q[0]); bb[0][1] = Math.min(bb[0][1], q[1]); bb[1][0] = Math.max(bb[1][0], q[0]); bb[1][1] = Math.max(bb[1][1], q[1]); }
+        if (bb[1][0] < -50 || bb[0][0] > W + 50 || bb[1][1] < -50 || bb[0][1] > H + 50) continue;
+        const trace = () => { g.beginPath(); for (const r of pr) { r.forEach((q, i) => (i ? g.lineTo(q[0], q[1]) : g.moveTo(q[0], q[1]))); g.closePath(); } };
+        trace();
+        if ((allume || vert) && ras[p.code]) {
+          g.save(); g.clip(); const w = bb[1][0] - bb[0][0], h = bb[1][1] - bb[0][1], e = Math.max(w / 240, h / 180);
+          g.drawImage(ras[p.code], (bb[0][0] + bb[1][0]) / 2 - 120 * e, (bb[0][1] + bb[1][1]) / 2 - 90 * e, 240 * e, 180 * e);
+          if (allume && age > 0.8) { g.fillStyle = `rgba(6,4,26,${Math.min(0.86, (age - 0.8) * 2.2)})`; g.fillRect(bb[0][0], bb[0][1], w, h); }
+          g.restore(); trace();
+          g.strokeStyle = vert ? '#3DFF8A' : age < 0.8 ? '#FFFFFF' : 'rgba(255,60,80,0.55)'; g.lineWidth = vert ? 3 : age < 0.8 ? 3 : 1.2; g.stroke();
+        } else { g.fillStyle = '#26307C'; g.fill(); g.strokeStyle = '#6C7CF2'; g.lineWidth = 1.1; g.stroke(); }
+      }
+    }
+    if (sombre) { g.fillStyle = `rgba(5,6,28,${sombre * lisse(ts / 0.4 + (si > 8 ? 1 : 0))})`; g.fillRect(0, 0, W, H); }
+  }
+  // elements poses sur le decor
+  if (si === 0 || o.accroche) { // accroche : un drapeau connu, la couleur coule dessus
+    carteDrapeau(g, EP.accroche, W / 2, 900, 860);
+    g.save(); g.beginPath(); g.rect(W / 2 - 430, 900 - 322, 860, 645); g.clip(); g.fillStyle = EP.teinte;
+    for (let i = 0; i < 15; i++) { const x = W / 2 - 430 + 28 + i * 57.4, L = (0.25 + 0.75 * ((i * 73) % 11) / 10) * 645 * clamp((ts - 0.1 - (i % 4) * 0.08) / 1.5), w = 30 + (i % 3) * 9; g.beginPath(); g.roundRect(x - w / 2, 900 - 322 - 40, w, L + 40, w / 2); g.fill(); g.beginPath(); g.arc(x, 900 - 322 + L, w * 0.72, 0, 7); g.fill(); }
+    g.restore();
+  }
+  if (si === 5) { // le piege : on regarde le drapeau de pres
+    if (ts > 0.9) carteDrapeau(g, EP.piege, 540, 1010, 620, -0.03, lisse((ts - 0.9) / 0.3));
+    if (ts > 1.9) { const k = rebond((ts - 1.9) / 0.35), R = 215 * k, cx = 700, cy = 1120; // loupe sur l'embleme
+      g.save(); g.beginPath(); g.arc(cx, cy, R, 0, 7); g.clip(); g.fillStyle = '#fff'; g.fillRect(cx - R, cy - R, 2 * R, 2 * R); g.drawImage(CA.gros, CA.cible[0] - CA.cible[2], CA.cible[1] - CA.cible[2], 2 * CA.cible[2], 2 * CA.cible[2], cx - R, cy - R, 2 * R, 2 * R); g.restore();
+      g.strokeStyle = '#FFE600'; g.lineWidth = 16; g.beginPath(); g.arc(cx, cy, R, 0, 7); g.stroke(); g.lineCap = 'round'; g.beginPath(); g.moveTo(cx + R * 0.72, cy + R * 0.72); g.lineTo(cx + R * 1.25, cy + R * 1.25); g.stroke(); }
+    if (ts > 3.3) tampon(g, 'OUT!', 420, 830, 130, '#FF3B4E', -0.2, rebond((ts - 3.3) / 0.25));
+  }
+  if (si === 7) EP.saufs.forEach((c, i) => { const a = ts - 0.2 - i * 0.35; if (a > 0) { carteDrapeau(g, c, 540 + (i ? 60 : -60), 760 + i * 430, 520, i ? 0.04 : -0.04, lisse(a / 0.3)); if (ts > 1.6) tampon(g, 'SAFE', 540 + (i ? 280 : -260), 880 + i * 430, 84, '#3DFF8A', i ? 0.16 : -0.16, rebond((ts - 1.6 - i * 0.15) / 0.25)); } });
+  if (si >= 8) EP.grille.forEach((c, i) => { // grille des survivants, un seul cache
+    const x = 80 + (i % 3) * 320, y = 470 + Math.floor(i / 3) * 196, a = (si > 8 ? 9 : ts) - 0.15 - i * 0.05; if (a <= 0) return; const k = rebond(a / 0.25);
+    g.save(); g.translate(x + 140, y + 88); g.scale(k, k); g.fillStyle = '#fff'; g.beginPath(); g.roundRect(-146, -94, 292, 188, 14); g.fill();
+    if (c === EP.enigme) { g.fillStyle = '#070818'; g.beginPath(); g.roundRect(-140, -88, 280, 176, 10); g.fill(); g.strokeStyle = '#FFE600'; g.lineWidth = 6; g.stroke(); g.fillStyle = '#FFE600'; g.font = '130px ArchivoBlack'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, 10); }
+    else g.drawImage(ras[c], -140, -88, 280, 176);
+    g.restore(); });
+  tex.needsUpdate = true;
+  const pa = PAROLES.find((p) => t >= p.t && t < p.fin) ?? (EP.voix ? null : ts < seg.d - 0.3), joie = si === 5 && ts > 3.3 || si === 6 || (si === 7 && ts > 1.6);
+  const vp = si >= 8 ? [130, 1840] : [190, 1800];
+  for (const [nm, p] of Object.entries(poses)) { p.visible = !o.couverture && nm === (joie ? 'joie' : 'repos'); p.position.set(vp[0] - W / 2, H / 2 - vp[1] + 6 * Math.sin(t * 3.1), 300); if (nm === 'repos') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal; }
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  const JAUNE = '#FFE600', R2 = EP.teinte;
+  if (o.couverture) { txt('IF YOUR FLAG HAS', 540, 200, 84); txt(`${EP.mot}…`, 540, 350, 200, { c: R2 }); puce("IT'S OUT!", 540, 1480, 110, '#FF2A3C', { rot: -0.03 }); return sortie.toDataURL('image/jpeg', o.q ?? 0.93); }
+  const T2 = (a, b, cb = JAUNE, pa2 = 84, pb = 120) => { txt(a, 540, 215, pa2, { s: rebond(ts / 0.2) }); if (b) txt(b, 540, 215 + pa2 * 0.6 + pb * 0.62, pb, { c: cb, s: rebond((ts - 0.12) / 0.25) }); };
+  if (si === 0) { txt('IF YOUR FLAG HAS', 540, 215, 88); txt(`${EP.mot}…`, 540, 375, 210, { c: R2 }); if (ts > 1.3) puce("IT'S OUT!", 540, 1335, 96, '#E01E37', { s: rebond((ts - 1.3) / 0.25), rot: -0.03 }); }
+  else if (si === 1) T2('AND IT IS…', 'ALMOST EVERYWHERE', JAUNE, 84, 84);
+  else if (si === 2) T2('EUROPE · AFRICA', 'GONE', R2, 76, 150);
+  else if (si === 3) T2('ASIA', 'GONE', R2, 110, 150);
+  else if (si === 4) T2('THE AMERICAS', 'GONE', R2, 84, 150);
+  else if (si === 5) { if (ts < 1.9) T2('GUATEMALA?', 'LOOKS SAFE…', '#7FE3FF', 110, 84); else T2('LOOK AT THE BIRD', ts > 3.3 ? 'RED CHEST: OUT!' : 'RED CHEST…', R2, 78, 96); }
+  else if (si === 6) T2('ONLY A FEW', 'SURVIVE', '#3DFF8A', 96, 160);
+  else if (si === 7) T2("THAT'S ORANGE", 'NOT RED: SAFE!', '#3DFF8A', 90, 96);
+  else if (si === 8) T2('ONLY ONE SURVIVOR', 'HAS A HAT ON ITS FLAG', JAUNE, 76, 74);
+  else T2('LOOK CLOSELY!', 'WHICH ONE?', JAUNE, 84, 130);
+  if (si >= 1 && si <= 5) { const n = pays.filter((p) => p.etat === 'out' && p.tr !== undefined && t >= p.tr).length; puce(`OUT: ${n}`, 540, 90, 54, '#E01E37'); }
+  if (si === 6 || si === 7) puce(`SAFE: ${nSauf}`, 540, 90, 54, '#12B76A');
+  // sous-titres mot par mot
+  if (si < 9 || ts < 2.2) { const k = seg.mots.filter((q) => q.a <= t).length - 1; if (k >= 0) { const q = seg.mots[k], prev = k > 0 && !/[!?]$/.test(seg.mots[k - 1].m) ? seg.mots[k - 1].m : '';
+      g2.font = '72px ArchivoBlack'; const w1 = prev ? g2.measureText(prev + ' ').width : 0, w2 = g2.measureText(q.m).width, x0 = (si >= 8 ? 640 : 540) - (w1 + w2) / 2, y = si >= 8 ? 1530 : si === 0 ? 1470 : 1400;
+      if (prev) txt(prev, x0, y, 72, { align: 'left' }); txt(q.m, x0 + w1, y, 72, { align: 'left', c: JAUNE }); } }
+  if (si === 9 && ts > 1.2) { puce('COMMENT', 600, 1620, 84, '#12B76A', { s: rebond((ts - 1.2) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); if (ts > 1.7) puce('SUBSCRIBE', 600, 1770, 54, '#FF0000', { s: rebond((ts - 1.7) / 0.3) }); }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
 const QS = new URLSearchParams(location.search);
