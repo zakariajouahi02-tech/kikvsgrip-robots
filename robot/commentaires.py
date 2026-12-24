@@ -129,6 +129,9 @@ def walk(comments):
 
 
 def main():
+    if os.environ.get("DRY_RUN", "false").lower() == "true":
+        print("DRY_RUN: aucune ecriture ni reponse.")
+        return
     cfg = load(P.CONFIG, {})
     opts = {"lire": True, "repondre": False, "premier_commentaire": False, "jours": 7}
     opts.update(cfg.get("commentaires", {}))
@@ -146,6 +149,7 @@ def main():
     hist = load(HISTORY, {"published": []})
     seen = load(SEEN, {"vus": [], "premiers": []})
     dem = load(DEMANDES, {"en_attente": [], "faits": []})
+    demand_ids = {(x.get("platform"), str(x.get("comment_id"))) for x in dem["en_attente"] + dem["faits"] if isinstance(x, dict)}
     since = datetime.datetime.now(UTC) - datetime.timedelta(days=int(opts["jours"]))
     shown_shape = False
     new_req = replies = firsts = 0
@@ -165,14 +169,14 @@ def main():
             h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"kikvsgrip:first:{pid}"))
             r = requests.post(f"{API}/inbox/comments/{pid}", headers=h, timeout=60,
                               json={"accountId": page_id, "message": first_comment(e)})
-            print(f"Premier commentaire sur {pid} : {r.status_code} {r.text[:200]}")
+            print(f"Premier commentaire : HTTP {r.status_code}")
             if r.ok:
                 seen["premiers"].append(pid)
                 firsts += 1
 
         r = requests.get(f"{API}/inbox/comments/{pid}", headers=headers, timeout=60, params={"accountId": page_id})
         if not r.ok:
-            print(f"Commentaires de {pid} illisibles : {r.status_code} {r.text[:300]}")
+            print(f"Commentaires illisibles : HTTP {r.status_code}")
             continue
         comments = list(walk(comment_list(r.json())))
         if comments and not shown_shape:
@@ -191,9 +195,11 @@ def main():
             country = find_country(text, names)
             if not country or country in set(cfg.get("pays_exclus", [])):
                 continue  # pas de pays, ou un pays qu'on ne fera jamais (raisons politiques)
-            dem["en_attente"].append({"pays": country, "platform": "facebook", "comment_id": cid,
-                                      "post_id": pid, "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
-            new_req += 1
+            if ("facebook", str(cid)) not in demand_ids:
+                dem["en_attente"].append({"pays": country, "platform": "facebook", "comment_id": cid,
+                                          "post_id": pid, "date": datetime.datetime.now(UTC).strftime("%Y-%m-%d %H:%M")})
+                demand_ids.add(("facebook", str(cid)))
+                new_req += 1
             print(f"Demande : {country}")
             if opts["repondre"] and c.get("canReply", True):
                 h = dict(headers)
