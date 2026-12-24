@@ -82,7 +82,7 @@ def main():
         if not cov:
             errors.append(f"{nom} : pas de couverture (champ miniature ou {nom}.jpg). Rien n'est programme.")
             continue
-        if cle in state:
+        if cle in state and not str(state[cle].get("statut", "")).startswith("annul"):
             print(f"{nom} : deja programme pour {quand} ({state[cle].get('post_id')}).")
             continue
         if dry:
