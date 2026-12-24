@@ -39,6 +39,13 @@ class Reliability(unittest.TestCase):
         self.assertEqual(out["en_attente"], [b])
         self.assertEqual(out["faits"][0]["comment_id"], "a")
 
+    def test_same_demand_detected_twice(self):
+        a={"comment_id":"a","platform":"facebook","pays":"canada","date":"2026-12-24 10:00"}
+        b=dict(a,date="2026-12-24 10:05",post_id="x")
+        result=merge_file("state/demandes.json",{"en_attente":[],"faits":[]},
+                          {"en_attente":[a],"faits":[]},{"en_attente":[b],"faits":[]})
+        self.assertEqual(result["en_attente"],[dict(a,post_id="x")])
+
     def test_conflicting_post_id_not_silently_overwritten(self):
         with self.assertRaises(ValueError):
             merge_file("state/youtube_programmes.json", {},
