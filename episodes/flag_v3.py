@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kik vs Grip : « IF YOUR FLAG HAS ... IT DISAPPEARS », version 3 = le moteur du BLUE (Grece, viral) avec variantes.
 
-  python3 flag_v3.py <star|yellow|sun|red> test 3 10 ...   images de controle
+  python3 flag_v3.py <star|yellow|sun|red|black|stripes|bird|weapon|plant|triangle|circle> test 3 10 ...   images de controle
   python3 flag_v3.py <star|yellow|sun|red> go               rendu YouTube + TikTok/Facebook
   python3 flag_v3.py <star|yellow|sun|red> mini             miniature (style Grece)
 
@@ -136,6 +136,89 @@ VARIANTES = {
         lignes=["If your flag has a sun... it disappears!", "Japan? Out! Argentina? Out! Nepal? Out!", "Only fourteen flags. Is yours one of them?",
                 "Uruguay looks safe. Zoom in... a sun with a face. Out!", "Kazakhstan? A golden sun. Out!", "Indonesia? No sun. It survives!",
                 CTA_DIT, "World Cup champions. Two are out.", "Argentina is one. Which is the other? Comment!"]),
+    # ---- 24 dec. 2026 : bird, weapon, plant, triangle, circle. Verifs : description Factbook + dessin flag-icons regarde un par un.
+    # Listes corrigees (plant3, triangle3, circle3) : Perou retire (drapeau sans armoiries), Mexique et Vanuatu ajoutes (cactus, feuilles) ;
+    # Uruguay et Slovenie retires des triangles, Salvador ajoute ; Costa Rica et Singapour retires des cercles, Bresil et Coree du Sud ajoutes.
+    "bird": dict(
+        cle="bird", mot="A BIRD...", mot_cov="A BIRD...", coul=(255, 170, 60), goutte=(20, 20, 26), reflet=(110, 110, 125),
+        masque=lambda r, g, b: (r < 70) & (g < 70) & (b < 70), ouv="AL",
+        noms=[("MX", "MEXICO? OUT!", "Mexico? Out!", (-102, 23, 40)), ("EG", "EGYPT? OUT!", "Egypt? Out!", (30, 27, 30)),
+              ("UG", "UGANDA? OUT!", "Uganda? Out!", (32, 1, 26))],
+        vague=("ONLY A FEW FLAGS!", "IS YOURS ONE?"),
+        pieges=[dict(code="ZM", zc=(1925, 350), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="eagle."),
+                dict(code="DM", zc=(1225, 890), caps=("DOMINICA?", "A PURPLE PARROT"), zoom="Dominica?", trouve="parrot.")],
+        tampon=("BIRD!", (240, 150, 0)),
+        survit=("US", "THE USA?", "ZERO BIRDS", "Zero birds."),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["AL", "MX", "EG", "UG", "ZM"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("ZW", 200, 860, "Zimbabwe,", "?"), ("GH", 540, 860, "Ghana", "?"), ("PG", 880, 860, "Guinea?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Guinea?", com_mot="Comment!"),
+        lignes=["If your flag has a bird... it disappears!", "Mexico? Out! Egypt? Out! Uganda? Out!", "Only a few flags have one. Is yours one of them?",
+                "Zambia looks safe. Zoom in... an orange eagle. Out!", "Dominica? A purple parrot. Out!", "The USA? Zero birds. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Zimbabwe, Ghana or Papua New Guinea? Comment!"]),
+    "weapon": dict(
+        cle="weapon", mot="A WEAPON...", mot_cov="A WEAPON...", coul=(255, 90, 70), goutte=(235, 185, 0), reflet=(255, 245, 170),
+        masque=lambda r, g, b: (r > 200) & (g > 160) & (b < 110), ouv="AO",
+        noms=[("KE", "KENYA? OUT!", "Kenya? Out!", (38, 0, 30)), ("LK", "SRI LANKA? OUT!", "Sri Lanka? Out!", (81, 8, 22)),
+              ("OM", "OMAN? OUT!", "Oman? Out!", (56, 21, 26))],
+        vague=("JUST A HANDFUL!", "IS YOURS ONE?"),
+        pieges=[dict(code="GT", zc=(1200, 960), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="rifles."),
+                dict(code="MZ", zc=(520, 900), caps=("MOZAMBIQUE?", "A RIFLE ON THE FLAG"), zoom="Mozambique?", trouve="flag.")],
+        tampon=("WEAPON!", (226, 30, 40)), tampon_taille=92,
+        survit=("CH", "SWITZERLAND?", "NO KNIFE HERE", "No knife"),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["AO", "KE", "LK", "OM", "MZ"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("SZ", 200, 860, "Eswatini,", "?"), ("JO", 540, 860, "Jordan", "?"), ("HT", 880, 860, "Haiti?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Haiti?", com_mot="Comment!"),
+        lignes=["If your flag has a weapon... it disappears!", "Kenya? Out! Sri Lanka? Out! Oman? Out!", "Just a handful of flags. Is yours one of them?",
+                "Guatemala looks safe. Zoom in... crossed rifles. Out!", "Mozambique? A rifle on the flag. Out!", "Switzerland? No knife here. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Eswatini, Jordan or Haiti? Comment!"]),
+    "plant": dict(
+        cle="plant3", mot="A PLANT...", mot_cov="A PLANT...", coul=(90, 220, 120), goutte=(190, 20, 30), reflet=(255, 150, 150),
+        masque=lambda r, g, b: (r > 150) & (g < 110) & (b < 110), ouv="CA",
+        noms=[("LB", "LEBANON? OUT!", "Lebanon? Out!", (36, 34, 18)), ("ER", "ERITREA? OUT!", "Eritrea? Out!", (39, 15, 24)),
+              ("BZ", "BELIZE? OUT!", "Belize? Out!", (-88.7, 17, 20))],
+        vague=("TREES, LEAVES,", "BRANCHES... GONE!"),
+        pieges=[dict(code="MX", zc=(1200, 950), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="cactus."),
+                dict(code="GD", zc=(440, 900), caps=("GRENADA?", "A TINY NUTMEG"), zoom="Grenada?", trouve="nutmeg.")],
+        tampon=("PLANT!", (40, 160, 70)),
+        survit=("IE", "IRELAND?", "NO SHAMROCK", "No shamrock"),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["CA", "LB", "ER", "BZ", "MX"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("CY", 200, 860, "Cyprus,", "?"), ("HT", 540, 860, "Haiti", "?"), ("JM", 880, 860, "Jamaica?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Jamaica?", com_mot="Comment!"),
+        lignes=["If your flag has a plant... it disappears!", "Lebanon? Out! Eritrea? Out! Belize? Out!", "Trees, leaves, branches. All gone!",
+                "Mexico looks safe. Zoom in... a cactus. Out!", "Grenada? A tiny nutmeg. Out!", "Ireland? No shamrock here. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Cyprus, Haiti or Jamaica? Comment!"]),
+    "triangle": dict(
+        cle="triangle3", mot="A TRIANGLE...", mot_cov="A TRIANGLE...", coul=(255, 222, 0), goutte=(40, 90, 190), reflet=(170, 210, 255),
+        masque=lambda r, g, b: (b > 100) & (b - r > 60), ouv="CZ",
+        noms=[("PH", "PHILIPPINES? OUT!", "Philippines? Out!", (122, 12, 30)), ("ZA", "SOUTH AFRICA? OUT!", "South Africa? Out!", (25, -29, 34)),
+              ("JO", "JORDAN? OUT!", "Jordan? Out!", (36, 31, 22))],
+        vague=("TRIANGLES", "EVERYWHERE!"),
+        pieges=[dict(code="NI", zc=(1200, 880), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="triangle."),
+                dict(code="JM", zc=(1200, 540), caps=("JAMAICA?", "COUNT THEM: 4 TRIANGLES"), zoom="Jamaica?", trouve="triangles.")],
+        tampon=("TRIANGLE!", (60, 120, 255)), tampon_taille=80,
+        survit=("EG", "EGYPT?", "NO PYRAMID", "No pyramid"),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["CZ", "PH", "ZA", "JO", "JM"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("TL", 200, 860, "Timor-Leste,", "?"), ("TH", 540, 860, "Thailand", "?"), ("BS", 880, 860, "Bahamas?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Bahamas?", com_mot="Comment!"),
+        lignes=["If your flag has a triangle... it disappears!", "The Philippines? Out! South Africa? Out! Jordan? Out!", "Triangles everywhere! Is yours gone too?",
+                "Nicaragua looks safe. Zoom in... a tiny triangle. Out!", "Jamaica? Count them. Four triangles. Out!", "Egypt? No pyramid here. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Timor-Leste, Thailand or the Bahamas? Comment!"]),
+    "circle": dict(
+        cle="circle3", mot="A CIRCLE...", mot_cov="A CIRCLE...", coul=(255, 90, 90), goutte=(190, 20, 30), reflet=(255, 150, 150),
+        masque=lambda r, g, b: (r > 150) & (g < 110) & (b < 110), ouv="JP",
+        noms=[("BD", "BANGLADESH? OUT!", "Bangladesh? Out!", (90, 24, 22)), ("IN", "INDIA? OUT!", "India? Out!", (79, 22, 36)),
+              ("BR", "BRAZIL? OUT!", "Brazil? Out!", (-52, -10, 60))],
+        vague=("CIRCLES ALL", "OVER THE MAP!"),
+        pieges=[dict(code="UG", zc=(1200, 900), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="circle."),
+                dict(code="KR", zc=(1200, 900), caps=("SOUTH KOREA?", "YIN AND YANG: A CIRCLE"), zoom="Korea?", trouve="circle.")],
+        tampon=("CIRCLE!", (226, 30, 40)),
+        survit=("DZ", "ALGERIA?", "JUST A CRESCENT", "crescent."),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["JP", "BD", "IN", "BR", "KR"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("LA", 200, 860, "Laos,", "?"), ("VN", 540, 860, "Vietnam", "?"), ("PW", 880, 860, "Palau?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Palau?", com_mot="Comment!"),
+        lignes=["If your flag has a circle... it disappears!", "Bangladesh? Out! India? Out! Brazil? Out!", "Circles all over the map! Is yours gone too?",
+                "Uganda looks safe. Zoom in... a white circle. Out!", "South Korea? Yin and yang, in a circle. Out!", "Algeria? Just a crescent. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Laos, Vietnam or Palau? Comment!"]),
 }
 CFG = VARIANTES[VAR]
 BLEUS = set(DATA[CFG["cle"]])
@@ -740,7 +823,7 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
     grips = {(e, b): grip(e, b, 400) for e in ("smug", "grumpy", "panicked") for b in (0, 1, 2)}
     kiks = {e: kik(e, 230) for e in ("shocked", "cheer", "happy", "determined")}
     st_out = tampon("OUT!", 150)
-    st_blue = tampon(CFG["tampon"][0], 120, CFG["tampon"][1], 10)
+    st_blue = tampon(CFG["tampon"][0], CFG.get("tampon_taille", 120), CFG["tampon"][1], 10)   # mots longs : tampon_taille plus petit
     st_safe = tampon("SURVIVES!", 110, GREEN, 8)
     cards = {c: ombre_portee(carte_drapeau(c, 860), 14, 20, 14, 150) for c in (P0, P1, SV)}
     bigs = {c: FD.flag_img(c, 2400).convert("RGBA") for c in (P0, P1)}
