@@ -1,4 +1,4 @@
-name: Kik vs Grip - Programmer des videos sur YouTube
+name: YouTube - Programmer des videos (Kik vs Grip ou VEXO Flag Quiz)
 
 # Programme des videos pretes (recettes/a-publier) sur la chaine YouTube Kik vs Grip, via Zernio.
 # YouTube les met en ligne tout seul a l'heure voulue (Not made for kids, premier commentaire ecrit).
@@ -13,6 +13,9 @@ on:
       dry_run:
         description: "Test sans rien envoyer (true ou false)"
         default: "true"
+      chaine:
+        description: "Compte YouTube dans Zernio (kikvsgrip ou vexoflagquiz)"
+        default: "kikvsgrip"
 
 permissions:
   contents: write
@@ -28,6 +31,7 @@ jobs:
     env:
       LISTE: ${{ github.event.inputs.liste }}
       DRY_RUN: ${{ github.event.inputs.dry_run }}
+      CHAINE: ${{ github.event.inputs.chaine }}
       ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

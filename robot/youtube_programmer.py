@@ -12,6 +12,7 @@ Chaque video part avec :
 
 Variables :
   LISTE     "nom@AAAA-MM-JJ HH:MM" separes par des ; (ex. "kik-flags-8-argentina@2026-12-13 13:00")
+  CHAINE    nom du compte YouTube dans Zernio (kikvsgrip par defaut, vexoflagquiz pour VEXO Flag Quiz)
   DRY_RUN   true = verifie le compte et affiche ce qui partirait, sans rien envoyer
   ZERNIO_API_KEY, TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID
 
@@ -102,9 +103,10 @@ def main():
     if not key:
         sys.exit("Il manque le secret ZERNIO_API_KEY.")
     headers = {"Authorization": f"Bearer {key}"}
-    acc = P.pick_accounts(headers, ["youtube"], {"zernio_usernames": {"youtube": "kikvsgrip"}}).get("youtube")
+    chaine = (os.environ.get("CHAINE") or "kikvsgrip").strip().lstrip("@")  # ex. vexoflagquiz
+    acc = P.pick_accounts(headers, ["youtube"], {"zernio_usernames": {"youtube": chaine}}).get("youtube")
     if not acc:
-        sys.exit("Compte YouTube kikvsgrip introuvable ou a reconnecter dans Zernio.")
+        sys.exit(f"Compte YouTube {chaine} introuvable ou a reconnecter dans Zernio.")
     state = load(STATE, {})
     done, errors = [], []
     now = datetime.datetime.now(UTC)
