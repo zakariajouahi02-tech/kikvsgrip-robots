@@ -530,7 +530,7 @@ function majJeu(t) {
   const pose = F.some((f) => t > f + 0.2 && t < f + 1.8) || (t > VICT && t < OUT) ? 'joie' : parle ? 'annonce' : 'repos';
   for (const [n, p] of Object.entries(poses)) {
     p.visible = n === pose;
-    p.position.set(0, 0.02 + 0.1 * Math.sin(t * 3.1), 0);
+    p.position.set(0, 0.02 + 0.1 * Math.sin(t * 3.1) + 4.2 * z, 0); // s'envole pendant la victoire pour ne pas cacher le gagnant
     p.rotation.y = Math.atan2(cam.position.x, cam.position.z) + 0.12 * Math.sin(t * 1.3);
     if (n !== 'joie') p.userData.vis.material.map = parle && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal;
   }
