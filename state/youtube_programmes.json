@@ -2086,5 +2086,53 @@
   "titre": "Flag Quiz Hard: Find the Odd One Out (1/5)",
   "programme_le": "2026-12-24T05:10:38Z",
   "statut": "scheduled"
+ },
+ "youtube/flag-v3-stripes|2026-12-25 07:00|v1": {
+  "post_id": "6b2ccc2d0fea9e47267e1c3e",
+  "titre": "If Your Flag Has 3 STRIPES, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/flag-v3-bird|2026-12-25 12:00|v1": {
+  "post_id": "6b2ccc31fb6554c63690345d",
+  "titre": "If Your Flag Has a BIRD, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/flag-v3-plant|2026-12-25 17:00|v1": {
+  "post_id": "6b2ccc34fb6554c636903475",
+  "titre": "If Your Flag Has a PLANT, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/flag-v3-triangle|2026-12-26 07:00|v1": {
+  "post_id": "6b2ccc37ab645d3dc925cf6b",
+  "titre": "If Your Flag Has a TRIANGLE, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/flag-v3-weapon|2026-12-26 12:00|v1": {
+  "post_id": "6b2ccc3abe0cf992393ec81b",
+  "titre": "If Your Flag Has a WEAPON, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/flag-v3-circle|2026-12-26 17:00|v1": {
+  "post_id": "6b2ccc3c295e0ac107f8b272",
+  "titre": "If Your Flag Has a CIRCLE, It Disappears | Which Country Survives?",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "youtube/odd2-short-05|2026-12-25 08:00|v2": {
+  "post_id": "6b2ccc40be0cf992393ec839",
+  "titre": "Flag Quiz: Find the Odd One Out 2 (Medium, 2/3)",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
+ },
+ "tiktok/odd-one-out-tiktok-07|2026-12-26 08:00|v2": {
+  "post_id": "6b2ccc42295e0ac107f8b283",
+  "titre": "Flag Quiz Hard: Find the Odd One Out (2/5)",
+  "programme_le": "2026-12-24T07:39:23Z",
+  "statut": "scheduled"
  }
 }
