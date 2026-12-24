@@ -12,8 +12,10 @@ import datetime
 import json
 import os
 import sys
+import time
 
 import requests
+from reliability import atomic_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "state", "history.json")
@@ -35,43 +37,54 @@ def main():
         hist = json.load(fh)
 
     limit = datetime.datetime.now(UTC) + datetime.timedelta(minutes=10)
-    keep, slots, n = [], set(), 0
+    keep, n, errors = [], 0, 0
     for e in hist["published"]:
         when = e.get("scheduled_for")
         if e.get("status") != "scheduled" or not when or parse(when) <= limit:
             keep.append(e)
             continue
-        ok = True
-        for pid in (e.get("zernio_post_id"), e.get("story_post_id")):
-            if pid:
-                r = requests.delete(f"{API}/posts/{pid}", headers=headers, timeout=60)
-                print(f"Suppression {pid} : {r.status_code}")
-                ok = ok and r.status_code in (200, 202, 204, 404)
-        if ok:
-            slots.add(when)
-            n += 1
-            print(f"Annule : {e.get('title')} (prevu {when})")
-        else:
+        ids = [e.get("zernio_post_id"), e.get("story_post_id")]
+        # Old history without IDs cannot safely locate a Story by filename.
+        if not all(ids):
             keep.append(e)
-
-    # Anciennes Stories sans numero note : on les retrouve dans la file Zernio
-    if slots:
-        r = requests.get(f"{API}/posts", headers=headers, timeout=60, params={"status": "scheduled", "limit": 100})
-        if r.ok:
-            for post in r.json().get("posts", []):
-                sf = (post.get("scheduledFor") or "")[:19] + "Z"
-                media = " ".join(m.get("url", "") for m in post.get("mediaItems", []))
-                if sf in slots and f"{PROJECT}-" in media and post.get("status") == "scheduled":
-                    pid = post.get("_id") or post.get("id")
-                    d = requests.delete(f"{API}/posts/{pid}", headers=headers, timeout=60)
-                    print(f"Suppression (Story) {pid} : {d.status_code}")
+            errors += 1
+            continue
+        pending = []
+        for pid in ids:
+            r = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=40)
+            if r.status_code == 404:
+                continue
+            post = r.json().get("post", {}) if r.ok else {}
+            if post.get("status") != "scheduled" or any(
+                p.get("status") == "published" or p.get("platformPostUrl") for p in post.get("platforms", [])
+            ):
+                break
+            pending.append(pid)
         else:
-            print(f"::warning::Liste Zernio illisible ({r.status_code}) : verifie les Stories programmees a la main.")
-
+            ok = True
+            for pid in pending:
+                d = requests.delete(f"{API}/posts/{pid}", headers=headers, timeout=40)
+                if d.status_code not in (200, 202, 204, 404):
+                    ok = False
+                    break
+                for attempt in range(4):
+                    if requests.get(f"{API}/posts/{pid}", headers=headers, timeout=30).status_code == 404:
+                        break
+                    if attempt < 3:
+                        time.sleep(4)
+                else:
+                    ok = False
+                    break
+            if ok:
+                n += 1
+                continue
+        keep.append(e)
+        errors += 1
     hist["published"] = keep
-    with open(HISTORY, "w", encoding="utf-8") as fh:
-        json.dump(hist, fh, indent=2, ensure_ascii=False)
-    print(f"{n} episode(s) programme(s) annule(s), le robot va les refaire.")
+    atomic_json(HISTORY, hist)
+    print(f"{n} episode(s) annule(s) avec Reel et Story confirmes absents.")
+    if errors:
+        sys.exit(f"{errors} episode(s) non confirms: reprogrammation bloquee.")
 
 
 if __name__ == "__main__":

@@ -36,6 +36,7 @@ import kikgrip as kg  # noqa: E402
 import publish as P  # noqa: E402
 from commentaires import country_names, find_country, norm  # noqa: E402
 from youtube_programmer import telegram  # noqa: E402
+from reliability import atomic_json
 
 API = "https://zernio.com/api/v1"
 PLATEFORME = os.environ.get("PLATEFORME") or "youtube"
@@ -85,9 +86,7 @@ def load(path, default):
 
 
 def save(path, data):
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, indent=1, ensure_ascii=False)
+    atomic_json(path, data)
 
 
 def pick(options, cid, decalage=0):
@@ -226,7 +225,7 @@ def first_list(data):
 def get(headers, path, **params):
     r = requests.get(f"{API}{path}", headers=headers, params=params, timeout=60)
     if not r.ok:
-        print(f"GET {path} {params} -> {r.status_code} {r.text[:300]}")
+        print(f"GET inbox -> HTTP {r.status_code}")
         return None
     return r.json()
 
@@ -236,7 +235,7 @@ def traiter(PLATEFORME, dem, budget):
     key = os.environ.get("ZERNIO_API_KEY")
     if not key:
         sys.exit("Il manque le secret ZERNIO_API_KEY.")
-    dry = os.environ.get("DRY_RUN", "true").lower() == "true"
+    dry = os.environ.get("DRY_RUN", "true").lower() == "true" or os.environ.get("TOUT") == "true"
     jours = int(os.environ.get("JOURS") or 7)
     headers = {"Authorization": f"Bearer {key}"}
     acc = P.pick_accounts(headers, [PLATEFORME], {"zernio_usernames": COMPTES}).get(PLATEFORME)
@@ -268,6 +267,7 @@ def traiter(PLATEFORME, dem, budget):
     demandes_vues = []
     demande_ids = {(x.get("platform"), str(x.get("comment_id"))) for x in dem["en_attente"] + dem["faits"] if isinstance(x, dict)}
     incomplets = 0
+    failures = 0
     utilisees, envoyes_ici = {}, 0
     cap = int(os.environ.get("MAX_PAR_PLATEFORME") or 25)
     def owner(c):
@@ -290,6 +290,9 @@ def traiter(PLATEFORME, dem, budget):
         titre = (p.get("content") or "").split("\n")[0][:60]
         hidden, subj = hidden_for((p.get("content") or "") + " " + (p.get("title") or ""), eps, names)
         cm = get(headers, f"/inbox/comments/{pid}", accountId=aid)
+        if cm is None:
+            failures += 1
+            continue
         if not cm:
             continue
         print(f"VIDEO {titre[:50]!r} : {len(first_list(cm))} commentaire(s)")
@@ -299,7 +302,7 @@ def traiter(PLATEFORME, dem, budget):
             if not shown:
                 print("Champs commentaire :", sorted(c.keys()))  # jamais de nom ni de texte : depot public
                 shown = True
-            cid = c.get("commentId") or c.get("id")
+            cid = str(c.get("commentId") or c.get("id") or "")
             frm = c.get("from") or {}
             tout = os.environ.get("TOUT") == "true"
             if tout and cid and not owner(c):
@@ -317,7 +320,7 @@ def traiter(PLATEFORME, dem, budget):
                 state["repondus"].append(cid)  # la chaine a deja repondu (a la main)
                 continue
             # Un fil incomplet ou un auteur non identifiable ne permet pas de garantir l’absence de doublon.
-            if not frm.get("id") or not isinstance(replies, list) or (PLATEFORME == "facebook" and "replyCount" not in c and "replies" not in c) or c.get("replyCount", len(replies)) is None or int(c.get("replyCount", len(replies))) > len(replies) or any(not (r.get("from") or {}).get("id") and not (r.get("from") or {}).get("isOwner") for r in replies):
+            if not frm.get("id") or not isinstance(replies, list) or ("replyCount" not in c and "replies" not in c) or c.get("replyCount", len(replies)) is None or int(c.get("replyCount", len(replies))) > len(replies) or any(not (r.get("from") or {}).get("id") and not (r.get("from") or {}).get("isOwner") for r in replies):
                 incomplets += 1
                 continue
             text = text_of(c)
@@ -350,18 +353,19 @@ def traiter(PLATEFORME, dem, budget):
                 fin = CTA_DEMANDE[PLATEFORME] if why not in ("trouve", "poland", "messi", "merci") else pick(CTA[PLATEFORME], cid)
                 rep = f"{rep} {fin}"
             deja.add(rep)
-            print(f"commentaire ...{str(cid)[-6:]} -> {rep!r}")
+            print("Commentaire eligible: reponse preparee")
             # Reserver avant le POST : une coupure peut masquer une livraison.
             budget["reste"] -= 1
             if dry:
                 envoyees.append(f"• {qui} : {text[:80]} → {rep}")
+                envoyes_ici += 1
                 yield
                 continue
             h = dict(headers)
             h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"yt-reply:{cid}" if PLATEFORME != "facebook" else f"kikvsgrip:reply:{cid}"))
             r = requests.post(f"{API}/inbox/comments/{pid}", headers=h, timeout=60,
                               json={"accountId": aid, "commentId": cid, "message": rep})
-            print("   ->", r.status_code, "" if r.ok else r.text[:200])
+            print("Reponse HTTP", r.status_code)
             if r.ok:
                 envoyes_ici += 1
                 state["repondus"].append(cid)
@@ -373,6 +377,10 @@ def traiter(PLATEFORME, dem, budget):
             elif r.status_code == 429:
                 budget["reste"] += 1
                 print("Trop d'appels pour l'instant, on reprend au prochain passage.")
+                break
+            else:
+                failures += 1
+                # Do not keep sending to a disconnected or failing account.
                 break
         else:
             continue
@@ -390,8 +398,10 @@ def traiter(PLATEFORME, dem, budget):
                      + f" ({len(envoyees)})\n") + "\n".join(envoyees[:20]))
     if pour_zak:
         msg.append(f"👀 {PLATEFORME} : a regarder toi-meme ({len(pour_zak)})\n" + "\n".join(pour_zak[:20]))
-    if msg and os.environ.get("TELEGRAM_ENVOI", "true") == "true":
+    if msg and not dry and os.environ.get("TELEGRAM_ENVOI", "true") == "true":
         telegram("\n\n".join(msg))
+    if failures:
+        raise RuntimeError(f"{failures} erreur(s) API sur {PLATEFORME}")
 
 
 def main():

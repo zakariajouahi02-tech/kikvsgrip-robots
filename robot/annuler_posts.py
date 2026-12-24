@@ -13,6 +13,8 @@ import os
 import sys
 
 import requests
+import time
+from reliability import atomic_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HISTORY = os.path.join(ROOT, "state", "videos_history.json")
@@ -28,41 +30,64 @@ def main():
         sys.exit("Aucun id a annuler (POST_IDS vide).")
     headers = {"Authorization": f"Bearer {key}"}
 
-    r = requests.get(f"{API}/posts", headers=headers, timeout=60, params={"status": "scheduled", "limit": 100})
-    if not r.ok:
-        sys.exit(f"Liste Zernio illisible ({r.status_code}) : rien n'est supprime.")
-    file_ = {(p.get("_id") or p.get("id")): p for p in r.json().get("posts", [])}
-
-    faits = []
-    for pid in ids:
-        post = file_.get(pid)
-        if not post:
-            # la file listee est limitee a 100 : on verifie la publication elle-meme
-            g = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=60)
-            if g.ok:
-                j = g.json()
-                post = j.get("post", j)
-        if not post or post.get("status") != "scheduled":
-            print(f"::warning::{pid} n'est pas dans les publications programmees : on n'y touche pas.")
+    faits, erreurs = [], []
+    for pid in dict.fromkeys(ids):
+        g = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=60)
+        if g.status_code == 404:
+            faits.append(pid)  # already absent; idempotent
+            continue
+        if not g.ok:
+            erreurs.append(pid)
+            continue
+        j = g.json()
+        post = j.get("post", j)
+        if post.get("status") != "scheduled" or any(
+            p.get("status") == "published" or p.get("platformPostUrl") for p in post.get("platforms", [])
+        ):
+            print(f"::warning::{pid}: pas strictement programme, rien supprime.")
+            erreurs.append(pid)
             continue
         d = requests.delete(f"{API}/posts/{pid}", headers=headers, timeout=60)
-        print(f"Suppression {pid} (prevu {post.get('scheduledFor')}) : {d.status_code}")
-        if d.status_code in (200, 202, 204, 404):
-            faits.append(pid)
+        print(f"Suppression {pid}: HTTP {d.status_code}")
+        if d.status_code not in (200, 202, 204, 404):
+            erreurs.append(pid)
+            continue
+        # A 200/202/204 is not proof: only GET 404 confirms actual disappearance.
+        for attempt in range(4):
+            check = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=30)
+            if check.status_code == 404:
+                faits.append(pid)
+                break
+            if attempt < 3:
+                time.sleep(4)
         else:
-            print(f"::warning::Zernio refuse la suppression de {pid} : {d.text[:300]}")
-
-    if os.path.exists(HISTORY) and faits:
-        with open(HISTORY, encoding="utf-8") as fh:
-            hist = json.load(fh)
-        for e in hist.get("published", []):
-            if e.get("zernio_post_id") in faits or e.get("story_post_id") in faits:
-                e["status"] = "annulee"
-        with open(HISTORY, "w", encoding="utf-8") as fh:
-            json.dump(hist, fh, indent=2, ensure_ascii=False)
-    print(f"{len(faits)} publication(s) annulee(s) sur {len(ids)}.")
-    if len(faits) != len(ids):
-        sys.exit(1)
+            erreurs.append(pid)
+    for filename in ("videos_history.json", "recettes_history.json", "history.json",
+                     "youtube_programmes.json", "tiktok_programmes.json"):
+        path = os.path.join(ROOT, "state", filename)
+        if not os.path.exists(path) or not faits:
+            continue
+        with open(path, encoding="utf-8") as f:
+            data = json.load(f)
+        changed = False
+        if filename.endswith("_programmes.json"):
+            for e in data.values():
+                if e.get("post_id") in faits:
+                    e["statut"] = "annulee"
+                    changed = True
+        else:
+            for e in data.get("published", []):
+                if e.get("zernio_post_id") in faits:
+                    e["status"] = "annulee"
+                    changed = True
+                if e.get("story_post_id") in faits:
+                    e["story_status"] = "annulee"
+                    changed = True
+        if changed:
+            atomic_json(path, data)
+    print(f"{len(faits)} annulation(s) verifiee(s) par GET 404.")
+    if erreurs:
+        sys.exit(f"Annulation non confirmee / non autorisee pour {len(erreurs)} post(s). Ne pas reprogrammer.")
 
 
 if __name__ == "__main__":
