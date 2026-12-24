@@ -1,8 +1,8 @@
-name: VEXO 3D - rendre un Short (6 machines en parallele)
+name: VEXO 3D - rendre un Short (12 machines en parallele)
 
-# Rend un episode de projects/vexo3d (episodes/<ep>.json) : 6 machines font chacune un sixieme des images,
+# Rend un episode de projects/vexo3d (episodes/<ep>.json) : 12 machines font chacune un douzieme des images,
 # puis une derniere monte la video avec le son. Rien n'est publie : la video et sa couverture sont dans
-# l'artefact « vexo3d-<ep> » de l'execution (et sur Telegram si les secrets sont la).
+# apercu/vexo3d/ du depot, dans l'artefact « vexo3d-<ep> » et sur Telegram si les secrets sont la.
 
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
         default: "ep02"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: vexo3d-${{ inputs.ep }}
@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [1, 2, 3, 4, 5, 6]
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -36,8 +36,8 @@ jobs:
         run: |
           pip install -q playwright
           cd projects/vexo3d && npm install --silent --no-audit --no-fund
-      - name: Rendre le morceau ${{ matrix.part }} sur 6
-        run: cd projects/vexo3d && python3 jeu.py "${{ inputs.ep }}" part ${{ matrix.part }} 6
+      - name: Rendre le morceau ${{ matrix.part }} sur 12
+        run: cd projects/vexo3d && python3 jeu.py "${{ inputs.ep }}" part ${{ matrix.part }} 12
       - uses: actions/upload-artifact@v4
         with:
           name: images-${{ matrix.part }}
@@ -72,6 +72,17 @@ jobs:
           name: vexo3d-${{ inputs.ep }}
           path: projects/vexo3d/out/${{ inputs.ep }}
           retention-days: 14
+      - name: Garder la video et la couverture dans le depot (apercu/vexo3d)
+        run: |
+          mkdir -p apercu/vexo3d
+          cp projects/vexo3d/out/${{ inputs.ep }}/*.mp4 projects/vexo3d/out/${{ inputs.ep }}/*.jpg apercu/vexo3d/
+          rm -f apercu/vexo3d/planche.jpg
+          git config user.name "robot"
+          git config user.email "robot@users.noreply.github.com"
+          git add apercu/vexo3d
+          git commit -qm "vexo3d : rendu ${{ inputs.ep }}" || exit 0
+          git pull -q --rebase --autostash origin main
+          git push -q origin HEAD:main
       - name: Envoyer sur Telegram (si les secrets sont la)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
