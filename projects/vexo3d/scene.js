@@ -144,7 +144,7 @@ function visageTex(humeur) {
     }
     if (humeur === 'wow') { g.beginPath(); g.ellipse(256, 280, 34, 40, 0, 0, 7); g.fill(); }
     else { // bouche "egaliseur"
-      const hs = [26, 44, 62, 62, 44, 26];
+      const hs = humeur === 'parle' ? [50, 96, 130, 130, 96, 50] : [26, 44, 62, 62, 44, 26];
       hs.forEach((h, i) => rr(172 + i * 29, 292 - h / 2, 17, h, 7));
     }
   });
@@ -181,7 +181,7 @@ function vexo(o = {}) {
   tete.add(new THREE.Mesh(new RoundedBoxGeometry(1.6, 1.22, 1.02, 8, 0.33), blanc));
   const ecr = new THREE.Mesh(new RoundedBoxGeometry(1.26, 0.9, 0.2, 6, 0.1), toy(ECRAN, { roughness: 0.12, clearcoat: 1 })); ecr.position.z = 0.43;
   const vis = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 0.775), new THREE.MeshBasicMaterial({ map: visageTex(o.humeur), transparent: true, toneMapped: false }));
-  vis.position.z = 0.535; vis.userData.noShadow = true;
+  vis.position.z = 0.535; vis.userData.noShadow = true; g.userData.vis = vis;
   tete.add(ecr, vis);
   for (const sx of [-1, 1]) {
     const or = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.16, 28), rouge);
@@ -220,7 +220,7 @@ function monde(scene, o = {}) {
   scene.add(new THREE.HemisphereLight(0xDDF1FF, 0x7CCB5A, 1.5));
   const sol = new THREE.DirectionalLight(0xFFF3DC, 2.6);
   sol.position.set(7, 16, 10); sol.castShadow = true;
-  sol.shadow.mapSize.set(4096, 4096);
+  sol.shadow.mapSize.set(o.ombre ?? 4096, o.ombre ?? 4096);
   Object.assign(sol.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 60 });
   sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.03; sol.shadow.radius = 4;
   scene.add(sol);
@@ -417,4 +417,221 @@ window.renderScene = (nom, t = 0) => {
   document.getElementById('hud').innerHTML = hud;
   return true;
 };
-Promise.all([...['ma', 'ng', 'br', 'eg', 'jp', 'fr'].map(loadFlag), document.fonts.load('100px ArchivoBlack')]).then(() => { window.pret = true; });
+Promise.all([...['ma', 'ng', 'br', 'eg', 'jp', 'fr', 'ca', 'de'].map(loadFlag), document.fonts.load('100px ArchivoBlack')]).then(() => { window.pret = true; });
+
+// =====================================================================
+// JEU : « IF YOUR FLAG HAS... YOU FALL » (arene a trappes, un seul pays reste)
+// =====================================================================
+const EP = {
+  pays: [['ma', 'MOROCCO'], ['fr', 'FRANCE'], ['ng', 'NIGERIA'], ['eg', 'EGYPT'], ['ca', 'CANADA'], ['br', 'BRAZIL'], ['jp', 'JAPAN'], ['de', 'GERMANY']],
+  manches: [
+    { mot: 'BLUE', puce: '#2D7DF6', tombent: ['fr', 'br'], out: 'FRANCE + BRAZIL OUT!' },
+    { mot: 'BLACK', puce: '#10131A', tombent: ['eg', 'de'], out: 'EGYPT + GERMANY OUT!' },
+    { mot: 'A LEAF', puce: '#E63946', tombent: ['ca'], out: 'BYE BYE CANADA!' },
+    { mot: 'A CIRCLE', puce: '#7B5CFF', tombent: ['jp'], out: 'JAPAN IS OUT!' },
+    { mot: 'A STAR', puce: '#FF8A3D', tombent: ['ma'], out: 'MOROCCO FALLS!', finale: true },
+  ],
+  gagnant: 'ng', nomGagnant: 'NIGERIA',
+  // durees des lignes de voix (s), deja accelerees (tempo du profil)
+  voix: [3.160816, 2.925714, 2.194286, 2.925714, 2.35102, 2.76898, 1.645714, 2.925714, 1.802449, 4.127347, 3.552653, 4.127347].map((d) => d / 1.08),
+};
+const HOOK = 3.0, MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3, SORTIE = 4.5;
+const S = EP.manches.map((_, i) => HOOK + i * MANCHE);
+const F = S.map((s) => s + CHUTE);
+const OUT = S[4] + FINALE, DUREE = OUT + SORTIE, VICT = F[4] + 1.6, RETOUR = DUREE - 1.3;
+const chuteDe = {}; EP.manches.forEach((m, i) => m.tombent.forEach((c) => { chuteDe[c] = F[i]; }));
+// horaire des voix (meme regle de file d'attente que core/audio : une phrase attend la precedente)
+const PAROLES = []; {
+  const dem = [[0.05, 0]]; S.forEach((s, i) => { dem.push([s, 1 + 2 * i]); dem.push([F[i] + 0.05, 2 + 2 * i]); }); dem.push([OUT + 0.1, 11]);
+  let fin = -1; for (const [t, l] of dem) { const d = Math.max(t, fin + 0.08); PAROLES.push({ t: d, ligne: l, fin: d + EP.voix[l] }); fin = d + EP.voix[l]; }
+}
+const EVTS = [{ t: 0, nom: 'apparition' }];
+S.forEach((s, i) => { EVTS.push({ t: s, nom: 'transition' }); for (let k = 0; k < 5; k++) EVTS.push({ t: s + PENSE + k, nom: k === 4 ? 'tic_final' : 'tic' }); EVTS.push({ t: F[i], nom: 'elimination' }); });
+EVTS.push({ t: VICT, nom: 'victoire' }, { t: OUT, nom: 'cta' });
+window.jeuInfo = { duree: DUREE, evenements: EVTS, paroles: PAROLES };
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lisse = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const rebond = (x) => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+let J = null;
+function construireJeu() {
+  const scene = new THREE.Scene();
+  monde(scene, { fog: [70, 170], ombre: 2048 });
+  const eau = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), toy(0x1FA8F0, { roughness: 0.12, clearcoat: 1 }));
+  eau.rotation.x = -Math.PI / 2; eau.position.y = -3.2; scene.add(eau);
+  nuages(scene, [[-14, 9, -40, 2.4], [12, 13, -55, 3.0], [2, 6, -70, 2.6], [-22, 4, -60, 2.0], [40, 8, 10, 2.6], [-45, 10, 5, 3], [10, 9, 50, 2.8], [-20, 12, 45, 2.4]]);
+  [[-16, -22, 4], [15, -30, 5], [26, -8, 3.4], [-28, 6, 4.2], [20, 24, 4.6], [-12, 30, 3.8]].forEach(([x, z, r], i) => {
+    const il = new THREE.Mesh(new THREE.SphereGeometry(r, 32, 20), toy(0x58C442, { roughness: 0.8, clearcoat: 0 })); il.scale.y = 0.5; il.position.set(x, -3.4, z); scene.add(il);
+    scene.add(arbre(x, z, 1.3 + (i % 3) * 0.2).translateY(-2.0 + r * 0.42));
+  });
+  // moyeu central + pilier
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.72, 0.7, 48), [toy(0xF2F4F8), toy(0xffffff), toy(0xC9D0DC)]); hub.position.y = -0.35; scene.add(hub);
+  const lis = new THREE.Mesh(new THREE.TorusGeometry(1.5, 0.09, 10, 48), toy(ROUGE)); lis.rotation.x = Math.PI / 2; lis.position.y = 0.02; scene.add(lis);
+  const pied = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 2.6, 3.2, 40), toy(0x2D7DF6)); pied.position.y = -2.3; scene.add(pied);
+  // 8 trappes + 8 balles
+  const R = 6.5, cols = [0xFFC93C, 0x2EC4B6, 0xFF8A3D, 0x7B5CFF, 0x8AC926, 0xFF5C8A, 0x4CC9F0, 0xF94144];
+  const joueurs = EP.pays.map(([code, nom], k) => {
+    const a0 = k * Math.PI / 4 + 0.014, a1 = (k + 1) * Math.PI / 4 - 0.014;
+    const sh = new THREE.Shape(); sh.absarc(0, 0, R, a0, a1, false); sh.absarc(0, 0, 1.8, a1, a0, true);
+    const tuile = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.55, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.07, bevelSegments: 2, curveSegments: 18 }), toy(cols[k]));
+    tuile.rotation.x = -Math.PI / 2; tuile.position.y = -0.62;
+    const trappe = new THREE.Group(); trappe.add(tuile); scene.add(trappe);
+    const th = (k + 0.5) * Math.PI / 4, x = 4.25 * Math.cos(th), z = -4.25 * Math.sin(th);
+    const b = ball(code, { r: 1.05, regard: [0, 0.1] }), peur = ball(code, { r: 1.05, humeur: 'peur', regard: [0, -0.6] });
+    peur.visible = false; scene.add(b, peur);
+    // eclaboussure
+    const anneau = new THREE.Mesh(new THREE.TorusGeometry(1, 0.12, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
+    anneau.rotation.x = Math.PI / 2; anneau.position.set(x, -3.12, z); anneau.visible = false; scene.add(anneau);
+    const gouttes = [...Array(7)].map((_, i) => { const q = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8), new THREE.MeshBasicMaterial({ color: 0xE8F7FF, transparent: true })); q.visible = false; q.userData.a = i * 0.9 + k; scene.add(q); return q; });
+    return { code, nom, x, z, b, peur, trappe, anneau, gouttes, ph: k * 1.7, tc: chuteDe[code] ?? null };
+  });
+  // VEXO : 3 poses + bouche qui parle
+  const poses = {
+    repos: vexo({ humeur: 'normal', mainD: V(-0.95, 1.0, 0.35), mainG: V(0.95, 1.0, 0.35) }),
+    annonce: vexo({ humeur: 'normal', mainD: V(-0.95, 1.1, 0.4), mainG: V(1.0, 2.6, 0.35), doigtG: true, tete: [-0.08, 0, 0.05] }),
+    joie: vexo({ humeur: 'wow', mainD: V(-1.1, 2.5, 0.25), mainG: V(1.1, 2.5, 0.25), tete: [-0.15, 0, 0] }),
+  };
+  const bouches = { normal: visageTex('normal'), parle: visageTex('parle') };
+  for (const p of Object.values(poses)) { p.scale.setScalar(1.05); scene.add(p); }
+  // confettis
+  const conf = [...Array(90)].map((_, i) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.16), new THREE.MeshBasicMaterial({ color: cols[i % 8], side: THREE.DoubleSide, transparent: true })); q.visible = false; scene.add(q); return q; });
+  scene.traverse((o) => { if (o.isMesh && !o.userData.noShadow && !o.material.transparent) { o.castShadow = true; o.receiveShadow = true; } });
+  const cam = new THREE.PerspectiveCamera(46, W / H, 0.1, 500);
+  J = { scene, cam, joueurs, poses, bouches, conf };
+}
+function majJeu(t) {
+  const { cam, joueurs, poses, bouches, conf } = J;
+  const gagn = joueurs.find((j) => j.code === EP.gagnant);
+  // camera : un tour complet pendant la video (la boucle retombe sur la premiere image), zoom sur le gagnant, secousse a chaque chute
+  const a = -0.55 + 2 * Math.PI * t / DUREE;
+  const z = lisse((t - VICT) / 1.2) * (1 - lisse((t - RETOUR) / 1.0));
+  const Rc = 19.6 - 5.5 * z, hc = 13.6 - 5 * z;
+  let sx = 0, sy = 0;
+  for (const f of F) { const d = t - f - 0.55; if (d > 0 && d < 0.6) { const k = 0.28 * Math.exp(-6 * d); sx += k * Math.sin(d * 70); sy += k * Math.cos(d * 55); } }
+  cam.position.set(Math.sin(a) * Rc + sx, hc + sy, Math.cos(a) * Rc);
+  cam.lookAt(gagn.x * z * 0.7, 2.3 - 0.6 * z, gagn.z * z * 0.7);
+  const mi = S.findIndex((s, i) => t >= s && t < (i < 4 ? S[i + 1] : OUT));
+  const pense = mi >= 0 && t >= S[mi] + PENSE && t < F[mi];
+  for (const j of joueurs) {
+    const lac = Math.atan2(cam.position.x - j.x, cam.position.z - j.z);
+    const ret = j.tc !== null ? rebond((t - RETOUR - 0.25) / 0.7) : 0; // retour pour la boucle
+    const d = j.tc === null ? -1 : t - j.tc;
+    if (d < 0 || (j.tc !== null && t > RETOUR + 0.25)) { // en vie (ou revenu pour la boucle)
+      const joie = F.some((f) => t > f + 0.5 && t < f + 1.9) || (j === gagn && t > VICT && t < RETOUR);
+      const h = pense ? 0.1 * Math.abs(Math.sin(t * 13 + j.ph)) : joie ? (j === gagn && t > VICT ? 1.5 : 0.75) * Math.abs(Math.sin(t * 6 + j.ph)) : 0.22 * Math.abs(Math.sin(t * 4.2 + j.ph));
+      const ec = h < 0.05 ? 0.1 : -0.03;
+      poser(j.b, j.x + (pense ? 0.04 * Math.sin(t * 40 + j.ph) : 0), j.z, h, ec, 0.06 * Math.sin(t * 2 + j.ph), lac, 0.12);
+      if (d >= 0) j.b.scale.multiplyScalar(Math.max(0.001, ret));
+      j.b.visible = true; j.peur.visible = false;
+      j.trappe.position.y = d >= 0 ? -12 * (1 - rebond((t - RETOUR) / 0.7)) : 0; j.trappe.rotation.z = 0;
+      j.anneau.visible = false; j.gouttes.forEach((q) => { q.visible = false; });
+    } else { // la trappe s'ouvre, la balle reste une fraction de seconde en l'air puis tombe
+      j.trappe.position.y = -14 * Math.pow(clamp(d / 0.55), 2); j.trappe.rotation.z = 0.25 * clamp(d / 0.55);
+      const tau = Math.max(0, d - 0.16), y = 1.05 - 0.5 * 26 * tau * tau;
+      j.b.visible = false; j.peur.visible = y > -3.6;
+      j.peur.position.set(j.x, y + (d < 0.16 ? 0.12 * Math.sin(d * 60) : 0), j.z); j.peur.rotation.set(-0.25, lac, 0.5 * tau);
+      j.peur.scale.set(1.05 * 0.94, 1.05 * 1.12, 1.05 * 0.94);
+      const e = d - 0.74; // eclaboussure
+      j.anneau.visible = e > 0 && e < 0.9;
+      if (j.anneau.visible) { j.anneau.scale.setScalar(0.6 + 4 * e); j.anneau.material.opacity = 0.85 * (1 - e / 0.9); }
+      j.gouttes.forEach((q, i) => { q.visible = e > 0 && e < 0.8; if (q.visible) { const an = q.userData.a; q.position.set(j.x + Math.cos(an) * 2.4 * e, -3.1 + 9 * e - 13 * e * e, j.z + Math.sin(an) * 2.4 * e); q.material.opacity = 1 - e / 0.8; } });
+    }
+  }
+  // VEXO
+  const parle = PAROLES.some((p) => t >= p.t && t < p.fin);
+  const pose = F.some((f) => t > f + 0.2 && t < f + 1.8) || (t > VICT && t < OUT) ? 'joie' : parle ? 'annonce' : 'repos';
+  for (const [n, p] of Object.entries(poses)) {
+    p.visible = n === pose;
+    p.position.set(0, 0.02 + 0.1 * Math.sin(t * 3.1), 0);
+    p.rotation.y = Math.atan2(cam.position.x, cam.position.z) + 0.12 * Math.sin(t * 1.3);
+    if (n !== 'joie') p.userData.vis.material.map = parle && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal;
+  }
+  // confettis
+  const tc = t - VICT;
+  conf.forEach((q, i) => {
+    q.visible = tc > 0 && tc < 3.6;
+    if (!q.visible) return;
+    const an = i * 2.4, r = 1 + (i % 7) * 0.75, v0 = 9 + (i % 5) * 1.6;
+    q.position.set(gagn.x * 0.6 + Math.cos(an) * r * Math.min(1, tc * 1.4), 1 + v0 * tc - 3.3 * tc * tc, gagn.z * 0.6 + Math.sin(an) * r * Math.min(1, tc * 1.4));
+    q.rotation.set(tc * 7 + i, tc * 5 + i * 2, i); q.material.opacity = clamp((3.6 - tc) * 2);
+  });
+}
+// ---------- textes a l'ecran (canvas 2D par-dessus le rendu 3D) ----------
+const sortie = document.createElement('canvas'); sortie.width = W; sortie.height = H;
+const g2 = sortie.getContext('2d');
+function txt(s, x, y, px, o = {}) {
+  g2.save(); g2.translate(x, y); g2.scale(o.s ?? 1, o.s ?? 1); g2.rotate(o.rot ?? 0);
+  g2.font = `${px}px ArchivoBlack`; g2.textAlign = o.align ?? 'center'; g2.textBaseline = 'middle'; g2.lineJoin = 'round';
+  g2.fillStyle = '#10131A'; g2.fillText(s, 0, px * 0.1); g2.lineWidth = px * 0.22; g2.strokeStyle = '#10131A';
+  g2.strokeText(s, 0, px * 0.1); g2.strokeText(s, 0, 0);
+  g2.fillStyle = o.c ?? '#fff'; g2.fillText(s, 0, 0); g2.restore();
+}
+function puce(s, x, y, px, fond, o = {}) {
+  g2.save(); g2.translate(x, y); g2.scale(o.s ?? 1, o.s ?? 1); g2.rotate(o.rot ?? 0);
+  g2.font = `${px}px ArchivoBlack`; const w = g2.measureText(s).width + px * 0.9, h = px * 1.45;
+  g2.fillStyle = '#10131A'; g2.beginPath(); g2.roundRect(-w / 2 - 12, -h / 2 - 12, w + 24, h + 24 + px * 0.12, h / 2 + 12); g2.fill();
+  g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(-w / 2, -h / 2, w, h, h / 2); g2.fill();
+  g2.fillStyle = fond; g2.beginPath(); g2.roundRect(-w / 2 + 10, -h / 2 + 10, w - 20, h - 20, h / 2 - 10); g2.fill();
+  g2.fillStyle = o.c ?? '#fff'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(s, 0, px * 0.06); g2.restore();
+}
+function hudJeu(t, o = {}) {
+  const { cam, joueurs } = J;
+  // nom du pays au-dessus de chaque balle encore en jeu
+  for (const j of joueurs) {
+    const d = j.tc === null ? -1 : t - j.tc;
+    if (d >= 0 && t < RETOUR + 0.6) continue;
+    const p = V(j.x, 2.75, j.z).project(cam);
+    txt(j.nom, (p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H, 34);
+  }
+  if (o.couverture) { txt('WHICH FLAG', W / 2, 235, 128, { rot: -0.03 }); txt('SURVIVES?', W / 2, 375, 150, { c: '#FFD23F', rot: -0.03 }); return; }
+  const reste = joueurs.filter((j) => j.tc === null || t < j.tc + 0.7 || t > RETOUR + 0.6).length;
+  const mi = S.findIndex((s, i) => t >= s && t < (i < 4 ? S[i + 1] : OUT));
+  if (t < HOOK) {
+    const k = rebond(t / 0.01 > 1 ? 1 : 1); // la premiere image est deja complete
+    txt('ONLY 1 FLAG', W / 2, 235, 124, { s: k }); txt('SURVIVES!', W / 2, 370, 150, { s: k, c: '#FFD23F' });
+    if (t > 1.3) puce('IS IT YOURS?', W / 2, 1420, 84, '#E63946', { s: rebond((t - 1.3) / 0.3) });
+  } else if (mi >= 0) {
+    const m = EP.manches[mi], ts = t - S[mi];
+    if (t < F[mi]) {
+      txt(m.finale ? 'FINAL! IF YOUR FLAG HAS' : 'IF YOUR FLAG HAS', W / 2, 215, m.finale ? 66 : 78, { s: rebond(ts / 0.25) });
+      puce(m.mot, W / 2, 365, 150, m.puce, { s: rebond((ts - 0.12) / 0.3), rot: -0.02 });
+      if (ts > 0.5) txt('...YOU FALL!', W / 2, 520, 78, { c: '#FFD23F', s: rebond((ts - 0.5) / 0.25) });
+      if (ts >= PENSE) { // chrono 5 s
+        const tau = ts - PENSE, n = 5 - Math.floor(tau), fr = tau % 1, s = 1 + 0.22 * Math.exp(-9 * fr);
+        g2.save(); g2.translate(W / 2, 1500); g2.scale(s, s);
+        g2.fillStyle = '#10131A'; g2.beginPath(); g2.arc(0, 8, 128, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 128, 0, 7); g2.fill();
+        g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(0, 0, 112, 0, 7); g2.fill();
+        g2.fillStyle = n <= 2 ? '#E63946' : '#2D7DF6'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 98, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - tau / 5)); g2.closePath(); g2.fill();
+        g2.restore(); txt(String(n), W / 2, 1504, 130, { s });
+      }
+    } else {
+      const tf = t - F[mi];
+      if (m.finale && t >= VICT) { txt(EP.nomGagnant, W / 2, 240, 150, { c: '#FFD23F', s: rebond((t - VICT) / 0.3) }); txt('SURVIVES!', W / 2, 395, 130, { s: rebond((t - VICT - 0.15) / 0.3) }); }
+      else puce(m.out, W / 2, 300, m.out.length > 16 ? 76 : 92, '#E63946', { s: rebond(tf / 0.25), rot: -0.03 });
+    }
+  } else if (t >= OUT) {
+    const to = t - OUT, fin = 1 - lisse((t - RETOUR - 0.5) / 0.5);
+    g2.globalAlpha = fin;
+    txt('WOULD YOUR FLAG', W / 2, 225, 96, { s: rebond(to / 0.25) }); txt('SURVIVE?', W / 2, 345, 140, { c: '#FFD23F', s: rebond((to - 0.1) / 0.3) });
+    if (to > 0.6) { // bouton SUBSCRIBE rouge
+      const s = rebond((to - 0.6) / 0.35) * (1 + 0.05 * Math.sin(to * 9));
+      g2.save(); g2.translate(W / 2, 1385); g2.scale(s, s);
+      g2.fillStyle = '#10131A'; g2.beginPath(); g2.roundRect(-342, -92, 684, 204, 60); g2.fill();
+      g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(-330, -80, 660, 160, 50); g2.fill();
+      g2.fillStyle = '#FF0000'; g2.beginPath(); g2.roundRect(-318, -68, 636, 136, 40); g2.fill();
+      g2.fillStyle = '#fff'; g2.font = '100px ArchivoBlack'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('SUBSCRIBE', 0, 8); g2.restore();
+      if (to > 1.3) txt('COMMENT YOUR COUNTRY', W / 2, 1540, 58, { s: rebond((to - 1.3) / 0.3) });
+    }
+    g2.globalAlpha = 1;
+  }
+  if (t >= HOOK && t < OUT) puce(`${reste} LEFT`, 170, 660, 56, '#FFD23F', { c: '#10131A' });
+}
+window.imageJeu = (t, o = {}) => {
+  if (!J) construireJeu();
+  majJeu(t);
+  renderer.render(J.scene, J.cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  hudJeu(t, o);
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+};
