@@ -667,6 +667,53 @@ window.couvertureModerne = (o = {}) => {
   T(o.l1 ?? 'ONLY 1 FLAG', 372, 122, '#fff'); T(o.l2 ?? 'SURVIVES', 512, 158, gr);
   return sortie.toDataURL('image/jpeg', 0.94);
 };
+// ---------- style « grille » : 25 countryballs dans une carte, regle en haut, gros mot en bas ----------
+const GRILLE = [['ch', 'SWITZERLAND'], ['sg', 'SINGAPORE'], ['vn', 'VIETNAM'], ['id', 'INDONESIA'], ['ar', 'ARGENTINA'], ['nl', 'NETHERLANDS'], ['au', 'AUSTRALIA'], ['se', 'SWEDEN'], ['my', 'MALAYSIA'], ['th', 'THAILAND'],
+  ['gr', 'GREECE'], ['kr', 'SOUTH KOREA'], ['ca', 'CANADA'], ['fr', 'FRANCE'], ['jp', 'JAPAN'], ['ma', 'MOROCCO'], ['co', 'COLOMBIA'], ['ph', 'PHILIPPINES'], ['de', 'GERMANY'], ['no', 'NORWAY'],
+  ['pl', 'POLAND'], ['gb', 'UK'], ['eg', 'EGYPT'], ['ng', 'NIGERIA'], ['br', 'BRAZIL']];
+window.imageGrille = async (o = {}) => {
+  await Promise.all(GRILLE.filter((p) => !IMG[p[0]]).map((p) => loadFlag(p[0])));
+  const out = o.out ?? [], CX = 70, CY = 455, CW = 940, CH = 900, R = 62;
+  const scene = new THREE.Scene();
+  scene.background = canvasTex(W, H, (g) => {
+    const bandes = [['#FF7FA8', 0], ['#FF9DBB', 300], ['#FFC9D9', 430], ['#8FE3D0', 1340], ['#5FD0C0', 1470], ['#FFE27A', 1600], ['#FFC93C', 1760]];
+    bandes.forEach(([c, y], i) => { g.fillStyle = c; g.fillRect(0, y, W, (bandes[i + 1]?.[1] ?? H) - y); });
+    g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc((i * 211) % W, 40 + ((i * 137) % 400), 5 + (i % 4) * 3, 0, 7); g.fill(); }
+    g.fillStyle = '#10131A'; g.beginPath(); g.roundRect(CX - 12, CY - 12, CW + 24, CH + 40, 58); g.fill();
+    g.fillStyle = '#FFFDF6'; g.beginPath(); g.roundRect(CX, CY, CW, CH, 46); g.fill();
+  });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d0c8, 1.7));
+  const l = new THREE.DirectionalLight(0xffffff, 2.0); l.position.set(-300, 500, 900); scene.add(l);
+  const pos = (i) => [CX + (i % 5 + 0.5) * CW / 5, CY + 26 + (Math.floor(i / 5) + 0.44) * (CH - 30) / 5];
+  GRILLE.forEach(([c], i) => {
+    const [px, py] = pos(i), k = out.indexOf(c), o2 = k >= 0;
+    const b = ball(c, { r: R, humeur: o2 ? 'peur' : 'normal', regard: o2 ? [0, -0.7] : [((i * 7) % 5 - 2) * 0.18, 0.15] });
+    b.position.set(px - 540 + (o2 ? (k - 1) * 30 : 0), 960 - py - (o2 ? 60 + k * 26 : 0), o2 ? 200 : 0);
+    b.rotation.set(0.05, 0, o2 ? 0.45 - k * 0.4 : ((i * 3) % 5 - 2) * 0.03); if (o2) b.scale.setScalar(R * 1.12);
+    scene.add(b);
+  });
+  const v = vexo({ humeur: o.humeurVexo ?? 'normal', mainD: V(-0.95, 1.1, 0.4), mainG: V(1.05, 2.5, 0.35), doigtG: true, tete: [-0.05, 0.25, 0.05] });
+  v.children[0].visible = false; v.scale.setScalar(64); v.position.set(145 - 540, 960 - 425, 300); v.rotation.y = 0.35; scene.add(v);
+  const cam = new THREE.OrthographicCamera(-540, 540, 960, -960, 1, 4000); cam.position.set(0, 0, 2000); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  GRILLE.forEach(([c, nom], i) => { // noms sous les balles, croix rouge sur les elimines
+    const [px, py] = pos(i);
+    g2.font = `${nom.length > 10 ? 19 : 22}px ArchivoBlack`; g2.fillStyle = out.includes(c) ? '#B9BEC8' : '#10131A'; g2.fillText(nom, px, py + R + 20);
+    if (out.includes(c)) { g2.strokeStyle = 'rgba(16,19,26,0.16)'; g2.lineWidth = 5; g2.setLineDash([12, 10]); g2.beginPath(); g2.arc(px, py, R, 0, 7); g2.stroke(); g2.setLineDash([]); }
+  });
+  txt(o.titre ?? 'WILL YOUR FLAG SURVIVE?', 540, 150, 58);
+  if (o.regle) puce(o.regle, 640, 300, 88, o.couleur ?? '#10131A', { rot: -0.02 });
+  if (o.reste) puce(`${o.reste} LEFT`, 900, 405, 40, '#FFD23F', { c: '#10131A' });
+  if (o.mot) txt(o.mot, 540, 1500, 170, { c: o.cmot ?? '#fff' });
+  if (o.chrono) { g2.save(); g2.translate(540, 1730);
+    g2.fillStyle = '#10131A'; g2.beginPath(); g2.arc(0, 8, 96, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 96, 0, 7); g2.fill();
+    g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();
+    g2.fillStyle = '#E63946'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 72, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * 0.6); g2.closePath(); g2.fill(); g2.restore(); txt(String(o.chrono), 540, 1733, 98); }
+  return sortie.toDataURL('image/jpeg', 0.93);
+};
 const QS = new URLSearchParams(location.search);
 (async () => {
   const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();
