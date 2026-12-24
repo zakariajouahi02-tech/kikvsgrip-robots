@@ -268,6 +268,8 @@ def publish_story(headers, account, video, video_url, meta, run, sig, when=None)
     post = r.json().get("post", {})
     post_id = post.get("_id") or post.get("id")
     STORY_ID["id"] = post_id
+    if not post_id or post.get("status") in ("failed", "partial", "cancelled"):
+        return "ratée : statut ou identifiant non confirmé"
     if when is not None:
         return "programmée à la même heure"
     deadline = time.time() + 180
@@ -347,22 +349,41 @@ def main():
         def same(e):
             return e.get("signature") == meta["signature"] and (e.get("slot") or None) == slot and (
                 not e.get("account_id") or e.get("account_id") == aid)
-        prior = [e for e in existing.get("published", []) if same(e)]
-        for e in prior:
+        candidates = [e for e in existing.get("published", []) if same(e)]
+        prior = []
+        for e in candidates:
             pid = e.get("zernio_post_id")
             if e.get("status") == "annulee":
                 if not pid or not confirmed_deleted(requests, API, headers, pid) or (
                     e.get("story_post_id") and not confirmed_deleted(requests, API, headers, e["story_post_id"])
                 ):
                     sys.exit("Annulation precedente non confirmee. Aucune republication.")
+                prior.append(e)
                 continue
             if not pid:
                 sys.exit("Trace existante sans identifiant. Verifier Zernio, aucune republication.")
             r = requests.get(f"{API}/posts/{pid}", headers=headers, timeout=60)
             post = r.json().get("post", {}) if r.ok else {}
+            # Older shared Facebook history did not record an account. Never
+            # confuse Red Kop with Kik when the same episode is cross-posted.
+            actual_accounts = set()
+            for pl in post.get("platforms", []):
+                account = pl.get("accountId")
+                if isinstance(account, dict):
+                    account = account.get("_id") or account.get("id")
+                if account:
+                    actual_accounts.add(str(account))
+            if not e.get("account_id") and actual_accounts and str(aid) not in actual_accounts:
+                continue
+            if not e.get("account_id") and not actual_accounts:
+                sys.exit("Compte du post historique non identifie. Aucun renvoi.")
             if post.get("status") in ("scheduled", "published", "pending", "processing", "publishing"):
-                if story_on and not e.get("story_post_id"):
-                    sys.exit("Reel deja transmis, Story non confirmee: verifier Zernio. Aucun renvoi.")
+                if story_on:
+                    sid = e.get("story_post_id")
+                    st = requests.get(f"{API}/posts/{sid}", headers=headers, timeout=60) if sid else None
+                    story_post = st.json().get("post", {}) if st is not None and st.ok else {}
+                    if story_post.get("status") not in ("scheduled", "published", "pending", "processing", "publishing"):
+                        sys.exit("Reel deja transmis, Story non confirmee: verifier Zernio. Aucun renvoi.")
                 save_result(build, {"title": meta["title"], "status": post["status"], "urls": e.get("urls", {}),
                                     "story": "deja enregistree", "duplicate_skipped": True})
                 print("Publication existante confirmee dans Zernio; aucun renvoi.")
