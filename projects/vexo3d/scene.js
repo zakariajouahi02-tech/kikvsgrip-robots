@@ -624,6 +624,45 @@ window.imageJeu = (t, o = {}) => {
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 };
 
+// ---------- couverture moderne (fond sombre, neons, grosses balles, typo propre) ----------
+window.couvertureModerne = (o = {}) => {
+  const codes = o.codes ?? EP.pays.slice(0, 4).map((p) => p[0]);
+  const scene = new THREE.Scene();
+  scene.background = canvasTex(540, 960, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#070B1F'); gr.addColorStop(0.55, '#1B1150'); gr.addColorStop(1, '#070B1F');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    for (const [x, y, r, c] of [[270, 470, 420, 'rgba(124,92,255,0.55)'], [90, 700, 300, 'rgba(61,245,255,0.28)'], [470, 300, 280, 'rgba(255,60,120,0.30)']]) {
+      const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(0, 0, w, h);
+    }
+    g.strokeStyle = 'rgba(255,255,255,0.05)'; g.lineWidth = 1; // grille fine
+    for (let i = 0; i < w; i += 36) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, h); g.stroke(); }
+    for (let j = 0; j < h; j += 36) { g.beginPath(); g.moveTo(0, j); g.lineTo(w, j); g.stroke(); }
+  });
+  scene.add(new THREE.HemisphereLight(0xCfd8ff, 0x1B1150, 1.25));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.3); cle.position.set(3, 6, 9); scene.add(cle);
+  for (const [c, x, y, z] of [[0x3DF5FF, -7, 1, 2], [0xFF3C78, 7, 3, 1], [0x7B5CFF, 0, -6, 4]]) { const l = new THREE.PointLight(c, 260, 40); l.position.set(x, y, z); scene.add(l); }
+  const P = [[-1.12, 0.5, 0, 0.98, 0.14, 'fonce', [0.3, -0.2]], [1.15, 0.05, 0.4, 0.98, -0.12, 'peur', [-0.3, 0.3]], [-1.2, -1.7, 0.7, 0.86, -0.1, 'peur', [0.2, 0.5]], [1.3, -2.05, 0.2, 0.8, 0.16, 'fonce', [-0.4, 0.2]]];
+  codes.slice(0, 4).forEach((c, i) => {
+    const [x, y, z, r, rz, humeur, regard] = P[i];
+    const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, -x * 0.12, rz); scene.add(b);
+    const halo = new THREE.Mesh(new THREE.RingGeometry(r * 1.08, r * 1.16, 64), new THREE.MeshBasicMaterial({ color: [0x3DF5FF, 0xFF3C78, 0xFFD23F, 0x7B5CFF][i], transparent: true, opacity: 0.9 }));
+    halo.position.set(x, y, z - 0.6); scene.add(halo);
+  });
+  const v = vexo({ humeur: 'wow', mainD: V(-1.1, 2.45, 0.3), mainG: V(1.1, 2.45, 0.3), tete: [-0.1, 0, 0.04] });
+  v.children[0].visible = false; v.position.set(0, -5.55, 3.2); v.scale.setScalar(0.95); scene.add(v);
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  const T = (s, y, px, c) => { g2.save(); g2.translate(W / 2, y); g2.transform(1, 0, -0.12, 1, 0, 0); g2.font = `${px}px ArchivoBlack`; g2.textAlign = 'center'; g2.textBaseline = 'middle';
+    g2.shadowColor = 'rgba(0,0,0,0.65)'; g2.shadowBlur = 34; g2.shadowOffsetY = 12; g2.fillStyle = c; g2.fillText(s, 0, 0); g2.restore(); };
+  g2.save(); g2.font = '40px ArchivoBlack'; const tw = g2.measureText(o.tag ?? 'FLAG GAME').width + 70;
+  g2.fillStyle = 'rgba(255,255,255,0.12)'; g2.strokeStyle = '#3DF5FF'; g2.lineWidth = 4; g2.beginPath(); g2.roundRect(W / 2 - tw / 2, 196, tw, 76, 38); g2.fill(); g2.stroke();
+  g2.fillStyle = '#3DF5FF'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText(o.tag ?? 'FLAG GAME', W / 2, 237); g2.restore();
+  const gr = g2.createLinearGradient(0, 430, 0, 600); gr.addColorStop(0, '#FFE873'); gr.addColorStop(1, '#FF9F1C');
+  T(o.l1 ?? 'ONLY 1 FLAG', 372, 122, '#fff'); T(o.l2 ?? 'SURVIVES', 512, 158, gr);
+  return sortie.toDataURL('image/jpeg', 0.94);
+};
 const QS = new URLSearchParams(location.search);
 (async () => {
   const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();
