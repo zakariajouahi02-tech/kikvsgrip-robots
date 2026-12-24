@@ -57,6 +57,18 @@ for _c in INTRO_DRAPEAUX:
     assert any(_c in F.DATA[k] for k in _CLES), f"{_c} ne sort dans aucune regle : pas de tampon OUT dans l'intro"
 for _c in SURVIVANTS:
     assert not any(_c in F.DATA[k] for k in _CLES), f"{_c} sort dans une regle : pas un survivant"
+# Jauge « FLAGS LEFT » des cartons : part des drapeaux encore en jeu avant chaque round (sans chiffre a l'ecran :
+# les listes completes ne sont pas verifiees dans 2 sources, seule la finale l'est drapeau par drapeau).
+# Corrections connues pour le calcul : 3 bandes oubliees (CI, LV, MG) et dents = triangles (BH, QA).
+_FIX = {"three": {"CI", "LV", "MG"}, "triangle3": {"BH", "QA"}}
+_reste = set(NOMS) - F.EXCLUS
+RESTE = [len(_reste)]
+for _k in _CLES:
+    _reste -= set(F.DATA[_k]) | _FIX.get(_k, set())
+    RESTE.append(len(_reste))
+assert _reste == set(SURVIVANTS), sorted(_reste)
+CTA_GARDE = {"yellow", "weapon"}       # subscribe DIT au milieu : rounds 3 et 7, plus la finale = 3 fois (demande de Zak)
+MOT_CARTON = {6: "HALFWAY! IS YOUR FLAG STILL IN?", 9: "ALMOST NOBODY LEFT...", 10: "THE FINAL RULE!"}
 
 _bg = None
 
@@ -180,16 +192,24 @@ def carton(i, stills=None):
     p = voix(f"r{n}")
     d = len(p) / SR
     dur = 0.2 + d + 0.55
-    final = n == 10
+    mot = MOT_CARTON.get(n)
+    f0, f1 = RESTE[max(i - 1, 0)] / RESTE[0], RESTE[i] / RESTE[0]
 
     def image(t, b):
         im = fond()
         F.eclats(im, W / 2, 400, 430 + 12 * math.sin(t * 10), 16)
         F.colle_sc(im, F.txt_sprite(f"ROUND {n}", 300, YEL, 26), W / 2, 400, F.pop(t * 6) * (1 + 0.04 * math.sin(t * 12)), rot=int(3 * math.sin(t * 14)))
         F.colle_sc(im, F.pilule_sp(f"RULE {n}/10", 96, WHITE, RED), W / 2, 690, F.pop((t - 0.15) * 5))
-        if final and t >= 0.2 + d * 0.42:
-            F.colle_sc(im, F.txt_sprite("THE FINAL RULE!", 84, WHITE, 12), W / 2, 830, F.pop((t - 0.2 - d * 0.42) * 5))
+        if mot and t >= 0.35:
+            F.colle_sc(im, F.txt_sprite(mot, 60, WHITE, 10), W / 2, 800, F.pop((t - 0.35) * 5))
         dr = ImageDraw.Draw(im)
+        fr = f0 + (f1 - f0) * F.ease(min(max((t - 0.25) / 0.7, 0), 1))      # la jauge se vide pendant le carton
+        bx0, bx1, by = 640, 1400, 882
+        dr.rounded_rectangle((bx0 - 8, by - 26, bx1 + 8, by + 26), 26, fill=BLACK)
+        dr.rounded_rectangle((bx0, by - 18, bx1, by + 18), 18, fill=(30, 50, 110))
+        colj = GREEN if fr > 0.4 else (YEL if fr > 0.15 else RED)
+        dr.rounded_rectangle((bx0, by - 18, bx0 + max(36, (bx1 - bx0) * fr), by + 18), 18, fill=colj)
+        dr.text((bx0 - 24, by + 3), "FLAGS LEFT", font=F.font(40), fill=WHITE, anchor="rm", stroke_width=7, stroke_fill=BLACK)
         for k in range(10):                             # ou on en est : 10 pastilles
             x = W / 2 - 4.5 * 84 + k * 84
             col = GREEN if k < i else (YEL if k == i else (30, 50, 110))
@@ -215,6 +235,8 @@ def module(i):
         os.makedirs(WIDE, exist_ok=True)
         env = dict(os.environ, RULE_TAG=f"{i + 1}/10")
         env.pop("KEEP_CTA", None)
+        if var in CTA_GARDE:
+            env["KEEP_CTA"] = "1"
         subprocess.run([sys.executable, os.path.join(EPIS, "flag_v3_wide.py"), var, "go"], check=True, env=env)
     return out
 
@@ -300,7 +322,8 @@ if __name__ == "__main__":
     if cmd == "test":
         os.makedirs(OUT, exist_ok=True)
         intro(stills=[0.3, 2.6, 4.9])
-        carton(1, stills=[0.7])
+        carton(1, stills=[0.3, 1.2])
+        carton(5, stills=[1.2])
         carton(9, stills=[2.2])
         finale(stills=[3.4, 6.6])
     elif cmd == "go":
