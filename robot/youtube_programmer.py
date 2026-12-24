@@ -32,6 +32,7 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "robot"))
 import publish as P  # noqa: E402
+from reliability import atomic_json, prepare_batch, confirmed_deleted, accepted_post
 
 API = "https://zernio.com/api/v1"
 TZ = ZoneInfo("America/Toronto")
@@ -68,7 +69,7 @@ def telegram(text):
             if r.ok:
                 return
         except requests.RequestException as e:
-            print("Telegram :", e)
+            print("Telegram : erreur reseau", type(e).__name__)
         time.sleep(3 * (k + 1))
 
 
@@ -110,51 +111,43 @@ def main():
     state = load(STATE, {})
     done, errors = [], []
     now = datetime.datetime.now(UTC)
-    for it in items:
-        nom, _, quand = it.partition("@")
-        nom, quand = nom.strip(), quand.strip()
-        base = os.path.join(ROOT, "recettes", "a-publier", nom)
-        with open(base + ".json", encoding="utf-8") as fh:
-            meta = json.load(fh)
-        when = datetime.datetime.strptime(quand, "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
-        if when <= now + datetime.timedelta(minutes=10):
-            errors.append(f"{nom} : {quand} est trop proche ou passe (il faut au moins 10 minutes d'avance).")
-            continue
-        cle = f"{nom}|{quand}" + (f"|v{meta['version']}" if meta.get("version") else "")
-        if cle in state:
-            print(f"{nom} : deja programme pour {quand} ({state[cle].get('post_id')}).")
-            continue
-        mini = next((c for c in (meta.get("miniature") and os.path.join(ROOT, meta["miniature"]), base + ".jpg")
-                     if c and os.path.exists(c)), None)
-        if not mini:  # regle : chaque video a une miniature
-            errors.append(f"{nom} : pas de miniature (champ miniature ou {nom}.jpg). Rien n'est programme.")
-            continue
+    def cle_of(nom, quand, meta):
+        return f"{nom}|{quand}" + (f"|v{meta['version']}" if meta.get("version") else "")
+    planned = prepare_batch(ROOT, items, now, TZ, cle_of,
+                            lambda meta, when: payload(meta, acc["_id"], "<video>", when),
+                            state, "YouTube")
+    # Verify all previous versions before uploading anything.
+    for nom, quand, base, meta, when, cle, mini, old in planned:
+        for k, v in state.items():
+            if k.split("|")[:2] == [nom, quand]:
+                if not v.get("post_id") or not confirmed_deleted(requests, API, headers, v["post_id"]):
+                    sys.exit(f"{nom}: une ancienne version existe encore ou ne peut pas etre verifiee. Rien envoye.")
+    for nom, quand, base, meta, when, cle, mini, old in planned:
         body = payload(meta, acc["_id"], "<adresse-video>", when)
         if dry:
-            print(f"miniature = {mini}")
-            print(f"--- DRY_RUN {nom} ({os.path.getsize(base + '.mp4') // 1024} Ko)")
-            print(json.dumps(body, indent=1, ensure_ascii=False)[:3000])
+            print(f"DRY_RUN {nom} @ {quand}: media et compte verifies")
             continue
-        url = P.upload_video(headers, base + ".mp4", nom + ".mp4")
-        body = payload(meta, acc["_id"], url, when)
-        from youtube_metadata import upload_image
-        body["mediaItems"][0]["thumbnail"] = upload_image(headers, mini)
-        h = dict(headers)
-        h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"youtube-programmer:{cle}"))
-        r = requests.post(f"{API}/posts", headers=h, json=body, timeout=900)
-        print(nom, "->", r.status_code, r.text[:1500])
-        if r.status_code not in (200, 201, 207):
-            errors.append(f"{nom} : Zernio refuse ({r.status_code}) {r.text[:300]}")
-            continue
-        post = r.json().get("post", {})
-        pid = post.get("_id") or post.get("id")
-        state[cle] = {"post_id": pid, "titre": body["platforms"][0]["platformSpecificData"]["title"],
-                      "programme_le": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "statut": post.get("status")}
-        done.append(f"• {when.strftime('%H h %M').replace(' 00', '')} : {state[cle]['titre']}")
-    if not dry:
-        os.makedirs(os.path.dirname(STATE), exist_ok=True)
-        with open(STATE, "w", encoding="utf-8") as fh:
-            json.dump(state, fh, indent=1, ensure_ascii=False)
+        try:
+            url = P.upload_video(headers, base + ".mp4", os.path.basename(nom) + ".mp4")
+            body = payload(meta, acc["_id"], url, when)
+            from youtube_metadata import upload_image
+            body["mediaItems"][0]["thumbnail"] = upload_image(headers, mini)
+            h = dict(headers)
+            # Preserve the pre-existing key for retry compatibility; a confirmed
+            # cancellation of the exact same version needs a new stable key.
+            suffix = f":cancelled:{old['post_id']}" if old else ""
+            h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"youtube-programmer:{cle}{suffix}"))
+            r = requests.post(f"{API}/posts", headers=h, json=body, timeout=900)
+            print(nom, "->", r.status_code)
+            post, pid = accepted_post(r)
+            state[cle] = {"post_id": pid, "titre": body["platforms"][0]["platformSpecificData"]["title"],
+                          "programme_le": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "statut": post.get("status"),
+                          "account_id": acc["_id"]}
+            atomic_json(STATE, state)
+            done.append(f"• {when.strftime('%H h %M').replace(' 00', '')} : {state[cle]['titre']}")
+        except (Exception, SystemExit) as exc:
+            errors.append(f"{nom}: {type(exc).__name__}; verifier Zernio avant de relancer.")
+            break  # no additional side effects after an ambiguous failure
     if done:
         telegram("📅 YouTube programme par le robot (heure de Montreal) :\n" + "\n".join(done) +
                  "\n\nYouTube les met en ligne tout seul. Le robot ecrit aussi le premier commentaire ; "
