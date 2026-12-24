@@ -1,0 +1,126 @@
+{
+ "nom": "vexo-ep04-sound",
+ "style": "son",
+ "pays": [
+  [
+   "ch",
+   "SWITZERLAND"
+  ],
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "tn",
+   "TUNISIA"
+  ],
+  [
+   "ma",
+   "MOROCCO"
+  ],
+  [
+   "vn",
+   "VIETNAM"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "no",
+   "NORWAY"
+  ],
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "gr",
+   "GREECE"
+  ],
+  [
+   "id",
+   "INDONESIA"
+  ],
+  [
+   "mc",
+   "MONACO"
+  ],
+  [
+   "pl",
+   "POLAND"
+  ]
+ ],
+ "manches": [
+  {
+   "code": "ch",
+   "niveau": "EASY",
+   "couleur": "#1FA84A",
+   "choix": [
+    "se",
+    "ch",
+    "tn"
+   ],
+   "bon": [
+    "ch"
+   ],
+   "rep": "SWITZERLAND!",
+   "voixDebut": "fixe_00",
+   "voixRep": "cest_CH"
+  },
+  {
+   "code": "ma",
+   "niveau": "MEDIUM",
+   "couleur": "#FF8A3D",
+   "choix": [
+    "ma",
+    "vn",
+    "jp"
+   ],
+   "bon": [
+    "ma"
+   ],
+   "rep": "MOROCCO!",
+   "voixDebut": "fixe_07",
+   "voixRep": "cest_MA"
+  },
+  {
+   "code": "gb",
+   "niveau": "HARD",
+   "couleur": "#E63946",
+   "choix": [
+    "no",
+    "gr",
+    "gb"
+   ],
+   "bon": [
+    "gb"
+   ],
+   "rep": "THE UK!",
+   "voixDebut": "fixe_08",
+   "voixRep": "cest_GB"
+  },
+  {
+   "code": "id",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#7B5CFF",
+   "choix": [
+    "id",
+    "pl",
+    "mc"
+   ],
+   "bon": [
+    "id",
+    "mc"
+   ],
+   "rep": "INDONESIA OR MONACO?",
+   "voixDebut": "fixe_15",
+   "voixRep": null,
+   "montre": [
+    "id",
+    "mc"
+   ]
+  }
+ ],
+ "voixFin": "fixe_18"
+}

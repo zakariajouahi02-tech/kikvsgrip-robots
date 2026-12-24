@@ -33,13 +33,29 @@ def image(page, t, opts=None):
 
 
 def son(info, ep, sortie):
+    import numpy as np
     from core.audio import sons
     m = sons.Mixeur(info["duree"], "redkop")
-    m.musique()
+    m.musique(gain=info.get("musique"))
     for e in info["evenements"]:
-        m.evenement(e["t"], e["nom"])
+        m.evenement(e["t"], e["nom"], e.get("gain", 1.0))
     for p in info["paroles"]:
-        m.parole(p["t"], os.path.join(ICI, "voix", ep, f"{p['ligne']:02d}.mp3"), tempo=info.get("tempo"))
+        f = os.path.join(ICI, p["fichier"]) if p.get("fichier") else os.path.join(ICI, "voix", ep, f"{p['ligne']:02d}.mp3")
+        m.parole(p["t"], f, tempo=info.get("tempo"))
+    for ton in info.get("tons", []):  # la note suit la hauteur du point qui dessine le drapeau (haut = aigu)
+        ys = ton["ys"]
+        y = np.array([0.5 if v is None else v for v in ys], np.float32)
+        coupe = np.array([0.0 if v is None else 1.0 for v in ys], np.float32)
+        n = int(len(ys) * ton["dt"] * sons.SR)
+        x = np.linspace(0, len(ys) - 1, n)
+        f = 196.0 * 2 ** (2.2 * (1 - np.interp(x, np.arange(len(ys)), y)))
+        ph = np.cumsum(2 * np.pi * f / sons.SR)
+        env = np.interp(x, np.arange(len(ys)), coupe)
+        k = int(0.02 * sons.SR)
+        env = np.convolve(env, np.ones(k, np.float32) / k, "same")
+        env[:k] *= np.linspace(0, 1, k); env[-k:] *= np.linspace(1, 0, k)
+        w = (0.62 * np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.1 * np.sin(3 * ph)) * env
+        m._place(m.fx, ton["t"], w.astype(np.float32), 0.5)
     return m.ecrire(sortie)
 
 
