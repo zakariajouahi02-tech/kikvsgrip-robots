@@ -354,6 +354,17 @@
       "slot": "2026-12-24T15:07:00Z",
       "scheduled_for": "2026-12-24T15:07:00Z",
       "story_post_id": "6b2c1e3d12f1dfa08fb29035"
+    },
+    {
+      "date": "2026-12-24 19:12",
+      "signature": "tennessee:goal_top_corner|tennessee:save_face|tennessee:save_parry_left|tennessee:goal_corner|tennessee:goal_curve",
+      "title": "Kik's USA tour: Tennessee 🇺🇸",
+      "zernio_post_id": "6b2d6e8e55da8eaf42183118",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-25T15:07:00Z",
+      "scheduled_for": "2026-12-25T15:07:00Z",
+      "story_post_id": "6b2d6e90c5cf2a6765473b7d"
     }
   ]
 }
