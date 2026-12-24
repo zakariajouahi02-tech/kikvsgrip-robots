@@ -668,5 +668,55 @@
   "post_id": "6b2ca9111c9129e724f18c90",
   "statut": "scheduled",
   "programme_le": "2026-12-24T05:09:27Z"
+ },
+ "youtube/flag-v3-stripes|2026-12-25 07:00": {
+  "post_id": "6b2ccc9241a9d40f1a80b74f",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-bird|2026-12-25 12:00": {
+  "post_id": "6b2ccc95295e0ac107f8b3d1",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-plant|2026-12-25 17:00": {
+  "post_id": "6b2ccc9983210cad4fcbb290",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-triangle|2026-12-26 07:00": {
+  "post_id": "6b2ccc9d41a9d40f1a80b765",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-weapon|2026-12-26 12:00": {
+  "post_id": "6b2ccca141a9d40f1a80b776",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "youtube/flag-v3-circle|2026-12-26 17:00": {
+  "post_id": "6b2ccca5ab645d3dc925cf85",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "tiktok/odd-one-out-tiktok-11|2026-12-25 08:00": {
+  "post_id": "6b2ccca841a9d40f1a80b79a",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "tiktok/25-states-tiktok-05|2026-12-25 18:00": {
+  "post_id": "6b2cccad21f181ec73d40353",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "tiktok/25-states-tiktok-10|2026-12-26 08:00": {
+  "post_id": "6b2cccb183210cad4fcbb301",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
+ },
+ "tiktok/odd-one-out-tiktok-09|2026-12-26 18:00": {
+  "post_id": "6b2cccb483210cad4fcbb30e",
+  "statut": "scheduled",
+  "programme_le": "2026-12-24T07:41:03Z"
  }
 }
