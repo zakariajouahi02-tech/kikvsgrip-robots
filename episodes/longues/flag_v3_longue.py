@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Kik vs Grip : la LONGUE 16:9 de la serie format Grece (flag_v2 BLUE + flag_v3), 10 regles.
+"""Kik vs Grip : la LONGUE 16:9 de la serie format Grece, 10 regles, rendue en 16:9 NATIF.
 
-  python3 flag_v3_longue.py panneaux     les 10 fonds 16:9 (un par regle) + 2 images de controle
   python3 flag_v3_longue.py finale test  3 images de controle de la finale
-  python3 flag_v3_longue.py go           tout : 10 segments, finale, assemblage, chapitres
+  python3 flag_v3_longue.py go           tout : 10 modules, finale, assemblage, chapitres
 
-Principe : chaque episode vertical deja rendu (recettes/a-publier/youtube/flag-v*.mp4) est pose au centre d'un
-cadre 16:9 (regle en cours a gauche, liste des 10 regles a droite). L'appel « subscribe » du milieu est coupe
-partout sauf dans la regle 1. Aucune voix nouvelle : zero credit.
+Chaque regle est rendue plein ecran en 1920x1080 par episodes/flag_v3_wide.py (memes modules que les Shorts :
+accroche, carte du monde, 2 pieges a la loupe, survivant, quiz ; mise en page paysage, carte du monde large).
+Pas de reel pose dans un cadre (refuse par Zak le 24 dec. 2026). L'appel subscribe parle est garde une seule
+fois (regle 5). Memes voix que les Shorts : zero credit.
 
 Finale (sans voix) : les drapeaux qui ne cassent AUCUNE des 10 regles. Calcul = pays absents des 10 listes de
 flag_serie_data.json, puis chaque drapeau regarde un par un (24 dec. 2026). On affiche seulement les cas nets :
@@ -36,17 +36,12 @@ import flag_v3 as F  # noqa: E402
 
 sys.argv = _argv
 W, H, FPS, SR = 1920, 1080, 30, 44100
-VW, VX = 608, 656                      # video verticale au centre : 608 x 1080
 OUT = "/tmp/w/longue"
-PUB = os.path.join(ROOT, "recettes", "a-publier", "youtube")
 YEL, WHITE, BLACK, RED, GREEN, ORANGE = F.YEL, F.WHITE, F.BLACK, F.RED, F.GREEN, (255, 170, 0)
-# (nom court, fichier, couleur du mot, coupe de l'appel subscribe en secondes ou None)
-COUPES = json.load(open("/tmp/w/coupes.json")) if os.path.exists("/tmp/w/coupes.json") else {}
-REGLES = [("BLUE", "flag-v2-blue", (90, 160, 255), None), ("BLACK", "flag-v3-black", (235, 235, 240), "black"),
-          ("YELLOW", "flag-v3-yellow", YEL, "yellow"), ("A SUN", "flag-v3-sun", (255, 190, 0), "sun"),
-          ("3 STRIPES", "flag-v3-stripes", YEL, "stripes"), ("A BIRD", "flag-v3-bird", (255, 170, 60), "bird"),
-          ("A WEAPON", "flag-v3-weapon", (255, 90, 70), "weapon"), ("A PLANT", "flag-v3-plant", (90, 220, 120), "plant"),
-          ("A TRIANGLE", "flag-v3-triangle", YEL, "triangle"), ("A CIRCLE", "flag-v3-circle", (255, 90, 90), "circle")]
+REGLES = [("blue", "blue"), ("black", "black"), ("yellow", "yellow"), ("a sun", "sun"), ("3 stripes", "stripes"),
+          ("a bird", "bird"), ("a weapon", "weapon"), ("a plant", "plant"), ("a triangle", "triangle"), ("a circle", "circle")]
+CTA_GARDE = "stripes"                  # la seule regle qui garde l'appel subscribe parle
+WIDE = "/tmp/w/v3w"
 SURVIVANTS = ["CH", "DK", "DZ", "GE", "ID", "MA", "MC", "MV", "PL", "SG", "TO"]
 NOMS = F.DATA["noms"]
 
@@ -57,61 +52,15 @@ def fond169():
     return f.crop((0, y, W, y + H)).convert("RGBA")
 
 
-def panneau(i):
-    """Fond 16:9 de la regle i (0..9) : regle en cours a gauche, liste des 10 a droite, trou noir au centre pour la video."""
-    nom, _, coul, _ = REGLES[i]
-    im = fond169()
-    d = ImageDraw.Draw(im)
-    d.rectangle((VX - 10, 0, VX + VW + 10, H), fill=BLACK)
-    d.rectangle((VX - 10, 0, VX - 5, H), fill=WHITE)
-    d.rectangle((VX + VW + 5, 0, VX + VW + 10, H), fill=WHITE)
-    gx = VX // 2 - 6
-    F.colle_sc(im, F.pilule_sp(f"RULE {i + 1}/10", 84, WHITE, RED), gx, 120)
-    F.colle_sc(im, F.txt_sprite("IF YOUR FLAG HAS", 58, WHITE, 10), gx, 270)
-    F.colle_sc(im, F.txt_sprite(nom, 132 if len(nom) < 7 else (104 if len(nom) < 10 else 88), coul, 16), gx, 400)
-    F.colle_sc(im, F.pilule_sp("IT DISAPPEARS!", 62, WHITE, RED), gx, 540)
-    F.colle_sc(im, F.grip("smug", 2, 400), gx - 110, 850)
-    F.colle_sc(im, F.kik("shocked", 220), gx + 150, 900)
-    dx = VX + VW + 10 + (W - VX - VW - 10) // 2
-    F.colle_sc(im, F.txt_sprite("10 RULES", 124, YEL, 16), dx, 110)
-    F.colle_sc(im, F.txt_sprite("WHO SURVIVES", 64, WHITE, 10), dx, 225)
-    F.colle_sc(im, F.txt_sprite("THEM ALL?", 64, WHITE, 10), dx, 300)
-    for k in range(10):
-        y = 400 + k * 57
-        if k < i:
-            sp = F.pilule_sp(f"{k + 1}. {REGLES[k][0]}  OUT", 34, (200, 205, 215), (60, 66, 86))
-        elif k == i:
-            sp = F.pilule_sp(f"{k + 1}. {REGLES[k][0]}", 44, WHITE, RED)
-        else:
-            sp = F.pilule_sp(f"{k + 1}. ???", 34, WHITE, (30, 60, 140))
-        F.colle_sc(im, sp, dx, y)
-    F.colle_sc(im, F.pilule_sp("SURVIVORS AT THE END", 44, WHITE, ORANGE), dx, 1005)
-    return im.convert("RGB")
-
-
-def panneaux():
-    os.makedirs(OUT, exist_ok=True)
-    for i in range(10):
-        panneau(i).save(f"{OUT}/pan_{i}.png")
-
-
-def segment(i):
-    """Un episode pose dans son panneau. L'appel subscribe du milieu est coupe (sauf regle 1), petits fondus audio aux coupes."""
-    nom, fich, _, cle = REGLES[i]
-    src = os.path.join(PUB, fich + ".mp4")
-    out = f"{OUT}/seg_{i}.mp4"
-    vid = f"scale={VW}:{H}:flags=lanczos,setsar=1"
-    if cle and cle in COUPES:
-        c0, c1 = COUPES[cle]["c0"], COUPES[cle]["c1"]
-        fc = (f"[1:v]trim=0:{c0},setpts=PTS-STARTPTS[va];[1:v]trim=start={c1},setpts=PTS-STARTPTS[vb];"
-              f"[1:a]atrim=0:{c0},asetpts=PTS-STARTPTS,afade=t=out:st={c0 - 0.08}:d=0.08[aa];"
-              f"[1:a]atrim=start={c1},asetpts=PTS-STARTPTS,afade=t=in:st=0:d=0.08[ab];"
-              f"[va][aa][vb][ab]concat=n=2:v=1:a=1[v1][a];[v1]{vid}[vs];[0:v][vs]overlay={VX}:0:shortest=1[v]")
-    else:
-        fc = f"[1:v]{vid}[vs];[0:v][vs]overlay={VX}:0:shortest=1[v];[1:a]anull[a]"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-loop", "1", "-framerate", str(FPS), "-i", f"{OUT}/pan_{i}.png", "-i", src,
-                    "-filter_complex", fc, "-map", "[v]", "-map", "[a]", "-r", str(FPS), "-c:v", "libx264", "-preset", "veryfast",
-                    "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1", out], check=True)
+def module(i):
+    """Rend la regle i en 16:9 natif (flag_v3_wide.py), sauf si le fichier existe deja."""
+    nom, var = REGLES[i]
+    out = f"{WIDE}/flag_v3_{var}.mp4"
+    if not os.path.exists(out):
+        env = dict(os.environ, RULE_TAG=f"{i + 1}/10")
+        if var == CTA_GARDE:
+            env["KEEP_CTA"] = "1"
+        subprocess.run([sys.executable, os.path.join(EPIS, "flag_v3_wide.py"), var, "go"], check=True, env=env)
     return out
 
 
@@ -209,18 +158,18 @@ def duree(f):
 
 
 def go():
-    panneaux()
-    segs = [segment(i) for i in range(10)] + [finale()]
+    os.makedirs(OUT, exist_ok=True)
+    segs = [module(i) for i in range(10)] + [finale()]
     with open(f"{OUT}/liste.txt", "w") as fh:
         for s in segs:
             fh.write(f"file '{s}'\n")
     out = f"{OUT}/kik-long-12-flag-rules-10.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{OUT}/liste.txt", "-c:v", "libx264", "-preset",
-                    "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", out],
-                   check=True)
+                    "veryfast", "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-ac", "1",
+                    "-movflags", "+faststart", out], check=True)
     t, chap = 0.0, []
     for i, s in enumerate(segs):
-        lab = f"Rule {i + 1}: {REGLES[i][0].lower()}" if i < 10 else "The survivors"
+        lab = f"Rule {i + 1}: {REGLES[i][0]}" if i < 10 else "The survivors"
         chap.append(f"{int(t // 60)}:{int(t % 60):02d} {lab}")
         t += duree(s)
     open(f"{OUT}/chapitres.txt", "w").write("\n".join(chap) + "\n")
@@ -229,9 +178,7 @@ def go():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
-    if cmd == "panneaux":
-        panneaux()
-    elif cmd == "finale":
+    if cmd == "finale":
         finale(stills=[3.0, 9.5, 12.0])
     elif cmd == "go":
         go()
