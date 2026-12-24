@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Kik vs Grip : « IF YOUR FLAG HAS ... IT DISAPPEARS », version 3 = le moteur du BLUE (Grece, viral) avec variantes.
 
-  python3 flag_v3.py <red|yellow|sun> test 3 10 ...   images de controle
-  python3 flag_v3.py <red|yellow|sun> go               rendu YouTube + TikTok/Facebook
-  python3 flag_v3.py <red|yellow|sun> mini             miniature (style Grece)
+  python3 flag_v3.py <star|yellow|sun|red> test 3 10 ...   images de controle
+  python3 flag_v3.py <star|yellow|sun|red> go               rendu YouTube + TikTok/Facebook
+  python3 flag_v3.py <star|yellow|sun|red> mini             miniature (style Grece)
 
 Meme serie que flag_serie.py (qu'on ne touche pas), mais une carte du monde ou chaque pays porte son drapeau,
 une camera qui bouge, des tampons qui rebondissent, une loupe sur les pieges et un quiz ferme a la fin.
@@ -56,6 +56,22 @@ VARIANTES = {
         lignes=["If your flag has red... it disappears!", "The USA? Out! Japan? Out! Canada? Out!", "Almost the whole world, gone!",
                 "Australia looks safe. Zoom in... red crosses. Out!", "New Zealand? Tiny red stars. Out!", "Greece? Zero red. It survives!",
                 CTA_DIT, "World Cup champions. Only three survive.", "Brazil. Argentina. One is missing. Which one? Comment!"]),
+    "star": dict(
+        cle="star", mot="A STAR...", mot_cov="A STAR...", coul=(255, 222, 0), goutte=(235, 185, 0), reflet=(255, 245, 170),
+        masque=lambda r, g, b: (r > 200) & (g > 160) & (b < 110), ouv="VN",
+        noms=[("US", "THE USA? OUT!", "USA? Out!", (-98, 40, 62)), ("AU", "AUSTRALIA? OUT!", "Australia? Out!", (134, -25, 44)),
+              ("CL", "CHILE? OUT!", "Chile? Out!", (-71, -35, 40))],
+        vague=("A THIRD OF", "THE WORLD, GONE!"),
+        pieges=[dict(code="MA", zc=(1200, 872), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="green star."),
+                dict(code="ET", zc=(1200, 900), caps=("ETHIOPIA?", "A GOLDEN STAR"), zoom="Ethiopia?", trouve="star.")],
+        tampon=("STAR!", (235, 170, 0)),
+        survit=("CA", "CANADA?", "ZERO STARS", "Zero stars."),
+        quiz=dict(rang=["DE", "IT", "FR", "ES", "AR"], barre=False, pil=("ONLY 1 IS OUT", (226, 30, 40)), pil_mot="out.",
+                  cartes=[("BR", 200, 860, "Brazil,", "?"), ("GB-ENG", 540, 860, "England", "?"), ("UY", 880, 860, "Uruguay?", "?")],
+                  taille=300, bulle=("WHICH ONE IS OUT?", "COMMENT!"), bulle_mot="Uruguay?", com_mot="Comment!"),
+        lignes=["If your flag has a star... it disappears!", "The USA? Out! Australia? Out! Chile? Out!", "A third of the world, gone!",
+                "Morocco looks safe. Zoom in... a green star. Out!", "Ethiopia? A golden star. Out!", "Canada? Zero stars. It survives!",
+                CTA_DIT, "World Cup champions. Only one is out.", "Brazil, England or Uruguay? Comment!"]),
     "yellow": dict(
         cle="yellow", mot="YELLOW...", mot_cov="YELLOW...", coul=(255, 222, 0), goutte=(235, 185, 0), reflet=(255, 245, 170),
         masque=lambda r, g, b: (r > 200) & (g > 160) & (b < 110), ouv="BR",
@@ -708,8 +724,8 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
     Q = CFG["quiz"]
     elim_q = Q["rang"]
     qflags = {c: FD.flag_img(c, 170).convert("RGBA") for c in elim_q}
-    qcards = {c[0]: ombre_portee(carte_drapeau(c[0], 380, 24, 12), 10, 14, 10, 130) for c in Q["cartes"]}
-    qst = {"SAFE": tampon("SAFE", 60, GREEN, 8), "OUT!": tampon("OUT!", 70)}
+    qcards = {c[0]: ombre_portee(carte_drapeau(c[0], Q.get("taille", 380), 24, 12), 10, 14, 10, 130) for c in Q["cartes"]}
+    qst = {"SAFE": tampon("SAFE", 60, GREEN, 8), "OUT!": tampon("OUT!", 70), "?": tampon("?", 70, (255, 170, 0), 8)}
     km = L.K.kik_sprite("happy", (0.3, -0.5))
     km = km.crop(km.getbbox())
     kik_mini = km.resize((54, round(54 * km.height / km.width)), Image.LANCZOS).convert("RGBA")
