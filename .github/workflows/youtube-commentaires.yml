@@ -35,7 +35,7 @@ jobs:
     env:
       DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
       PLATEFORMES: ${{ github.event.inputs.plateforme || 'youtube tiktok facebook' }}
-      MAX_REPONSES: '150'  # quota commun aux trois plateformes
+      MAX_REPONSES: '75'  # quota commun aux trois plateformes
       MAX_PAR_PLATEFORME: '25'  # par passage et par plateforme
       PAUSE_MIN: '30'
       PAUSE_MAX: '90'
@@ -70,17 +70,6 @@ jobs:
       - name: Sauver la trace
         if: always()
         run: |
-          git config user.name "kikgrip-robot"
-          git config user.email "kikgrip-robot@users.noreply.github.com"
-          for f in state/yt_commentaires.json state/tiktok_commentaires.json state/facebook_commentaires.json state/demandes.json; do
-            if [ -f "$f" ]; then git add -- "$f"; fi
-          done
-          if git diff --cached --quiet; then echo "Rien a sauver"; exit 0; fi
-          git commit -m "Commentaires $(date -u +%F_%H%M)"
-          for i in 1 2 3; do
-            if git pull --rebase -q && git push; then exit 0; fi
-            sleep 5
-          done
-          echo "::error::Impossible de sauver la trace des commentaires"
-          exit 1
+          python robot/save_state.py "Commentaires $(date -u +%F_%H%M)" state/yt_commentaires.json state/tiktok_commentaires.json state/facebook_commentaires.json state/demandes.json
+
 # Horaires reenregistres le 23 dec. 2026 (depot public). OK
