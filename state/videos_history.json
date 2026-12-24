@@ -608,6 +608,17 @@
       "slot": "2026-12-26T12:00:00Z",
       "scheduled_for": "2026-12-26T12:00:00Z",
       "story_post_id": "6b2cce010622807278a73f2b"
+    },
+    {
+      "date": "2026-12-24 07:48",
+      "signature": "flag-v3-weapon-c1",
+      "title": "If Your Flag Has a WEAPON, It Disappears | Which Country Survives?",
+      "zernio_post_id": "6b2cce4568eafe74c4a2cddf",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-26T17:00:00Z",
+      "scheduled_for": "2026-12-26T17:00:00Z",
+      "story_post_id": "6b2cce4668eafe74c4a2cde9"
     }
   ]
 }
