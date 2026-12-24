@@ -72,6 +72,38 @@ VARIANTES = {
         lignes=["If your flag has a star... it disappears!", "The USA? Out! Australia? Out! Chile? Out!", "A third of the world, gone!",
                 "Morocco looks safe. Zoom in... a green star. Out!", "Ethiopia? A golden star. Out!", "Canada? Zero stars. It survives!",
                 CTA_DIT, "World Cup champions. Only one is out.", "Brazil, England or Uruguay? Comment!"]),
+    "black": dict(
+        cle="black", mot="BLACK...", mot_cov="BLACK...", coul=(235, 235, 240), goutte=(20, 20, 26), reflet=(110, 110, 125),
+        masque=lambda r, g, b: (r < 70) & (g < 70) & (b < 70), ouv="DE",
+        noms=[("KE", "KENYA? OUT!", "Kenya? Out!", (38, 0, 30)), ("JM", "JAMAICA? OUT!", "Jamaica? Out!", (-77, 18, 26)),
+              ("ZA", "SOUTH AFRICA? OUT!", "South Africa? Out!", (25, -29, 34))],
+        vague=("ALMOST A THIRD", "OF THE WORLD, GONE!"),
+        pieges=[dict(code="AL", zc=(1200, 900), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="black eagle."),
+                dict(code="BB", zc=(1200, 900), caps=("BARBADOS?", "A BLACK TRIDENT"), zoom="Barbados?", trouve="trident.")],
+        tampon=("BLACK!", (30, 30, 36)),
+        survit=("PH", "PHILIPPINES?", "ZERO BLACK", "Zero black."),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["DE", "BE", "EE", "JM", "ZA"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("KE", 200, 860, "Kenya,", "?"), ("EG", 540, 860, "Egypt", "?"), ("NG", 880, 860, "Nigeria?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Nigeria?", com_mot="Comment!"),
+        lignes=["If your flag has black... it disappears!", "Kenya? Out! Jamaica? Out! South Africa? Out!", "Almost a third of the world, gone!",
+                "Albania looks safe. Zoom in... a black eagle. Out!", "Barbados? A black trident. Out!", "The Philippines? Zero black. It survives!",
+                CTA_DIT, "Five flags gone. Only one of these survives.", "Kenya, Egypt or Nigeria? Comment!"]),
+    "stripes": dict(
+        cle="three", mot="3 STRIPES...", mot_cov="3 STRIPES...", coul=(255, 222, 0), goutte=(70, 120, 230), reflet=(190, 210, 255),
+        masque=lambda r, g, b: r >= 0, ouv="FR",
+        noms=[("IT", "ITALY? OUT!", "Italy? Out!", (12, 43, 26)), ("DE", "GERMANY? OUT!", "Germany? Out!", (10, 51, 26)),
+              ("MX", "MEXICO? OUT!", "Mexico? Out!", (-102, 23, 40))],
+        vague=("A THIRD OF", "THE WORLD, GONE!"),
+        pieges=[dict(code="AR", zc=(300, 600), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="three stripes!"),
+                dict(code="IE", zc=(800, 900), caps=("IRELAND?", "GREEN, WHITE, ORANGE"), zoom="Ireland?", trouve="orange.")],
+        tampon=("3 STRIPES!", (60, 120, 255)),
+        survit=("ID", "INDONESIA?", "ONLY TWO", "Only two stripes."),
+        quiz=dict(rang=["DE", "IT", "FR", "AR"], barre=True, pil=("4 ARE OUT", (226, 30, 40)), pil_mot="out.",
+                  cartes=[("BR", 290, 880, "Brazil", "SAFE"), ("GB-ENG", 790, 880, "England", "SAFE")],
+                  bulle=("AND SPAIN?", "OUT OR SAFE? COMMENT!"), bulle_mot="Spain?", com_mot="Comment!"),
+        lignes=["If your flag has three stripes... it disappears!", "Italy? Out! Germany? Out! Mexico? Out!", "A third of the world, gone!",
+                "Argentina looks safe. Zoom in... three stripes! Out!", "Ireland? Green, white, orange. Out!", "Indonesia? Only two stripes. It survives!",
+                CTA_DIT, "World Cup champions. Four are out.", "Brazil and England are safe. But Spain? Out or safe? Comment!"]),
     "yellow": dict(
         cle="yellow", mot="YELLOW...", mot_cov="YELLOW...", coul=(255, 222, 0), goutte=(235, 185, 0), reflet=(255, 245, 170),
         masque=lambda r, g, b: (r > 200) & (g > 160) & (b < 110), ouv="BR",
@@ -957,8 +989,9 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
         # ---------------------------------------------------------- 7-8 : le quiz ferme
         else:
             a = t0[7] - 0.2
-            colle_sc(im, txt_sprite("WORLD CUP", 120, YEL), W / 2, 170, pop((t - a) * 5))
-            colle_sc(im, txt_sprite("CHAMPIONS", 120, WHITE), W / 2, 300, pop((t - a - 0.15) * 5))
+            tq1, tq2 = Q.get("titre", ("WORLD CUP", "CHAMPIONS"))
+            colle_sc(im, txt_sprite(tq1, 120, YEL), W / 2, 170, pop((t - a) * 5))
+            colle_sc(im, txt_sprite(tq2, 120, WHITE), W / 2, 300, pop((t - a - 0.15) * 5))
             tb = t0[7] + durs[7] * frac(7, Q["pil_mot"]) - 0.5
             if t >= tb:
                 colle_sc(im, pilule_sp(Q["pil"][0], 70, WHITE, Q["pil"][1]), W / 2, 440, pop((t - tb) * 5))
