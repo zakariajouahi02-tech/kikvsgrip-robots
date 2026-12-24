@@ -1,40 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-09T23": {
-      "title": "Christmas Tree Cheese Board",
-      "idea": "Christmas Tree Cheese Board",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a8df2e7723f0a5b9c461"
-    },
-    "2026-12-10T00": {
-      "title": "Snickerdoodle Christmas Cookies",
-      "idea": "Snickerdoodle Christmas Cookies",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b18a8ff4ef378afa42c16df"
-    },
-    "2026-12-10T01": {
-      "title": "Peppermint Cheesecake Squares",
-      "idea": "Peppermint Cheesecake",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1974d0f658da619704e86f",
-      "reel_post_id": "6b19756e038db0f0742400ac",
-      "reel": "20 h 30"
-    },
-    "2026-12-10T02": {
-      "title": "Christmas Wreath Bread",
-      "idea": "Christmas Wreath Bread",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1974eea1437cb6e9bd3c96"
-    },
     "2026-12-10T12": {
       "title": "Gingerbread Cheesecake Bars",
       "idea": "Gingerbread Cheesecake Bars",
@@ -1562,9 +1528,27 @@
       "theme": "christmas",
       "style": "glam",
       "zernio_post_id": "6b2c5a0a83102d8d24ba71e2"
+    },
+    "2026-12-25T01": {
+      "title": "Old-Fashioned Christmas Goulash",
+      "idea": "Old-Fashioned Goulash",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2cbf4a46365c1e4ccca4e8"
+    },
+    "2026-12-25T02": {
+      "title": "Christmas Wreath Bread",
+      "idea": "Christmas Wreath Bread",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2cbf6aec18f412166b97a0"
     }
   },
-  "next_idea_christmas": 195,
-  "next_idea_prio": 94,
-  "compte_prio": 156
+  "next_idea_christmas": 196,
+  "next_idea_prio": 95,
+  "compte_prio": 158
 }
