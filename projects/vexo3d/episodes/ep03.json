@@ -1,0 +1,215 @@
+{
+ "nom": "vexo-ep03-grille",
+ "style": "grille",
+ "titre": "WILL YOUR FLAG SURVIVE?",
+ "pense": 2,
+ "pays": [
+  [
+   "ch",
+   "SWITZERLAND"
+  ],
+  [
+   "sg",
+   "SINGAPORE"
+  ],
+  [
+   "vn",
+   "VIETNAM"
+  ],
+  [
+   "id",
+   "INDONESIA"
+  ],
+  [
+   "ar",
+   "ARGENTINA"
+  ],
+  [
+   "nl",
+   "NETHERLANDS"
+  ],
+  [
+   "au",
+   "AUSTRALIA"
+  ],
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "my",
+   "MALAYSIA"
+  ],
+  [
+   "th",
+   "THAILAND"
+  ],
+  [
+   "gr",
+   "GREECE"
+  ],
+  [
+   "kr",
+   "SOUTH KOREA"
+  ],
+  [
+   "ca",
+   "CANADA"
+  ],
+  [
+   "fr",
+   "FRANCE"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "ma",
+   "MOROCCO"
+  ],
+  [
+   "co",
+   "COLOMBIA"
+  ],
+  [
+   "ph",
+   "PHILIPPINES"
+  ],
+  [
+   "de",
+   "GERMANY"
+  ],
+  [
+   "no",
+   "NORWAY"
+  ],
+  [
+   "pl",
+   "POLAND"
+  ],
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "eg",
+   "EGYPT"
+  ],
+  [
+   "ng",
+   "NIGERIA"
+  ],
+  [
+   "br",
+   "BRAZIL"
+  ]
+ ],
+ "manches": [
+  {
+   "regle": "BLACK",
+   "puce": "#10131A",
+   "tombent": [
+    "kr",
+    "de",
+    "eg"
+   ],
+   "la": 0,
+   "lo": 1
+  },
+  {
+   "regle": "GREEN",
+   "puce": "#1FA84A",
+   "tombent": [
+    "ma",
+    "ng",
+    "br"
+   ],
+   "la": 2,
+   "lo": 3
+  },
+  {
+   "regle": "YELLOW",
+   "puce": "#FFC400",
+   "ctexte": "#10131A",
+   "tombent": [
+    "vn",
+    "ar",
+    "se",
+    "my",
+    "co",
+    "ph"
+   ],
+   "la": 4,
+   "lo": 5
+  },
+  {
+   "regle": "BLUE",
+   "puce": "#2D7DF6",
+   "tombent": [
+    "nl",
+    "au",
+    "th",
+    "gr",
+    "fr",
+    "no",
+    "gb"
+   ],
+   "la": 6,
+   "lo": 7
+  },
+  {
+   "regle": "ANY SYMBOL",
+   "puce": "#7B5CFF",
+   "tombent": [
+    "sg",
+    "ch",
+    "ca",
+    "jp"
+   ],
+   "la": 8,
+   "lo": null
+  },
+  {
+   "regle": "RED ON TOP",
+   "puce": "#E63946",
+   "tombent": [
+    "id"
+   ],
+   "la": 9,
+   "lo": 10
+  }
+ ],
+ "ligneFin": 11,
+ "gagnant": "pl",
+ "nomGagnant": "POLAND",
+ "lignes": [
+  "Will your flag survive? If it has black, you're out!",
+  "Korea, Germany, Egypt. Gone!",
+  "Green? Out!",
+  "Morocco, Nigeria, Brazil. Bye!",
+  "Yellow? Out!",
+  "Six flags gone!",
+  "Blue? Out!",
+  "Seven more! Only red and white left.",
+  "Any symbol? Out!",
+  "Two flags left. Red on top? Out!",
+  "Indonesia falls. Poland survives!",
+  "Would your flag survive? Subscribe, and comment your country!"
+ ],
+ "voix": [
+  3.866122,
+  3.395918,
+  1.645714,
+  3.474286,
+  1.645714,
+  1.959184,
+  1.567347,
+  3.239184,
+  1.880816,
+  3.239184,
+  3.474286,
+  4.04898
+ ],
+ "tempo": 1.18
+}

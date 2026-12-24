@@ -424,6 +424,7 @@ window.renderScene = (nom, t = 0) => {
 let EP, S, F, OUT, DUREE, VICT, RETOUR, NM, chuteDe, PAROLES, EVTS, HOOK = 3.0, RB = 1.05;
 const MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3;
 function initEpisode(ep) {
+  if (ep.style === 'grille') return initGrille(ep);
   EP = ep; EP.voix = EP.voix.map((d) => d / 1.08); NM = EP.manches.length;
   if (EP.direct) { // pas d'intro : la regle des la premiere image, premiere chute avant 4 s, balles plus grosses
     HOOK = 0; RB = 1.22;
@@ -619,6 +620,7 @@ function hudJeu(t, o = {}) {
   if (t >= HOOK && t < OUT) puce(`${reste} LEFT`, 170, 660, 56, '#FFD23F', { c: '#10131A' });
 }
 window.imageJeu = (t, o = {}) => {
+  if (EP.style === 'grille') return imageGrilleT(t, o);
   if (!J) construireJeu();
   majJeu(t);
   renderer.render(J.scene, J.cam);
@@ -714,6 +716,139 @@ window.imageGrille = async (o = {}) => {
     g2.fillStyle = '#E63946'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 72, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * 0.6); g2.closePath(); g2.fill(); g2.restore(); txt(String(o.chrono), 540, 1733, 98); }
   return sortie.toDataURL('image/jpeg', 0.93);
 };
+// ---------- jeu « grille » anime : 25 countryballs, une regle par manche, les pays tombent de la carte ----------
+let GR = null;
+function initGrille(ep) {
+  EP = ep; const d = ep.voix.map((x) => x / (ep.tempo ?? 1.08)), n = ep.manches.length, pense = ep.pense ?? 3;
+  const S = [], A = [], Fg = [], E = []; PAROLES = []; EVTS = [{ t: 0, nom: 'apparition' }];
+  let t = 0;
+  ep.manches.forEach((m, i) => {
+    S[i] = t; if (i) EVTS.push({ t, nom: 'transition' });
+    PAROLES.push({ t: t + (i ? 0.05 : 0), ligne: m.la, fin: t + 0.05 + d[m.la] });
+    A[i] = t + 0.05 + d[m.la]; for (let k = 0; k < pense; k++) EVTS.push({ t: A[i] + k, nom: k === pense - 1 ? 'tic_final' : 'tic' });
+    Fg[i] = A[i] + pense; EVTS.push({ t: Fg[i], nom: 'elimination' });
+    let e = Fg[i] + 1.25;
+    if (m.lo != null) { PAROLES.push({ t: Fg[i] + 0.12, ligne: m.lo, fin: Fg[i] + 0.12 + d[m.lo] }); e = Math.max(e, Fg[i] + 0.12 + d[m.lo] + 0.2); }
+    E[i] = e; t = e;
+  });
+  OUT = t; VICT = Fg[n - 1] + 0.5; EVTS.push({ t: VICT, nom: 'victoire' }, { t: OUT, nom: 'cta' });
+  PAROLES.push({ t: OUT + 0.1, ligne: ep.ligneFin, fin: OUT + 0.1 + d[ep.ligneFin] });
+  DUREE = Math.round((OUT + 0.1 + d[ep.ligneFin] + 0.7) * 30) / 30; RETOUR = DUREE - 1.0;
+  for (const p of PAROLES) { // mots de la ligne, repartis sur sa duree (plus long = plus de temps)
+    const mots = ep.lignes[p.ligne].split(' '), w = mots.map((x) => x.length + 2 + (/[.!?]$/.test(x) ? 3 : 0)), tot = w.reduce((a, b) => a + b, 0);
+    let c = p.t; p.mots = mots.map((x, i) => { const a = c; c += (p.fin - p.t) * w[i] / tot; return { a, m: x.replace(/[.,]/g, '').toUpperCase() }; });
+  }
+  window.jeuInfo = { nom: ep.nom, duree: DUREE, tempo: ep.tempo ?? 1.08, evenements: EVTS, paroles: PAROLES.map(({ t, ligne, fin }) => ({ t, ligne, fin })) };
+  GR = { S, A, F: Fg, E, n };
+}
+function construireGrille() {
+  const CX = 70, CY = 455, CW = 940, CH = 900, R = 62;
+  const scene = new THREE.Scene();
+  scene.background = canvasTex(W, H, (g) => {
+    const bandes = [['#FF7FA8', 0], ['#FF9DBB', 300], ['#FFC9D9', 430], ['#8FE3D0', 1340], ['#5FD0C0', 1470], ['#FFE27A', 1600], ['#FFC93C', 1760]];
+    bandes.forEach(([c, y], i) => { g.fillStyle = c; g.fillRect(0, y, W, (bandes[i + 1]?.[1] ?? H) - y); });
+    g.fillStyle = 'rgba(255,255,255,0.18)'; for (let i = 0; i < 26; i++) { g.beginPath(); g.arc((i * 211) % W, 40 + ((i * 137) % 400), 5 + (i % 4) * 3, 0, 7); g.fill(); }
+    g.fillStyle = '#10131A'; g.beginPath(); g.roundRect(CX - 12, CY - 12, CW + 24, CH + 40, 58); g.fill();
+    g.fillStyle = '#FFFDF6'; g.beginPath(); g.roundRect(CX, CY, CW, CH, 46); g.fill();
+  });
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d0c8, 1.7));
+  const l = new THREE.DirectionalLight(0xffffff, 2.0); l.position.set(-300, 500, 900); scene.add(l);
+  const tour = {}; EP.manches.forEach((m, i) => m.tombent.forEach((c, k) => { tour[c] = [i, k]; }));
+  const J = EP.pays.map(([code, nom], i) => {
+    const px = CX + (i % 5 + 0.5) * CW / 5, py = CY + 26 + (Math.floor(i / 5) + 0.44) * (CH - 30) / 5;
+    const b = ball(code, { r: R, regard: [((i * 7) % 5 - 2) * 0.18, 0.15] }), p = ball(code, { r: R, humeur: 'peur', regard: [0, -0.7] });
+    p.visible = false; scene.add(b, p);
+    const tr = tour[code];
+    return { code, nom, px, py, b, p, ph: i * 1.37, tc: tr ? GR.F[tr[0]] + tr[1] * 0.07 : null, dir: (i % 5 < 2 ? -1 : i % 5 > 2 ? 1 : (i % 2 ? 1 : -1)) };
+  });
+  const mk = (o) => { const v = vexo(o); v.children[0].visible = false; v.scale.setScalar(64); v.rotation.y = 0.35; scene.add(v); return v; };
+  const poses = {
+    repos: mk({ humeur: 'normal', mainD: V(-0.95, 1.0, 0.35), mainG: V(0.95, 1.0, 0.35), tete: [-0.05, 0.25, 0.05] }),
+    annonce: mk({ humeur: 'normal', mainD: V(-0.95, 1.1, 0.4), mainG: V(1.05, 2.5, 0.35), doigtG: true, tete: [-0.05, 0.25, 0.05] }),
+    joie: mk({ humeur: 'wow', mainD: V(-1.1, 2.5, 0.25), mainG: V(1.1, 2.5, 0.25), tete: [-0.12, 0.2, 0] }),
+  };
+  const cam = new THREE.OrthographicCamera(-540, 540, 960, -960, 1, 4000); cam.position.set(0, 0, 2000); cam.lookAt(0, 0, 0);
+  GR.sc = { scene, cam, J, poses, bouches: { normal: visageTex('normal'), parle: visageTex('parle') }, R, gagn: J.find((j) => j.code === EP.gagnant) };
+}
+function imageGrilleT(t, o = {}) {
+  if (!GR.sc) construireGrille();
+  const { scene, cam, J, poses, bouches, R, gagn } = GR.sc, { S, A, F: Fg, E, n } = GR;
+  const mi = Math.max(0, S.findIndex((s, i) => t >= s && t < E[i])), enJeu = t < OUT;
+  const m = EP.manches[t >= OUT ? n - 1 : mi];
+  const vz = lisse((t - VICT) / 0.6) * (1 - lisse((t - RETOUR) / 0.6)); // le gagnant vient au centre
+  for (const j of J) {
+    const d = j.tc === null ? -1 : t - j.tc, revenu = j.tc !== null && t > RETOUR + 0.1;
+    let x = j.px - 540, y = 960 - j.py;
+    if (d < 0 || revenu) {
+      const joie = Fg.some((f) => t > f + 0.3 && t < f + 1.2);
+      y += joie ? 22 * Math.abs(Math.sin((t + j.ph) * 9)) : 4 * Math.sin(t * 3 + j.ph);
+      let sc = R, z = 0;
+      if (j === gagn && vz > 0) { x += (0 - x) * vz; y += (960 - 900 - y) * vz + vz * 40 * Math.abs(Math.sin(t * 7)); sc = R * (1 + 1.9 * vz); z = 500; }
+      if (revenu) sc *= Math.max(0.001, rebond((t - RETOUR - 0.1 - (j.ph % 0.3)) / 0.5));
+      j.b.visible = true; j.p.visible = false; j.b.position.set(x, y, z); j.b.scale.setScalar(sc); j.b.rotation.set(0.05, 0, 0.05 * Math.sin(t * 2 + j.ph));
+    } else {
+      const tau = Math.max(0, d - 0.2);
+      j.b.visible = false; j.p.visible = y - 0.5 * 5600 * tau * tau > -1150;
+      j.p.position.set(x + (d < 0.2 ? 7 * Math.sin(d * 90) : j.dir * 170 * tau), y - 0.5 * 5600 * tau * tau + (tau > 0 ? 520 * tau : 0), 300);
+      j.p.rotation.set(0.05, 0, j.dir * -3.2 * tau); j.p.scale.setScalar(R * 1.1);
+    }
+  }
+  const pa = PAROLES.find((p) => t >= p.t && t < p.fin);
+  const pose = Fg.some((f) => t > f + 0.1 && t < f + 1.3) || (t > VICT && t < OUT) ? 'joie' : pa ? 'annonce' : 'repos';
+  for (const [nm, p] of Object.entries(poses)) {
+    p.visible = nm === pose; p.position.set(145 - 540, 960 - 425 + 6 * Math.sin(t * 3.1), 300);
+    if (nm !== 'joie') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal;
+  }
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  g2.textAlign = 'center'; g2.textBaseline = 'middle';
+  let reste = 0;
+  for (const j of J) { // noms, emplacements vides
+    const parti = j.tc !== null && t >= j.tc && t <= RETOUR + 0.1; if (!parti) reste++;
+    if (j === gagn && vz > 0.05) continue;
+    if (vz > 0.05 && Math.hypot(j.px - 540, j.py - 900) < R * 3.3) continue; // rien d'ecrit par-dessus le gagnant
+    g2.font = `${j.nom.length > 10 ? 19 : 22}px ArchivoBlack`; g2.fillStyle = parti ? '#C3C7D0' : '#10131A'; g2.fillText(j.nom, j.px, j.py + R + 20);
+    if (parti) { g2.strokeStyle = 'rgba(16,19,26,0.15)'; g2.lineWidth = 5; g2.setLineDash([12, 10]); g2.beginPath(); g2.arc(j.px, j.py, R, 0, 7); g2.stroke(); g2.setLineDash([]); }
+  }
+  if (o.couverture) { txt('WILL YOUR FLAG', 540, 150, 92); txt('SURVIVE?', 540, 300, 150, { c: '#FFD23F' }); return sortie.toDataURL('image/jpeg', o.q ?? 0.93); }
+  txt(EP.titre, 540, 150, 58);
+  const ts = t - (enJeu ? S[mi] : OUT), sorti = enJeu && t >= Fg[mi];
+  if (enJeu) puce(`${m.regle} = OUT`, 640, 300, m.regle.length > 7 ? 66 : 88, sorti ? '#E63946' : m.puce, { c: sorti ? '#fff' : (m.ctexte ?? '#fff'), rot: -0.02, s: mi === 0 && t < 1 ? 1 : rebond(ts / 0.25) });
+  puce(`${reste} LEFT`, 900, 405, 40, '#FFD23F', { c: '#10131A' });
+  if (pa && t < OUT) { // gros mot qui suit la voix
+    const k = pa.mots.filter((q) => q.a <= t).length - 1, q = pa.mots[Math.max(0, k)];
+    const px = q.m.length > 9 ? 112 : q.m.length > 6 ? 140 : 170;
+    txt(q.m, 540, 1500, px, { c: /OUT|GONE|BYE|FALLS/.test(q.m) ? '#FF5A4F' : /SURVIVES/.test(q.m) ? '#FFD23F' : '#fff', s: 0.82 + 0.18 * rebond((t - q.a) / 0.12) });
+  }
+  if (enJeu && t >= A[mi] && t < Fg[mi]) { // chrono
+    const tau = t - A[mi], dur = Fg[mi] - A[mi], nn = Math.max(1, Math.ceil(dur - tau)), s = 1 + 0.2 * Math.exp(-9 * (tau % 1));
+    g2.save(); g2.translate(540, 1730); g2.scale(s, s);
+    g2.fillStyle = '#10131A'; g2.beginPath(); g2.arc(0, 8, 96, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 96, 0, 7); g2.fill();
+    g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();
+    g2.fillStyle = '#E63946'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 72, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - tau / dur)); g2.closePath(); g2.fill(); g2.restore();
+    txt(String(nn), 540, 1733, 98, { s });
+  }
+  if (t > VICT && t < RETOUR) { // confettis
+    const tc = t - VICT, cols = ['#E63946', '#FFD23F', '#2EC4B6', '#7B5CFF', '#FF8A3D', '#4CC9F0'];
+    for (let i = 0; i < 70; i++) { const x = (i * 197) % W, v0 = 500 + (i % 7) * 90, y = -60 + v0 * ((tc + i * 0.045) % 2.6) + 40 * Math.sin(tc * 5 + i);
+      g2.save(); g2.translate(x + 30 * Math.sin(tc * 3 + i), y); g2.rotate(tc * 6 + i); g2.fillStyle = cols[i % 6]; g2.fillRect(-11, -6, 22, 12); g2.restore(); }
+  }
+  if (t >= OUT) { // fin : question + bouton SUBSCRIBE
+    const to = t - OUT, fin = 1 - lisse((t - RETOUR - 0.3) / 0.5);
+    g2.globalAlpha = fin;
+    txt('WOULD YOUR', 540, 1440, 96, { s: rebond(to / 0.25) }); txt('FLAG SURVIVE?', 540, 1555, 104, { c: '#FFD23F', s: rebond((to - 0.1) / 0.25) });
+    if (to > 0.5) { const s = rebond((to - 0.5) / 0.35) * (1 + 0.05 * Math.sin(to * 9));
+      g2.save(); g2.translate(540, 1150); g2.scale(s, s);
+      g2.fillStyle = '#10131A'; g2.beginPath(); g2.roundRect(-342, -92, 684, 204, 60); g2.fill();
+      g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(-330, -80, 660, 160, 50); g2.fill();
+      g2.fillStyle = '#FF0000'; g2.beginPath(); g2.roundRect(-318, -68, 636, 136, 40); g2.fill();
+      g2.fillStyle = '#fff'; g2.font = '100px ArchivoBlack'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('SUBSCRIBE', 0, 8); g2.restore();
+      if (to > 1.1) txt('COMMENT YOUR COUNTRY', 540, 1290, 56, { s: rebond((to - 1.1) / 0.3) }); }
+    g2.globalAlpha = 1;
+  }
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+}
 const QS = new URLSearchParams(location.search);
 (async () => {
   const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();

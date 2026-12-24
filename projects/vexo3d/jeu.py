@@ -39,7 +39,7 @@ def son(info, ep, sortie):
     for e in info["evenements"]:
         m.evenement(e["t"], e["nom"])
     for p in info["paroles"]:
-        m.parole(p["t"], os.path.join(ICI, "voix", ep, f"{p['ligne']:02d}.mp3"))
+        m.parole(p["t"], os.path.join(ICI, "voix", ep, f"{p['ligne']:02d}.mp3"), tempo=info.get("tempo"))
     return m.ecrire(sortie)
 
 
