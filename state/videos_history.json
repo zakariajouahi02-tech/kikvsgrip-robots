@@ -663,6 +663,17 @@
       "slot": "2026-12-25T17:00:00Z",
       "scheduled_for": "2026-12-25T17:00:00Z",
       "story_post_id": "6b2d5bc8149ab7efc0292584"
+    },
+    {
+      "date": "2026-12-24 17:53",
+      "signature": "flag-v3-bird-noel",
+      "title": "If Your Flag Has a BIRD, It Disappears | Which Country Survives?",
+      "zernio_post_id": "6b2d5c09d6dd33b79163a7ba",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-25T22:00:00Z",
+      "scheduled_for": "2026-12-25T22:00:00Z",
+      "story_post_id": "6b2d5c0a06b6177375676df5"
     }
   ]
 }
