@@ -107,10 +107,6 @@ jobs:
       - name: Sauver l'historique
         if: always()
         run: |
-          git config user.name "kikgrip-robot"
-          git config user.email "kikgrip-robot@users.noreply.github.com"
-          git add state/
-          git commit -m "Robot : historique $(date -u +%F_%H%M)" || echo "Rien a sauver"
-          git pull --rebase -q || true
-          git push || echo "Rien a pousser"
+          python robot/save_state.py "Robot historique $(date -u +%F_%H%M)" state/history.json state/commentaires.json state/demandes.json
+
 # Horaires reenregistres le 23 dec. 2026 (depot public).
