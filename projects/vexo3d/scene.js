@@ -801,6 +801,7 @@ function imageGrilleT(t, o = {}) {
     p.visible = nm === pose; p.position.set(145 - 540, 960 - 425 + 6 * Math.sin(t * 3.1), 300);
     if (nm !== 'joie') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal;
   }
+  if (o.couverture) for (const p of Object.values(poses)) p.visible = false;
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = '';
   g2.drawImage(canvas, 0, 0);
@@ -956,10 +957,11 @@ function imageSon(t, o = {}) {
   }));
   const pa = PAROLES.find((p) => t >= p.t && t < p.fin), joie = rev || (fin && t < RETOUR);
   for (const [nm, p] of Object.entries(poses)) { p.visible = nm === (joie ? 'joie' : 'repos'); p.position.set(150 - 540, 960 - 498 + 6 * Math.sin(t * 3.1), 300); if (nm === 'repos') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal; }
+  if (o.couverture) for (const p of Object.values(poses)) p.visible = false;
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = '';
   g2.drawImage(canvas, 0, 0);
-  if (o.couverture) { txt('GUESS THE FLAG', 540, 200, 96); txt('BY ITS SOUND', 540, 330, 120, { c: '#FFD23F' }); puce('CAN YOU HEAR IT?', 540, 1400, 80, '#E63946'); return sortie.toDataURL('image/jpeg', o.q ?? 0.93); }
+  if (o.couverture) { txt('GUESS THE FLAG', 540, 215, 88); txt('BY ITS SOUND', 540, 345, 104, { c: '#FFD23F' }); puce('CAN YOU HEAR IT?', 540, 1400, 80, '#E63946'); return sortie.toDataURL('image/jpeg', o.q ?? 0.93); }
   // haut : niveau, compteur, barre
   puce(fin ? 'DONE' : m.niveau, 60 + (m.niveau.length * 22 + 40), 120, 44, fin ? '#1FA84A' : m.couleur);
   txt(`SOUND ${Math.min(n, mi + 1)}/${n}`, 1020, 122, 50, { align: 'right' });
