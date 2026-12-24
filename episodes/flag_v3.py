@@ -330,6 +330,9 @@ def kik(expr="shocked", w=230):
     sp = L.K.kik_sprite(expr, (0.3, -0.5))
     sp = sp.crop(sp.getbbox())
     sp = sp.resize((w, round(w * sp.height / sp.width)), Image.LANCZOS).convert("RGBA")
+    if os.environ.get("NOEL"):                    # temps des Fetes (jusqu'au 26 dec.) : Kik porte une tuque
+        from noel import coiffe
+        sp = coiffe(sp, w // 2, round(w * 0.15), round(w * 0.83), garde_centre=True)
     return ombre_portee(sp, 10, 14, 10, 110)
 
 

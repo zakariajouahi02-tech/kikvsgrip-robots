@@ -149,7 +149,15 @@ def main(code, mot, out, coul=YEL, article="HAS"):
     # Kik a gauche, Grip a droite (il pointe vers le centre)
     kk = Image.open(os.path.join(HERE, "assets_zombie", "kik_sneakers.png")).convert("RGBA")
     gg = Image.open(os.path.join(HERE, "assets_zombie", "grip_sneakers_full.png")).convert("RGBA")
+    # l'image source de Kik est coupee a droite (ballon tronque sur 20 px) : on referme le cercle en miroir du bord gauche
+    plein = Image.new("RGBA", (kk.width + 22, kk.height), (0, 0, 0, 0))
+    plein.alpha_composite(kk, (0, 0))
+    plein.alpha_composite(kk.crop((0, 60, 21, 290)).transpose(Image.FLIP_LEFT_RIGHT), (326, 60))
+    kk = plein
     kk = kk.resize((340, round(340 * kk.height / kk.width)), Image.LANCZOS)
+    if os.environ.get("NOEL"):                    # temps des Fetes (jusqu'au 26 dec.) : Kik porte une tuque
+        from noel import coiffe
+        kk = coiffe(kk, 169, 52, 270)
     gg = gg.resize((360, round(360 * gg.height / gg.width)), Image.LANCZOS)
     img.paste(kk, (40, 1600 - kk.height), kk)
     img.paste(gg, (W - gg.width - 40, 1600 - gg.height), gg)
