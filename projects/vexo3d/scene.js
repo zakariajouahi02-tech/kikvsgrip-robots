@@ -1035,30 +1035,30 @@ function imageSon(t, o = {}) {
   }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
-// ---------- miniature 16:9 « devine le drapeau au son » : boule mystere qui vibre, countryballs, VEXO ----------
+// ---------- miniature 16:9 « devine le drapeau au son » : un seul groupe a gauche (boule mystere + 2 countryballs), un seul bloc de texte a droite ----------
 window.couvertureLongue = (o = {}) => {
-  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H;
-  { const g = fond.getContext('2d'); fondVif(g, 2.4); const rg = g.createRadialGradient(560, 560, 80, 560, 560, 760); rg.addColorStop(0, 'rgba(255,240,120,0.55)'); rg.addColorStop(1, 'rgba(255,240,120,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(560, 560); for (let i = 0; i < 18; i++) { g.rotate(Math.PI / 9); g.fillStyle = 'rgba(255,255,255,0.07)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(1500, -110); g.lineTo(1500, 110); g.fill(); } g.restore(); }
+  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H; const cx = 452, cy = 540;
+  { const g = fond.getContext('2d'); const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#2A0FD0'); gr.addColorStop(0.55, '#8A12E8'); gr.addColorStop(1, '#FF2A8D'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    g.save(); g.translate(cx, cy); for (let i = 0; i < 16; i++) { g.rotate(Math.PI / 8); g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(2400, -200); g.lineTo(2400, 200); g.fill(); } g.restore();
+    const rg = g.createRadialGradient(cx, cy, 150, cx, cy, 700); rg.addColorStop(0, 'rgba(255,235,60,0.75)'); rg.addColorStop(1, 'rgba(255,235,60,0)'); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+    const om = g.createLinearGradient(820, 0, W, 0); om.addColorStop(0, 'rgba(10,4,50,0)'); om.addColorStop(0.35, 'rgba(10,4,50,0.5)'); om.addColorStop(1, 'rgba(10,4,50,0.62)'); g.fillStyle = om; g.fillRect(0, 0, W, H); }
   const tx = new THREE.CanvasTexture(fond); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a5cff, 1.6));
-  const cle = new THREE.DirectionalLight(0xffffff, 2.4); cle.position.set(-3, 6, 9); scene.add(cle);
-  const codes = o.codes ?? ['jp', 'br', 'gb'];
-  const m = ball(codes[0], { r: 2.05, humeur: 'normal', regard: [0.25, 0.1], cache: true }); m.position.set(-3.75, -0.35, 0); m.rotation.set(0.04, 0.12, -0.05); scene.add(m);
-  [[codes[1], -6.75, -2.55, 1.2, 1.25, 0.14, 'peur', [0.5, 0.3]], [codes[2], -0.85, -2.75, 1.0, 1.2, -0.12, 'fonce', [-0.5, 0.35]], [codes[0], -6.6, 2.55, -0.6, 1.0, -0.1, 'normal', [0.4, -0.4]]].forEach(([c, x, y, z, r, rz, humeur, regard]) => { const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, -x * 0.03, rz); scene.add(b); });
-  const v = vexo({ humeur: 'wow', mainD: V(-1.05, 2.3, 0.3), mainG: V(1.5, 3.3, 0.2), doigtG: true, tete: [-0.05, -0.25, 0.06] });
-  v.children[0].visible = false; v.position.set(6.2, -5.0, 2); v.scale.setScalar(1.05); v.rotation.y = -0.35; scene.add(v);
+  const cle = new THREE.DirectionalLight(0xffffff, 2.6); cle.position.set(-3, 6, 9); scene.add(cle);
+  const codes = o.codes ?? ['jp', 'gb'], U = 1080 / (2 * 14.5 * Math.tan(17.5 * Math.PI / 180));
+  const m = new THREE.Mesh(new THREE.SphereGeometry(2.4, 64, 48), toy(0x2A22B8, { roughness: 0.22 })); m.position.set((cx - 960) / U, (540 - cy) / U, 0); scene.add(m);
+  { const l = new THREE.PointLight(0x7FE3FF, 500, 40); l.position.set(-9, 5, 5); scene.add(l); }
+  [[codes[0], -6.35, -2.85, 0.6, 1.18, 0.12, 'peur', [0.45, 0.45]], [codes[1], -2.15, -2.85, 0.6, 1.18, -0.12, 'peur', [-0.45, 0.45]]].forEach(([c, x, y, z, r, rz, humeur, regard]) => { const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, 0, rz); scene.add(b); });
   const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = '';
   g2.drawImage(canvas, 0, 0);
-  const cx = 517, cy = 581; g2.save(); g2.lineCap = 'round'; // ondes sonores autour de la boule mystere
-  [[300, 22, '#FFE600'], [372, 18, '#FFFFFF'], [444, 14, '#FFE600']].forEach(([R, lw, c], k) => { const cotes = k < 2 ? [0, Math.PI] : [Math.PI]; g2.strokeStyle = '#0B0B1E'; g2.lineWidth = lw + 12; for (const a of cotes) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.42, a + 0.42); g2.stroke(); } g2.strokeStyle = c; g2.lineWidth = lw; for (const a of cotes) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.42, a + 0.42); g2.stroke(); } });
+  g2.save(); g2.lineCap = 'round'; // ondes sonores serrees autour de la boule
+  [[340, 24, '#FFE600'], [402, 18, '#FFFFFF']].forEach(([R, lw, c]) => { for (const [col, e] of [['#0B0B1E', 12], [c, 0]]) { g2.strokeStyle = col; g2.lineWidth = lw + e; for (const a of [-0.5, Math.PI + 0.5]) { g2.beginPath(); g2.arc(cx, cy, R, a - 0.36, a + 0.36); g2.stroke(); } } });
   g2.restore();
-  txt('?', cx, cy + 20, 330, { c: '#FFE600' });
-  txt('GUESS THE FLAG', 1400, 190, 104); txt('BY SOUND', 1400, 380, 170, { c: '#FFE600' });
-  puce(o.tag ?? '32 FLAGS', 1250, 590, 92, '#E01E37', { rot: -0.04 });
-  puce('EASY → IMPOSSIBLE', 1300, 740, 54, '#12B76A', { rot: 0.02 });
+  txt('?', cx, cy - 40, 420, { c: '#FFE600' });
+  txt('GUESS THE FLAG', 936, 310, 94, { align: 'left' }); txt('BY SOUND', 930, 490, 156, { align: 'left', c: '#FFE600' });
+  puce(o.tag ?? '32 FLAGS · EASY TO IMPOSSIBLE', 1408, 690, 50, '#E01E37');
   return sortie.toDataURL('image/jpeg', 0.94);
 };
 // ---------- jeu « carte du monde » : si ton drapeau a telle couleur, ton pays s'eteint sur la carte ----------
