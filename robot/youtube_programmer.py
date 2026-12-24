@@ -122,16 +122,21 @@ def main():
         if cle in state:
             print(f"{nom} : deja programme pour {quand} ({state[cle].get('post_id')}).")
             continue
+        mini = next((c for c in (meta.get("miniature") and os.path.join(ROOT, meta["miniature"]), base + ".jpg")
+                     if c and os.path.exists(c)), None)
+        if not mini:  # regle : chaque video a une miniature
+            errors.append(f"{nom} : pas de miniature (champ miniature ou {nom}.jpg). Rien n'est programme.")
+            continue
         body = payload(meta, acc["_id"], "<adresse-video>", when)
         if dry:
+            print(f"miniature = {mini}")
             print(f"--- DRY_RUN {nom} ({os.path.getsize(base + '.mp4') // 1024} Ko)")
             print(json.dumps(body, indent=1, ensure_ascii=False)[:3000])
             continue
         url = P.upload_video(headers, base + ".mp4", nom + ".mp4")
         body = payload(meta, acc["_id"], url, when)
-        if meta.get("miniature") and os.path.exists(os.path.join(ROOT, meta["miniature"])):
-            from youtube_metadata import upload_image
-            body["mediaItems"][0]["thumbnail"] = upload_image(headers, os.path.join(ROOT, meta["miniature"]))
+        from youtube_metadata import upload_image
+        body["mediaItems"][0]["thumbnail"] = upload_image(headers, mini)
         h = dict(headers)
         h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"youtube-programmer:{cle}"))
         r = requests.post(f"{API}/posts", headers=h, json=body, timeout=900)

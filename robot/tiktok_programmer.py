@@ -26,12 +26,22 @@ UTC = datetime.timezone.utc
 STATE = os.path.join(ROOT, "state", "tiktok_programmes.json")
 
 
-def payload(meta, account_id, video_url, when):
+def couverture(base, meta):
+    """Chaque video a une couverture : champ miniature du json, sinon <nom>.jpg a cote. Sans couverture, on ne programme pas."""
+    for c in (meta.get("miniature") and os.path.join(ROOT, meta["miniature"]), base + ".jpg"):
+        if c and os.path.exists(c):
+            return c
+    return None
+
+
+def payload(meta, account_id, video_url, when, cover_url=None):
     cap = (meta.get("tiktok_caption") or meta["caption"])[:2000]
     return {
         "content": cap,
         "mediaItems": [{"type": "video", "url": video_url}],
-        "platforms": [{"platform": "tiktok", "accountId": account_id, "customContent": cap}],
+        "platforms": [{"platform": "tiktok", "accountId": account_id, "customContent": cap,
+                       # Zernio colle l'image en premiere image de la video et s'en sert comme couverture TikTok
+                       **({"platformSpecificData": {"videoCoverImageUrl": cover_url}} if cover_url else {})}],
         "tiktokSettings": {
             "privacy_level": "PUBLIC_TO_EVERYONE", "allow_comment": True, "allow_duet": True, "allow_stitch": True,
             "content_preview_confirmed": True, "express_consent_given": True,
@@ -68,17 +78,23 @@ def main():
             errors.append(f"{nom} : {quand} est trop proche ou passe.")
             continue
         cle = f"{nom}|{quand}"
+        cov = couverture(base, meta)
+        if not cov:
+            errors.append(f"{nom} : pas de couverture (champ miniature ou {nom}.jpg). Rien n'est programme.")
+            continue
         if cle in state:
             print(f"{nom} : deja programme pour {quand} ({state[cle].get('post_id')}).")
             continue
         if dry:
-            print(f"--- DRY_RUN {nom} @ {quand} ({os.path.getsize(base + '.mp4') // 1024} Ko)")
-            print(json.dumps(payload(meta, acc["_id"], "<adresse-video>", when), ensure_ascii=False)[:600])
+            print(f"--- DRY_RUN {nom} @ {quand} ({os.path.getsize(base + '.mp4') // 1024} Ko) couverture = {cov}")
+            print(json.dumps(payload(meta, acc["_id"], "<adresse-video>", when, "<adresse-couverture>"), ensure_ascii=False)[:800])
             continue
         url = P.upload_video(headers, base + ".mp4", os.path.basename(nom) + ".mp4")
         h = dict(headers)
         h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tiktok-programmer:{cle}"))
-        r = requests.post(f"{API}/posts", headers=h, json=payload(meta, acc["_id"], url, when), timeout=900)
+        from youtube_metadata import upload_image
+        cover_url = upload_image(headers, cov)
+        r = requests.post(f"{API}/posts", headers=h, json=payload(meta, acc["_id"], url, when, cover_url), timeout=900)
         print(nom, "->", r.status_code, r.text[:400])
         if r.status_code not in (200, 201, 207):
             errors.append(f"{nom} : Zernio refuse ({r.status_code}) {r.text[:300]}")

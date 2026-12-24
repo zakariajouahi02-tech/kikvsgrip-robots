@@ -66,9 +66,11 @@ jobs:
               with open("build/episode.mp4", "wb") as fh:
                   fh.write(r.content)
           print(f"Video : {os.path.getsize('build/episode.mp4') // 1024} Ko")
-          if os.path.exists(base + ".jpg"):
-              shutil.copy(base + ".jpg", "build/cover.jpg")
-              print("Couverture : " + base + ".jpg")
+          cov = next((c for c in (meta.get("miniature"), base + ".jpg") if c and os.path.exists(c)), None)
+          if not cov:
+              raise SystemExit("Pas de couverture (champ miniature ou " + nom + ".jpg) : chaque video a une couverture. Rien n'est publie.")
+          shutil.copy(cov, "build/cover.jpg")
+          print("Couverture : " + cov)
           with open("build/meta.json", "w", encoding="utf-8") as fh:
               json.dump(meta, fh, indent=2, ensure_ascii=False)
           page = meta.get("page")
