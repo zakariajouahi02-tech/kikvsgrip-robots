@@ -171,10 +171,10 @@ import wave  # noqa: E402
 FPS, SR, TEMPO, GAP = 30, 44100, 1.05, 0.10   # voix presque naturelle : les jeunes doivent suivre
 VOIX = os.path.join(HERE, "voix_gratter_jp")
 LIGNES = ["Easy level! Scratch the card. Guess the flag before I do!", "White. Just white...", "Still white? So many flags have white!",
-          "Red! And it's curved!", "Still guessing?", "A big red circle! Three, two, one...",
-          "It's Japan! Too easy? Try all twenty-five in the full game!"]
+          "Red! And it's curved!", "Still guessing? Subscribe, and comment your answer!", "A big red circle! Three, two, one...",
+          "It's Japan! Want to guess twenty-five flags? Tap the video link below!"]
 FIN_MOT = "Japan!"
-LIEN_MOT = "twenty-five"   # le bouton « lien » apparait quand Grip prononce ce mot
+LIEN_MOT = "Tap"   # le bouton « lien » apparait quand Grip prononce ce mot
 COUPE_6 = 1.71             # fin de « A big red circle! » dans l6 (secondes, avant tempo), mesuree au silence
 COMPTE = 5                       # secondes de reflexion avant la reponse
 TENUE = {0: 0.6, 1: 1.5, 2: 1.5, 3: 1.6, 4: 1.2, 5: COMPTE + 0.4}   # pauses pour reflechir apres chaque indice
@@ -219,7 +219,7 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
           (2, t0[3] - 0.05, t0[3] + durs[3] + 0.9), (3, t0[5] - 0.05, t0[5] + durs[5])]
     revele = t0[6] - 0.05
     bip = [t0[5] + durs[5] + 0.1 + j for j in range(COMPTE)]
-    abonne = T(4, 0.9)
+    abonne = T(4, frac(4, "guessing?")) + 0.05
     voix = np.zeros(int((total + 1) * SR), dtype=np.float32)
     for p, s0 in zip(pistes, t0):
         a = int(s0 * SR)

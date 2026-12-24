@@ -398,7 +398,7 @@ FPS, SR, TEMPO = 30, 44100, 1.18
 VOIX = os.path.join(HERE, "voix_v2")
 LIGNES = ["If your flag has blue... it disappears!", "The USA? Out! France? Out! Brazil? Out!", "More than half the world, gone!",
           "India looks safe. Zoom in... a blue wheel. Out!", "Portugal? Tiny blue shields. Out!", "Canada? Zero blue. It survives!",
-          "Still on the map?", "World Cup champions. Only three survive.",
+          "Still on the map? Subscribe, and comment your country!", "World Cup champions. Only three survive.",
           "Germany. Italy. One is missing. Which one? Comment!"]
 GAP, DECOMPTE = 0.10, 2.1
 ORDRE = [0, 1, 2, 3, 4, 6, 5, 7, 8]           # l'appel a suivre / s'abonner tombe au milieu de la video
@@ -414,7 +414,7 @@ def frac(i, mot):
 def voix_brute():
     pistes = []
     for i in range(9):
-        af = (f"atrim=0:1.05,atempo={TEMPO}" if i == 6 else f"atempo={TEMPO}")
+        af = f"atempo={TEMPO}"
         raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{VOIX}/l{i + 1}.mp3", "-af", af, "-f", "f32le",
                               "-ac", "1", "-ar", str(SR), "-"], capture_output=True).stdout
         pistes.append(np.frombuffer(raw, dtype=np.float32))
@@ -600,7 +600,7 @@ def plan():
         rafale=(t0[2] - 0.05, T(2, 0.85)),
         in_zoom=T(3, frac(3, "Zoom in...")) - 0.25, in_bleu=T(3, frac(3, "blue wheel.")) - 0.2, in_out=T(3, 0.9),
         pt_zoom=T(4, frac(4, "Portugal?")), pt_bleu=T(4, frac(4, "shields.")) - 0.15, pt_out=T(4, 0.88),
-        ca_ok=T(5, frac(5, "It survives!")) - 0.35, abonne=T(6, 0.85),
+        ca_ok=T(5, frac(5, "It survives!")) - 0.35, abonne=T(6, frac(6, "map?")) + 0.05,
         q_de=T(8, frac(8, "Germany.")) - 0.1, q_it=T(8, frac(8, "Italy.")) - 0.1, fin_voix=fin_voix)
     # ordre de la rafale : tous les drapeaux bleus sauf les 3 nommes et les 2 pieges, d'ouest en est
     return pistes, durs, t0, total, ev
