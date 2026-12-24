@@ -1,24 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-10T12": {
-      "title": "Gingerbread Cheesecake Bars",
-      "idea": "Gingerbread Cheesecake Bars",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1975109bf558cd19d0fc6b"
-    },
-    "2026-12-10T14": {
-      "title": "Hot Buttered Rum for Christmas",
-      "idea": "Hot Buttered Rum",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b197530491d8f5bfc759c6e",
-      "reel_post_id": "6b19758394523d1c29fa79ba",
-      "reel": "09 h 30"
-    },
     "2026-12-10T15": {
       "title": "Holiday Stuffed Pork Tenderloin",
       "idea": "Holiday Stuffed Pork Tenderloin",
@@ -1546,9 +1528,38 @@
       "theme": "christmas",
       "style": "bande",
       "zernio_post_id": "6b2cbf6aec18f412166b97a0"
+    },
+    "2026-12-25T12": {
+      "title": "Grandma’s Festive Baked Beans",
+      "idea": "Grandma's Baked Beans with Bacon",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2d40bf8e60707a228614bd"
+    },
+    "2026-12-25T14": {
+      "title": "Gingerbread Cheesecake Bars",
+      "idea": "Gingerbread Cheesecake Bars",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2d40def6a1490850f916c1",
+      "reel_post_id": "6b2d410c95fbfe62e1b81c1c",
+      "reel": "09 h 30"
+    },
+    "2026-12-25T15": {
+      "title": "Classic Beef Stroganoff Holiday Bowl",
+      "idea": "Classic Beef Stroganoff",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2d40fff82a7243888d4352"
     }
   },
-  "next_idea_christmas": 196,
-  "next_idea_prio": 95,
-  "compte_prio": 158
+  "next_idea_christmas": 197,
+  "next_idea_prio": 97,
+  "compte_prio": 161
 }
