@@ -1171,7 +1171,6 @@ if __name__ == "__main__":
     if cmd == "test":
         rend(stills_t=[float(x) for x in sys.argv[3:]])
     elif cmd == "go":
-        rend(out=f"{OUT}/flag_v3_{VAR}_youtube.mp4", cta="SUBSCRIBE")
-        rend(out=f"{OUT}/flag_v3_{VAR}_tiktok_facebook.mp4", cta="SUBSCRIBE")
+        rend(out=f"{OUT}/flag_v3_{VAR}.mp4", cta="SUBSCRIBE")   # meme fichier pour YouTube, TikTok et Facebook (la voix dit subscribe)
     else:
         print(__doc__)
