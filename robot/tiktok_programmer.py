@@ -19,6 +19,7 @@ import requests
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "robot"))
 import publish as P  # noqa: E402
+from reliability import atomic_json, prepare_batch, confirmed_deleted, accepted_post
 
 API = "https://zernio.com/api/v1"
 TZ = ZoneInfo("America/Toronto")
@@ -67,46 +68,37 @@ def main():
     state = json.load(open(STATE, encoding="utf-8")) if os.path.exists(STATE) else {}
     errors, n = [], 0
     now = datetime.datetime.now(UTC)
-    for it in items:
-        nom, _, quand = it.partition("@")
-        nom, quand = nom.strip(), quand.strip()
-        base = os.path.join(ROOT, "recettes", "a-publier", nom)
-        with open(base + ".json", encoding="utf-8") as fh:
-            meta = json.load(fh)
-        when = datetime.datetime.strptime(quand, "%Y-%m-%d %H:%M").replace(tzinfo=TZ)
-        if when <= now + datetime.timedelta(minutes=10):
-            errors.append(f"{nom} : {quand} est trop proche ou passe.")
-            continue
-        cle = f"{nom}|{quand}"
-        cov = couverture(base, meta)
-        if not cov:
-            errors.append(f"{nom} : pas de couverture (champ miniature ou {nom}.jpg). Rien n'est programme.")
-            continue
-        if cle in state and not str(state[cle].get("statut", "")).startswith("annul"):
-            print(f"{nom} : deja programme pour {quand} ({state[cle].get('post_id')}).")
-            continue
+    planned = prepare_batch(ROOT, items, now, TZ,
+                            lambda nom, quand, meta: f"{nom}|{quand}",
+                            lambda meta, when: payload(meta, acc["_id"], "<video>", when),
+                            state, "TikTok")
+    for nom, quand, base, meta, when, cle, cov, old in planned:
+        if old and (not old.get("post_id") or not confirmed_deleted(requests, API, headers, old["post_id"])):
+            sys.exit(f"{nom}: ancienne publication non supprimee ou verification impossible. Rien envoye.")
+    for nom, quand, base, meta, when, cle, cov, old in planned:
         if dry:
-            print(f"--- DRY_RUN {nom} @ {quand} ({os.path.getsize(base + '.mp4') // 1024} Ko) couverture = {cov}")
-            print(json.dumps(payload(meta, acc["_id"], "<adresse-video>", when, "<adresse-couverture>"), ensure_ascii=False)[:800])
+            print(f"DRY_RUN {nom} @ {quand}: media et compte verifies")
             continue
-        url = P.upload_video(headers, base + ".mp4", os.path.basename(nom) + ".mp4")
-        h = dict(headers)
-        import hashlib  # la cle change si la couverture change : un post annule puis refait n'est pas rejoue tel quel
-        empreinte = hashlib.sha1(open(cov, "rb").read()).hexdigest()[:12]
-        h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tiktok-programmer:{cle}:{empreinte}"))
-        from youtube_metadata import upload_image
-        cover_url = upload_image(headers, cov)
-        r = requests.post(f"{API}/posts", headers=h, json=payload(meta, acc["_id"], url, when, cover_url), timeout=900)
-        print(nom, "->", r.status_code, r.text[:400])
-        if r.status_code not in (200, 201, 207):
-            errors.append(f"{nom} : Zernio refuse ({r.status_code}) {r.text[:300]}")
-            continue
-        post = r.json().get("post", {})
-        state[cle] = {"post_id": post.get("_id") or post.get("id"), "statut": post.get("status"),
-                      "programme_le": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
-        n += 1
-        with open(STATE, "w", encoding="utf-8") as fh:
-            json.dump(state, fh, indent=1, ensure_ascii=False)
+        try:
+            url = P.upload_video(headers, base + ".mp4", os.path.basename(nom) + ".mp4")
+            h = dict(headers)
+            import hashlib
+            with open(cov, "rb") as f:
+                empreinte = hashlib.sha1(f.read()).hexdigest()[:12]
+            suffix = f":cancelled:{old['post_id']}" if old else ""
+            h["Idempotency-Key"] = str(uuid.uuid5(uuid.NAMESPACE_URL, f"tiktok-programmer:{cle}:{empreinte}{suffix}"))
+            from youtube_metadata import upload_image
+            cover_url = upload_image(headers, cov)
+            r = requests.post(f"{API}/posts", headers=h, json=payload(meta, acc["_id"], url, when, cover_url), timeout=900)
+            print(nom, "->", r.status_code)
+            post, pid = accepted_post(r)
+            state[cle] = {"post_id": pid, "statut": post.get("status"),
+                          "programme_le": now.strftime("%Y-%m-%dT%H:%M:%SZ"), "account_id": acc["_id"]}
+            atomic_json(STATE, state)
+            n += 1
+        except (Exception, SystemExit) as exc:
+            errors.append(f"{nom}: {type(exc).__name__}; verifier Zernio avant de relancer.")
+            break
     print(f"{n} video(s) programmee(s) sur TikTok.")
     for e in errors:
         print("ERREUR", e)
