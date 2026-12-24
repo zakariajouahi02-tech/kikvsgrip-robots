@@ -217,7 +217,8 @@ def compte_sp(n, frac, col):
 T_Q = 10.3          # une question
 T_DESSIN = (0.7, 5.9)
 T_REV = 6.15
-INTRO, CARTE, CARTE_CTA, T_BONUS, T_SCORE = 10.0, 3.2, 5.6, 13.0, 15.0
+INTRO, T_BONUS, T_SCORE = 10.0, 13.0, 15.0
+CARTES = [3.6, 5.6, 6.0, 5.2]      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
 
 
 def plan():
@@ -226,7 +227,7 @@ def plan():
     seq.append((t, t + INTRO, "intro", {}))
     t += INTRO
     for k, (niv, col, qs) in enumerate(NIVEAUX):
-        d = CARTE_CTA if k == 2 else CARTE
+        d = CARTES[k]
         seq.append((t, t + d, "carte", dict(k=k, niv=niv, col=col, cta=k == 2)))
         t += d
         for (rep, d1, d2) in qs:
@@ -251,6 +252,8 @@ class Rendu:
         self.kik = {e: V.kik(e, 170) for e in ("happy", "determined", "shocked", "cheer")}
         self.kik_big = {e: V.kik(e, 330) for e in ("happy", "cheer", "determined")}
         self.grip = Image.open(os.path.join(HERE, "assets_zombie", "grip_sneakers_full.png")).convert("RGBA")
+        self._grip = {}
+        self.reps = []
 
     def trace(self, c):
         if c not in self.traces:
@@ -308,7 +311,20 @@ class Rendu:
 
     def hote(self, img, t, expr="determined"):
         sp = self.kik.get(expr, self.kik["determined"])
-        V.colle_sc(img, sp, 150, 960 + 8 * math.sin(t * 2.2))
+        k = parle(self.reps, "kik", t)
+        V.colle_sc(img, sp, 150, 960 + 8 * math.sin(t * 2.2) - (14 * abs(math.sin(t * 13)) if k else 0),
+                   1 + (0.05 * abs(math.sin(t * 13)) if k else 0))
+        self.grip_coin(img, t)
+
+    def grip_sp(self, w):
+        if w not in self._grip:
+            self._grip[w] = V.ombre_portee(self.grip.resize((w, round(w * self.grip.height / self.grip.width)), Image.LANCZOS), 8, 12, 8, 110)
+        return self._grip[w]
+
+    def grip_coin(self, img, t, x=1800, y=930, w=190):
+        g = parle(self.reps, "grip", t)
+        V.colle_sc(img, self.grip_sp(w), x, y + 8 * math.sin(t * 2.2 + 1) - (12 * abs(math.sin(t * 12)) if g else 0),
+                   1 + (0.05 * abs(math.sin(t * 12)) if g else 0))
 
     def question(self, img, t, dd, dt):
         self.haut(img, dd["n"], dd["col"], dd["niv"])
@@ -346,22 +362,27 @@ class Rendu:
         self.panneau(sub, "DK", max(0.0, u), (dt - 7.0) / 0.5 if dt > 7.0 else 0.0)
         sub = sub.resize((int(W * 0.56), int(H * 0.56)), Image.LANCZOS)
         img.alpha_composite(sub, (int(W / 2 - (PX0 + PX1) / 2 * 0.56), int(640 - (PY0 + PY1) / 2 * 0.56)))
-        V.colle_sc(img, self.kik_big["happy"], 260, 640 + 10 * math.sin(t * 2), V.pop(dt * 3))
+        kp = parle(self.reps, "kik", t)
+        V.colle_sc(img, self.kik_big["happy"], 260, 640 + 10 * math.sin(t * 2) - (16 * abs(math.sin(t * 13)) if kp else 0), V.pop(dt * 3))
         g = self.grip.resize((300, round(300 * self.grip.height / self.grip.width)), Image.LANCZOS)
-        V.colle_sc(img, g, W - 260, 660 + 10 * math.sin(t * 2 + 1), V.pop(dt * 3 - 0.5))
+        gp = parle(self.reps, "grip", t)
+        V.colle_sc(img, g, W - 260, 660 + 10 * math.sin(t * 2 + 1) - (16 * abs(math.sin(t * 12)) if gp else 0), V.pop(dt * 3 - 0.5))
         texte(img, (W / 2, 1010), "LISTEN · 3 COUNTRIES · 5 SECONDS", 48, YEL, 6)
 
     def carte(self, img, t, dd, dt):
-        V.colle_sc(img, self.kik_big["cheer"], 560, 560 + 10 * math.sin(t * 2), V.pop(dt * 4))
-        texte(img, (1180, 380), f"LEVEL {dd['k'] + 1}", 110, WHITE, 10)
+        V.colle_sc(img, self.kik_big["cheer"], 420, 600 + 10 * math.sin(t * 2), V.pop(dt * 4))
+        g = parle(self.reps, "grip", t)
+        V.colle_sc(img, self.grip_sp(300), 1650, 640 + 10 * math.sin(t * 2 + 1) - (16 * abs(math.sin(t * 12)) if g else 0), V.pop(dt * 4 - 0.3))
+        texte(img, (1000, 380), f"LEVEL {dd['k'] + 1}", 110, WHITE, 10)
         sc = V.pop(dt * 4 - 0.6)
         sp = V.txt_sprite(dd["niv"], 200 if len(dd["niv"]) < 8 else 160, dd["col"], 16)
-        V.colle_sc(img, sp, 1180, 560, sc)
+        V.colle_sc(img, sp, 1000, 560, sc)
         q0 = dd["k"] * 12 + 1
-        texte(img, (1180, 720), f"QUESTIONS {q0}-{q0 + 11}", 56, WHITE, 6)
-        if dd["cta"] and dt > 1.6:
-            V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 80, WHITE, RED), 1180, 880, V.pop((dt - 1.6) * 4) * (1 + 0.04 * math.sin(t * 9)))
-            texte(img, (1180, 990), "HALFWAY THERE!", 50, YEL, 6)
+        texte(img, (1000, 720), f"QUESTIONS {q0}-{q0 + 11}", 56, WHITE, 6)
+        if dd["k"] in (1, 2) and dt > 1.6:
+            V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 80, WHITE, RED), 1000, 880, V.pop((dt - 1.6) * 4) * (1 + 0.04 * math.sin(t * 9)))
+            if dd["k"] == 2:
+                texte(img, (1000, 990), "HALFWAY THERE!", 50, YEL, 6)
 
     def bonus(self, img, t, dt):
         self.panneau(img, BONUS, max(0.0, (dt - 1.0) / 6.0))
@@ -373,7 +394,9 @@ class Rendu:
         self.hote(img, t, "determined")
 
     def score(self, img, t, dt):
-        V.colle_sc(img, self.kik_big["happy"], 420, 600 + 10 * math.sin(t * 2), V.pop(dt * 3))
+        kp = parle(self.reps, "kik", t)
+        V.colle_sc(img, self.kik_big["happy"], 380, 600 + 10 * math.sin(t * 2) - (16 * abs(math.sin(t * 13)) if kp else 0), V.pop(dt * 3))
+        self.grip_coin(img, t, 1800, 900, 220)
         texte(img, (1240, 170), "HOW MANY DID YOU GET?", 84, YEL, 9)
         rangs = [("0-14", "TOURIST", WHITE), ("15-29", "TRAVELER", WHITE), ("30-45", "EXPLORER", WHITE), ("46-48", "FLAG GENIUS", YEL)]
         for i, (r, nm, c) in enumerate(rangs):
@@ -445,22 +468,54 @@ def piste(seq, total, rnd_trace):
     return a
 
 
-def voix_piste(seq, total):
-    """Voix de Grip (fichiers l1.. dans voix_son) aux moments prevus."""
-    a = np.zeros(int((total + 1) * SR), np.float32)
-    moments = {"intro": 0.4}
-    k = 0
-    places = []
+_DUR = {}
+
+
+def duree(f):
+    if f not in _DUR:
+        p = os.path.join(VOIX, f)
+        _DUR[f] = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p],
+                                       capture_output=True, text=True).stdout or 0) if os.path.exists(p) else 0.0
+    return _DUR[f]
+
+
+def repliques(seq):
+    """[(debut, fichier, qui)] : Grip (g1..g13) pose les questions et annonce, Kik (k1..k50) donne les reponses."""
+    out = []
+
+    def suite(t, f, qui):
+        out.append((t, f, qui))
+        return t + duree(f) + 0.15
+
     for t0, t1, typ, dd in seq:
         if typ == "intro":
-            places.append((t0 + 0.4, "l1.mp3"))
+            t = suite(t0 + 0.4, "g1.mp3", "grip")
+            t = suite(t, "k49.mp3", "kik")
+            suite(t, "g2.mp3", "grip")
         elif typ == "carte":
-            places.append((t0 + 0.3, f"l{2 + dd['k']}.mp3"))
+            suite(t0 + 0.3, f"g{3 + dd['k']}.mp3", "grip")
+        elif typ == "q":
+            suite(t0 + 0.1, f"g{7 + (dd['n'] - 1) % 4}.mp3", "grip")
+            suite(t0 + T_REV + 0.35, f"k{dd['n']}.mp3", "kik")
         elif typ == "bonus":
-            places.append((t0 + 7.6, "l6.mp3"))
+            suite(t0 + 0.3, "g11.mp3", "grip")
         elif typ == "score":
-            places.append((t0 + 0.8, "l7.mp3"))
-    for t, f in places:
+            t = suite(t0 + 0.6, "g12.mp3", "grip")
+            t = suite(t, "k50.mp3", "kik")
+            suite(t, "g13.mp3", "grip")
+    return out
+
+
+def parle(reps, qui, t):
+    for a, f, q in reps:
+        if q == qui and a <= t < a + duree(f):
+            return True
+    return False
+
+
+def voix_piste(seq, total):
+    a = np.zeros(int((total + 1) * SR), np.float32)
+    for t, f, _ in repliques(seq):
         p = os.path.join(VOIX, f)
         if not os.path.exists(p):
             continue
@@ -484,6 +539,7 @@ def rend(stills=None, out=None, fin=None):
     os.makedirs(OUT, exist_ok=True)
     seq, total = plan()
     R = Rendu()
+    R.reps = repliques(seq)
     if stills:
         for t in stills:
             R.image(t, seq).save(f"{OUT}/s_{t:07.2f}.jpg", quality=88)
