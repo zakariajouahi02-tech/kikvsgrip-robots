@@ -562,6 +562,34 @@ def rend(stills=None, out=None, fin=None):
     print("ok", out, round(total, 1))
 
 
+def miniature(out=None):
+    """Miniature 16:9 : panneau avec le contour du Canada en train d'etre dessine, ondes sonores, titre, Kik et Grip."""
+    out = out or f"{OUT}/Miniature_Guess_The_Flag_By_Its_Sound.jpg"
+    R = Rendu()
+    img = to_pil(R.base)
+    sub = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    R.panneau(sub, "CA", 0.78)
+    sub = sub.crop((PX0 - 20, PY0 - 20, PX1 + 30, PY1 + 30))
+    sub = sub.resize((int(sub.width * 0.95), int(sub.height * 0.95)), Image.LANCZOS).rotate(3, resample=Image.BICUBIC, expand=True)
+    img.alpha_composite(sub, (40, 250))
+    d = ImageDraw.Draw(img)
+    # ondes sonores autour du panneau
+    rnd = random.Random(5)
+    for i in range(26):
+        x = 60 + i * 36
+        hgt = 30 + 90 * abs(math.sin(i * 0.55)) + rnd.uniform(0, 30)
+        d.rounded_rectangle((x, 200 - hgt / 2, x + 20, 200 + hgt / 2), radius=10, fill=(90, 200, 255), outline=BLACK, width=4)
+    texte(img, (1430, 150), "GUESS THE FLAG", 112, WHITE, 12)
+    texte(img, (1430, 290), "BY ITS SOUND", 150, YEL, 15)
+    V.colle_sc(img, V.pilule_sp("48 FLAGS", 74, WHITE, RED), 1230, 430, 1, rot=-4)
+    V.colle_sc(img, V.pilule_sp("EASY > IMPOSSIBLE", 50, WHITE, (40, 60, 140)), 1680, 440, 1, rot=3)
+    V.colle_sc(img, R.kik_big["happy"].resize((360, round(360 * R.kik_big["happy"].height / R.kik_big["happy"].width))), 1230, 790)
+    V.colle_sc(img, V.kik("shocked", 360), 1230, 790)
+    V.colle_sc(img, R.grip_sp(330), 1660, 770)
+    img.convert("RGB").save(out, quality=92)
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "test":
@@ -569,6 +597,8 @@ if __name__ == "__main__":
     elif cmd == "extrait":
         seq, total = plan()
         rend(out=f"{OUT}/extrait.mp4", fin=float(sys.argv[2]) if len(sys.argv) > 2 else 40)
+    elif cmd == "mini":
+        print(miniature())
     elif cmd == "go":
         rend(out=f"{OUT}/guess_the_flag_by_its_sound.mp4")
     else:
