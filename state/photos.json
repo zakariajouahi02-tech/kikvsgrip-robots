@@ -1,48 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-10T15": {
-      "title": "Holiday Stuffed Pork Tenderloin",
-      "idea": "Holiday Stuffed Pork Tenderloin",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b19754e22ea21dcdf50ee59"
-    },
-    "2026-12-10T16": {
-      "title": "Christmas Puppy Chow",
-      "idea": "Christmas Puppy Chow",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a46a7c2989d45973ae88c"
-    },
-    "2026-12-10T17": {
-      "title": "Festive Chocolate Crinkle Cookies",
-      "idea": "Chocolate Crinkle Cookies",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a46c5350f710e6f238980",
-      "reel_post_id": "6b1a47bcd9073fbe1c223b6a",
-      "reel": "12 h 30"
-    },
-    "2026-12-10T18": {
-      "title": "Festive Cranberry Apple Crisp",
-      "idea": "Cranberry Apple Crisp",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a46e6c2989d45973ae920"
-    },
-    "2026-12-10T20": {
-      "title": "Christmas Eve Lasagna Bake",
-      "idea": "Christmas Eve Lasagna",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a470858820f770bbe313a"
-    },
     "2026-12-10T22": {
       "title": "Holiday Shrimp Cocktail Wreath",
       "idea": "Holiday Shrimp Cocktail Wreath",
@@ -1557,9 +1515,38 @@
       "theme": "christmas",
       "style": "glam",
       "zernio_post_id": "6b2d40fff82a7243888d4352"
+    },
+    "2026-12-25T16": {
+      "title": "Cozy Old-Fashioned Chicken Noodle",
+      "idea": "Old-Fashioned Chicken Noodle Soup",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2d8f79e865ec45e0904265"
+    },
+    "2026-12-25T17": {
+      "title": "Cozy Hot Buttered Rum",
+      "idea": "Hot Buttered Rum",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2d8f99397e09b8bf26189c",
+      "reel_post_id": "6b2d8fc28ddf46adcfd86413",
+      "reel": "12 h 30"
+    },
+    "2026-12-25T18": {
+      "title": "Grandma’s Festive Cornbread Dressing",
+      "idea": "Grandma's Cornbread Dressing",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2d8fb8a1b774f6f02ff2db"
     }
   },
-  "next_idea_christmas": 197,
-  "next_idea_prio": 97,
-  "compte_prio": 161
+  "next_idea_christmas": 198,
+  "next_idea_prio": 99,
+  "compte_prio": 164
 }
