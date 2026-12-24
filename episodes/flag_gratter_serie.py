@@ -168,7 +168,7 @@ def stills():
 import subprocess  # noqa: E402
 import wave  # noqa: E402
 
-FPS, SR, TEMPO, GAP = 30, 44100, 1.18, 0.10
+FPS, SR, TEMPO, GAP = 30, 44100, 1.05, 0.10   # voix presque naturelle : les jeunes doivent suivre
 VOIX = os.path.join(HERE, "voix_gratter_jp")
 LIGNES = ["Easy level! Scratch the card. Guess the flag before I do!", "White. Just white...", "Still white? So many flags have white!",
           "Red! And it's curved!", "Still guessing?", "A big red circle! Three, two, one...",
@@ -177,7 +177,7 @@ FIN_MOT = "Japan!"
 LIEN_MOT = "twenty-five"   # le bouton « lien » apparait quand Grip prononce ce mot
 COUPE_6 = 1.71             # fin de « A big red circle! » dans l6 (secondes, avant tempo), mesuree au silence
 COMPTE = 5                       # secondes de reflexion avant la reponse
-TENUE = {1: 0.6, 2: 0.6, 3: 0.8, 4: 1.1, 5: COMPTE + 0.2}
+TENUE = {0: 0.6, 1: 1.5, 2: 1.5, 3: 1.6, 4: 1.2, 5: COMPTE + 0.4}   # pauses pour reflechir apres chaque indice
 
 
 def frac(i, mot):
@@ -214,8 +214,9 @@ def rend(out, cta="SUBSCRIBE", stills_t=None):
     total = fin_voix + 2.6
     T = lambda i, f: t0[i] + durs[i] * f  # noqa: E731
     # grattage : (etape, debut, fin)
-    gr = [(0, t0[1] - 0.05, T(1, 0.75)), (1, t0[2] - 0.05, T(2, 0.45)), (2, t0[3] - 0.05, T(3, 0.55)),
-          (3, t0[5] - 0.05, T(5, frac(5, "circle!")))]
+    # grattage lent : chaque etape dure toute la phrase et deborde un peu sur la pause
+    gr = [(0, t0[1] - 0.05, t0[1] + durs[1] + 0.8), (1, t0[2] - 0.05, t0[2] + durs[2] + 0.8),
+          (2, t0[3] - 0.05, t0[3] + durs[3] + 0.9), (3, t0[5] - 0.05, t0[5] + durs[5])]
     revele = t0[6] - 0.05
     bip = [t0[5] + durs[5] + 0.1 + j for j in range(COMPTE)]
     abonne = T(4, 0.9)
