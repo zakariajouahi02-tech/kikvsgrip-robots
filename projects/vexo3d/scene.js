@@ -421,19 +421,22 @@ window.renderScene = (nom, t = 0) => {
 // =====================================================================
 // JEU : « IF YOUR FLAG HAS... YOU FALL » (arene a trappes, un seul pays reste)
 // =====================================================================
-let EP, S, F, OUT, DUREE, VICT, RETOUR, NM, chuteDe, PAROLES, EVTS;
-const HOOK = 3.0, MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3;
+let EP, S, F, OUT, DUREE, VICT, RETOUR, NM, chuteDe, PAROLES, EVTS, HOOK = 3.0, RB = 1.05;
+const MANCHE = 7.8, PENSE = 0.8, CHUTE = 5.8, FINALE = 9.3;
 function initEpisode(ep) {
   EP = ep; EP.voix = EP.voix.map((d) => d / 1.08); NM = EP.manches.length;
-  S = EP.manches.map((_, i) => HOOK + i * MANCHE); F = S.map((s) => s + CHUTE);
+  if (EP.direct) { // pas d'intro : la regle des la premiere image, premiere chute avant 4 s, balles plus grosses
+    HOOK = 0; RB = 1.22;
+    S = EP.manches.map((_, i) => (i === 0 ? 0 : 5.6 + (i - 1) * MANCHE)); F = S.map((s, i) => s + (i === 0 ? 3.8 : CHUTE));
+  } else { S = EP.manches.map((_, i) => HOOK + i * MANCHE); F = S.map((s) => s + CHUTE); }
   OUT = S[NM - 1] + FINALE; DUREE = OUT + (EP.sortie ?? 4.5); VICT = F[NM - 1] + 1.6; RETOUR = DUREE - 1.3;
   chuteDe = {}; EP.manches.forEach((m, i) => m.tombent.forEach((c) => { chuteDe[c] = F[i]; }));
   // horaire des voix (meme regle de file d'attente que core/audio : une phrase attend la precedente)
   PAROLES = [];
-  const dem = [[0.05, 0]]; S.forEach((s, i) => { dem.push([s, 1 + 2 * i]); dem.push([F[i] + 0.05, 2 + 2 * i]); }); dem.push([OUT + 0.1, 2 * NM + 1]);
+  const dem = EP.direct ? [] : [[0.05, 0]]; S.forEach((s, i) => { dem.push([s, 1 + 2 * i]); dem.push([F[i] + 0.05, 2 + 2 * i]); }); dem.push([OUT + 0.1, 2 * NM + 1]);
   let fin = -1; for (const [t, l] of dem) { const d = Math.max(t, fin + 0.08); PAROLES.push({ t: d, ligne: l, fin: d + EP.voix[l] }); fin = d + EP.voix[l]; }
   EVTS = [{ t: 0, nom: 'apparition' }];
-  S.forEach((s, i) => { EVTS.push({ t: s, nom: 'transition' }); for (let k = 0; k < 5; k++) EVTS.push({ t: s + PENSE + k, nom: k === 4 ? 'tic_final' : 'tic' }); EVTS.push({ t: F[i], nom: 'elimination' }); });
+  S.forEach((s, i) => { EVTS.push({ t: s, nom: 'transition' }); const nt = Math.round(F[i] - s - PENSE); for (let k = 0; k < nt; k++) EVTS.push({ t: s + PENSE + k, nom: k === nt - 1 ? 'tic_final' : 'tic' }); EVTS.push({ t: F[i], nom: 'elimination' }); });
   EVTS.push({ t: VICT, nom: 'victoire' }, { t: OUT, nom: 'cta' });
   window.jeuInfo = { nom: EP.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES };
 }
@@ -465,7 +468,7 @@ function construireJeu() {
     tuile.rotation.x = -Math.PI / 2; tuile.position.y = -0.62;
     const trappe = new THREE.Group(); trappe.add(tuile); scene.add(trappe);
     const th = (k + 0.5) * Math.PI / 4, x = 4.25 * Math.cos(th), z = -4.25 * Math.sin(th);
-    const b = ball(code, { r: 1.05, regard: [0, 0.1] }), peur = ball(code, { r: 1.05, humeur: 'peur', regard: [0, -0.6] });
+    const b = ball(code, { r: RB, regard: [0, 0.1] }), peur = ball(code, { r: RB, humeur: 'peur', regard: [0, -0.6] });
     peur.visible = false; scene.add(b, peur);
     // eclaboussure
     const anneau = new THREE.Mesh(new THREE.TorusGeometry(1, 0.12, 8, 40), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }));
@@ -493,7 +496,7 @@ function majJeu(t) {
   // camera : un tour complet pendant la video (la boucle retombe sur la premiere image), zoom sur le gagnant, secousse a chaque chute
   const a = -0.55 + 2 * Math.PI * t / DUREE;
   const z = lisse((t - VICT) / 1.2) * (1 - lisse((t - RETOUR) / 1.0));
-  const Rc = 19.6 - 5.5 * z, hc = 13.6 - 5 * z;
+  const pres = EP.direct ? 2.9 : 0, Rc = 19.6 - pres - (5.5 - pres) * z, hc = 13.6 - pres * 0.62 - (5 - pres * 0.62) * z;
   let sx = 0, sy = 0;
   for (const f of F) { const d = t - f - 0.55; if (d > 0 && d < 0.6) { const k = 0.28 * Math.exp(-6 * d); sx += k * Math.sin(d * 70); sy += k * Math.cos(d * 55); } }
   cam.position.set(Math.sin(a) * Rc + sx, hc + sy, Math.cos(a) * Rc);
@@ -515,10 +518,10 @@ function majJeu(t) {
       j.anneau.visible = false; j.gouttes.forEach((q) => { q.visible = false; });
     } else { // la trappe s'ouvre, la balle reste une fraction de seconde en l'air puis tombe
       j.trappe.position.y = -14 * Math.pow(clamp(d / 0.55), 2); j.trappe.rotation.z = 0.25 * clamp(d / 0.55);
-      const tau = Math.max(0, d - 0.16), y = 1.05 - 0.5 * 26 * tau * tau;
+      const tau = Math.max(0, d - 0.16), y = RB - 0.5 * 26 * tau * tau;
       j.b.visible = false; j.peur.visible = y > -3.6;
       j.peur.position.set(j.x, y + (d < 0.16 ? 0.12 * Math.sin(d * 60) : 0), j.z); j.peur.rotation.set(-0.25, lac, 0.5 * tau);
-      j.peur.scale.set(1.05 * 0.94, 1.05 * 1.12, 1.05 * 0.94);
+      j.peur.scale.set(RB * 0.94, RB * 1.12, RB * 0.94);
       const e = d - 0.74; // eclaboussure
       j.anneau.visible = e > 0 && e < 0.9;
       if (j.anneau.visible) { j.anneau.scale.setScalar(0.6 + 4 * e); j.anneau.material.opacity = 0.85 * (1 - e / 0.9); }
@@ -568,8 +571,8 @@ function hudJeu(t, o = {}) {
   for (const j of joueurs) {
     const d = j.tc === null ? -1 : t - j.tc;
     if (d >= 0 && t < RETOUR + 0.6) continue;
-    const p = V(j.x, 2.75, j.z).project(cam);
-    txt(j.nom, (p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H, 34);
+    const p = V(j.x, RB * 2 + 0.65, j.z).project(cam);
+    txt(j.nom, (p.x * 0.5 + 0.5) * W, (-p.y * 0.5 + 0.5) * H, EP.direct ? 40 : 34);
   }
   if (o.couverture) { txt('WHICH FLAG', W / 2, 235, 128, { rot: -0.03 }); txt('SURVIVES?', W / 2, 375, 150, { c: '#FFD23F', rot: -0.03 }); return; }
   const reste = joueurs.filter((j) => j.tc === null || t < j.tc + 0.7 || t > RETOUR + 0.6).length;
@@ -579,17 +582,18 @@ function hudJeu(t, o = {}) {
     txt(EP.accroche[0], W / 2, 235, 124, { s: k }); txt(EP.accroche[1], W / 2, 370, 150, { s: k, c: '#FFD23F' });
     if (t > 1.3) puce('IS IT YOURS?', W / 2, 1420, 84, '#E63946', { s: rebond((t - 1.3) / 0.3) });
   } else if (mi >= 0) {
-    const m = EP.manches[mi], ts = t - S[mi];
+    const m = EP.manches[mi], ts = t - S[mi] + (EP.direct && mi === 0 ? 1 : 0), dur = F[mi] - S[mi] - PENSE;
     if (t < F[mi]) {
       txt(m.finale ? 'FINAL! IF YOUR FLAG HAS' : 'IF YOUR FLAG HAS', W / 2, 215, m.finale ? 66 : 78, { s: rebond(ts / 0.25) });
       puce(m.mot, W / 2, 365, m.mot.length > 9 ? 104 : 150, m.puce, { s: rebond((ts - 0.12) / 0.3), rot: -0.02 });
       if (ts > 0.5) txt('...YOU FALL!', W / 2, 520, 78, { c: '#FFD23F', s: rebond((ts - 0.5) / 0.25) });
-      if (ts >= PENSE) { // chrono 5 s
-        const tau = ts - PENSE, n = 5 - Math.floor(tau), fr = tau % 1, s = 1 + 0.22 * Math.exp(-9 * fr);
+      const tc0 = t - S[mi];
+      if (tc0 >= PENSE) { // chrono (5 s, ou 3 s pour la premiere manche directe)
+        const tau = tc0 - PENSE, n = Math.max(1, Math.round(dur) - Math.floor(tau)), fr = tau % 1, s = 1 + 0.22 * Math.exp(-9 * fr);
         g2.save(); g2.translate(W / 2, 1500); g2.scale(s, s);
         g2.fillStyle = '#10131A'; g2.beginPath(); g2.arc(0, 8, 128, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 128, 0, 7); g2.fill();
         g2.fillStyle = '#fff'; g2.beginPath(); g2.arc(0, 0, 112, 0, 7); g2.fill();
-        g2.fillStyle = n <= 2 ? '#E63946' : '#2D7DF6'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 98, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - tau / 5)); g2.closePath(); g2.fill();
+        g2.fillStyle = n <= 2 ? '#E63946' : '#2D7DF6'; g2.beginPath(); g2.moveTo(0, 0); g2.arc(0, 0, 98, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - tau / dur)); g2.closePath(); g2.fill();
         g2.restore(); txt(String(n), W / 2, 1504, 130, { s });
       }
     } else {
