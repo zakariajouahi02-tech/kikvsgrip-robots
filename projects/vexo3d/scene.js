@@ -3,7 +3,8 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
-const W = 1080, H = 1920;
+const F169 = new URLSearchParams(location.search).get('f') === '16x9'; // longues en horizontal
+const W = F169 ? 1920 : 1080, H = F169 ? 1080 : 1920;
 const canvas = document.getElementById('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.setPixelRatio(1);
@@ -882,112 +883,152 @@ async function tracerDrapeau(code) { // contours du drapeau (fichier flag-icons 
   let n = 0; for (const p of polys) n += p.length;
   return { polys, n, img };
 }
-const SON_T = { trace: 4.7, chrono: 5, rev: 2.4, fin: 4.2 };
+const SON_T = { trace: 4.7, chrono: 5, rev: 2.4, fin: 4.2, carte: 2.4 };
 async function initSon(ep) {
-  EP = ep; const n = ep.manches.length, R = SON_T.chrono + SON_T.rev;
-  const tr = {}; for (const m of ep.manches) { tr[m.code] = await tracerDrapeau(m.code); for (const c of m.montre ?? []) if (!tr[c]) tr[c] = await tracerDrapeau(c); }
-  PAROLES = []; EVTS = []; const tons = [];
+  EP = ep; const n = ep.manches.length, tr = {};
+  for (const m of ep.manches) for (const c of [m.code, ...(m.montre ?? [])]) if (!tr[c]) tr[c] = await tracerDrapeau(c);
+  PAROLES = []; EVTS = [{ t: 0, nom: 'apparition' }]; const tons = [], SEG = [];
+  let t = 0;
+  const dit = (tt, f, d = 1.5) => PAROLES.push({ t: tt, fichier: `../redkop/voix/${f}.ogg`, fin: tt + d });
+  if (ep.intro) { SEG.push({ type: 'intro', t0: 0, t1: ep.intro }); (ep.voixIntro ?? []).forEach((f, k) => dit(0.1 + k * 1.35, f, 1.3)); t = ep.intro; }
   ep.manches.forEach((m, i) => {
-    const s = i * R; EVTS.push({ t: s, nom: i ? 'transition' : 'apparition' });
-    if (m.voixDebut) PAROLES.push({ t: s + 0.05, fichier: `../redkop/voix/${m.voixDebut}.ogg`, fin: s + 1.5 });
-    for (let k = 0; k < SON_T.chrono; k++) EVTS.push({ t: s + k, nom: k === SON_T.chrono - 1 ? 'tic_final' : 'tic', gain: 0.45 });
-    EVTS.push({ t: s + SON_T.chrono, nom: 'bonne_reponse' });
-    if (m.voixRep) PAROLES.push({ t: s + SON_T.chrono + 0.15, fichier: `../redkop/voix/${m.voixRep}.ogg`, fin: s + SON_T.chrono + 1.5 });
+    if (m.carte) { SEG.push({ type: 'carte', t0: t, t1: t + SON_T.carte, m, i }); EVTS.push({ t, nom: 'niveau_suivant' }); dit(t + 0.15, m.carte.voix); t += SON_T.carte; }
+    SEG.push({ type: 'q', t0: t, t1: t + SON_T.chrono + SON_T.rev, m, i });
+    if (i) EVTS.push({ t, nom: 'transition', gain: 0.6 });
+    if (m.voixDebut) dit(t + 0.05, m.voixDebut);
+    for (let k = 0; k < SON_T.chrono; k++) EVTS.push({ t: t + k, nom: k === SON_T.chrono - 1 ? 'tic_final' : 'tic', gain: 0.4 });
+    EVTS.push({ t: t + SON_T.chrono, nom: 'bonne_reponse' });
+    if (m.voixRep) dit(t + SON_T.chrono + 0.15, m.voixRep);
     // hauteur du point, 60 fois par seconde, pour fabriquer la note
-    const T = tr[m.code], ys = []; const all = T.polys.flat(), sauts = new Set(); let c = 0; for (const p of T.polys) { sauts.add(c); c += p.length; }
-    for (let k = 0; k <= SON_T.trace * 60; k++) { const idx = Math.min(all.length - 1, Math.floor(k / (SON_T.trace * 60) * all.length)); ys.push(sauts.has(idx) && k ? null : Math.round(all[idx][1] * 1000) / 1000); }
-    tons.push({ t: s + 0.15, dt: 1 / 60, ys });
+    const T = tr[m.code], ys = [], all = T.polys.flat(), sauts = new Set(); let c = 0; for (const p of T.polys) { sauts.add(c); c += p.length; }
+    for (let k = 0; k <= SON_T.trace * 60; k++) { const idx = Math.min(all.length - 1, Math.floor(k / (SON_T.trace * 60) * all.length)); ys.push(sauts.has(idx) && k && T.polys.length < 40 ? null : Math.round(all[idx][1] * 1000) / 1000); }
+    tons.push({ t: t + 0.15, dt: 1 / 60, ys });
+    t += SON_T.chrono + SON_T.rev;
   });
-  OUT = n * R; EVTS.push({ t: OUT, nom: 'cta' });
-  if (ep.voixFin) PAROLES.push({ t: OUT + 0.2, fichier: `../redkop/voix/${ep.voixFin}.ogg`, fin: OUT + 1.6 });
-  DUREE = OUT + SON_T.fin; RETOUR = DUREE - 0.8;
+  OUT = t; EVTS.push({ t: OUT, nom: 'cta' });
+  const fin = ep.format === '16x9' ? 6 : SON_T.fin;
+  SEG.push({ type: 'fin', t0: OUT, t1: OUT + fin });
+  if (ep.voixFin) dit(OUT + 0.2, ep.voixFin);
+  DUREE = OUT + fin; RETOUR = DUREE - 0.8;
   window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tons, musique: 0.2 };
-  SN = { tr, R, n };
+  SN = { tr, n, SEG };
+}
+function fondVif(g, t) { // fond qui frappe l'oeil : degrade violet / rose / orange, halos neon qui bougent, trame de points
+  const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#3D12E8'); gr.addColorStop(0.38, '#A413F5'); gr.addColorStop(0.7, '#FF2A8D'); gr.addColorStop(1, '#FF7A1A');
+  g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const M = Math.max(W, H);
+  [['0,229,255', 0.13, 0.0, 0.42], ['255,230,0', 0.11, 1.9, 0.36], ['255,45,141', 0.09, 3.7, 0.5], ['120,60,255', 0.16, 5.1, 0.55]].forEach(([c, v, ph, r], i) => {
+    const x = W * (0.5 + 0.46 * Math.sin(t * v + ph)), y = H * (0.5 + 0.46 * Math.cos(t * v * 1.3 + ph * 1.7)), rg = g.createRadialGradient(x, y, 0, x, y, M * r);
+    rg.addColorStop(0, `rgba(${c},0.5)`); rg.addColorStop(1, `rgba(${c},0)`); g.fillStyle = rg; g.fillRect(0, 0, W, H);
+  });
 }
 function construireSon() {
-  const scene = new THREE.Scene();
-  const fond = document.createElement('canvas'); fond.width = W; fond.height = H; // decor fixe : nuit, rayons, etoiles
-  { const g = fond.getContext('2d'); const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, '#16235A'); gr.addColorStop(0.5, '#22357E'); gr.addColorStop(1, '#121C4A'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
-    g.save(); g.translate(W / 2, -200); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 14); g.fillStyle = 'rgba(120,160,255,0.06)'; g.beginPath(); g.moveTo(0, 0); g.lineTo(-70, 2600); g.lineTo(70, 2600); g.closePath(); if (i % 2) g.fill(); } g.restore();
-    for (let i = 0; i < 170; i++) { g.fillStyle = `rgba(255,255,255,${0.25 + (i % 5) * 0.13})`; g.beginPath(); g.arc((i * 487) % W, (i * 911) % H, 1 + (i % 3), 0, 7); g.fill(); } }
+  const scene = new THREE.Scene(), L = W > H;
+  const trame = document.createElement('canvas'); trame.width = W; trame.height = H; // trame de points, dessinee une fois
+  { const g = trame.getContext('2d'); for (let y = 0; y < H; y += 30) for (let x = (y / 30) % 2 ? 15 : 0; x < W; x += 30) { const k = 0.5 + 0.5 * Math.sin(x * 0.004 + y * 0.006); g.fillStyle = `rgba(255,255,255,${0.05 + 0.09 * k})`; g.beginPath(); g.arc(x, y, 1.5 + 3 * k, 0, 7); g.fill(); }
+    const vg = g.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.35, W / 2, H / 2, Math.max(W, H) * 0.75); vg.addColorStop(0, 'rgba(10,0,40,0)'); vg.addColorStop(1, 'rgba(10,0,40,0.5)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
   const dyn = document.createElement('canvas'); dyn.width = W; dyn.height = H;
   const tex = new THREE.CanvasTexture(dyn); tex.colorSpace = THREE.SRGBColorSpace; scene.background = tex;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x8890c8, 1.7));
+  scene.add(new THREE.HemisphereLight(0xffffff, 0xc8a0ff, 1.7));
   const l = new THREE.DirectionalLight(0xffffff, 2.0); l.position.set(-300, 500, 900); scene.add(l);
-  const RB = 104, balles = EP.manches.map((m) => m.choix.map((c, k) => { const b = ball(c, { r: RB, regard: [(1 - k) * 0.5, 0.6] }); b.visible = false; scene.add(b); return b; }));
-  const mk = (o) => { const v = vexo(o); v.children[0].visible = false; v.scale.setScalar(60); v.rotation.y = 0.3; scene.add(v); return v; };
+  const mk = (o) => { const v = vexo(o); v.children[0].visible = false; scene.add(v); return v; };
   const poses = { repos: mk({ humeur: 'normal', mainD: V(-0.95, 1.0, 0.35), mainG: V(1.05, 2.4, 0.35), doigtG: true, tete: [-0.05, 0.2, 0.05] }), joie: mk({ humeur: 'content', mainD: V(-1.1, 2.5, 0.25), mainG: V(1.1, 2.5, 0.25), tete: [-0.1, 0.15, 0] }) };
-  const cam = new THREE.OrthographicCamera(-540, 540, 960, -960, 1, 4000); cam.position.set(0, 0, 2000); cam.lookAt(0, 0, 0);
-  SN.sc = { scene, cam, fond, dyn, tex, balles, poses, RB, bouches: { normal: visageTex('normal'), parle: visageTex('parle') } };
+  const cam = new THREE.OrthographicCamera(-W / 2, W / 2, H / 2, -H / 2, 1, 4000); cam.position.set(0, 0, 2000); cam.lookAt(0, 0, 0);
+  // mise en page : vertical (Short) ou horizontal (longue)
+  const P = L ? { C: { x: 100, y: 200, w: 960, h: 720 }, bx: [1215, 1490, 1765], by: 590, RB: 96, ny: 722, chr: [1560, 890], t1: [1490, 262, 62], t2: [1490, 346, 74], vexo: [1140, 1050, 56], pill: [100, 92], cpt: [1820, 94], bar: [100, 150, 1720] }
+    : { C: { x: 80, y: 500, w: 920, h: 690 }, bx: [250, 540, 830], by: 1420, RB: 104, ny: 1560, chr: [540, 1750], t1: [620, 288, 76], t2: [620, 388, 88], vexo: [150, 498, 60], pill: [60, 120], cpt: [1020, 122], bar: [60, 180, 960] };
+  SN.sc = { scene, cam, trame, dyn, tex, poses, P, L, bq: -1, balles: [], bouches: { normal: visageTex('normal'), parle: visageTex('parle') } };
 }
 function imageSon(t, o = {}) {
   if (!SN.sc) construireSon();
-  const { scene, cam, fond, dyn, tex, balles, poses, RB, bouches } = SN.sc, { tr, R, n } = SN;
-  const fin = t >= OUT, mi = Math.min(n - 1, Math.floor(t / R)), m = EP.manches[mi], ts = t - mi * R, rev = !fin && ts >= SON_T.chrono, tr2 = ts - SON_T.chrono;
-  const C = { x: 80, y: 500, w: 920, h: 690 }, I = { x: C.x + 46, y: C.y + 46, w: C.w - 92, h: C.h - 92 };
-  const g = dyn.getContext('2d'); g.drawImage(fond, 0, 0);
-  g.fillStyle = '#060A1C'; g.beginPath(); g.roundRect(C.x - 10, C.y - 10, C.w + 20, C.h + 34, 44); g.fill();
-  g.fillStyle = '#0B1228'; g.strokeStyle = '#33407A'; g.lineWidth = 5; g.beginPath(); g.roundRect(C.x, C.y, C.w, C.h, 36); g.fill(); g.stroke();
-  const T = tr[m.code];
-  if (!fin || o.couverture) {
-    const prog = o.couverture ? 0.62 : Math.max(0.012, clamp((ts - 0.15) / SON_T.trace)), aT = rev && !o.couverture ? 1 - lisse(tr2 / 0.35) : 1;
+  const S = SN.sc, { scene, cam, trame, dyn, tex, poses, P, L, bouches } = S, { tr, n, SEG } = SN;
+  const seg = o.couverture ? SEG.find((s) => s.type === 'q') : (SEG.find((s) => t >= s.t0 && t < s.t1) ?? SEG[SEG.length - 1]);
+  const m = seg.m ?? EP.manches[0], ts = t - seg.t0, estQ = seg.type === 'q', rev = estQ && ts >= SON_T.chrono && !o.couverture, tr2 = ts - SON_T.chrono, fin = seg.type === 'fin';
+  const C = P.C, I = { x: C.x + 46, y: C.y + 46, w: C.w - 92, h: C.h - 92 };
+  const g = dyn.getContext('2d'); fondVif(g, t); g.drawImage(trame, 0, 0);
+  if (estQ || fin) { // carte sombre a bord neon
+    g.save(); g.shadowColor = '#00E5FF'; g.shadowBlur = 40; g.fillStyle = '#070818'; g.beginPath(); g.roundRect(C.x, C.y, C.w, C.h, 38); g.fill(); g.restore();
+    g.strokeStyle = '#7CF3FF'; g.lineWidth = 5; g.beginPath(); g.roundRect(C.x, C.y, C.w, C.h, 38); g.stroke();
+  }
+  if (estQ) {
+    const T = tr[m.code], prog = o.couverture ? 0.62 : Math.max(0.012, clamp((ts - 0.15) / SON_T.trace)), aT = rev ? 1 - lisse(tr2 / 0.35) : 1;
     if (aT > 0) { // trait lumineux deja dessine + point
       let reste = Math.floor(prog * T.n), dot = null;
-      g.save(); g.globalAlpha = aT; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#EAF6FF'; g.shadowColor = '#7FD8FF'; g.shadowBlur = 22; g.lineWidth = 7;
+      g.save(); g.globalAlpha = aT; g.lineCap = 'round'; g.lineJoin = 'round'; g.strokeStyle = '#FFFFFF'; g.shadowColor = '#FFE600'; g.shadowBlur = 22; g.lineWidth = T.polys.length > 40 ? 4 : 7;
       for (const p of T.polys) { if (reste <= 0) break; const k = Math.min(p.length, reste); g.beginPath(); for (let i = 0; i < k; i++) { const x = I.x + p[i][0] * I.w, y = I.y + p[i][1] * I.h; i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke(); dot = p[k - 1]; reste -= k; }
-      if (dot && prog < 1) { const x = I.x + dot[0] * I.w, y = I.y + dot[1] * I.h, rg = g.createRadialGradient(x, y, 0, x, y, 46); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.25, 'rgba(160,225,255,0.85)'); rg.addColorStop(1, 'rgba(120,200,255,0)'); g.shadowBlur = 0; g.fillStyle = rg; g.beginPath(); g.arc(x, y, 46, 0, 7); g.fill(); }
+      if (dot && prog < 1) { const x = I.x + dot[0] * I.w, y = I.y + dot[1] * I.h, rg = g.createRadialGradient(x, y, 0, x, y, 48); rg.addColorStop(0, 'rgba(255,255,255,1)'); rg.addColorStop(0.25, 'rgba(255,240,120,0.9)'); rg.addColorStop(1, 'rgba(255,230,0,0)'); g.shadowBlur = 0; g.fillStyle = rg; g.beginPath(); g.arc(x, y, 48, 0, 7); g.fill(); }
       g.restore();
     }
-    if (rev && !o.couverture) { // le vrai drapeau apparait
+    if (rev) { // le vrai drapeau apparait
       g.save(); g.globalAlpha = lisse(tr2 / 0.4); const liste = m.montre ?? [m.code];
-      liste.forEach((c, k) => { const w = liste.length > 1 ? I.w * 0.47 : I.w, h = w * 0.75, x = I.x + (liste.length > 1 ? k * (I.w - w) : 0), y = I.y + (I.h - h) / 2; g.drawImage(tr[c].img, x, y, w, h); g.strokeStyle = 'rgba(255,255,255,0.5)'; g.lineWidth = 3; g.strokeRect(x, y, w, h); });
+      liste.forEach((c, k) => { const w = liste.length > 1 ? I.w * 0.47 : I.w, h = w * 0.75, x = I.x + (liste.length > 1 ? k * (I.w - w) : 0), y = I.y + (I.h - h) / 2; g.drawImage(tr[c].img, x, y, w, h); g.strokeStyle = 'rgba(255,255,255,0.6)'; g.lineWidth = 3; g.strokeRect(x, y, w, h); });
       g.restore();
     }
   }
   tex.needsUpdate = true;
-  // balles des 3 choix
-  balles.forEach((bs, i) => bs.forEach((b, k) => {
-    b.visible = i === mi && (!fin || t < OUT + 0.4) && !o.couverture;
-    if (!b.visible) return;
-    const bon = EP.manches[i].bon.includes(EP.manches[i].choix[k]), x = [-290, 0, 290][k], y = 960 - 1420;
-    let sc = RB * (mi === 0 && ts < 0.6 ? 1 : rebond((ts - 0.1 - k * 0.08) / 0.3)), dy = 5 * Math.sin(t * 3 + k);
-    if (rev) { sc = RB * (bon ? 1 + 0.14 * lisse(tr2 / 0.3) : 1 - 0.3 * lisse(tr2 / 0.3)); dy = bon ? 34 * Math.abs(Math.sin(tr2 * 8)) : 0; }
-    if (fin) sc *= 1 - lisse((t - OUT) / 0.4);
-    b.position.set(x, y + dy, 0); b.scale.setScalar(Math.max(0.001, sc));
-  }));
-  const pa = PAROLES.find((p) => t >= p.t && t < p.fin), joie = rev || (fin && t < RETOUR);
-  for (const [nm, p] of Object.entries(poses)) { p.visible = nm === (joie ? 'joie' : 'repos'); p.position.set(150 - 540, 960 - 498 + 6 * Math.sin(t * 3.1), 300); if (nm === 'repos') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal; }
-  if (o.couverture) for (const p of Object.values(poses)) p.visible = false;
+  // balles des 3 choix (creees a la demande, une question a la fois)
+  const qi = estQ && !o.couverture ? seg.i : -1;
+  if (qi !== S.bq) { for (const b of S.balles) scene.remove(b); S.balles = qi < 0 ? [] : EP.manches[qi].choix.map((c, k) => { const b = ball(c, { r: P.RB, regard: [(1 - k) * 0.4, 0.5] }); scene.add(b); return b; }); S.bq = qi; }
+  S.balles.forEach((b, k) => {
+    const bon = m.bon.includes(m.choix[k]);
+    let sc = P.RB * (seg.i === 0 && !EP.intro && ts < 0.6 ? 1 : rebond((ts - 0.1 - k * 0.08) / 0.3)), dy = 5 * Math.sin(t * 3 + k);
+    if (rev) { sc = P.RB * (bon ? 1 + 0.14 * lisse(tr2 / 0.3) : 1 - 0.3 * lisse(tr2 / 0.3)); dy = bon ? 34 * Math.abs(Math.sin(tr2 * 8)) : 0; }
+    b.position.set(P.bx[k] - W / 2, H / 2 - P.by + dy, 0); b.scale.setScalar(Math.max(0.001, sc));
+  });
+  const pa = PAROLES.find((p) => t >= p.t && t < p.fin), joie = rev || (fin && t < RETOUR), grand = seg.type === 'intro' || seg.type === 'carte';
+  const vx = grand ? (L ? 430 : 540) : P.vexo[0], vy = grand ? (L ? 900 : 1560) : P.vexo[1], vs = grand ? (L ? 175 : 150) : P.vexo[2];
+  for (const [nm, p] of Object.entries(poses)) { p.visible = !o.couverture && nm === (joie ? 'joie' : 'repos'); p.scale.setScalar(vs); p.rotation.y = grand ? 0.25 : 0.3; p.position.set(vx - W / 2, H / 2 - vy + 6 * Math.sin(t * 3.1), 300); if (nm === 'repos') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal; }
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = '';
   g2.drawImage(canvas, 0, 0);
-  if (o.couverture) { txt('GUESS THE FLAG', 540, 215, 88); txt('BY ITS SOUND', 540, 345, 104, { c: '#FFD23F' }); puce('CAN YOU HEAR IT?', 540, 1400, 80, '#E63946'); return sortie.toDataURL('image/jpeg', o.q ?? 0.93); }
+  const JAUNE = '#FFE600', cx = L ? W * 0.66 : W / 2;
+  if (o.couverture) {
+    if (L) { txt('GUESS THE FLAG', P.t1[0], 330, 82); txt('BY ITS SOUND', P.t1[0], 450, 100, { c: JAUNE }); puce(EP.sousTitre ?? 'CAN YOU HEAR IT?', P.t1[0], 640, 46, '#070818'); puce('CAN YOU HEAR IT?', P.t1[0], 800, 64, '#FF2A5C'); }
+    else { txt('GUESS THE FLAG', 540, 215, 88); txt('BY ITS SOUND', 540, 345, 104, { c: JAUNE }); puce('CAN YOU HEAR IT?', 540, 1400, 80, '#FF2A5C'); }
+    return sortie.toDataURL('image/jpeg', o.q ?? 0.93);
+  }
+  if (seg.type === 'intro') {
+    const k = rebond(ts / 0.01 > 1 ? 1 : 1), y0 = L ? 330 : 420;
+    txt('GUESS THE FLAG', cx, y0, L ? 110 : 92, { s: k }); txt('BY ITS SOUND', cx, y0 + (L ? 140 : 130), L ? 136 : 112, { c: JAUNE });
+    if (EP.sousTitre && ts > 0.5) puce(EP.sousTitre, cx, y0 + (L ? 300 : 290), L ? 50 : 40, '#070818', { s: rebond((ts - 0.5) / 0.3) });
+    if (ts > 1.3) puce('LISTEN · 3 COUNTRIES · 5 SECONDS', cx, y0 + (L ? 420 : 400), L ? 44 : 34, '#FF2A5C', { s: rebond((ts - 1.3) / 0.3) });
+    return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+  }
+  if (seg.type === 'carte') {
+    const y0 = L ? 360 : 560, q0 = seg.i + 1, q1 = Math.min(n, seg.i + EP.manches.filter((x, j) => j >= seg.i && (j === seg.i || !x.carte) && EP.manches.slice(seg.i + 1, j + 1).every((z) => !z.carte)).length);
+    txt(`LEVEL ${m.carte.n}`, cx, y0, L ? 92 : 80, { s: rebond(ts / 0.2) });
+    txt(m.niveau, cx, y0 + (L ? 170 : 160), m.niveau.length > 7 ? (L ? 170 : 124) : (L ? 230 : 190), { c: m.couleur, s: rebond((ts - 0.1) / 0.3) });
+    txt(`QUESTIONS ${q0}–${q1}`, cx, y0 + (L ? 340 : 320), L ? 62 : 54, { s: rebond((ts - 0.3) / 0.25) });
+    return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+  }
   // haut : niveau, compteur, barre
-  puce(fin ? 'DONE' : m.niveau, 60 + (m.niveau.length * 22 + 40), 120, 44, fin ? '#1FA84A' : m.couleur);
-  txt(`SOUND ${Math.min(n, mi + 1)}/${n}`, 1020, 122, 50, { align: 'right' });
-  g2.fillStyle = 'rgba(255,255,255,0.18)'; g2.beginPath(); g2.roundRect(60, 180, 960, 12, 6); g2.fill();
-  g2.fillStyle = m.couleur; g2.beginPath(); g2.roundRect(60, 180, 960 * clamp(t / OUT), 12, 6); g2.fill();
-  if (!fin) {
-    txt('GUESS THE FLAG', 620, 288, 76); txt('BY ITS SOUND', 620, 388, 88, { c: '#FFD23F' });
-    m.choix.forEach((c, k) => { const nom = EP.pays.find((p) => p[0] === c)[1], bon = m.bon.includes(c), x = 540 + [-290, 0, 290][k];
-      g2.globalAlpha = rev && !bon ? 0.45 : 1; txt(nom, x, 1560, nom.length > 9 ? 34 : 42, { c: rev && bon ? '#7CFFB0' : '#fff' }); g2.globalAlpha = 1;
-      if (rev && tr2 > 0.2) txt(bon ? '✓' : '✕', x + 80, 1330, 70, { c: bon ? '#3DDC84' : '#FF5A4F', s: rebond((tr2 - 0.2) / 0.25) }); });
+  const qn = estQ ? seg.i + 1 : n;
+  g2.font = '44px ArchivoBlack'; const lw = g2.measureText(fin ? 'DONE' : m.niveau).width;
+  puce(fin ? 'DONE' : m.niveau, P.pill[0] + lw / 2 + 22, P.pill[1], 44, fin ? '#19D36B' : m.couleur);
+  txt(L ? `${qn} / ${n}` : `SOUND ${qn}/${n}`, P.cpt[0], P.cpt[1], 50, { align: 'right' });
+  g2.fillStyle = 'rgba(7,8,24,0.45)'; g2.beginPath(); g2.roundRect(P.bar[0], P.bar[1], P.bar[2], 12, 6); g2.fill();
+  g2.fillStyle = fin ? '#19D36B' : m.couleur; g2.beginPath(); g2.roundRect(P.bar[0], P.bar[1], P.bar[2] * clamp((qn - (estQ ? 1 - ts / (SON_T.chrono + SON_T.rev) : 0)) / n), 12, 6); g2.fill();
+  if (estQ) {
+    txt(L ? 'LISTEN TO THE FLAG:' : 'GUESS THE FLAG', P.t1[0], P.t1[1], P.t1[2]); txt(L ? 'WHICH COUNTRY?' : 'BY ITS SOUND', P.t2[0], P.t2[1], P.t2[2], { c: JAUNE });
+    m.choix.forEach((c, k) => { const nom = EP.pays.find((p) => p[0] === c)[1], bon = m.bon.includes(c), x = P.bx[k];
+      g2.globalAlpha = rev && !bon ? 0.5 : 1; txt(nom, x, P.ny, nom.length > 11 ? 26 : nom.length > 8 ? 32 : 40, { c: rev && bon ? '#8CFFB5' : '#fff' }); g2.globalAlpha = 1;
+      if (rev && tr2 > 0.2) txt(bon ? '✓' : '✕', x + P.RB * 0.78, P.by - P.RB * 0.85, 70, { c: bon ? '#3DDC84' : '#FF4D4D', s: rebond((tr2 - 0.2) / 0.25) }); });
     if (!rev) { const nn = Math.max(1, Math.ceil(SON_T.chrono - ts)), s = 1 + 0.2 * Math.exp(-9 * (ts % 1));
-      g2.save(); g2.translate(540, 1750); g2.scale(s, s);
-      g2.fillStyle = '#060A1C'; g2.beginPath(); g2.arc(0, 8, 84, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();
-      g2.strokeStyle = '#FFD23F'; g2.lineWidth = 13; g2.lineCap = 'round'; g2.beginPath(); g2.arc(0, 0, 68, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - ts / SON_T.chrono)); g2.stroke(); g2.restore();
-      txt(String(nn), 540, 1753, 84, { s });
-    } else txt(m.rep, 540, 1750, m.rep.length > 14 ? 64 : 104, { c: '#FFD23F', s: rebond(tr2 / 0.25) });
-  } else {
+      g2.save(); g2.translate(P.chr[0], P.chr[1]); g2.scale(s, s);
+      g2.fillStyle = '#070818'; g2.beginPath(); g2.arc(0, 8, 84, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();
+      g2.strokeStyle = JAUNE; g2.lineWidth = 13; g2.lineCap = 'round'; g2.beginPath(); g2.arc(0, 0, 68, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - ts / SON_T.chrono)); g2.stroke(); g2.restore();
+      txt(String(nn), P.chr[0], P.chr[1] + 3, 84, { s });
+    } else txt(m.rep, P.chr[0], P.chr[1], m.rep.length > 14 ? (L ? 44 : 64) : m.rep.length > 10 ? (L ? 60 : 74) : (L ? 84 : 100), { c: JAUNE, s: rebond(tr2 / 0.25) });
+  } else if (fin) {
     const to = t - OUT, a = 1 - lisse((t - RETOUR - 0.2) / 0.5); g2.globalAlpha = a;
-    txt("WHAT'S YOUR", 620, 288, 80, { s: rebond(to / 0.25) }); txt('SCORE?', 620, 392, 110, { c: '#FFD23F', s: rebond((to - 0.1) / 0.25) });
+    txt("WHAT'S YOUR", P.t1[0], P.t1[1], P.t1[2] + 4, { s: rebond(to / 0.25) }); txt(`SCORE /${n}?`, P.t2[0], P.t2[1] + 14, P.t2[2] + 20, { c: JAUNE, s: rebond((to - 0.1) / 0.25) });
     if (to > 0.4) { const s = rebond((to - 0.4) / 0.35) * (1 + 0.05 * Math.sin(to * 9));
-      g2.save(); g2.translate(540, 800); g2.scale(s, s);
-      g2.fillStyle = '#060A1C'; g2.beginPath(); g2.roundRect(-342, -92, 684, 204, 60); g2.fill();
+      g2.save(); g2.translate(C.x + C.w / 2, C.y + C.h * 0.42); g2.scale(s, s);
+      g2.fillStyle = '#070818'; g2.beginPath(); g2.roundRect(-342, -92, 684, 204, 60); g2.fill();
       g2.fillStyle = '#fff'; g2.beginPath(); g2.roundRect(-330, -80, 660, 160, 50); g2.fill();
       g2.fillStyle = '#FF0000'; g2.beginPath(); g2.roundRect(-318, -68, 636, 136, 40); g2.fill();
       g2.fillStyle = '#fff'; g2.font = '100px ArchivoBlack'; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillText('SUBSCRIBE', 0, 8); g2.restore();
-      if (to > 1) txt(`COMMENT YOUR SCORE /${n}`, 540, 980, 54, { s: rebond((to - 1) / 0.3) }); }
+      if (to > 1) txt('COMMENT YOUR SCORE', C.x + C.w / 2, C.y + C.h * 0.72, 54, { s: rebond((to - 1) / 0.3) }); }
     g2.globalAlpha = 1;
   }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);

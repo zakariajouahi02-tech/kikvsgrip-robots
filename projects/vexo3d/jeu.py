@@ -23,7 +23,9 @@ def page_3d(p, ep):
     nav = p.chromium.launch(executable_path=CHROME, args=["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"])
     page = nav.new_page(viewport={"width": 1080, "height": 1920})
     page.on("pageerror", lambda e: print("[erreur]", e))
-    page.goto(f"http://127.0.0.1:{srv.server_address[1]}/vexo3d/index.html?ep={ep}")
+    import json
+    fmt = json.load(open(os.path.join(ICI, "episodes", ep + ".json"))).get("format")
+    page.goto(f"http://127.0.0.1:{srv.server_address[1]}/vexo3d/index.html?ep={ep}" + (f"&f={fmt}" if fmt else ""))
     page.wait_for_function("window.pret === true", timeout=60000)
     return nav, page
 
@@ -110,11 +112,14 @@ def main():
         from playwright.sync_api import sync_playwright
         with sync_playwright() as p:
             nav, page = page_3d(p, ep)
-            ims = [Image.open(io.BytesIO(image(page, float(t)))).resize((432, 768)) for t in cmd[1:]]
+            ims = [Image.open(io.BytesIO(image(page, float(t)))) for t in cmd[1:]]
+            ims = [im.resize((640, 360) if im.width > im.height else (432, 768)) for im in ims]
             nav.close()
-        pl = Image.new("RGB", (432 * len(ims), 768))
+        w, h = ims[0].size
+        col = 3 if w > h else len(ims)
+        pl = Image.new("RGB", (w * col, h * -(-len(ims) // col)))
         for i, im in enumerate(ims):
-            pl.paste(im, (432 * i, 0))
+            pl.paste(im, (w * (i % col), h * (i // col)))
         pl.save(os.path.join(out, "planche.jpg"), quality=85)
         print(os.path.join(out, "planche.jpg"))
     elif cmd[:1] == ["part"]:

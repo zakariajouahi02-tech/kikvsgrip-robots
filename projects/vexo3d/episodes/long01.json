@@ -1,0 +1,657 @@
+{
+ "nom": "vexo-long01-sound",
+ "style": "son",
+ "format": "16x9",
+ "intro": 3.4,
+ "voixIntro": [
+  "fixe_00",
+  "fixe_03"
+ ],
+ "sousTitre": "32 FLAGS \u00b7 EASY TO IMPOSSIBLE",
+ "pays": [
+  [
+   "ch",
+   "SWITZERLAND"
+  ],
+  [
+   "se",
+   "SWEDEN"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "fr",
+   "FRANCE"
+  ],
+  [
+   "de",
+   "GERMANY"
+  ],
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "ma",
+   "MOROCCO"
+  ],
+  [
+   "tn",
+   "TUNISIA"
+  ],
+  [
+   "za",
+   "SOUTH AFRICA"
+  ],
+  [
+   "in",
+   "INDIA"
+  ],
+  [
+   "ne",
+   "NIGER"
+  ],
+  [
+   "gh",
+   "GHANA"
+  ],
+  [
+   "sn",
+   "SENEGAL"
+  ],
+  [
+   "ae",
+   "UAE"
+  ],
+  [
+   "dz",
+   "ALGERIA"
+  ],
+  [
+   "tz",
+   "TANZANIA"
+  ],
+  [
+   "bw",
+   "BOTSWANA"
+  ],
+  [
+   "bh",
+   "BAHRAIN"
+  ],
+  [
+   "sc",
+   "SEYCHELLES"
+  ],
+  [
+   "dj",
+   "DJIBOUTI"
+  ],
+  [
+   "kw",
+   "KUWAIT"
+  ],
+  [
+   "rw",
+   "RWANDA"
+  ],
+  [
+   "no",
+   "NORWAY"
+  ],
+  [
+   "au",
+   "AUSTRALIA"
+  ],
+  [
+   "qa",
+   "QATAR"
+  ],
+  [
+   "nz",
+   "NEW ZEALAND"
+  ],
+  [
+   "es",
+   "SPAIN"
+  ],
+  [
+   "pt",
+   "PORTUGAL"
+  ],
+  [
+   "ke",
+   "KENYA"
+  ],
+  [
+   "ug",
+   "UGANDA"
+  ],
+  [
+   "ss",
+   "SOUTH SUDAN"
+  ],
+  [
+   "km",
+   "COMOROS"
+  ],
+  [
+   "id",
+   "INDONESIA"
+  ],
+  [
+   "mc",
+   "MONACO"
+  ],
+  [
+   "pl",
+   "POLAND"
+  ]
+ ],
+ "manches": [
+  {
+   "code": "ch",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "se",
+    "ch",
+    "jp"
+   ],
+   "bon": [
+    "ch"
+   ],
+   "rep": "SWITZERLAND!",
+   "voixRep": "cest_CH",
+   "carte": {
+    "n": 1,
+    "voix": "fixe_06"
+   }
+  },
+  {
+   "code": "fr",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "fr",
+    "de",
+    "jp"
+   ],
+   "bon": [
+    "fr"
+   ],
+   "rep": "FRANCE!",
+   "voixRep": "cest_FR"
+  },
+  {
+   "code": "de",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "ch",
+    "gb",
+    "de"
+   ],
+   "bon": [
+    "de"
+   ],
+   "rep": "GERMANY!",
+   "voixRep": "cest_DE"
+  },
+  {
+   "code": "gb",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "gb",
+    "se",
+    "fr"
+   ],
+   "bon": [
+    "gb"
+   ],
+   "rep": "THE UK!",
+   "voixRep": "cest_GB"
+  },
+  {
+   "code": "ma",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "jp",
+    "ma",
+    "tn"
+   ],
+   "bon": [
+    "ma"
+   ],
+   "rep": "MOROCCO!",
+   "voixRep": "cest_MA"
+  },
+  {
+   "code": "se",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "ch",
+    "se",
+    "fr"
+   ],
+   "bon": [
+    "se"
+   ],
+   "rep": "SWEDEN!",
+   "voixRep": "cest_SE"
+  },
+  {
+   "code": "za",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "za",
+    "gb",
+    "de"
+   ],
+   "bon": [
+    "za"
+   ],
+   "rep": "SOUTH AFRICA!",
+   "voixRep": "cest_ZA"
+  },
+  {
+   "code": "tn",
+   "niveau": "EASY",
+   "couleur": "#19D36B",
+   "choix": [
+    "ma",
+    "tn",
+    "jp"
+   ],
+   "bon": [
+    "tn"
+   ],
+   "rep": "TUNISIA!",
+   "voixRep": "cest_TN"
+  },
+  {
+   "code": "in",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "in",
+    "ne",
+    "de"
+   ],
+   "bon": [
+    "in"
+   ],
+   "rep": "INDIA!",
+   "voixRep": "cest_IN",
+   "carte": {
+    "n": 2,
+    "voix": "fixe_07"
+   }
+  },
+  {
+   "code": "ne",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "fr",
+    "ne",
+    "jp"
+   ],
+   "bon": [
+    "ne"
+   ],
+   "rep": "NIGER!",
+   "voixRep": "cest_NE"
+  },
+  {
+   "code": "gh",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "gh",
+    "de",
+    "ma"
+   ],
+   "bon": [
+    "gh"
+   ],
+   "rep": "GHANA!",
+   "voixRep": "cest_GH"
+  },
+  {
+   "code": "sn",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "fr",
+    "sn",
+    "ma"
+   ],
+   "bon": [
+    "sn"
+   ],
+   "rep": "SENEGAL!",
+   "voixRep": "cest_SN"
+  },
+  {
+   "code": "ae",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "ae",
+    "fr",
+    "de"
+   ],
+   "bon": [
+    "ae"
+   ],
+   "rep": "THE UAE!",
+   "voixRep": "cest_AE"
+  },
+  {
+   "code": "dz",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "tn",
+    "dz",
+    "fr"
+   ],
+   "bon": [
+    "dz"
+   ],
+   "rep": "ALGERIA!",
+   "voixRep": "cest_DZ"
+  },
+  {
+   "code": "tz",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "tz",
+    "za",
+    "gb"
+   ],
+   "bon": [
+    "tz"
+   ],
+   "rep": "TANZANIA!",
+   "voixRep": "cest_TZ"
+  },
+  {
+   "code": "bw",
+   "niveau": "MEDIUM",
+   "couleur": "#FFB020",
+   "choix": [
+    "de",
+    "bw",
+    "se"
+   ],
+   "bon": [
+    "bw"
+   ],
+   "rep": "BOTSWANA!",
+   "voixRep": "cest_BW"
+  },
+  {
+   "code": "bh",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "bh",
+    "fr",
+    "dz"
+   ],
+   "bon": [
+    "bh"
+   ],
+   "rep": "BAHRAIN!",
+   "voixRep": "cest_BH",
+   "carte": {
+    "n": 3,
+    "voix": "fixe_08"
+   }
+  },
+  {
+   "code": "sc",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "sc",
+    "tz",
+    "za"
+   ],
+   "bon": [
+    "sc"
+   ],
+   "rep": "SEYCHELLES!",
+   "voixRep": "cest_SC"
+  },
+  {
+   "code": "dj",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "dj",
+    "za",
+    "sn"
+   ],
+   "bon": [
+    "dj"
+   ],
+   "rep": "DJIBOUTI!",
+   "voixRep": "cest_DJ"
+  },
+  {
+   "code": "kw",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "ae",
+    "kw",
+    "de"
+   ],
+   "bon": [
+    "kw"
+   ],
+   "rep": "KUWAIT!",
+   "voixRep": "cest_KW"
+  },
+  {
+   "code": "rw",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "rw",
+    "ne",
+    "in"
+   ],
+   "bon": [
+    "rw"
+   ],
+   "rep": "RWANDA!",
+   "voixRep": "cest_RW"
+  },
+  {
+   "code": "no",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "se",
+    "no",
+    "gb"
+   ],
+   "bon": [
+    "no"
+   ],
+   "rep": "NORWAY!",
+   "voixRep": "cest_NO"
+  },
+  {
+   "code": "au",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "gb",
+    "au",
+    "se"
+   ],
+   "bon": [
+    "au"
+   ],
+   "rep": "AUSTRALIA!",
+   "voixRep": "cest_AU"
+  },
+  {
+   "code": "qa",
+   "niveau": "HARD",
+   "couleur": "#FF3B5C",
+   "choix": [
+    "bh",
+    "qa",
+    "fr"
+   ],
+   "bon": [
+    "qa"
+   ],
+   "rep": "QATAR!",
+   "voixRep": "cest_QA"
+  },
+  {
+   "code": "nz",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "au",
+    "nz",
+    "gb"
+   ],
+   "bon": [
+    "nz"
+   ],
+   "rep": "NEW ZEALAND!",
+   "voixRep": "cest_NZ",
+   "carte": {
+    "n": 4,
+    "voix": "fixe_09"
+   }
+  },
+  {
+   "code": "es",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "es",
+    "de",
+    "pt"
+   ],
+   "bon": [
+    "es"
+   ],
+   "rep": "SPAIN!",
+   "voixRep": "cest_ES"
+  },
+  {
+   "code": "pt",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "es",
+    "pt",
+    "fr"
+   ],
+   "bon": [
+    "pt"
+   ],
+   "rep": "PORTUGAL!",
+   "voixRep": "cest_PT"
+  },
+  {
+   "code": "ke",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "ke",
+    "za",
+    "tz"
+   ],
+   "bon": [
+    "ke"
+   ],
+   "rep": "KENYA!",
+   "voixRep": "cest_KE"
+  },
+  {
+   "code": "ug",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "ug",
+    "de",
+    "bw"
+   ],
+   "bon": [
+    "ug"
+   ],
+   "rep": "UGANDA!",
+   "voixRep": "cest_UG"
+  },
+  {
+   "code": "ss",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "ss",
+    "dj",
+    "ke"
+   ],
+   "bon": [
+    "ss"
+   ],
+   "rep": "SOUTH SUDAN!",
+   "voixRep": "cest_SS"
+  },
+  {
+   "code": "km",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "km",
+    "dj",
+    "dz"
+   ],
+   "bon": [
+    "km"
+   ],
+   "rep": "COMOROS!",
+   "voixRep": "cest_KM"
+  },
+  {
+   "code": "id",
+   "niveau": "IMPOSSIBLE",
+   "couleur": "#B026FF",
+   "choix": [
+    "id",
+    "pl",
+    "mc"
+   ],
+   "bon": [
+    "id",
+    "mc"
+   ],
+   "rep": "INDONESIA OR MONACO?",
+   "voixRep": null,
+   "montre": [
+    "id",
+    "mc"
+   ]
+  }
+ ],
+ "voixFin": "fixe_18"
+}
