@@ -1,0 +1,34 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>VEXO Ballia</title>
+<style>
+@font-face { font-family: ArchivoBlack; src: url(../redkop/fonts/ArchivoBlack-Regular.ttf); }
+html, body { margin: 0; background: #000; }
+#cadre { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: ArchivoBlack, sans-serif; }
+canvas { display: block; width: 1080px; height: 1920px; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.titre { position: absolute; top: 150px; left: 0; right: 0; text-align: center; color: #fff; font-size: 104px; line-height: 1.0;
+  -webkit-text-stroke: 24px #1B0F4A; paint-order: stroke fill; letter-spacing: 1px; text-shadow: 0 12px 0 #1B0F4A; }
+.titre i { font-style: normal; color: #FFE14A; }
+.chrono { position: absolute; top: 420px; left: 60px; width: 196px; height: 196px; border-radius: 50%; background: #7B3DFF;
+  border: 14px solid #fff; box-sizing: border-box; box-shadow: 0 0 0 10px #1B0F4A, 0 14px 0 10px #1B0F4A; display: flex; align-items: center; justify-content: center; }
+.chrono b { color: #fff; font-size: 124px; font-weight: normal; margin-top: 6px; }
+.chrono::after { content: ''; position: absolute; inset: -28px; border-radius: 50%; border: 12px solid transparent; border-top-color: #2BF0E4; border-right-color: #2BF0E4; transform: rotate(20deg); }
+.puce { position: absolute; top: 452px; right: 56px; background: #2BF0E4; color: #1B0F4A; font-size: 64px;
+  padding: 12px 44px 6px; border-radius: 60px; border: 10px solid #1B0F4A; box-shadow: 0 10px 0 #1B0F4A; }
+.puce.j { background: #FFE14A; }
+.nom { position: absolute; transform: translate(-50%, -100%); background: #1B0F4A; color: #fff; font-size: 34px; padding: 8px 22px 4px;
+  border-radius: 30px; border: 5px solid #fff; white-space: nowrap; letter-spacing: 1px; }
+.nom.g { font-size: 44px; padding: 10px 28px 5px; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "../vexo3d/node_modules/three/build/three.module.js", "three/addons/": "../vexo3d/node_modules/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="cadre"><canvas id="c" width="1080" height="1920"></canvas><div id="hud"></div></div>
+<script type="module" src="scene.js"></script>
+</body>
+</html>
