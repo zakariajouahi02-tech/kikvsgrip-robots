@@ -1,68 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-11T02": {
-      "title": "Holiday Bacon Wrapped Dates",
-      "idea": "Holiday Bacon Wrapped Dates",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a47a6cfa306fe7eb91475"
-    },
-    "2026-12-11T12": {
-      "title": "Christmas Cookie Dough Truffles",
-      "idea": "Christmas Cookie Dough Truffles",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b377ba3d7269b3e1a6759"
-    },
-    "2026-12-11T14": {
-      "title": "Snowy Coconut Christmas Cake",
-      "idea": "Snowy Coconut Christmas Cake",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b37bac425c36e3edb0838",
-      "reel_post_id": "6b1b388f1e2015964729c990",
-      "reel": "09 h 30"
-    },
-    "2026-12-11T15": {
-      "title": "Snowy Coconut Christmas Cake",
-      "idea": "Snowy Coconut Christmas Cake",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b37bac425c36e3edb0838",
-      "reel_post_id": "6b1b388f1e2015964729c990",
-      "reel": "09 h 30"
-    },
-    "2026-12-11T16": {
-      "title": "Christmas Morning Quiche",
-      "idea": "Christmas Morning Quiche",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b37d8a3d7269b3e1a6898"
-    },
-    "2026-12-11T17": {
-      "title": "Peppermint Patty Brownies",
-      "idea": "Peppermint Patty Brownies",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b37faa604b8e4d22dd93d",
-      "reel_post_id": "6b1b38a4e95d23e2c68051c3",
-      "reel": "12 h 30"
-    },
-    "2026-12-11T18": {
-      "title": "Holiday Sweet Potato Casserole",
-      "idea": "Holiday Sweet Potato Casserole",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b3819e95d23e2c680504b"
-    },
     "2026-12-11T20": {
       "title": "Christmas Tree Pizza",
       "idea": "Christmas Tree Pizza",
@@ -1546,9 +1484,67 @@
       "theme": "christmas",
       "style": "bande",
       "zernio_post_id": "6b2dd9b0fd84c88a727c90e0"
+    },
+    "2026-12-26T12": {
+      "title": "Christmas Ricotta Stuffed Shells",
+      "idea": "Classic Stuffed Shells with Ricotta",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2ebd9b28ef1f82f4fa6bff"
+    },
+    "2026-12-26T14": {
+      "title": "Frosty Chocolate Crinkle Cookies",
+      "idea": "Chocolate Crinkle Cookies",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2ebdbca7072c1f49223e56",
+      "reel_post_id": "6b2ebe4c01f63fa6ab193388",
+      "reel": "09 h 30"
+    },
+    "2026-12-26T15": {
+      "title": "Old-Fashioned Pork Roast Gravy",
+      "idea": "Old-Fashioned Pork Roast with Gravy",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2ebddc6fb2d77743088535"
+    },
+    "2026-12-26T16": {
+      "title": "Grandma’s Festive Sloppy Joes",
+      "idea": "Grandma's Sloppy Joes",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2ebdfb5960e95ebafddb01"
+    },
+    "2026-12-26T17": {
+      "title": "Festive Cranberry Apple Crisp",
+      "idea": "Cranberry Apple Crisp",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2ebe1bbff5776bf3d5e4ce",
+      "reel_post_id": "6b2ebe5bbe91e3617009da95",
+      "reel": "12 h 30"
+    },
+    "2026-12-26T18": {
+      "title": "Crispy Christmas Southern Fried Chicken",
+      "idea": "Southern Fried Chicken",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2ebe3c6c4b342835215e2c"
     }
   },
-  "next_idea_christmas": 200,
-  "next_idea_prio": 101,
-  "compte_prio": 168
+  "next_idea_christmas": 202,
+  "next_idea_prio": 105,
+  "compte_prio": 174
 }
