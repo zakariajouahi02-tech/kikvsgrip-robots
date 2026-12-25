@@ -51,6 +51,20 @@
    ]
   },
   {
+   "code": "fr",
+   "nom": "FRANCE",
+   "faux": {
+    "miroir": true
+   },
+   "raison": "BLUE, WHITE, RED",
+   "q": 3,
+   "v": 13,
+   "vue": [
+    2,
+    46
+   ]
+  },
+  {
    "code": "de",
    "nom": "GERMANY",
    "faux": {
@@ -75,6 +89,16 @@
    ]
   },
   {
+   "code": "se",
+   "nom": "SWEDEN",
+   "q": 6,
+   "v": 12,
+   "vue": [
+    16,
+    62
+   ]
+  },
+  {
    "code": "pl",
    "nom": "POLAND",
    "faux": {
@@ -86,6 +110,20 @@
    "vue": [
     19,
     52
+   ]
+  },
+  {
+   "code": "ie",
+   "nom": "IRELAND",
+   "faux": {
+    "miroir": true
+   },
+   "raison": "THAT'S IVORY COAST",
+   "q": 8,
+   "v": 16,
+   "vue": [
+    -8,
+    53
    ]
   },
   {
@@ -116,27 +154,6 @@
   ]
  ],
  "pense": 5.0,
- "niveaux": [
-  [
-   "EASY",
-   0,
-   2
-  ],
-  [
-   "MEDIUM",
-   2,
-   2
-  ],
-  [
-   "HARD",
-   4,
-   2
-  ],
-  [
-   "IMPOSSIBLE",
-   6,
-   1
-  ]
- ],
- "milieu": 3
+ "milieu": 5,
+ "finPlus": 2.2
 }

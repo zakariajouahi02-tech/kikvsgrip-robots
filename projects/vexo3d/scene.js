@@ -1318,7 +1318,7 @@ async function initVF(ep) {
   for (const [k, it] of ep.items.entries()) {
     const url = `node_modules/flag-icons/flags/4x3/${it.code}.svg`, vrai = await charge(url); it.vrai = toile(vrai); it.montre = it.vrai;
     if (it.faux) { let im = vrai; if (it.faux.recolor) { const txt0 = await (await fetch(url)).text(); im = await charge(URL.createObjectURL(new Blob([txt0.split(it.faux.recolor[0]).join(it.faux.recolor[1])], { type: 'image/svg+xml' }))); } it.montre = toile(im, it.faux); }
-    it.t0 = t; it.pense = it.final ? ep.dvoix[it.q] / T + 0.9 : (ep.pense ?? 2.1); it.rev = it.final ? 0 : it.faux ? Math.max(1.9, ep.dvoix[it.v] / T + 0.25) : 1.25; it.t1 = t + it.pense; t += it.pense + it.rev; it.fin = t;
+    it.t0 = t; it.pense = it.final ? ep.dvoix[it.q] / T + 0.9 + (ep.finPlus ?? 0) : (ep.pense ?? 2.1); it.rev = it.final ? 0 : it.faux ? Math.max(1.9, ep.dvoix[it.v] / T + 0.25) : 1.25; it.t1 = t + it.pense; t += it.pense + it.rev; it.fin = t;
     EVTS.push({ t: it.t0, nom: 'transition', gain: 0.6 }); PAROLES.push({ t: it.t0 + 0.12, ligne: it.q, fin: it.t0 + 0.12 + ep.dvoix[it.q] / T });
     if (!it.final) { { const n = Math.max(3, Math.round(it.pense) - 1), pas = (it.pense - 1.1) / n; for (let i = 0; i < n; i++) EVTS.push({ t: it.t0 + 1.0 + i * pas, nom: i === n - 1 ? 'tic_final' : 'tic', gain: 0.4 }); } EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
     else EVTS.push({ t: it.t0 + 2.4, nom: 'cta' });
@@ -1364,8 +1364,7 @@ function imageVF(t, o = {}) {
   if (rev) { const s = rebond(tr / 0.25); // verdict
     puce(it.faux ? 'FAKE!' : 'REAL!', 300, 520, 120, it.faux ? '#E01E37' : '#12B76A', { s, rot: -0.12 });
     if (it.faux && tr > 0.5) puce(it.raison, 540, 1175, taille(it.raison, 70, 820), '#0B0B2E', { s: rebond((tr - 0.5) / 0.25) }); }
-  if (it.final && k >= 0 && ts > 2.4) { puce('COMMENT', 540, 1180, 84, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); }
-  if (k === (EP.milieu ?? 5) && !rev && ts > 0.4 && ts < 3.6) puce(`SUBSCRIBE IF YOU GOT ${EP.milieu ?? 5}/${EP.milieu ?? 5}!`, 540, 1180, 58, '#FF0000', { s: rebond((ts - 0.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) * clamp((3.6 - ts) / 0.2) }); // au milieu : on engage
+  if (it.final && k >= 0 && ts > 2.4) puce('COMMENT THE LAST ONE!', 540, 1180, 66, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) });
   // grille des niveaux : EASY 1-3, MEDIUM 4-6, HARD 7-9, IMPOSSIBLE 10
   const NIV = (EP.niveaux ?? [['EASY', 0, 3], ['MEDIUM', 3, 3], ['HARD', 6, 3], ['IMPOSSIBLE', 9, 1]]).map(([nm, d, n], i) => [nm, d, i % 2 ? 500 : 60, i < 2 ? 1290 : 1500, n]), cur = Math.max(0, NIV.findLastIndex((v) => Math.max(0, k) >= v[1]));
   g2.textBaseline = 'middle';
@@ -1376,6 +1375,14 @@ function imageVF(t, o = {}) {
       if (fait) { g2.save(); g2.beginPath(); g2.roundRect(x, y, 120, 90, 11); g2.clip(); g2.drawImage(q.vrai.c, x, y, 120, 90); g2.restore(); }
       else { g2.font = '54px ArchivoBlack'; g2.textAlign = 'center'; g2.fillStyle = ici ? '#FFE600' : '#7E86A6'; g2.fillText(ici ? '?' : String(i + 1), x + 60, y + 49); } } });
   g2.textBaseline = 'alphabetic';
+  if (k === (EP.milieu ?? 5) && !rev && ts > 0.4 && ts < 4.6) { // au milieu : gros bouton SUBSCRIBE par-dessus la grille
+    const a = clamp((ts - 0.4) / 0.2) * clamp((4.6 - ts) / 0.2), n = EP.milieu ?? 5; g2.save(); g2.globalAlpha = a;
+    g2.fillStyle = 'rgba(4,6,30,0.93)'; g2.beginPath(); g2.roundRect(40, 1120, 1000, 560, 40); g2.fill(); g2.strokeStyle = '#FFE600'; g2.lineWidth = 8; g2.stroke();
+    txt(`IF YOU GOT ${n}/${n}…`, 540, 1235, 84, { c: '#FFE600' });
+    const p = 1 + 0.05 * Math.sin(ts * 9), bw = 820 * p, bh = 210 * p; g2.fillStyle = '#0B0B1E'; g2.beginPath(); g2.roundRect(540 - bw / 2 - 12, 1450 - bh / 2 - 12, bw + 24, bh + 36, 60); g2.fill();
+    g2.fillStyle = '#FF0000'; g2.beginPath(); g2.roundRect(540 - bw / 2, 1450 - bh / 2, bw, bh, 50); g2.fill();
+    g2.font = `${132 * p}px ArchivoBlack`; g2.textAlign = 'center'; g2.textBaseline = 'middle'; g2.fillStyle = '#FFFFFF'; g2.fillText('SUBSCRIBE', 540, 1458); g2.textBaseline = 'alphabetic'; g2.restore(); }
+  if (it.final && k >= 0 && ts > 3.6) { puce('SHARE YOUR RESULT', 430, 1705, 60, '#1447D4', { s: rebond((ts - 3.6) / 0.3) }); puce('WITH YOUR FRIENDS!', 430, 1805, 60, '#1447D4', { s: rebond((ts - 3.8) / 0.3) }); }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
 const QS = new URLSearchParams(location.search);
