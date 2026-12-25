@@ -23,6 +23,9 @@ on:
       racine:
         description: "1 = (cherche vide) publier message comme commentaire de la page sous la publication"
         default: "0"
+      plateforme:
+        description: "facebook (defaut), youtube ou tiktok"
+        default: "facebook"
 
 permissions:
   contents: read
@@ -50,4 +53,5 @@ jobs:
           MESSAGE: ${{ github.event.inputs.message }}
           FORCER: ${{ github.event.inputs.forcer }}
           RACINE: ${{ github.event.inputs.racine }}
+          PLATEFORME: ${{ github.event.inputs.plateforme }}
         run: python robot/repondre_commentaire.py

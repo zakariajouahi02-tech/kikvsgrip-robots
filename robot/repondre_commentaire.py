@@ -55,7 +55,8 @@ def main():
     message = (os.environ.get("MESSAGE") or "").strip()
     headers = {"Authorization": f"Bearer {key}"}
 
-    acc = P.pick_accounts(headers, ["facebook"], {"zernio_usernames": {"facebook": page}}).get("facebook")
+    plat = (os.environ.get("PLATEFORME") or "facebook").strip().lower()   # facebook (defaut), youtube ou tiktok
+    acc = P.pick_accounts(headers, [plat], {"zernio_usernames": {plat: page}}).get(plat)
     if not acc:
         sys.exit(f"Page {page} introuvable dans Zernio.")
     print(f"Page : {acc.get('displayName') or acc.get('username')}")
