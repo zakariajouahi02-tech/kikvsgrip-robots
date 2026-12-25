@@ -1318,9 +1318,9 @@ async function initVF(ep) {
   for (const [k, it] of ep.items.entries()) {
     const url = `node_modules/flag-icons/flags/4x3/${it.code}.svg`, vrai = await charge(url); it.vrai = toile(vrai); it.montre = it.vrai;
     if (it.faux) { let im = vrai; if (it.faux.recolor) { const txt0 = await (await fetch(url)).text(); im = await charge(URL.createObjectURL(new Blob([txt0.split(it.faux.recolor[0]).join(it.faux.recolor[1])], { type: 'image/svg+xml' }))); } it.montre = toile(im, it.faux); }
-    it.t0 = t; it.pense = it.final ? ep.dvoix[it.q] / T + 0.9 : 2.1; it.rev = it.final ? 0 : it.faux ? Math.max(1.9, ep.dvoix[it.v] / T + 0.25) : 1.25; it.t1 = t + it.pense; t += it.pense + it.rev; it.fin = t;
+    it.t0 = t; it.pense = it.final ? ep.dvoix[it.q] / T + 0.9 : (ep.pense ?? 2.1); it.rev = it.final ? 0 : it.faux ? Math.max(1.9, ep.dvoix[it.v] / T + 0.25) : 1.25; it.t1 = t + it.pense; t += it.pense + it.rev; it.fin = t;
     EVTS.push({ t: it.t0, nom: 'transition', gain: 0.6 }); PAROLES.push({ t: it.t0 + 0.12, ligne: it.q, fin: it.t0 + 0.12 + ep.dvoix[it.q] / T });
-    if (!it.final) { for (let i = 0; i < 3; i++) EVTS.push({ t: it.t0 + 1.0 + i * 0.36, nom: i === 2 ? 'tic_final' : 'tic', gain: 0.4 }); EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
+    if (!it.final) { { const n = Math.max(3, Math.round(it.pense) - 1), pas = (it.pense - 1.1) / n; for (let i = 0; i < n; i++) EVTS.push({ t: it.t0 + 1.0 + i * pas, nom: i === n - 1 ? 'tic_final' : 'tic', gain: 0.4 }); } EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
     else EVTS.push({ t: it.t0 + 2.4, nom: 'cta' });
   }
   DUREE = Math.round(t * 30) / 30; OUT = ep.items.at(-1).t0; RETOUR = DUREE - 0.6;
