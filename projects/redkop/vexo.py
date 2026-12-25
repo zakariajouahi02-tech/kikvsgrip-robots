@@ -73,6 +73,14 @@ def _visage(ctx, humeur, t, bouche):
                 rrect(ctx, x - 22, -40 * cl, 44, 60 * cl, 16); ctx.fill()
         elif humeur == "pense":
             rrect(ctx, x - 22 + 10, -45, 44, 50 * cl, 16); ctx.fill()
+        elif humeur == "grimace":
+            ctx.set_line_width(13); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_line_join(cairo.LINE_JOIN_ROUND)
+            if sx < 0:  # oeil plisse >
+                ctx.move_to(x - 26, -36); ctx.line_to(x + 18, -14); ctx.line_to(x - 26, 8); ctx.stroke()
+            else:  # gros oeil rond qui louche
+                ctx.arc(x, -14, 36, 0, 2 * math.pi); ctx.fill()
+                ctx.set_source_rgb(*ECRAN); ctx.arc(x - 14, -6, 13, 0, 2 * math.pi); ctx.fill()
+                ctx.set_source_rgb(*CYAN)
         else:
             rrect(ctx, x - 22, -38 * cl - 8, 44, 64 * cl, 16); ctx.fill()
     # bouche
@@ -87,6 +95,13 @@ def _visage(ctx, humeur, t, bouche):
     elif humeur == "pense":
         ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
         ctx.move_to(-20, 64); ctx.line_to(24, 58); ctx.stroke()
+    elif humeur == "grimace":  # grand sourire de travers, langue sortie
+        ctx.set_line_width(10); ctx.set_line_cap(cairo.LINE_CAP_ROUND)
+        ctx.move_to(-56, 40); ctx.curve_to(-30, 74, 30, 78, 60, 36); ctx.stroke()
+        ctx.set_source_rgb(*hx("#FF5C8A"))
+        ctx.move_to(-2, 66); ctx.curve_to(-6, 104, 34, 108, 34, 70); ctx.close_path(); ctx.fill()
+        ctx.set_source_rgb(*hx("#C2185B")); ctx.set_line_width(4)
+        ctx.move_to(15, 72); ctx.line_to(15, 94); ctx.stroke()
     else:
         for k in range(7):
             amp = bouche * (0.45 + 0.55 * abs(math.sin(t * 23 + k * 1.7)))
@@ -94,10 +109,11 @@ def _visage(ctx, humeur, t, bouche):
             rrect(ctx, -66 + k * 22 - 6, 60 - hh / 2, 12, hh, 5); ctx.fill()
 
 
-def vexo(ctx, x, y, s=1.0, pose="salut", t=0.0, accent=hx("#FF3347"), ecran=None, bouche=0.0):
+def vexo(ctx, x, y, s=1.0, pose="salut", t=0.0, accent=hx("#FF3347"), ecran=None, bouche=0.0, humeur=None):
     """Dessine VEXO, centre du torse en (x, y). ecran = surface cairo (drapeau) a afficher dans la tete."""
     hum = {"salut": "neutre", "pense": "pense", "bravo": "content", "choc": "choc", "montre": "neutre",
            "malin": "malin", "drapeau": "neutre"}[pose]
+    hum = humeur or hum
     ctx.save()
     ctx.translate(x, y + 10 * math.sin(t * 2.0))
     ctx.scale(s, s)
