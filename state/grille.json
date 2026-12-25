@@ -81,6 +81,23 @@
         "Peppermint Mocha"
       ],
       "zernio_post_id": "6b2d2c5c7a6433369981d31b"
+    },
+    {
+      "date": "2026-12-26 00:00",
+      "style": "pick3",
+      "famille": "Casseroles",
+      "plats": [
+        "Green Bean Casserole",
+        "King Ranch Chicken",
+        "Tuna Noodle Casserole",
+        "Sweet Potato Casserole",
+        "Shepherd's Pie",
+        "Tater Tot Casserole",
+        "Chicken Broccoli Casserole",
+        "Hashbrown Casserole",
+        "Baked Ziti"
+      ],
+      "zernio_post_id": "6b2e7c901f2d658cfa90f4a6"
     }
   ]
 }
