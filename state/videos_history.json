@@ -724,22 +724,24 @@
       "signature": "ballia-race01",
       "title": "Last Place Falls Every 5 Seconds. Which Flag Survives?",
       "zernio_post_id": "6b2e15ac8005cf699408b770",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2026-12-26T12:00:00Z",
       "scheduled_for": "2026-12-26T12:00:00Z",
-      "story_post_id": "6b2e15ae2fd1279f0e7e15b6"
+      "story_post_id": "6b2e15ae2fd1279f0e7e15b6",
+      "story_status": "annulee"
     },
     {
       "date": "2026-12-25 08:23",
       "signature": "ballia-real01",
       "title": "2 Fakes, 1 Real Flag. Can You Get 6/6?",
       "zernio_post_id": "6b2e281488d7f7242f9b1b4c",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2026-12-26T17:00:00Z",
       "scheduled_for": "2026-12-26T17:00:00Z",
-      "story_post_id": "6b2e281788d7f7242f9b1b56"
+      "story_post_id": "6b2e281788d7f7242f9b1b56",
+      "story_status": "annulee"
     }
   ]
 }
