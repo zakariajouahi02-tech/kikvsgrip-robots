@@ -1,0 +1,31 @@
+{
+ "nom": "ballia-race01",
+ "jeu": "course",
+ "pays": [["us", "USA"], ["br", "BRAZIL"], ["in", "INDIA"], ["ng", "NIGERIA"], ["de", "GERMANY"], ["au", "AUSTRALIA"], ["fr", "FRANCE"], ["ca", "CANADA"]],
+ "elims": ["au", "ca", "de", "fr", "ng", "br"],
+ "gagnant": "in",
+ "finale": {"perdant": "us", "ecart": [[0, -1.35], [1.6, -0.5], [3.0, 0.45], [4.4, -0.45], [5.0, -0.25], [5.85, 0.34], [11.5, 0.34]]},
+ "ordres": [
+  [0.0, "us br de fr in ng ca au"], [3.0, "br us de fr ng in au ca"], [6.0, "br de us ng fr in au ca"], [7.4, "br de us ng fr in ca au"],
+  [8.0, "br de us ng fr in ca"], [10.2, "de br ng us in fr ca"], [11.6, "de ng br us in ca fr"], [12.5, "de ng br in us fr ca"],
+  [13.0, "de ng br in us fr"], [15.2, "ng de in br us fr"], [16.6, "ng in br de fr us"], [17.5, "ng in br fr us de"],
+  [18.0, "ng in br fr us"], [20.2, "in ng fr br us"], [21.6, "in ng fr us br"], [22.5, "in ng br us fr"],
+  [23.0, "in ng br us"], [25.2, "in us ng br"], [26.6, "us in br ng"],
+  [28.0, "us in br"], [30.2, "us br in"], [31.6, "br us in"], [32.5, "us in br"],
+  [33.0, "us in"]
+ ],
+ "voix": [
+  {"t": 0.1, "texte": "Last place falls every five seconds! Pick your flag!"},
+  {"t": 8.0, "texte": "Australia is out!"},
+  {"t": 11.6, "texte": "France is last!"},
+  {"t": 13.0, "texte": "Canada is gone!"},
+  {"t": 16.6, "texte": "USA is in danger!"},
+  {"t": 18.0, "texte": "Germany falls!"},
+  {"t": 23.0, "texte": "Bye bye, France!"},
+  {"t": 28.0, "texte": "Nigeria is out!"},
+  {"t": 30.2, "texte": "India is last!"},
+  {"t": 33.0, "texte": "Brazil is out! Final race!"},
+  {"t": 39.0, "texte": "India wins!"},
+  {"t": 40.4, "texte": "Follow VEXO for race two! Who fell first?"}
+ ]
+}

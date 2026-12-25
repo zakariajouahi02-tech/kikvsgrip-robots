@@ -9,4 +9,7 @@ Countryballs en 3D + VEXO 3D dessin animé dans le ciel de Ballia. Identité pro
 
 Règles : aucun pays de `pays_exclus` (`robot/config.json`), aucun écusson, drapeaux à texte sacré jamais modifiés.
 
-État (25 déc. 2026) : 3 images de style dans `apercu/ballia/`. Pas encore de moteur de reel ni de voix. Rien de publié.
+- `jeu.py` + `episodes/<ep>.json` : reels complets. `python3 jeu.py race01 stills 0 6.5 8.3 c` (planche, `c` = couverture), `python3 jeu.py race01` (vidéo + couverture, environ 12 minutes sur 2 cœurs). Voix : `voix/<ep>/NN.mp3` (Adam, vidIQ, une tâche `scriptLines` = 14 crédits). Son : profil `core/audio/profils/ballia.json`.
+- Jeu 1, Flag Race « LAST PLACE FALLS » : la piste se casse derrière le peloton, le dernier est catapulté toutes les 5 s, finale à deux avec photo-finish. Tout se règle dans le JSON (`ordres` = classement à chaque instant, `elims`, `gagnant`, `finale`, `voix`).
+
+État (25 déc. 2026) : `race01` rendu (44,5 s), copie pour Facebook dans `recettes/a-publier/ballia-race01.*`.

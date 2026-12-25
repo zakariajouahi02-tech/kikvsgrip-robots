@@ -82,7 +82,7 @@ function oeil(sx, o) {
 function ball(code, o = {}) {
   o = { r: 0.9, humeur: 'normal', regard: [0, 0], ...o };
   const g = new THREE.Group();
-  const geo = new THREE.SphereGeometry(1, 72, 48);
+  const geo = new THREE.SphereGeometry(1, o.seg ?? 72, (o.seg ?? 72) * 2 / 3);
   const p = geo.attributes.position, uv = geo.attributes.uv;
   for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) * 0.5 + 0.5, p.getY(i) * 0.5 + 0.5);
   g.add(new THREE.Mesh(geo, toy(0xffffff, { map: flagTex(code), roughness: 0.34, clearcoat: 0.8 })));
@@ -223,7 +223,7 @@ function ciel(scene, o = {}) {
   scene.add(new THREE.HemisphereLight(0xE8FBFF, 0x8E6BFF, 1.55));
   const sol = new THREE.DirectionalLight(0xFFF6E0, 2.5);
   sol.position.set(...(o.soleil ?? [7, 16, 10])); sol.castShadow = true;
-  sol.shadow.mapSize.set(4096, 4096);
+  sol.shadow.mapSize.set(o.ombre ?? 4096, o.ombre ?? 4096);
   Object.assign(sol.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 });
   sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.03; sol.shadow.radius = 4;
   scene.add(sol);
@@ -413,12 +413,378 @@ const SCENES = { course: sceneCourse, vrai: sceneVrai, dernier: sceneDernier };
 window.renderScene = (nom, t = 0) => {
   const scene = new THREE.Scene();
   const { cam, hud } = SCENES[nom](scene, t);
-  scene.traverse((o) => { if (o.isMesh && !o.userData.noShadow && !o.material.transparent && !Array.isArray(o.material) || (o.isMesh && Array.isArray(o.material))) { o.castShadow = true; o.receiveShadow = true; } });
+  ombres(scene);
   renderer.render(scene, cam);
   document.getElementById('hud').innerHTML = hud;
   return true;
 };
+function ombres(scene) {
+  scene.traverse((o) => { if (o.isMesh && !o.userData.noShadow && (Array.isArray(o.material) || !o.material.transparent)) { o.castShadow = true; o.receiveShadow = true; } });
+}
+
+// =====================================================================
+// JEU 1 : FLAG RACE « LAST PLACE FALLS » (la piste s'ecroule derriere le peloton, le dernier tombe toutes les 5 s)
+// =====================================================================
+const QS = new URLSearchParams(location.search);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lisse = (x) => { x = clamp(x); return x * x * (3 - 2 * x); };
+const lerp = (a, b, k) => a + (b - a) * k;
+const rebond = (x) => { x = clamp(x); const c = 1.70158; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const HOOK = 3.0, MANCHE = 5.0, COUPE = 1.1, VSOL = 9, PAS = 1.35, RB = 0.8, NR = 44, ZN = 16;
+const PAT = [-2.2, 0.4, -0.9, 1.7];
+const sortie = document.createElement('canvas'); sortie.width = W; sortie.height = H;
+const G = sortie.getContext('2d');
+let C = null;
+
+function initCourse(ep) {
+  const codes = ep.pays.map((p) => p[0]);
+  const noms = Object.fromEntries(ep.pays);
+  const cles = ep.ordres.map(([t, o]) => ({ t, o: o.split(' ') }));
+  const elims = ep.elims.map((c, i) => ({ c, t: HOOK + MANCHE * (i + 1) }));
+  const tFinale = HOOK + MANCHE * elims.length, tLigne = tFinale + 5.85, tVict = tFinale + 6.0, duree = tFinale + 11.5;
+  // temps ralenti (photo-finish) : TAU pour l'animation, S pour le defilement du sol
+  const DT = 1 / 240, n = Math.ceil((duree + 1) / DT), TAU = new Float32Array(n + 1), S = new Float32Array(n + 1);
+  for (let i = 0; i < n; i++) {
+    const t = i * DT;
+    const wa = t < tLigne - 0.85 ? 1 : t < tLigne - 0.65 ? lerp(1, 0.28, (t - (tLigne - 0.85)) / 0.2) : t < tVict ? 0.28 : 1;
+    const ws = t < tVict ? wa : lerp(0.28, 0, clamp((t - tVict) / 1.0));
+    TAU[i + 1] = TAU[i] + wa * DT; S[i + 1] = S[i] + ws * VSOL * DT;
+  }
+  const table = (T, t) => { const x = clamp(t / DT, 0, n - 1), i = Math.floor(x); return lerp(T[i], T[i + 1], x - i); };
+  const evts = [{ t: 0, nom: 'apparition' }];
+  for (let k = 0; k < elims.length; k++) {
+    for (let j = 0; j < 5; j++) evts.push({ t: HOOK + MANCHE * k + j, nom: j === 4 ? 'tic_final' : 'tic', gain: 0.7 });
+    evts.push({ t: elims[k].t, nom: 'elimination' });
+  }
+  evts.push({ t: tLigne - 0.9, nom: 'roulement' }, { t: tVict, nom: 'victoire' }, { t: tVict + 1.4, nom: 'cta' });
+  const paroles = ep.voix.map((v, i) => ({ t: v.t, ligne: i + 1 }));
+  C = { ep, codes, noms, cles, elims, tFinale, tLigne, tVict, duree, tau: (t) => table(TAU, t), sol: (t) => table(S, t) };
+  window.jeuInfo = { nom: ep.nom, duree, evenements: evts, paroles, tempo: ep.tempo ?? 1.1, musique: ep.musique ?? 0.34 };
+}
+
+// rang continu d'une balle (0 = en tete). Le changement se fait dans la derniere seconde avant chaque cle.
+function rang(c, t) {
+  const K = C.cles.filter((k) => k.o.includes(c));
+  let i = 0; while (i < K.length - 1 && K[i + 1].t <= t) i++;
+  const r0 = K[i].o.indexOf(c);
+  if (i === K.length - 1) return { r: r0, r0, r1: r0, f: 1 };
+  const r1 = K[i + 1].o.indexOf(c), fen = Math.min(1.0, K[i + 1].t - K[i].t);
+  const f = lisse((t - (K[i + 1].t - fen)) / fen);
+  return { r: lerp(r0, r1, f), r0, r1, f };
+}
+const place = (r) => ({ x: PAT[((r % 4) + 4) % 4], z: -PAS * r });
+function nRestant(t) { let n = C.codes.length; for (const e of C.elims) if (t >= e.t) n--; return n; }
+
+function construireCourse() {
+  const scene = new THREE.Scene();
+  ciel(scene, { fog: [38, 120], soleil: [6, 17, 9], ombre: 2048 });
+  soleil(scene, -16, 26, -80, 15);
+  // rangees de la piste
+  const mats = [toy(0x6226E8, { roughness: 0.5 }), toy(0x8450FF, { roughness: 0.5 })], rail = [toy(TURQ), toy(BLANC)];
+  const chev = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(256, 128, (g) => {
+    g.fillStyle = 'rgba(43,240,228,0.85)';
+    for (const x of [64, 128, 192]) { g.beginPath(); g.moveTo(x - 40, 30); g.lineTo(x, 66); g.lineTo(x + 40, 30); g.lineTo(x + 40, 62); g.lineTo(x, 98); g.lineTo(x - 40, 62); g.fill(); }
+  }) });
+  const rangees = [];
+  for (let i = 0; i < NR; i++) {
+    const r = new THREE.Group();
+    const dalle = new THREE.Mesh(new THREE.BoxGeometry(10.2, 0.5, PAS - 0.07), mats[i % 2]); dalle.position.y = -0.25; r.add(dalle);
+    for (const sx of [-1, 1]) { const b = new THREE.Mesh(new RoundedBoxGeometry(0.5, 0.66, PAS - 0.07, 3, 0.12), rail[(i + (sx > 0 ? 1 : 0)) % 2]); b.position.set(sx * 5.3, -0.17, 0); r.add(b); }
+    for (const x of [-2.55, 0, 2.55]) { const l = new THREE.Mesh(new THREE.PlaneGeometry(0.12, PAS * 0.55), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55 })); l.rotation.x = -Math.PI / 2; l.position.set(x, 0.012, 0); l.userData.noShadow = true; r.add(l); }
+    if (i % 6 === 2) { const c = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.15), chev); c.rotation.x = -Math.PI / 2; c.position.set((i % 12 === 2 ? -2.6 : 2.6), 0.014, 0); c.userData.noShadow = true; r.add(c); }
+    scene.add(r); rangees.push(r);
+  }
+  // balles : une version normale et une version qui a peur
+  const balles = {};
+  C.codes.forEach((c, i) => {
+    const g = new THREE.Group();
+    const norm = ball(c, { r: RB, seg: 48, humeur: ['fonce', 'joie', 'normal', 'fonce', 'normal', 'joie', 'normal', 'fonce'][i % 8], regard: [0, 0.1] });
+    const peur = ball(c, { r: RB, seg: 48, humeur: 'peur', regard: [0, 0.5] });
+    g.add(norm, peur); scene.add(g);
+    const pm = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.8 });
+    const pf = [0, 1, 2].map(() => { const q = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 10), pm); q.userData.noShadow = true; scene.add(q); return q; });
+    balles[c] = { g, norm, peur, pf, ph: i * 1.37 };
+  });
+  // couronne du gagnant
+  const cour = new THREE.Group();
+  const cm = toy(JAUNE, { roughness: 0.25, clearcoat: 1, emissive: 0x6B4A00, emissiveIntensity: 0.4 });
+  const bande = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.46, 0.3, 28, 1, true), cm); bande.material.side = THREE.DoubleSide; cour.add(bande);
+  for (let i = 0; i < 6; i++) { const a = i / 6 * Math.PI * 2, p = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.42, 12), cm); p.position.set(Math.cos(a) * 0.46, 0.33, Math.sin(a) * 0.46); cour.add(p); const j = new THREE.Mesh(new THREE.SphereGeometry(0.075, 10, 8), toy(TURQ)); j.position.set(Math.cos(a) * 0.46, 0.58, Math.sin(a) * 0.46); cour.add(j); }
+  scene.add(cour);
+  // VEXO : trois poses
+  const vx = {
+    content: vexo({ humeur: 'content', penche: 0.22, lacet: -0.05, mainD: V(-1.15, 2.5, 0.5), mainG: V(1.05, 1.0, -0.4), tete: [-0.12, -0.2, 0.05] }),
+    wow: vexo({ humeur: 'wow', penche: 0.1, mainD: V(-1.25, 2.7, 0.4), mainG: V(1.25, 2.7, 0.4), tete: [0.05, -0.25, 0] }),
+    clin: vexo({ humeur: 'clin', penche: 0.06, mainD: V(-1.3, 2.9, 0.4), mainG: V(1.15, 1.0, 0.3), tete: [-0.05, -0.15, 0.08] }),
+  };
+  Object.values(vx).forEach((v) => scene.add(v));
+  // arche d'arrivee + ligne a damier
+  const arche = new THREE.Group();
+  for (const sx of [-1, 1]) { const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 6.6, 24), toy(sx < 0 ? TURQ : JAUNE)); pil.position.set(sx * 5.9, 3.0, 0); const bo = new THREE.Mesh(new THREE.SphereGeometry(0.7, 24, 18), toy(BLANC)); bo.position.set(sx * 5.9, 6.6, 0); arche.add(pil, bo); }
+  const dam = new THREE.Mesh(new THREE.PlaneGeometry(10.2, 1.1), new THREE.MeshBasicMaterial({ map: canvasTex(640, 64, (g) => { for (let i = 0; i < 20; i++) for (let j = 0; j < 2; j++) { g.fillStyle = (i + j) % 2 ? '#fff' : '#1B0F4A'; g.fillRect(i * 32, j * 32, 32, 32); } }) }));
+  dam.rotation.x = -Math.PI / 2; dam.position.y = 0.02; dam.userData.noShadow = true; arche.add(dam);
+  scene.add(arche);
+  // decor qui defile : blocs, iles, nuages
+  const decor = [];
+  const B = [[-8.2, 1.2, 1.5, TURQ], [8.4, 2.4, 1.7, JAUNE], [-9.0, 3.6, 1.9, ROSE], [8.8, 0.6, 1.5, BLANC], [-8.4, 0.4, 1.6, JAUNE], [9.4, 4.0, 2.0, TURQ], [-10.5, 5.2, 1.6, BLANC], [10.2, 1.6, 1.8, ROSE]];
+  B.forEach(([x, y, s, c], i) => { const q = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 4, 0.18), toy(c)); q.scale.setScalar(s); q.rotation.set(0.3 + i, i * 0.7, 0.2); scene.add(q); decor.push({ o: q, x, y, z0: -i * 9.5, k: 1, tourne: 0.6 + (i % 3) * 0.3 }); });
+  [[-15, -2, 4.4, 0x8A5BFF], [16, 1, 5.2, 0x19C6D8], [-19, 4, 5.4, 0xFF8FCB], [18, -4, 4.6, 0x8A5BFF]].forEach(([x, y, r, c], i) => {
+    const g = new THREE.Group();
+    const d1 = new THREE.Mesh(new THREE.CylinderGeometry(r, r * 0.94, r * 0.22, 40), toy(c));
+    const d2 = new THREE.Mesh(new THREE.ConeGeometry(r * 0.9, r * 1.1, 40), toy(NUIT, { roughness: 0.7, clearcoat: 0 })); d2.rotation.x = Math.PI; d2.position.y = -r * 0.66;
+    g.add(d1, d2); scene.add(g); decor.push({ o: g, x, y, z0: -8 - i * 19, k: 0.7 });
+  });
+  const nm = new THREE.MeshLambertMaterial({ color: 0xffffff, emissive: 0xAEEFF5, emissiveIntensity: 0.4 });
+  [[-12, -6, 2.8], [12, -7, 3.0], [-3, -11, 4.6], [6, -9, 3.4], [-17, 2, 2.6], [17, 5, 2.8], [0, -13, 5.0], [-9, -8, 3.0], [-13, 12, 2.6], [12, 15, 3.0], [-3, 20, 3.4], [20, 10, 2.4]].forEach(([x, y, s], i) => {
+    const n = new THREE.Group();
+    for (const [dx, dy, r] of [[0, 0, 1], [1.1, 0.15, 0.8], [-1.1, 0.05, 0.75], [0.4, 0.55, 0.7], [2.0, -0.05, 0.55], [-2.0, -0.1, 0.5]]) { const q = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), nm); q.position.set(dx, dy, 0); q.scale.y = 0.8; q.userData.noShadow = true; n.add(q); }
+    n.scale.setScalar(s); scene.add(n); decor.push({ o: n, x, y, z0: -i * 7.3, k: y > 8 ? 0.25 : 0.55 });
+  });
+  // confettis de la victoire
+  const conf = [];
+  const cc = [TURQ, JAUNE, ROSE, 0xffffff, VIOLET];
+  for (let i = 0; i < 90; i++) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.26, 0.4), new THREE.MeshBasicMaterial({ color: cc[i % 5], side: THREE.DoubleSide })); q.userData.noShadow = true; q.visible = false; scene.add(q); conf.push({ q, x: ((i * 37) % 100) / 100 * 11 - 5.5, z: ((i * 53) % 100) / 100 * 9 - 3, v: 2.4 + ((i * 17) % 10) / 10 * 2.2, y0: 8 + ((i * 29) % 10), ph: i }); }
+  ombres(scene);
+  const cam = new THREE.PerspectiveCamera(50, W / H, 0.1, 400);
+  Object.assign(C, { scene, rangees, balles, vx, arche, decor, conf, cour, cam });
+}
+
+// reglages de camera par manche : [x, hauteur en plus, recul en plus], et la place de VEXO [x, z]
+const VUES = [[0.3, 0, 0], [-1.9, -1.3, -0.6], [0.4, 1.5, -0.3], [1.9, -1.3, -0.6], [-0.7, -0.6, -0.2], [1.1, -1.0, -0.4]];
+
+function majCourse(t, o = {}) {
+  const { scene, rangees, balles, vx, arche, decor, conf, cour, cam } = C;
+  const tau = C.tau(t), s = C.sol(t), nb = nRestant(t);
+  const k = clamp(Math.floor((t - HOOK) / MANCHE), 0, C.elims.length - 1); // manche en cours
+  const finale = t >= C.tFinale, vict = t >= C.tVict;
+  const der = [...C.elims].reverse().find((e) => t >= e.t); // derniere elimination
+  const coupe = null;
+  // bord de la piste qui s'ecroule
+  let nc = C.codes.length;
+  for (const e of C.elims) nc -= lisse((t - (e.t - 0.1)) / 0.45);
+  const zBord = -PAS * (nc - 1) - 1.2;
+  rangees.forEach((r, i) => {
+    const z = ZN - (((i * PAS + s) % (NR * PAS)) + NR * PAS) % (NR * PAS);
+    const d = zBord - z;
+    r.visible = d < 6.5;
+    if (d > 0) { r.position.set(Math.sin(i * 2.1) * d * 0.2, 1.25 * d - 0.42 * d * d, z - d * 0.3); r.rotation.set(-d * 0.42 * (i % 2 ? 1 : 0.7), 0, Math.sin(i * 1.7) * d * 0.1); }
+    else { r.position.set(0, 0, z); r.rotation.set(0, 0, 0); }
+  });
+  // camera
+  const zc = -PAS * (nc - 1) / 2, h0 = 6.6 + 0.3 * nc, d0 = 9.6 + 0.85 * nc;
+  const vue = (i) => VUES[clamp(i, 0, VUES.length - 1)];
+  const u = t < HOOK ? 1 : lisse((t - (HOOK + MANCHE * k) - COUPE) / 0.9 + 1); // apres la coupe, on est deja sur la nouvelle vue
+  const va = vue(t < HOOK ? 0 : k), vb = va;
+  let cx = va[0] + 0.45 * Math.sin(t * 0.9), cy = h0 + va[1] + 0.2 * Math.sin(t * 1.3), cz = zc + d0 + va[2];
+  let vise = V(-0.25, 2.0, zc - 2.4);
+  if (t < HOOK) { const a = lisse(t / HOOK); cz += lerp(-1.0, 0, a); cy += lerp(-0.8, 0, a); }
+  let pv = [0.5, zBord - 2.9], humeurV = 'content', echV = 0.9, hV = 0.35, zoom = 0;
+  const pos = {};
+  // balles
+  const ordre = [];
+  for (const c of C.codes) {
+    const b = balles[c], e = C.elims.find((x) => x.c === c);
+    const tombe = e && t >= e.t;
+    let x, y, z, saut = 0, ecr = 0, rx = 0.2, ry, rz = 0, peur = false, ech = 1;
+    if (tombe) {
+      const dt = t - e.t, p0 = place(rang(c, e.t).r);
+      x = p0.x + (p0.x > -0.3 ? 1 : -1) * 1.6 * dt; z = p0.z - 3.4 * dt; y = RB + 8.6 * dt - 9.5 * dt * dt; peur = true;
+      b.g.visible = dt < 1.6;
+      rz = Math.sin(dt * 9) * 0.3; rx = -dt * 7.5;
+    } else {
+      const q = rang(c, t), p0 = place(q.r0), p1 = place(q.r1);
+      x = lerp(p0.x, p1.x, q.f); z = lerp(p0.z, p1.z, q.f);
+      if (q.r1 < q.r0) saut = 1.9 * Math.sin(Math.PI * q.f) * Math.min(1, q.r0 - q.r1); // il saute par-dessus celui qu'il depasse
+      const bo = Math.abs(Math.sin(tau * 7.5 + b.ph));
+      y = RB + bo * 0.5 + saut; ecr = bo < 0.14 && saut < 0.05 ? 0.15 : -0.04 * bo;
+      rz = (x > 0 ? -1 : 1) * 0.08 + Math.sin(tau * 7.5 + b.ph) * 0.05;
+      peur = !!e && t > e.t - 0.7 && q.r >= nb - 1.2;
+      b.g.visible = true; ordre.push([c, q.r]);
+      b.bo = bo; b.saut = saut;
+    }
+    pos[c] = { x, y, z, ecr, rx, rz, peur, tombe, ech };
+  }
+  ordre.sort((a, b2) => a[1] - b2[1]);
+  // finale : deux balles au coude a coude, puis la ligne
+  let zLigne = 0;
+  if (finale) {
+    const [a, b2] = [C.ep.finale.perdant, C.ep.gagnant];
+    const cl = C.ep.finale.ecart, tf = t - C.tFinale;
+    let i = 0; while (i < cl.length - 2 && cl[i + 1][0] <= tf) i++;
+    const ec = lerp(cl[i][1], cl[i + 1][1], lisse((tf - cl[i][0]) / (cl[i + 1][0] - cl[i][0]))); // > 0 : le gagnant est devant
+    const m = lisse(tf / 1.2);
+    const pa = pos[a], pb = pos[b2];
+    pa.x = lerp(pa.x, -1.75, m); pb.x = lerp(pb.x, 0.55, m);
+    pa.z = -0.4 - ec / 2; pb.z = -0.4 + ec / 2;
+    const zFin = -0.4 + cl[cl.length - 1][1] / 2 + RB * 0.9;
+    zLigne = zFin + (C.sol(C.tLigne) - s);
+    arche.visible = zLigne < cz - 1.5; arche.position.set(0, 0, zLigne);
+    cx = 0.2 + 0.3 * Math.sin(t * 0.9); cy = 6.0; cz = 12.8; vise = V(-0.5, 2.2, -3.0);
+        if (vict) {
+      const w = lisse((t - C.tVict) / 0.9), bo = Math.abs(Math.sin(tau * 6.2));
+      pb.x = lerp(pb.x, -0.85, w); pb.z = lerp(pb.z, 1.3, w); pb.y = RB * lerp(1, 1.35, w) + bo * lerp(0.5, 1.5, w); pb.ech = lerp(1, 1.35, w); pb.rz = Math.sin(tau * 6.2) * 0.12; pb.ecr = bo < 0.1 ? 0.12 : -0.05 * bo;
+      pa.x = lerp(pa.x, -2.7, w); pa.z = lerp(pa.z, -2.4, w); pa.peur = true;
+      cy = lerp(6.0, 4.4, w); cz = lerp(12.8, 11.2, w); vise = V(lerp(-0.5, 0.1, w), lerp(2.2, 1.0, w), lerp(-3.0, 0.4, w));
+      pv = [lerp(pv[0], 1.75, w), lerp(pv[1], 1.3, w)]; echV = lerp(0.9, 0.62, w); hV = lerp(0.35, 0.3, w); humeurV = 'clin';
+      cour.visible = true; const cs = rebond((t - C.tVict - 0.15) / 0.4);
+      cour.position.set(pb.x, pb.y + RB * pb.ech * 0.93, pb.z); cour.scale.setScalar(Math.max(0.001, cs) * pb.ech); cour.rotation.set(0.1, tau * 1.5, pb.rz);
+    } else { cour.visible = false; if (t > C.tLigne - 0.85) humeurV = 'wow'; }
+  } else { arche.visible = false; cour.visible = false; }
+  if (der && t - der.t < 1.0 && !vict) { // petit coup de zoom vers la balle catapultee
+    const dt = t - der.t, p = pos[der.c], w = Math.sin(Math.PI * clamp(dt / 1.0)) ;
+    vise.lerp(V(p.x, Math.max(0.5, p.y), p.z), 0.45 * w); zoom = w;
+  }
+  if (der && t < der.t + 0.9 && !vict) humeurV = 'wow';
+  if (o.couverture) { cx = 0.3; cy = 7.4; cz = zc + 15.4; vise = V(-0.25, 4.4, zc - 3.2); echV = 1.5; hV = 0.5; humeurV = 'clin'; }
+  const tremble = der && t - der.t < 0.35 ? (0.35 - (t - der.t)) * 0.5 : 0;
+  cam.position.set(cx + Math.sin(t * 91) * tremble, cy + Math.sin(t * 77) * tremble, cz);
+  cam.lookAt(vise); cam.rotateZ(0.025 * Math.sin(t * 0.7)); cam.fov = 50 - 7 * zoom; cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  for (const c of C.codes) {
+    const b = balles[c], p = pos[c];
+    b.norm.visible = !p.peur; b.peur.visible = p.peur;
+    const ry = p.ry ?? Math.atan2(cam.position.x - p.x, cam.position.z - p.z) * 0.55;
+    const r = RB * p.ech;
+    b.g.position.set(p.x, p.y - r * p.ecr * 0.5, p.z);
+    b.g.scale.set(p.ech * (1 + p.ecr * 0.35), p.ech * (1 - p.ecr), p.ech * (1 + p.ecr * 0.35));
+    b.g.rotation.set(p.tombe ? p.rx : p.rx + (cam.position.y - 6) * 0.04, ry, p.rz);
+    b.pf.forEach((q, i) => {
+      const a = p.tombe || vict || (b.saut ?? 0) > 0.1 ? 0 : clamp(1 - (b.bo ?? 1) * 1.6) * (0.2 - i * 0.045);
+      q.visible = a > 0.01; q.scale.setScalar(Math.max(0.001, a)); q.position.set(p.x + (i - 1) * 0.3, a * 0.8 + 0.02, p.z - 0.6 - i * 0.32);
+    });
+  }
+  // VEXO
+  const bob = Math.sin(tau * 3.1) * 0.14;
+  for (const [nom, v] of Object.entries(vx)) {
+    v.visible = nom === humeurV;
+    v.position.set(pv[0] + Math.sin(tau * 1.7) * (vict ? 0 : 0.5), hV + bob, pv[1]); v.scale.setScalar(echV);
+    v.rotation.set(0, Math.atan2(cam.position.x - pv[0], cam.position.z - pv[1]) * 0.8, Math.sin(tau * 2.3) * 0.06);
+  }
+  // decor
+  for (const d of decor) {
+    const L = d.k === 1 ? 76 : d.k > 0.6 ? 76 : 88;
+    const z = 14 - ((((-d.z0 + s * d.k) % L) + L) % L);
+    d.o.position.set(d.x, d.y, z);
+    if (d.tourne) d.o.rotation.y = t * d.tourne;
+  }
+  for (const f of conf) {
+    f.q.visible = vict;
+    if (vict) { const dt = t - C.tVict, y = ((f.y0 - dt * f.v) % 14 + 14) % 14 - 1; f.q.position.set(f.x + Math.sin(dt * 2 + f.ph) * 0.5, y, f.z); f.q.rotation.set(dt * 3 + f.ph, dt * 2.2 + f.ph * 2, f.ph); }
+  }
+  return { ordre, pos, nb, k, finale, vict, coupe, der, zLigne };
+}
+
+// ---------- habillage dessine sur l'image (canvas 2D) ----------
+function txt(s, x, y, px, o = {}) {
+  o = { c: '#fff', bord: Math.max(10, px * 0.22), a: 1, align: 'center', ...o };
+  G.save(); G.globalAlpha = o.a; G.translate(x, y); if (o.rot) G.rotate(o.rot); if (o.s !== undefined) G.scale(o.s, o.s);
+  G.font = `${px}px ArchivoBlack`; G.textAlign = o.align; G.textBaseline = 'middle'; G.lineJoin = 'round';
+  G.strokeStyle = '#1B0F4A'; G.lineWidth = o.bord; G.strokeText(s, 0, px * 0.11); G.strokeText(s, 0, 0);
+  G.fillStyle = o.c; G.fillText(s, 0, 0); G.restore();
+}
+function mesure(s, px) { G.font = `${px}px ArchivoBlack`; return G.measureText(s).width; }
+function puce(s, x, y, px, fond, o = {}) {
+  o = { c: '#1B0F4A', a: 1, s: 1, ...o };
+  const w = mesure(s, px) + px * 1.1, h = px * 1.55;
+  G.save(); G.globalAlpha = o.a; G.translate(x, y); if (o.rot) G.rotate(o.rot); G.scale(o.s, o.s);
+  G.fillStyle = '#1B0F4A'; G.beginPath(); G.roundRect(-w / 2 - 9, -h / 2 - 9 + px * 0.14, w + 18, h + 18, h / 2 + 9); G.fill();
+  G.beginPath(); G.roundRect(-w / 2 - 9, -h / 2 - 9, w + 18, h + 18, h / 2 + 9); G.fill();
+  G.fillStyle = fond; G.beginPath(); G.roundRect(-w / 2, -h / 2, w, h, h / 2); G.fill();
+  G.fillStyle = o.c; G.font = `${px}px ArchivoBlack`; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText(s, 0, px * 0.06);
+  G.restore();
+}
+function rond(code, x, y, r, o = {}) {
+  G.save(); G.globalAlpha = o.a ?? 1;
+  G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(x, y + r * 0.12, r + 9, 0, 7); G.fill();
+  G.fillStyle = o.bord ?? '#fff'; G.beginPath(); G.arc(x, y, r + 7, 0, 7); G.fill();
+  G.beginPath(); G.arc(x, y, r, 0, 7); G.clip(); G.drawImage(IMG[code], x - r, y - r, r * 2, r * 2); G.restore();
+}
+function ecran(p) { const v = p.clone().project(C.cam); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; }
+
+function hudCourse(t, e, o = {}) {
+  const { ordre, pos, nb, k, finale, vict, coupe, der } = e, noms = C.noms;
+  if (o.couverture) {
+    txt('WHICH FLAG', W / 2, 235, 132); txt('SURVIVES?', W / 2, 385, 150, { c: '#FFE14A' });
+    puce('LAST PLACE FALLS!', W / 2, 535, 62, '#2BF0E4', { rot: -0.03 });
+    return;
+  }
+  if (t < HOOK) { // accroche, complete des la premiere image
+    const s = 1 + 0.04 * Math.sin(t * 9);
+    txt('LAST PLACE', W / 2, 300, 132); txt('FALLS!', W / 2, 450, 176, { c: '#FFE14A', s });
+    puce('EVERY 5 SECONDS', W / 2, 610, 64, '#2BF0E4', { rot: -0.03 });
+    if (t > 1.3) puce('PICK YOUR FLAG!', W / 2, 1470, 72, '#FFE14A', { s: rebond((t - 1.3) / 0.35) * (1 + 0.05 * Math.sin(t * 10)) });
+    return;
+  }
+  if (!vict) {
+    // titre + classement
+    if (!finale) { const a = 'LAST PLACE ', b = 'FALLS!', px = 74, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2; txt(a, x0, 250, px, { align: 'left' }); txt(b, x0 + wa, 250, px, { align: 'left', c: '#FFE14A' }); }
+    else txt('FINAL RACE!', W / 2, 255, 112, { c: '#FFE14A', s: 1 + 0.03 * Math.sin(t * 9) });
+    const n = ordre.length, pas = Math.min(112, 860 / n), r = n > 4 ? 44 : 54, x0 = W / 2 - pas * (n - 1) / 2;
+    ordre.forEach(([c, rg], i) => {
+      const dernier = !finale && i === n - 1, pul = dernier ? 1 + 0.08 * Math.sin(t * 12) : 1;
+      rond(c, x0 + pas * rg, 392, r * pul, { bord: rg < 0.5 ? '#FFE14A' : dernier ? '#FF4FA3' : '#fff' });
+    });
+    txt('1st', x0 - 2, 392 + r + 34, 34, { c: '#FFE14A', bord: 10 });
+    if (!finale) txt('LAST', x0 + pas * (n - 1), 392 + r + 34, 34, { c: '#FF8CC4', bord: 10 });
+  }
+  if (!finale) {
+    // chrono 5..1 + restants
+    const um = t - (HOOK + MANCHE * k), sec = clamp(5 - Math.floor(um), 1, 5), fr = um - Math.floor(um), x = 128, y = 548, R = 62;
+    const pop = 1 + 0.16 * Math.max(0, 1 - fr * 5); void 0;
+    G.save(); G.translate(x, y); G.scale(pop, pop);
+    G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(0, 10, R + 20, 0, 7); G.fill(); G.beginPath(); G.arc(0, 0, R + 20, 0, 7); G.fill();
+    G.fillStyle = '#fff'; G.beginPath(); G.arc(0, 0, R + 10, 0, 7); G.fill();
+    G.fillStyle = sec === 1 ? '#FF4FA3' : '#7B3DFF'; G.beginPath(); G.arc(0, 0, R - 2, 0, 7); G.fill();
+    G.strokeStyle = '#2BF0E4'; G.lineWidth = 11; G.lineCap = 'round'; G.beginPath(); G.arc(0, 0, R + 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(1 - um / 5, 0.001, 1)); G.stroke();
+    G.fillStyle = '#fff'; G.font = '88px ArchivoBlack'; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText(String(sec), 0, 6);
+    G.restore();
+    puce(`ROUND ${k + 1}/${C.elims.length}`, 128, 678, 28, '#fff');
+    puce(`${nb} LEFT`, 940, 548, 44, '#2BF0E4', { s: der && t - der.t < 0.4 ? 1 + 0.3 * (1 - (t - der.t) / 0.4) : 1 });
+    // etiquette au-dessus du dernier (et du premier)
+    if (!coupe && ordre.length > 1) {
+      const [cd] = ordre[ordre.length - 1];
+      if (um > 1.6 && !(der && t - der.t < 1.5)) puce(`${noms[cd]} IS LAST!`, W / 2 + 12, 548, 40, '#FF8CC4', { s: rebond((um - 1.6) / 0.3) * (um > 4 ? 1.1 : 1) * (1 + 0.05 * Math.sin(t * 12)) });
+    }
+  } else if (!vict) {
+    const [a, b] = [C.ep.finale.perdant, C.ep.gagnant];
+    if (t > C.tFinale + 1.5 && t < C.tLigne - 0.85) puce(`${noms[a]} vs ${noms[b]}`, W / 2, 560, 62, '#2BF0E4', { s: rebond((t - C.tFinale - 1.5) / 0.35) });
+    if (t > C.tLigne - 0.85) txt('PHOTO FINISH!', W / 2, 570, 96, { s: rebond((t - (C.tLigne - 0.85)) / 0.3), rot: -0.04 });
+    for (const c of [a, b]) { const p = pos[c], [x1, y1] = ecran(V(p.x, p.y + RB + 0.7, p.z)); if (!coupe) puce(noms[c], x1, y1, 40, '#fff'); }
+  }
+  // tampon OUT : en haut, a la place de « IS LAST »
+  if (der && t - der.t < 1.5 && !vict) {
+    const dt = t - der.t, sc = rebond(dt / 0.3), tx = `${noms[der.c]} IS OUT!`, w = mesure(tx, 40) + 44, yy = finale ? 690 : 548;
+    puce(tx, W / 2 + 46, yy, 40, '#FF4FA3', { c: '#fff', s: sc, rot: -0.02 });
+    rond(der.c, W / 2 + 46 - (w / 2 + 48) * sc, yy, 44 * sc);
+  }
+  if (vict) {
+    const dt = t - C.tVict, g = C.ep.gagnant;
+    if (dt < 2.9) { txt(noms[g], W / 2, 290, 150, { c: '#FFE14A', s: rebond(dt / 0.35) }); txt('WINS!', W / 2, 450, 150, { s: rebond((dt - 0.12) / 0.35) }); }
+    else { txt('WHO FELL', W / 2, 290, 128, { s: rebond((dt - 2.9) / 0.35) }); txt('FIRST?', W / 2, 440, 150, { c: '#FFE14A', s: rebond((dt - 3.0) / 0.35) }); puce('COMMENT!', W / 2, 590, 60, '#2BF0E4', { s: rebond((dt - 3.3) / 0.35) * (1 + 0.04 * Math.sin(t * 9)), rot: -0.03 }); }
+    if (dt > 1.4) {
+      const sc = rebond((dt - 1.4) / 0.35) * (1 + 0.045 * Math.sin(t * 8));
+      G.save(); G.translate(W / 2, 1300); G.scale(sc, sc);
+      G.fillStyle = '#1B0F4A'; G.beginPath(); G.roundRect(-330, -84, 660, 190, 95); G.fill();
+      G.fillStyle = '#7B3DFF'; G.beginPath(); G.roundRect(-318, -84, 636, 156, 78); G.fill();
+      G.fillStyle = '#fff'; G.font = '104px ArchivoBlack'; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText('FOLLOW', 0, 2);
+      G.restore();
+      puce('FOR RACE 2!', W / 2, 1462, 56, '#FFE14A', { s: rebond((dt - 1.6) / 0.35) });
+    }
+  }
+}
+window.imageJeu = (t, o = {}) => {
+  const tt = o.couverture ? HOOK + 3.4 : t;
+  const e = majCourse(tt, o);
+  renderer.render(C.scene, C.cam);
+  G.drawImage(canvas, 0, 0);
+  hudCourse(tt, e, o);
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+};
+
 (async () => {
-  await Promise.all([...['us', 'br', 'in', 'ng', 'de', 'au', 'fr', 'ca'].map(loadFlag), document.fonts.load('100px ArchivoBlack')]);
+  const codes = new Set(['us', 'br', 'in', 'ng', 'de', 'au', 'fr', 'ca']);
+  let ep = null;
+  if (QS.get('ep')) { ep = await (await fetch(`episodes/${QS.get('ep')}.json`)).json(); ep.pays.forEach((p) => codes.add(p[0])); }
+  await Promise.all([...[...codes].map(loadFlag), document.fonts.load('100px ArchivoBlack')]);
+  if (ep) { initCourse(ep); construireCourse(); }
   window.pret = true;
 })();
