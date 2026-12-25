@@ -1,44 +1,6 @@
 {
   "next_idea": 7,
   "scheduled": {
-    "2026-12-10T22": {
-      "title": "Holiday Shrimp Cocktail Wreath",
-      "idea": "Holiday Shrimp Cocktail Wreath",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a474658820f770bbe3222",
-      "reel_post_id": "6b1a47d158820f770bbe3299",
-      "reel": "17 h 30"
-    },
-    "2026-12-10T23": {
-      "title": "Holiday Shrimp Cocktail Wreath",
-      "idea": "Holiday Shrimp Cocktail Wreath",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a474658820f770bbe3222",
-      "reel_post_id": "6b1a47d158820f770bbe3299",
-      "reel": "17 h 30"
-    },
-    "2026-12-11T00": {
-      "title": "Gingerbread Hot Chocolate",
-      "idea": "Gingerbread Hot Chocolate",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1b375956caa6ba887124eb"
-    },
-    "2026-12-11T01": {
-      "title": "Maple Pecan Sticky Buns",
-      "idea": "Maple Pecan Sticky Buns",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1a4786103621bd2cb32c72",
-      "reel_post_id": "6b1a47e79888eb5843a9dff8",
-      "reel": "20 h 30"
-    },
     "2026-12-11T02": {
       "title": "Holiday Bacon Wrapped Dates",
       "idea": "Holiday Bacon Wrapped Dates",
@@ -1544,9 +1506,49 @@
       "theme": "christmas",
       "style": "bande",
       "zernio_post_id": "6b2d8fb8a1b774f6f02ff2db"
+    },
+    "2026-12-25T22": {
+      "title": "Holiday Stuffed Pork Tenderloin",
+      "idea": "Holiday Stuffed Pork Tenderloin",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2dd94ffd84c88a727c8f55",
+      "reel_post_id": "6b2dd9be283b775f2550dd63",
+      "reel": "17 h 30"
+    },
+    "2026-12-25T23": {
+      "title": "Old-Fashioned Creamy Potato Soup",
+      "idea": "Old-Fashioned Potato Soup",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2dd970fd84c88a727c8fd1"
+    },
+    "2026-12-26T01": {
+      "title": "Creamy Sweet Potato Casserole",
+      "idea": "Sweet Potato Casserole with Pecan Topping",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "christmas",
+      "style": "glam",
+      "zernio_post_id": "6b2dd9906eb816863b5bc29b",
+      "reel_post_id": "6b2dd9ce1f5a000c48c976a9",
+      "reel": "20 h 30"
+    },
+    "2026-12-26T02": {
+      "title": "Christmas Puppy Chow",
+      "idea": "Christmas Puppy Chow",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "christmas",
+      "style": "bande",
+      "zernio_post_id": "6b2dd9b0fd84c88a727c90e0"
     }
   },
-  "next_idea_christmas": 198,
-  "next_idea_prio": 99,
-  "compte_prio": 164
+  "next_idea_christmas": 200,
+  "next_idea_prio": 101,
+  "compte_prio": 168
 }
