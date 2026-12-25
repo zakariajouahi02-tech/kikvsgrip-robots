@@ -14,16 +14,16 @@ M = P.M
 W, H = 1920, 1080          # dessinee en 1920x1080 puis reduite
 
 
-def main(out):
+def main(out, code="GR", pilule="YOUR FLAG DISAPPEARS!"):
     f = M.fond().convert("RGB").resize((W, round(1920 * W / 1080)), Image.LANCZOS)
     y = (f.height - H) // 2
     img = f.crop((0, y, W, y + H)).convert("RGBA")
     d = ImageDraw.Draw(img)
     # gauche : le titre
     M.texte(img, (520, 150), "10 RULES", 250, P.YEL, ep=22)
-    P.pilule(img, 520, 370, [("YOUR FLAG DISAPPEARS!", 76, P.BLACK)], 980, 130)
+    P.pilule(img, 520, 370, [(pilule, 76, P.BLACK)], 980, 130)
     # milieu : drapeau qui se defait -> drapeau vide
-    fl = P.drapeau_pixels("GR", 600, 420)
+    fl = P.drapeau_pixels(code, 600, 420)
     img.paste(fl, (50, 500), fl)
     vide = P.drapeau_vide(380, 280)
     img.paste(vide, (800, 560), vide)
@@ -40,4 +40,4 @@ def main(out):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1])
+    main(*sys.argv[1:4])   # sortie [code pays] [texte de la pilule] : variantes pour le test A/B
