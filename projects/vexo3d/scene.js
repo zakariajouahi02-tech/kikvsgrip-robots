@@ -1322,6 +1322,7 @@ async function initVF(ep) {
     EVTS.push({ t: it.t0, nom: 'transition', gain: 0.6 }); PAROLES.push({ t: it.t0 + 0.12, ligne: it.q, fin: it.t0 + 0.12 + ep.dvoix[it.q] / T });
     if (!it.final) { { const n = Math.max(3, Math.round(it.pense) - 1), pas = (it.pense - 1.1) / n; for (let i = 0; i < n; i++) EVTS.push({ t: it.t0 + 1.0 + i * pas, nom: i === n - 1 ? 'tic_final' : 'tic', gain: 0.4 }); } EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
     else EVTS.push({ t: it.t0 + 2.4, nom: 'cta' });
+    if (k === 5) EVTS.push({ t: it.t0 + 0.4, nom: 'cta', gain: 0.7 });
   }
   DUREE = Math.round(t * 30) / 30; OUT = ep.items.at(-1).t0; RETOUR = DUREE - 0.6;
   window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tempo: ep.tempo };
@@ -1363,7 +1364,8 @@ function imageVF(t, o = {}) {
   if (rev) { const s = rebond(tr / 0.25); // verdict
     puce(it.faux ? 'FAKE!' : 'REAL!', 300, 520, 120, it.faux ? '#E01E37' : '#12B76A', { s, rot: -0.12 });
     if (it.faux && tr > 0.5) puce(it.raison, 540, 1175, taille(it.raison, 70, 820), '#0B0B2E', { s: rebond((tr - 0.5) / 0.25) }); }
-  if (it.final && k >= 0 && ts > 2.4) { puce('COMMENT', 540, 1180, 84, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); if (ts > 2.9) puce('SUBSCRIBE', 330, 1745, 56, '#FF0000', { s: rebond((ts - 2.9) / 0.3) }); }
+  if (it.final && k >= 0 && ts > 2.4) { puce('COMMENT', 540, 1180, 84, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); }
+  if (k === 5 && !rev && ts > 0.4 && ts < 3.6) puce('SUBSCRIBE IF YOU GOT 5/5!', 540, 1180, 58, '#FF0000', { s: rebond((ts - 0.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) * clamp((3.6 - ts) / 0.2) }); // au milieu : on engage
   // grille des niveaux : EASY 1-3, MEDIUM 4-6, HARD 7-9, IMPOSSIBLE 10
   const NIV = [['EASY', 0, 60, 1290], ['MEDIUM', 3, 500, 1290], ['HARD', 6, 60, 1500], ['IMPOSSIBLE', 9, 500, 1500]], cur = k < 0 ? 0 : Math.floor(k / 3);
   g2.textBaseline = 'middle';
