@@ -70,7 +70,7 @@ def couverture():
         c.set_source_rgba(1, 1, 1, random.uniform(0.2, 0.8))
         c.arc(random.uniform(0, w), random.uniform(0, h * 0.45), random.uniform(1, 3), 0, 2 * math.pi); c.fill()
     # piste en perspective
-    hz, vx = 470, w / 2
+    hz, vx = 420, w / 2  # tout le contenu dans la bande 150-774 (ordi) : Facebook coupe le haut et le bas
     c.move_to(vx - 60, hz); c.line_to(vx + 60, hz); c.line_to(w + 300, h); c.line_to(-300, h); c.close_path()
     pg = cairo.LinearGradient(0, hz, 0, h)
     pg.add_color_stop_rgb(0, *rk.lerp(TURQ, NUIT, 0.5)); pg.add_color_stop_rgb(1, *rk.lerp(TURQ, WHITE, 0.1))
@@ -82,20 +82,20 @@ def couverture():
         y = hz + (h - hz) * (k / 9) ** 1.6
         c.set_source_rgba(1, 1, 1, 0.12); c.set_line_width(2 + k)
         c.move_to(0, y); c.line_to(w, y); c.stroke()
-    # countryballs qui foncent (petits au loin, gros devant)
-    balles = [("JP", 700, 520, 34), ("BR", 940, 525, 36), ("KE", 600, 580, 50), ("CA", 1060, 590, 52),
-              ("NG", 470, 680, 78), ("IN", 1190, 690, 80), ("MX", 300, 815, 105), ("FR", 1360, 820, 108)]
+    # countryballs : le plus peuple de chaque continent (gauche, demande de Zak) + ceux de droite gardes
+    # AU Oceanie, DE Europe, NG Afrique, US Amerique du Nord ; droite : BR, CA, IN, FR
+    balles = [("AU", 690, 470, 30), ("BR", 950, 472, 32), ("DE", 560, 520, 44), ("CA", 1080, 525, 46),
+              ("NG", 420, 600, 66), ("IN", 1220, 605, 68), ("US", 250, 665, 82), ("FR", 1390, 668, 84)]
     for code, x, y, r in balles:
         c.set_source_rgba(1, 1, 1, 0.35); c.set_line_width(5)
         for d in (1, 2, 3):
             c.move_to(x - r - 14 * d, y - r * 0.4 + d * 10); c.line_to(x - r - 14 * d - r * 0.8, y - r * 0.4 + d * 10); c.stroke()
         countryball(c, code, x, y, r, regard=0.6)
     # VEXO au centre qui grimace et salue
-    vexo.vexo(c, vx, 700, 0.62, "salut", t=0.3, accent=VIOLET, humeur="grimace")
+    vexo.vexo(c, vx, 620, 0.42, "salut", t=0.3, accent=VIOLET, humeur="grimace")
     # titre
-    texte(c, "FLAG GAMES", vx, 150, 150, WHITE, TITLE, stroke=16)
-    rk.pastille(c, "COUNTRYBALLS  ·  RACES  ·  QUIZZES", vx, 270, 40, TURQ, INK, padx=30)
-    texte(c, "A NEW GAME EVERY DAY WITH VEXO", vx, 345, 36, WHITE, BODY, stroke=6)
+    texte(c, "FLAG GAMES", vx, 222, 118, WHITE, TITLE, stroke=14)
+    rk.pastille(c, "COUNTRYBALLS  ·  RACES  ·  QUIZZES  ·  WITH VEXO", vx, 318, 32, TURQ, INK, padx=26)
     p = os.path.join(OUT, "_c.png"); s.write_to_png(p)
     out = os.path.join(OUT, "sarang_couverture.jpg")
     Image.open(p).convert("RGB").save(out, quality=92); os.remove(p)
