@@ -1,0 +1,156 @@
+{
+ "nom": "vexo-ep06-realfake",
+ "style": "vraifaux",
+ "tempo": 1.15,
+ "intro": 3.3,
+ "dvoix": [
+  3.63,
+  0.91,
+  0.91,
+  0.84,
+  0.76,
+  0.68,
+  0.84,
+  0.84,
+  0.91,
+  1.15,
+  4.36,
+  2.27,
+  0.99,
+  3.0,
+  2.19,
+  2.12,
+  2.35
+ ],
+ "items": [
+  {
+   "code": "ca",
+   "nom": "CANADA",
+   "faux": {
+    "recolor": [
+     "#d52b1e",
+     "#1447d4"
+    ]
+   },
+   "raison": "THE LEAF IS RED",
+   "q": 1,
+   "v": 11,
+   "vue": [
+    -98,
+    56
+   ]
+  },
+  {
+   "code": "br",
+   "nom": "BRAZIL",
+   "q": 2,
+   "v": 12,
+   "vue": [
+    -52,
+    -10
+   ]
+  },
+  {
+   "code": "fr",
+   "nom": "FRANCE",
+   "faux": {
+    "miroir": true
+   },
+   "raison": "BLUE, WHITE, RED",
+   "q": 3,
+   "v": 13,
+   "vue": [
+    2,
+    46
+   ]
+  },
+  {
+   "code": "de",
+   "nom": "GERMANY",
+   "faux": {
+    "renverse": true
+   },
+   "raison": "BLACK GOES ON TOP",
+   "q": 4,
+   "v": 14,
+   "vue": [
+    10,
+    51
+   ]
+  },
+  {
+   "code": "it",
+   "nom": "ITALY",
+   "q": 5,
+   "v": 12,
+   "vue": [
+    12,
+    42
+   ]
+  },
+  {
+   "code": "se",
+   "nom": "SWEDEN",
+   "q": 6,
+   "v": 12,
+   "vue": [
+    16,
+    62
+   ]
+  },
+  {
+   "code": "pl",
+   "nom": "POLAND",
+   "faux": {
+    "renverse": true
+   },
+   "raison": "THAT'S INDONESIA",
+   "q": 7,
+   "v": 15,
+   "vue": [
+    19,
+    52
+   ]
+  },
+  {
+   "code": "ie",
+   "nom": "IRELAND",
+   "faux": {
+    "miroir": true
+   },
+   "raison": "THAT'S IVORY COAST",
+   "q": 8,
+   "v": 16,
+   "vue": [
+    -8,
+    53
+   ]
+  },
+  {
+   "code": "nl",
+   "nom": "NETHERLANDS",
+   "q": 9,
+   "v": 12,
+   "vue": [
+    5,
+    52
+   ]
+  },
+  {
+   "code": "ro",
+   "nom": "ROMANIA\u2026 OR CHAD?",
+   "final": true,
+   "q": 10,
+   "vue": [
+    25,
+    46
+   ]
+  }
+ ],
+ "pays": [
+  [
+   "ca",
+   "CANADA"
+  ]
+ ]
+}

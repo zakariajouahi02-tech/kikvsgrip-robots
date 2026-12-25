@@ -428,6 +428,7 @@ function initEpisode(ep) {
   if (ep.style === 'grille') return initGrille(ep);
   if (ep.style === 'son') return initSon(ep);
   if (ep.style === 'carte') return initCarte(ep);
+  if (ep.style === 'vraifaux') return initVF(ep);
   EP = ep; EP.voix = EP.voix.map((d) => d / 1.08); NM = EP.manches.length;
   if (EP.direct) { // pas d'intro : la regle des la premiere image, premiere chute avant 4 s, balles plus grosses
     HOOK = 0; RB = 1.22;
@@ -626,6 +627,7 @@ window.imageJeu = (t, o = {}) => {
   if (EP.style === 'grille') return imageGrilleT(t, o);
   if (EP.style === 'son') return imageSon(t, o);
   if (EP.style === 'carte') return imageCarte(t, o);
+  if (EP.style === 'vraifaux') return imageVF(t, o);
   if (!J) construireJeu();
   majJeu(t);
   renderer.render(J.scene, J.cam);
@@ -1303,6 +1305,77 @@ window.couvertureGlobe = async (o = {}) => {
   }
   return sortie.toDataURL('image/jpeg', 0.94);
 };
+// ---------- jeu « vrai ou faux drapeau » : globe 3D derriere, carte-drapeau 3D qui se retourne, barre de temps, grille des niveaux ----------
+let VF = null;
+async function initVF(ep) {
+  EP = ep;
+  const charge = (src) => new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = src; });
+  const toile = (im, f = {}) => { const c = document.createElement('canvas'); c.width = 1280; c.height = 960; const g = c.getContext('2d'); if (f.miroir) { g.translate(1280, 0); g.scale(-1, 1); } if (f.renverse) { g.translate(0, 960); g.scale(1, -1); } g.drawImage(im, 0, 0, 1280, 960); g.setTransform(1, 0, 0, 1, 0, 0);
+    const br = g.createLinearGradient(0, 0, 1280, 960); br.addColorStop(0, 'rgba(255,255,255,0.2)'); br.addColorStop(0.45, 'rgba(255,255,255,0)'); br.addColorStop(1, 'rgba(0,0,30,0.14)'); g.fillStyle = br; g.fillRect(0, 0, 1280, 960);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return { c, t }; };
+  let t = ep.intro; const T = ep.tempo ?? 1;
+  PAROLES = [{ t: 0.05, ligne: 0, fin: 0.05 + ep.dvoix[0] / T }]; EVTS = [{ t: 0, nom: 'apparition' }];
+  for (const [k, it] of ep.items.entries()) {
+    const url = `node_modules/flag-icons/flags/4x3/${it.code}.svg`, vrai = await charge(url); it.vrai = toile(vrai); it.montre = it.vrai;
+    if (it.faux) { let im = vrai; if (it.faux.recolor) { const txt0 = await (await fetch(url)).text(); im = await charge(URL.createObjectURL(new Blob([txt0.split(it.faux.recolor[0]).join(it.faux.recolor[1])], { type: 'image/svg+xml' }))); } it.montre = toile(im, it.faux); }
+    it.t0 = t; it.pense = it.final ? ep.dvoix[it.q] / T + 0.9 : 2.1; it.rev = it.final ? 0 : it.faux ? Math.max(1.9, ep.dvoix[it.v] / T + 0.25) : 1.25; it.t1 = t + it.pense; t += it.pense + it.rev; it.fin = t;
+    EVTS.push({ t: it.t0, nom: 'transition', gain: 0.6 }); PAROLES.push({ t: it.t0 + 0.12, ligne: it.q, fin: it.t0 + 0.12 + ep.dvoix[it.q] / T });
+    if (!it.final) { for (let i = 0; i < 3; i++) EVTS.push({ t: it.t0 + 1.0 + i * 0.36, nom: i === 2 ? 'tic_final' : 'tic', gain: 0.4 }); EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
+    else EVTS.push({ t: it.t0 + 2.4, nom: 'cta' });
+  }
+  DUREE = Math.round(t * 30) / 30; OUT = ep.items.at(-1).t0; RETOUR = DUREE - 0.6;
+  window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tempo: ep.tempo };
+  VF = { tex: await globeTex() };
+}
+function construireVF() {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x040818);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2a6a, 1.15));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.2); cle.position.set(-5, 7, 10); scene.add(cle);
+  const pivot = new THREE.Group(), terre = new THREE.Mesh(new THREE.SphereGeometry(10.5, 128, 96), new THREE.MeshStandardMaterial({ map: VF.tex, roughness: 0.85 })); pivot.add(terre); pivot.position.set(1.2, -1.2, -13.5); scene.add(pivot);
+  const carte = new THREE.Group(); carte.add(new THREE.Mesh(new RoundedBoxGeometry(3.86, 2.96, 0.16, 6, 0.09), toy(0xffffff, { roughness: 0.35 })));
+  const mk = (z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.7), new THREE.MeshBasicMaterial({ toneMapped: false })); m.position.z = z; m.rotation.y = ry; carte.add(m); return m; };
+  const devant = mk(0.085, 0), dos = mk(-0.085, Math.PI); carte.position.set(-0.05, 1.15, 0); scene.add(carte);
+  const mkV = (o) => { const v = vexo(o); v.children[0].visible = false; v.position.set(1.85, -4.3, 0); v.scale.setScalar(0.4); v.rotation.y = -0.2; scene.add(v); return v; };
+  const poses = { repos: mkV({ humeur: 'normal', mainD: V(-0.95, 1.0, 0.35), mainG: V(1.05, 2.4, 0.35), doigtG: true, tete: [-0.05, 0.25, 0.05] }), joie: mkV({ humeur: 'content', mainD: V(-1.1, 2.5, 0.25), mainG: V(1.1, 2.5, 0.25), tete: [-0.1, 0.15, 0] }), wow: mkV({ humeur: 'wow', mainD: V(-1.25, 2.55, 0.3), mainG: V(1.05, 1.0, 0.35), tete: [-0.05, -0.1, 0.04] }) };
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 200); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
+  Object.assign(VF, { scene, cam, pivot, terre, carte, devant, dos, poses, bouches: { normal: visageTex('normal'), parle: visageTex('parle') } });
+}
+function imageVF(t, o = {}) {
+  if (!VF.scene) construireVF();
+  const { scene, cam, pivot, terre, carte, devant, dos, poses, bouches } = VF, items = EP.items;
+  if (o.couverture) t = items[0].t0 + 1.3;
+  const k = t < EP.intro ? -1 : Math.min(items.length - 1, items.findLastIndex((it) => t >= it.t0)), it = items[Math.max(0, k)], ts = t - it.t0, rev = k >= 0 && !it.final && t >= it.t1, tr = t - it.t1;
+  { const a = it.vue, b = k > 0 ? items[k - 1].vue : [a[0] - 40, a[1]], e = k < 0 ? 1 : lisse(ts / 0.7), lon = b[0] + (a[0] - b[0]) * e + (k < 0 ? (t - EP.intro) * 10 : 0), lat = b[1] + (a[1] - b[1]) * e; terre.rotation.y = -(lon + 90) * Math.PI / 180; pivot.rotation.x = lat * Math.PI / 180; }
+  const entree = k < 0 ? rebond(t / 0.4) : rebond(ts / 0.3), tour = rev && it.faux ? lisse(tr / 0.55) : 0;
+  devant.material.map = it.montre.t; dos.material.map = it.vrai.t; devant.material.needsUpdate = dos.material.needsUpdate = true;
+  carte.rotation.set(-0.04, 0.2 + Math.PI * tour + (k >= 0 && !rev ? 0.05 * Math.sin(ts * 3) : 0), 0.03 * (1 - tour)); carte.scale.setScalar(entree * (rev && !it.faux ? 1 + 0.06 * Math.sin(Math.min(1, tr / 0.3) * Math.PI) : 1));
+  const pa = PAROLES.find((p) => t >= p.t && t < p.fin), pose = rev ? (it.faux ? 'wow' : 'joie') : 'repos';
+  for (const [nm, p] of Object.entries(poses)) { p.visible = nm === pose; p.position.y = -4.3 + 0.05 * Math.sin(t * 3.1); if (nm === 'repos') p.userData.vis.material.map = pa && Math.floor(t * 9) % 2 ? bouches.parle : bouches.normal; }
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  { const vg = g2.createRadialGradient(540, 900, 520, 540, 900, 1250); vg.addColorStop(0, 'rgba(2,4,20,0)'); vg.addColorStop(1, 'rgba(2,4,20,0.7)'); g2.fillStyle = vg; g2.fillRect(0, 0, W, H); const hb = g2.createLinearGradient(0, 0, 0, 480); hb.addColorStop(0, 'rgba(2,4,20,0.85)'); hb.addColorStop(1, 'rgba(2,4,20,0)'); g2.fillStyle = hb; g2.fillRect(0, 0, W, 480); }
+  const taille = (s, px, max) => { g2.font = `${px}px ArchivoBlack`; const w = g2.measureText(s).width * 1.04; return w > max ? px * max / w : px; };
+  g2.font = '104px ArchivoBlack'; { const a = 'REAL OR ', b = 'FAKE?', w1 = g2.measureText(a).width, w2 = g2.measureText(b).width, x0 = 540 - (w1 + w2) / 2; txt(a, x0, 175, 104, { align: 'left' }); txt(b, x0 + w1, 175, 104, { align: 'left', c: '#FFE600' }); }
+  if (k < 0) puce('SOME FLAGS ARE LYING…', 540, 330, 62, '#E01E37', { s: rebond((t - 0.5) / 0.3), rot: -0.02 });
+  else puce(it.nom, 540, 330, taille(it.nom, 80, 760), '#0B0B2E', { s: rebond(ts / 0.25) });
+  { const x = 150, y = 1058, w = 780, f = k < 0 ? 0 : it.final ? 1 : clamp(ts / it.pense); g2.fillStyle = '#0B0B1E'; g2.beginPath(); g2.roundRect(x - 8, y - 8, w + 16, 52, 26); g2.fill(); g2.fillStyle = '#2A2D3A'; g2.beginPath(); g2.roundRect(x, y, w, 36, 18); g2.fill(); if (f > 0.02) { g2.fillStyle = rev ? (it.faux ? '#FF2A3C' : '#3DFF8A') : '#FFE600'; g2.beginPath(); g2.roundRect(x, y, w * f, 36, 18); g2.fill(); } }
+  if (rev) { const s = rebond(tr / 0.25); // verdict
+    puce(it.faux ? 'FAKE!' : 'REAL!', 300, 520, 120, it.faux ? '#E01E37' : '#12B76A', { s, rot: -0.12 });
+    if (it.faux && tr > 0.5) puce(it.raison, 540, 1175, taille(it.raison, 70, 820), '#0B0B2E', { s: rebond((tr - 0.5) / 0.25) }); }
+  if (it.final && k >= 0 && ts > 2.4) { puce('COMMENT', 540, 1180, 84, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); if (ts > 2.9) puce('SUBSCRIBE', 330, 1745, 56, '#FF0000', { s: rebond((ts - 2.9) / 0.3) }); }
+  // grille des niveaux : EASY 1-3, MEDIUM 4-6, HARD 7-9, IMPOSSIBLE 10
+  const NIV = [['EASY', 0, 60, 1290], ['MEDIUM', 3, 500, 1290], ['HARD', 6, 60, 1500], ['IMPOSSIBLE', 9, 500, 1500]], cur = k < 0 ? 0 : Math.floor(k / 3);
+  g2.textBaseline = 'middle';
+  NIV.forEach(([nom, d, x0, y0], n) => { g2.font = '40px ArchivoBlack'; g2.textAlign = 'left'; g2.lineWidth = 9; g2.strokeStyle = '#0B0B1E'; g2.strokeText(nom, x0, y0); g2.fillStyle = n === cur ? '#FFE600' : '#AEB4C6'; g2.fillText(nom, x0, y0);
+    for (let i = d; i < Math.min(d + 3, items.length); i++) { const x = x0 + (i - d) * 138, y = y0 + 36, q = items[i], fait = i < k || (i === k && rev), ici = i === k && !fait;
+      g2.fillStyle = fait ? (q.faux ? '#FF2A3C' : '#3DFF8A') : ici ? '#FFE600' : '#E9ECF5'; g2.beginPath(); g2.roundRect(x - 6, y - 6, 132, 102, 16); g2.fill();
+      g2.fillStyle = '#0B0F2C'; g2.beginPath(); g2.roundRect(x, y, 120, 90, 11); g2.fill();
+      if (fait) { g2.save(); g2.beginPath(); g2.roundRect(x, y, 120, 90, 11); g2.clip(); g2.drawImage(q.vrai.c, x, y, 120, 90); g2.restore(); }
+      else { g2.font = '54px ArchivoBlack'; g2.textAlign = 'center'; g2.fillStyle = ici ? '#FFE600' : '#7E86A6'; g2.fillText(ici ? '?' : String(i + 1), x + 60, y + 49); } } });
+  g2.textBaseline = 'alphabetic';
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+}
 const QS = new URLSearchParams(location.search);
 (async () => {
   const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();
