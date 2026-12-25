@@ -12,4 +12,6 @@ Règles : aucun pays de `pays_exclus` (`robot/config.json`), aucun écusson, dra
 - `jeu.py` + `episodes/<ep>.json` : reels complets. `python3 jeu.py race01 stills 0 6.5 8.3 c` (planche, `c` = couverture), `python3 jeu.py race01` (vidéo + couverture, environ 12 minutes sur 2 cœurs). Voix : `voix/<ep>/NN.mp3` (Adam, vidIQ, une tâche `scriptLines` = 14 crédits). Son : profil `core/audio/profils/ballia.json`.
 - Jeu 1, Flag Race « LAST PLACE FALLS » : la piste se casse derrière le peloton, le dernier est catapulté toutes les 5 s, finale à deux avec photo-finish. Tout se règle dans le JSON (`ordres` = classement à chaque instant, `elims`, `gagnant`, `finale`, `voix`).
 
-État (25 déc. 2026) : `race01` rendu (44,5 s), copie pour Facebook dans `recettes/a-publier/ballia-race01.*`.
+- Jeu 2, Find the Real Flag (`"jeu": "vrai"`) : 3 balles sur 3 socles, une seule a le vrai drapeau, 5 s puis les deux faux tombent dans le plateau. Faux drapeaux dans la table `FAUX` de `scene.js` (bandes `h` ou `v`, mêmes teintes que le vrai fichier). Le vrai drapeau d'un autre pays peut servir de piège (ex. `ci` contre `ie`).
+
+État (25 déc. 2026) : `race01` (44,5 s) programmé le 26 déc. 7 h; `real01` (45,1 s) rendu. Copies pour Facebook dans `recettes/a-publier/ballia-*`.

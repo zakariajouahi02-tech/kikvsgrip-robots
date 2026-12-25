@@ -1,0 +1,22 @@
+{
+ "nom": "ballia-real01",
+ "jeu": "vrai",
+ "manches": [
+  {"nom": "GERMANY", "options": ["de-inverse", "de", "de-melange"], "bon": 1},
+  {"nom": "FRANCE", "options": ["fr", "fr-inverse", "fr-melange"], "bon": 0},
+  {"nom": "ITALY", "options": ["it-melange", "it-inverse", "it"], "bon": 2},
+  {"nom": "BELGIUM", "options": ["be", "be-melange", "be-inverse"], "bon": 0},
+  {"nom": "NETHERLANDS", "options": ["nl-melange", "nl-decale", "nl"], "bon": 2},
+  {"nom": "IRELAND", "options": ["ci", "ie", "ie-melange"], "bon": 1}
+ ],
+ "voix": [
+  {"t": 0.1, "texte": "Two fakes, one real. Can you get six out of six?"},
+  {"t": 2.6, "texte": "Which one is Germany?"}, {"t": 7.5, "texte": "It's B!"},
+  {"t": 8.8, "texte": "Which one is France?"}, {"t": 13.7, "texte": "It's A!"},
+  {"t": 15.0, "texte": "Which one is Italy?"}, {"t": 19.9, "texte": "It's C!"},
+  {"t": 21.2, "texte": "Which one is Belgium?"}, {"t": 26.1, "texte": "It's A!"},
+  {"t": 27.4, "texte": "Which one is the Netherlands?"}, {"t": 32.3, "texte": "It's C!"},
+  {"t": 33.6, "texte": "Last one. Which one is Ireland?"}, {"t": 38.5, "texte": "It's B!"},
+  {"t": 39.9, "texte": "One fake is a real country. Which one? Follow VEXO!"}
+ ]
+}

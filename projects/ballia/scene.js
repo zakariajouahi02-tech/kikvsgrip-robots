@@ -42,12 +42,16 @@ function loadFlag(code) {
 }
 // faux drapeaux du jeu « Find the Real Flag » : bandes simples dessinees a part (le vrai fichier n'est jamais touche)
 const FAUX = {
-  'de-inverse': ['#FFCE00', '#DD0000', '#000000'],
-  'de-melange': ['#000000', '#FFCE00', '#DD0000'],
+  'de-inverse': ['h', '#ffce00', '#dd0000', '#000001'], 'de-melange': ['h', '#000001', '#ffce00', '#dd0000'],
+  'fr-inverse': ['v', '#ce1126', '#ffffff', '#002654'], 'fr-melange': ['v', '#002654', '#ce1126', '#ffffff'],
+  'it-inverse': ['v', '#ce2b37', '#ffffff', '#009246'], 'it-melange': ['v', '#009246', '#ce2b37', '#ffffff'],
+  'be-inverse': ['v', '#f31830', '#ffd90c', '#000001'], 'be-melange': ['v', '#000001', '#f31830', '#ffd90c'],
+  'nl-melange': ['h', '#21468b', '#ae1c28', '#ffffff'], 'nl-decale': ['h', '#ffffff', '#ae1c28', '#21468b'],
+  'ie-melange': ['v', '#169b62', '#ff883e', '#ffffff'],
 };
 function flagTex(code) {
   return canvasTex(768, 768, (g, w, h) => {
-    if (FAUX[code]) FAUX[code].forEach((c, i) => { g.fillStyle = c; g.fillRect(0, i * h / 3, w, h / 3 + 1); });
+    if (FAUX[code]) FAUX[code].slice(1).forEach((c, i) => { g.fillStyle = c; if (FAUX[code][0] === 'h') g.fillRect(0, i * h / 3, w, h / 3 + 1); else g.fillRect(i * w / 3, 0, w / 3 + 1, h); });
     else g.drawImage(IMG[code], 0, 0, w, h);
   });
 }
@@ -771,20 +775,190 @@ function hudCourse(t, e, o = {}) {
     }
   }
 }
-window.imageJeu = (t, o = {}) => {
+function imageCourse(t, o = {}) {
   const tt = o.couverture ? HOOK + 3.4 : t;
   const e = majCourse(tt, o);
   renderer.render(C.scene, C.cam);
   G.drawImage(canvas, 0, 0);
   hudCourse(tt, e, o);
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
-};
+}
+
+
+// =====================================================================
+// JEU 2 : FIND THE REAL FLAG (3 balles sur 3 socles, une seule a le vrai drapeau, 5 s pour trouver)
+// =====================================================================
+const ACC = 2.5, PER = 6.2, PENSE = 5.0, RV = 1.12, XS = [-2.9, 0, 2.9], HS = [1.5, 2.0, 1.5];
+let R = null;
+function initVrai(ep) {
+  const n = ep.manches.length, tFin = ACC + PER * n, duree = tFin + 5.4;
+  const evts = [{ t: 0, nom: 'apparition' }];
+  ep.manches.forEach((m, r) => {
+    const t0 = ACC + PER * r;
+    if (r) evts.push({ t: t0, nom: 'transition', gain: 0.7 });
+    for (let j = 0; j < 5; j++) evts.push({ t: t0 + j, nom: j === 4 ? 'tic_final' : 'tic', gain: 0.7 });
+    evts.push({ t: t0 + PENSE, nom: 'bonne_reponse' }, { t: t0 + PENSE + 0.05, nom: 'elimination', gain: 0.6 });
+  });
+  evts.push({ t: tFin + 0.1, nom: 'victoire', gain: 0.8 }, { t: tFin + 1.5, nom: 'cta' });
+  R = { ep, n, tFin, duree };
+  window.jeuInfo = { nom: ep.nom, duree, evenements: evts, paroles: ep.voix.map((v, i) => ({ t: v.t, ligne: i + 1 })), tempo: ep.tempo ?? 1.1, musique: ep.musique ?? 0.34 };
+}
+function construireVrai() {
+  const scene = new THREE.Scene();
+  ciel(scene, { fog: [50, 170], soleil: [5, 16, 12], ombre: 2048 });
+  const dessus = canvasTex(1024, 1024, (g, w) => {
+    for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#5B22DE' : '#7B3DFF'; g.beginPath(); g.moveTo(512, 512); g.arc(512, 512, 512, i * Math.PI / 8, (i + 1) * Math.PI / 8); g.fill(); }
+    g.strokeStyle = '#2BF0E4'; g.lineWidth = 34; g.beginPath(); g.arc(512, 512, 490, 0, 7); g.stroke();
+    g.strokeStyle = '#fff'; g.lineWidth = 12; g.beginPath(); g.arc(512, 512, 440, 0, 7); g.stroke();
+  });
+  const RP = 9.4;
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(RP, RP * 0.92, 1.0, 96), [toy(NUIT), toy(0xffffff, { map: dessus, roughness: 0.5 }), toy(NUIT)]); plat.position.y = -0.5; scene.add(plat);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(RP * 0.86, 7, 64), toy(NUIT, { roughness: 0.7, clearcoat: 0 })); cone.rotation.x = Math.PI; cone.position.y = -4.5; scene.add(cone);
+  const socles = ['A', 'B', 'C'].map((lettre, j) => {
+    const lt = canvasTex(1536, 256, (g) => { g.fillStyle = '#19D8E6'; g.fillRect(0, 0, 1536, 256); g.fillStyle = '#fff'; g.fillRect(0, 0, 1536, 26); g.fillStyle = '#1B0F4A'; g.font = '200px ArchivoBlack'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lettre, 0, 150); g.fillText(lettre, 1536, 150); });
+    const so = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.32, HS[j], 48), [toy(0xffffff, { map: lt, roughness: 0.4 }), toy(JAUNE), toy(TURQ)]);
+    scene.add(so); return so;
+  });
+  const trous = XS.map((x, j) => { const q = new THREE.Mesh(new THREE.CircleGeometry(1.34, 40), new THREE.MeshBasicMaterial({ color: 0x120A33 })); q.rotation.x = -Math.PI / 2; q.position.set(x, 0.012, -0.6 - Math.abs(x) * 0.12); q.userData.noShadow = true; scene.add(q); return q; });
+  const balles = R.ep.manches.map((m) => m.options.map((code, j) => {
+    const g = new THREE.Group();
+    const norm = ball(code, { r: RV, seg: 56, humeur: j === m.bon ? 'joie' : 'normal', regard: [(1 - j) * 0.45, 0.05] });
+    const peur = ball(code, { r: RV, seg: 56, humeur: 'peur', regard: [0, 0.6] });
+    g.add(norm, peur); g.visible = false; scene.add(g); return { g, norm, peur };
+  }));
+  const vx = {
+    cherche: vexo({ humeur: 'cherche', penche: 0.1, mainD: V(-1.5, 2.3, 0.5), mainG: V(1.5, 2.3, 0.5), tete: [0.08, 0, 0.05] }),
+    content: vexo({ humeur: 'content', penche: 0.08, mainD: V(-1.3, 3.2, 0.4), mainG: V(1.3, 3.2, 0.4), tete: [0.05, 0, 0] }),
+    clin: vexo({ humeur: 'clin', penche: 0.08, mainD: V(-1.35, 3.3, 0.4), mainG: V(1.3, 1.6, 0.6), tete: [0.06, 0, 0.08] }),
+  };
+  Object.values(vx).forEach((v) => scene.add(v));
+  const cols = [TURQ, JAUNE, 0xffffff, ROSE, VIOLET];
+  for (let i = 0; i < 15; i++) {
+    const k = (i + 0.5) / 15, p = V(-9, 3.6, -7).lerp(V(9, 3.6, -7), k); p.y -= Math.sin(k * Math.PI) * 1.1;
+    const sh = new THREE.Shape(); sh.moveTo(-0.34, 0); sh.lineTo(0.34, 0); sh.lineTo(0, -0.76); sh.closePath();
+    const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshLambertMaterial({ color: cols[i % cols.length], side: THREE.DoubleSide })); f.position.copy(p); scene.add(f);
+  }
+  for (const sx of [-1, 1]) { const mat = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 4.4, 16), toy(BLANC)); mat.position.set(sx * 9, 1.8, -7); scene.add(mat); const b = new THREE.Mesh(new THREE.SphereGeometry(0.5, 20, 16), toy(JAUNE)); b.position.set(sx * 9, 4.1, -7); scene.add(b); }
+  soleil(scene, 16, 34, -90, 15);
+  nuages(scene, [[-15, 12, -40, 2.8], [14, 15, -55, 3.4], [-2, 20, -80, 3.6], [-12, -6, -8, 3.0], [13, -7, -14, 3.2], [0, -11, -40, 4.6], [-20, 2, -30, 2.4]]);
+  const bl = [[-9.6, 2.2, -1, 1.6, TURQ], [9.8, 3.4, -4, 1.8, ROSE], [-10.5, 6.0, -12, 2.0, JAUNE], [10.6, 7.2, -14, 1.7, BLANC], [-7.5, 9.5, -16, 1.4, ROSE], [7.8, 10.5, -18, 1.5, TURQ]].map(([x, y, z, sc, c], i) => { const q = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 4, 0.18), toy(c)); q.position.set(x, y, z); q.scale.setScalar(sc); scene.add(q); return { q, y, i }; });
+  ile(scene, -16, 0, -34, 4.6, 0x19C6D8); ile(scene, 17, 3, -46, 5.4, 0xFF8FCB);
+  ombres(scene);
+  const cam = new THREE.PerspectiveCamera(44, W / H, 0.1, 400);
+  Object.assign(R, { scene, socles, trous, balles, vx, bl, cam });
+  C = { cam }; // pour ecran()
+}
+function majVrai(t, o = {}) {
+  const { scene, socles, trous, balles, vx, bl, cam, ep, n } = R;
+  const fin = t >= R.tFin;
+  const r = clamp(Math.floor((t - ACC) / PER), 0, n - 1), u = fin ? PER : t - (ACC + PER * r), m = ep.manches[r];
+  const rev = u >= PENSE, dr = u - PENSE;
+  const zs = (j) => -0.6 - Math.abs(XS[j]) * 0.12;
+  const P = [];
+  balles.forEach((mb, i) => mb.forEach((b, j) => {
+    b.g.visible = i === r;
+    if (i !== r) return;
+    const bon = j === m.bon;
+    let chute = !bon && rev ? Math.min(0, -0.2 * 0 - 15 * Math.max(0, dr - 0.12 - j * 0.05) ** 2) : 0;
+    let y = HS[j] + RV + chute, ecr = 0, rz = 0, ech = 1;
+    const entre = r > 0 && u < 0.7 ? 1 - rebond(clamp(u / 0.7 - j * 0.08)) : 0;
+    y += entre * 9;
+    if (!rev) y += Math.abs(Math.sin(t * 5 + j * 1.3)) * 0.18;
+    else if (bon) { const s = Math.abs(Math.sin(dr * 6.5)); y += s * 1.1 * Math.max(0.35, 1 - dr * 0.5); ech = 1 + 0.14 * rebond(dr / 0.3); rz = Math.sin(dr * 6.5) * 0.12; }
+    else rz = Math.sin(dr * 14) * 0.25;
+    b.norm.visible = !( !bon && rev); b.peur.visible = !bon && rev;
+    b.g.position.set(XS[j], y, zs(j)); b.g.scale.setScalar(ech); b.g.rotation.set(0.12, -XS[j] * 0.06, rz);
+    if (y < -8) b.g.visible = false;
+    socles[j].position.set(XS[j], HS[j] / 2 + chute, zs(j)); socles[j].visible = chute > -8;
+    trous[j].visible = chute < -0.3;
+    P[j] = { x: XS[j], y, z: zs(j), bon, chute };
+  }));
+  // VEXO
+  const hum = fin ? 'clin' : rev ? 'content' : 'cherche', bob = Math.sin(t * 2.6) * 0.18;
+  for (const [nom, v] of Object.entries(vx)) {
+    v.visible = nom === hum;
+    v.position.set(Math.sin(t * 0.9) * 0.9, 3.5 + bob + (rev && !fin ? 0.5 * Math.abs(Math.sin(dr * 6)) : 0), -4.4); v.scale.setScalar(o.couverture ? 1.25 : 1.1);
+    v.rotation.set(0, rev ? 0 : Math.sin(t * 1.6) * 0.38, Math.sin(t * 2.1) * 0.05);
+    if (fin) v.position.x = lerp(v.position.x, XS[m.bon], lisse((t - R.tFin) / 0.8));
+  }
+  bl.forEach(({ q, y, i }) => { q.position.y = y + Math.sin(t * 1.2 + i) * 0.5; q.rotation.set(t * 0.4 + i, t * 0.6 + i * 2, 0.2); });
+  // camera : avance pendant la reflexion, saute sur la bonne balle a la reponse
+  const av = fin ? 1 : clamp(u / PENSE);
+  let cx = 0.2 + 1.3 * Math.sin(t * 0.55), cy = 5.6 + 0.3 * Math.sin(t * 0.8), cz = 21.2 - 1.6 * av, vise = V(0, 6.0, 0), fov = 44;
+  if (t < ACC) { const a = lisse(t / ACC); cz = lerp(18.6, 21.2, a); cy = lerp(4.8, 5.6, a); }
+  if (rev && !fin) { const w = Math.sin(Math.PI * clamp(dr / (PER - PENSE))) ; vise.lerp(V(XS[m.bon], 5.6, 0), 0.5 * w); fov = 44 - 5 * w; }
+  if (fin) { const w = lisse((t - R.tFin) / 0.8); vise = V(lerp(XS[m.bon] * 0.5, XS[m.bon], w), lerp(6.0, 4.9, w), 0); cz = lerp(19.6, 24.5, w); cx = lerp(cx, XS[m.bon], w); }
+  if (o.couverture) { cx = 0.3; cy = 5.2; cz = 19.4; vise = V(0, 5.9, 0); fov = 44; }
+  const tr = rev && dr < 0.3 ? (0.3 - dr) * 0.4 : 0;
+  cam.position.set(cx + Math.sin(t * 90) * tr, cy + Math.sin(t * 71) * tr, cz); cam.fov = fov; cam.lookAt(vise); cam.rotateZ(0.02 * Math.sin(t * 0.7)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  return { r, u, m, rev, dr, fin, P };
+}
+function hudVrai(t, e, o = {}) {
+  const { r, u, m, rev, dr, fin, P } = e, n = R.n;
+  if (o.couverture) {
+    txt('ONLY ONE', W / 2, 240, 150); txt('IS REAL!', W / 2, 400, 170, { c: '#FFE14A' });
+    puce(`WHICH ONE IS ${m.nom}?`, W / 2, 560, 58, '#2BF0E4', { rot: -0.02 });
+    return;
+  }
+  if (t < ACC) { // accroche, complete des la premiere image
+    txt('2 FAKES.', W / 2, 290, 150); txt('1 REAL.', W / 2, 450, 176, { c: '#FFE14A', s: 1 + 0.04 * Math.sin(t * 9) });
+    puce('CAN YOU GET 6/6?', W / 2, 615, 64, '#2BF0E4', { rot: -0.03 });
+    return;
+  }
+  if (!fin) {
+    const a = 'ONLY ONE IS ', b = 'REAL!', px = 74, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2;
+    txt(a, x0, 250, px, { align: 'left' }); txt(b, x0 + wa, 250, px, { align: 'left', c: '#FFE14A' });
+    for (let i = 0; i < n; i++) { // avancement
+      const x = W / 2 + (i - (n - 1) / 2) * 62, fait = i < r || (i === r && rev);
+      G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(x, 348, 23, 0, 7); G.fill();
+      G.fillStyle = fait ? '#2BF0E4' : i === r ? '#FFE14A' : '#fff'; G.beginPath(); G.arc(x, 345, i === r ? 17 + 2 * Math.sin(t * 8) : 15, 0, 7); G.fill();
+    }
+    // chrono
+    const sec = clamp(5 - Math.floor(u), 1, 5), fr = u - Math.floor(u), Rc = 66, pop = rev ? 1 : 1 + 0.16 * Math.max(0, 1 - fr * 5);
+    G.save(); G.translate(132, 490); G.scale(pop, pop);
+    G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(0, 10, Rc + 20, 0, 7); G.fill(); G.beginPath(); G.arc(0, 0, Rc + 20, 0, 7); G.fill();
+    G.fillStyle = '#fff'; G.beginPath(); G.arc(0, 0, Rc + 10, 0, 7); G.fill();
+    G.fillStyle = rev ? '#2BF0E4' : sec === 1 ? '#FF4FA3' : '#7B3DFF'; G.beginPath(); G.arc(0, 0, Rc - 2, 0, 7); G.fill();
+    if (!rev) { G.strokeStyle = '#2BF0E4'; G.lineWidth = 11; G.lineCap = 'round'; G.beginPath(); G.arc(0, 0, Rc + 4, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * clamp(1 - u / 5, 0.001, 1)); G.stroke(); }
+    G.fillStyle = rev ? '#1B0F4A' : '#fff'; G.font = '92px ArchivoBlack'; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText(rev ? 'ABC'[m.bon] : String(sec), 0, 6);
+    G.restore();
+    puce(`FLAG ${r + 1}/${n}`, 940, 490, 40, '#fff');
+    if (!rev) { txt('WHICH ONE IS', W / 2 + 10, 440, 44, { bord: 12 }); puce(`${m.nom}?`, W / 2 + 10, 520, 62, '#FFE14A', { s: rebond(u / 0.3) }); }
+    else { txt('THE REAL ONE IS', W / 2 + 10, 440, 44, { bord: 12 }); puce(`${'ABC'[m.bon]}!`, W / 2 + 10, 520, 70, '#2BF0E4', { s: rebond(dr / 0.25) }); }
+    if (rev) P.forEach((p) => {
+      if (p.bon) { const [x, y] = ecran(V(p.x, p.y + RV * 1.15 + 0.55, p.z)); puce('REAL!', x, y, 54, '#FFE14A', { s: rebond(dr / 0.25), rot: -0.05 }); }
+      else if (p.chute > -5) { const [x, y] = ecran(V(p.x, p.y + RV + 0.5, p.z)); puce('FAKE', clamp(x, 110, W - 110), y, 44, '#FF4FA3', { c: '#fff', s: rebond(dr / 0.25), rot: 0.06 }); }
+    });
+  } else {
+    const dt = t - R.tFin;
+    if (dt < 1.7) { txt('DID YOU GET', W / 2, 290, 112, { s: rebond(dt / 0.3) }); txt(`${n}/${n}?`, W / 2, 450, 180, { c: '#FFE14A', s: rebond((dt - 0.1) / 0.3) }); }
+    else { txt('ONE FAKE IS A', W / 2, 270, 96, { s: rebond((dt - 1.7) / 0.3) }); txt('REAL COUNTRY!', W / 2, 395, 104, { c: '#FFE14A', s: rebond((dt - 1.8) / 0.3) }); puce('WHICH ONE? COMMENT!', W / 2, 535, 54, '#2BF0E4', { s: rebond((dt - 2.1) / 0.3) * (1 + 0.04 * Math.sin(t * 9)), rot: -0.02 }); }
+    if (dt > 1.2) {
+      const sc = rebond((dt - 1.2) / 0.35) * (1 + 0.045 * Math.sin(t * 8));
+      G.save(); G.translate(W / 2, 1330); G.scale(sc, sc);
+      G.fillStyle = '#1B0F4A'; G.beginPath(); G.roundRect(-330, -84, 660, 190, 95); G.fill();
+      G.fillStyle = '#7B3DFF'; G.beginPath(); G.roundRect(-318, -84, 636, 156, 78); G.fill();
+      G.fillStyle = '#fff'; G.font = '104px ArchivoBlack'; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText('FOLLOW', 0, 2);
+      G.restore();
+      puce('FOR MORE FLAG GAMES', W / 2, 1480, 46, '#FFE14A', { s: rebond((dt - 1.4) / 0.35) });
+    }
+  }
+}
+function imageVrai(t, o = {}) {
+  const tt = o.couverture ? ACC + 2.0 : t;
+  const e = majVrai(tt, o);
+  renderer.render(R.scene, R.cam);
+  G.drawImage(canvas, 0, 0);
+  hudVrai(tt, e, o);
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+}
+window.imageJeu = (t, o = {}) => (R ? imageVrai(t, o) : imageCourse(t, o));
 
 (async () => {
   const codes = new Set(['us', 'br', 'in', 'ng', 'de', 'au', 'fr', 'ca']);
   let ep = null;
-  if (QS.get('ep')) { ep = await (await fetch(`episodes/${QS.get('ep')}.json`)).json(); ep.pays.forEach((p) => codes.add(p[0])); }
+  if (QS.get('ep')) { ep = await (await fetch(`episodes/${QS.get('ep')}.json`)).json(); (ep.pays ?? []).forEach((p) => codes.add(p[0])); (ep.manches ?? []).forEach((m) => m.options.forEach((c) => { if (!FAUX[c]) codes.add(c); })); }
   await Promise.all([...[...codes].map(loadFlag), document.fonts.load('100px ArchivoBlack')]);
-  if (ep) { initCourse(ep); construireCourse(); }
+  if (ep && ep.jeu === 'vrai') { initVrai(ep); construireVrai(); } else if (ep) { initCourse(ep); construireCourse(); }
   window.pret = true;
 })();
