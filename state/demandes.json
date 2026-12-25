@@ -1873,12 +1873,6 @@
       "date": "2026-12-24 23:05"
     },
     {
-      "pays": "texas",
-      "platform": "youtube",
-      "comment_id": "UgwEAAjgWLIrMcV8uUp4AaABAg",
-      "date": "2026-12-24 23:05"
-    },
-    {
       "pays": "japan",
       "platform": "youtube",
       "comment_id": "UgweGGNaNXa3mTsBJMp4AaABAg",
@@ -2540,6 +2534,13 @@
       "comment_id": "UgzEcHLtCIXeMXfcWZN4AaABAg",
       "date": "2026-12-21 18:57",
       "episode_post_id": "6b2bb4e19d217f4229032356"
+    },
+    {
+      "pays": "texas",
+      "platform": "youtube",
+      "comment_id": "UgwEAAjgWLIrMcV8uUp4AaABAg",
+      "date": "2026-12-24 23:05",
+      "episode_post_id": "6b2ebce54a9b37d4c39f516b"
     }
   ]
 }
