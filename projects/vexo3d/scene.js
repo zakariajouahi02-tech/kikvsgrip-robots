@@ -1322,7 +1322,7 @@ async function initVF(ep) {
     EVTS.push({ t: it.t0, nom: 'transition', gain: 0.6 }); PAROLES.push({ t: it.t0 + 0.12, ligne: it.q, fin: it.t0 + 0.12 + ep.dvoix[it.q] / T });
     if (!it.final) { { const n = Math.max(3, Math.round(it.pense) - 1), pas = (it.pense - 1.1) / n; for (let i = 0; i < n; i++) EVTS.push({ t: it.t0 + 1.0 + i * pas, nom: i === n - 1 ? 'tic_final' : 'tic', gain: 0.4 }); } EVTS.push({ t: it.t1, nom: it.faux ? 'elimination' : 'bonne_reponse' }); PAROLES.push({ t: it.t1 + 0.05, ligne: it.v, fin: it.t1 + 0.05 + ep.dvoix[it.v] / T }); }
     else EVTS.push({ t: it.t0 + 2.4, nom: 'cta' });
-    if (k === 5) EVTS.push({ t: it.t0 + 0.4, nom: 'cta', gain: 0.7 });
+    if (k === (ep.milieu ?? 5)) EVTS.push({ t: it.t0 + 0.4, nom: 'cta', gain: 0.7 });
   }
   DUREE = Math.round(t * 30) / 30; OUT = ep.items.at(-1).t0; RETOUR = DUREE - 0.6;
   window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tempo: ep.tempo };
@@ -1365,12 +1365,12 @@ function imageVF(t, o = {}) {
     puce(it.faux ? 'FAKE!' : 'REAL!', 300, 520, 120, it.faux ? '#E01E37' : '#12B76A', { s, rot: -0.12 });
     if (it.faux && tr > 0.5) puce(it.raison, 540, 1175, taille(it.raison, 70, 820), '#0B0B2E', { s: rebond((tr - 0.5) / 0.25) }); }
   if (it.final && k >= 0 && ts > 2.4) { puce('COMMENT', 540, 1180, 84, '#12B76A', { s: rebond((ts - 2.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); }
-  if (k === 5 && !rev && ts > 0.4 && ts < 3.6) puce('SUBSCRIBE IF YOU GOT 5/5!', 540, 1180, 58, '#FF0000', { s: rebond((ts - 0.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) * clamp((3.6 - ts) / 0.2) }); // au milieu : on engage
+  if (k === (EP.milieu ?? 5) && !rev && ts > 0.4 && ts < 3.6) puce(`SUBSCRIBE IF YOU GOT ${EP.milieu ?? 5}/${EP.milieu ?? 5}!`, 540, 1180, 58, '#FF0000', { s: rebond((ts - 0.4) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) * clamp((3.6 - ts) / 0.2) }); // au milieu : on engage
   // grille des niveaux : EASY 1-3, MEDIUM 4-6, HARD 7-9, IMPOSSIBLE 10
-  const NIV = [['EASY', 0, 60, 1290], ['MEDIUM', 3, 500, 1290], ['HARD', 6, 60, 1500], ['IMPOSSIBLE', 9, 500, 1500]], cur = k < 0 ? 0 : Math.floor(k / 3);
+  const NIV = (EP.niveaux ?? [['EASY', 0, 3], ['MEDIUM', 3, 3], ['HARD', 6, 3], ['IMPOSSIBLE', 9, 1]]).map(([nm, d, n], i) => [nm, d, i % 2 ? 500 : 60, i < 2 ? 1290 : 1500, n]), cur = Math.max(0, NIV.findLastIndex((v) => Math.max(0, k) >= v[1]));
   g2.textBaseline = 'middle';
-  NIV.forEach(([nom, d, x0, y0], n) => { g2.font = '40px ArchivoBlack'; g2.textAlign = 'left'; g2.lineWidth = 9; g2.strokeStyle = '#0B0B1E'; g2.strokeText(nom, x0, y0); g2.fillStyle = n === cur ? '#FFE600' : '#AEB4C6'; g2.fillText(nom, x0, y0);
-    for (let i = d; i < Math.min(d + 3, items.length); i++) { const x = x0 + (i - d) * 138, y = y0 + 36, q = items[i], fait = i < k || (i === k && rev), ici = i === k && !fait;
+  NIV.forEach(([nom, d, x0, y0, nb], n) => { g2.font = '40px ArchivoBlack'; g2.textAlign = 'left'; g2.lineWidth = 9; g2.strokeStyle = '#0B0B1E'; g2.strokeText(nom, x0, y0); g2.fillStyle = n === cur ? '#FFE600' : '#AEB4C6'; g2.fillText(nom, x0, y0);
+    for (let i = d; i < Math.min(d + nb, items.length); i++) { const x = x0 + (i - d) * 138, y = y0 + 36, q = items[i], fait = i < k || (i === k && rev), ici = i === k && !fait;
       g2.fillStyle = fait ? (q.faux ? '#FF2A3C' : '#3DFF8A') : ici ? '#FFE600' : '#E9ECF5'; g2.beginPath(); g2.roundRect(x - 6, y - 6, 132, 102, 16); g2.fill();
       g2.fillStyle = '#0B0F2C'; g2.beginPath(); g2.roundRect(x, y, 120, 90, 11); g2.fill();
       if (fait) { g2.save(); g2.beginPath(); g2.roundRect(x, y, 120, 90, 11); g2.clip(); g2.drawImage(q.vrai.c, x, y, 120, 90); g2.restore(); }
