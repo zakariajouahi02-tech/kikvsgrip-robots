@@ -1067,6 +1067,42 @@ window.couvertureLongue = (o = {}) => {
   puce(o.tag ?? '32 FLAGS', 1400, 810, 84, '#E01E37', { rot: -0.03 });
   return sortie.toDataURL('image/jpeg', 0.94);
 };
+// ---------- miniature 9:16 des Shorts, meme gabarit que les longues : bandeau titre, gros mot, un visuel, pastille, VEXO ----------
+window.couvertureShort = async (o = {}) => {
+  const codes = o.codes ?? ['jp', 'br', 'fr'];
+  await Promise.all(codes.map(loadFlag));
+  const im = {}; if (o.hero === 'grille') await Promise.all(codes.map((c) => new Promise((ok) => { const i = new Image(); i.onload = () => { im[c] = i; ok(); }; i.onerror = ok; i.src = `node_modules/flag-icons/flags/4x3/${c}.svg`; })));
+  const scene = new THREE.Scene(), fond = document.createElement('canvas'); fond.width = W; fond.height = H;
+  const g = fond.getContext('2d'), A = o.fond ?? ['#6A1BFF', '#8D45FF'];
+  g.fillStyle = A[0]; g.fillRect(0, 0, W, H);
+  g.save(); g.translate(540, 1090); for (let i = 0; i < 14; i++) { g.rotate(Math.PI / 7); g.fillStyle = A[1]; g.beginPath(); g.moveTo(0, 0); g.lineTo(2600, -290); g.lineTo(2600, 290); g.fill(); } g.restore();
+  { const vg = g.createRadialGradient(540, 1090, 420, 540, 1090, 1300); vg.addColorStop(0, 'rgba(10,0,60,0)'); vg.addColorStop(1, 'rgba(10,0,60,0.55)'); g.fillStyle = vg; g.fillRect(0, 0, W, H); }
+  g.fillStyle = '#0B0B2E'; g.fillRect(0, 0, W, 250); g.fillStyle = '#FFE600'; g.fillRect(0, 250, W, 14);
+  const carte = (w, h, coul) => { g.shadowColor = 'rgba(0,0,0,0.55)'; g.shadowBlur = 50; g.shadowOffsetY = 22; g.fillStyle = '#FFFFFF'; g.beginPath(); g.roundRect(-w / 2 - 20, -h / 2 - 20, w + 40, h + 40, 44); g.fill(); g.shadowColor = 'transparent'; g.fillStyle = coul; g.beginPath(); g.roundRect(-w / 2, -h / 2, w, h, 30); g.fill(); };
+  if (o.hero === 'neon') { g.save(); g.translate(540, 1120); g.rotate(-0.035); carte(860, 600, '#0A0A22'); g.lineJoin = 'round'; g.lineCap = 'round';
+    const neon = (trace) => { for (const [lw, c, b] of [[30, 'rgba(61,245,255,0.35)', 40], [12, '#3DF5FF', 18], [5, '#FFFFFF', 0]]) { g.strokeStyle = c; g.lineWidth = lw; g.shadowColor = '#3DF5FF'; g.shadowBlur = b; g.beginPath(); trace(); g.stroke(); } g.shadowBlur = 0; };
+    neon(() => g.roundRect(-330, -220, 660, 440, 10));
+    neon(() => { const a = 52, b = 150; g.moveTo(-a, -b); g.lineTo(a, -b); g.lineTo(a, -a); g.lineTo(b, -a); g.lineTo(b, a); g.lineTo(a, a); g.lineTo(a, b); g.lineTo(-a, b); g.lineTo(-a, a); g.lineTo(-b, a); g.lineTo(-b, -a); g.lineTo(-a, -a); g.closePath(); });
+    const pt = g.createRadialGradient(52, -150, 0, 52, -150, 60); pt.addColorStop(0, '#FFFFFF'); pt.addColorStop(0.3, '#FFE600'); pt.addColorStop(1, 'rgba(255,230,0,0)'); g.fillStyle = pt; g.fillRect(-10, -212, 124, 124); g.restore(); }
+  if (o.hero === 'grille') { g.save(); g.translate(540, 1120); g.rotate(-0.03); carte(840, 660, '#FFF6D6'); codes.slice(0, 9).forEach((c, i) => { const x = -390 + (i % 3) * 270, y = -305 + Math.floor(i / 3) * 207; g.fillStyle = '#0B0B2E'; g.beginPath(); g.roundRect(x - 5, y - 5, 250, 190, 14); g.fill(); if (im[c]) { g.save(); g.beginPath(); g.roundRect(x, y, 240, 180, 10); g.clip(); g.drawImage(im[c], x, y, 240, 180); g.restore(); }
+      if ((o.croix ?? []).includes(i)) { g.fillStyle = 'rgba(10,6,40,0.6)'; g.beginPath(); g.roundRect(x, y, 240, 180, 10); g.fill(); g.lineCap = 'round'; for (const [c2, lw] of [['#0B0B2E', 34], ['#FF2A3C', 20]]) { g.strokeStyle = c2; g.lineWidth = lw; g.beginPath(); g.moveTo(x + 65, y + 35); g.lineTo(x + 175, y + 145); g.moveTo(x + 175, y + 35); g.lineTo(x + 65, y + 145); g.stroke(); } } }); g.restore(); }
+  const tx = new THREE.CanvasTexture(fond); tx.colorSpace = THREE.SRGBColorSpace; scene.background = tx;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a5cff, 1.7));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.4); cle.position.set(-3, 6, 9); scene.add(cle);
+  if (!o.hero || o.hero === 'balles') [[codes[0], 0, -0.25, -0.8, 1.2, 0, 'peur', [0, 0.5]], [codes[1], -1.22, -1.85, 0.4, 0.98, 0.1, 'peur', [0.4, 0.5]], [codes[2], 1.22, -1.85, 0.4, 0.98, -0.1, 'fonce', [-0.4, 0.5]]].forEach(([c, x, y, z, r, rz, humeur, regard]) => { const b = ball(c, { r, humeur, regard }); b.position.set(x, y, z); b.rotation.set(0.05, 0, rz); scene.add(b); });
+  const v = vexo({ humeur: 'wow', mainD: V(-1.25, 2.55, 0.3), mainG: V(1.05, 1.0, 0.35), tete: [-0.05, -0.1, 0.04] });
+  v.children[0].visible = false; v.position.set(1.7, -4.25, 1); v.scale.setScalar(0.42); v.rotation.y = -0.2; scene.add(v);
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 100); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  const taille = (t, px, max) => { g2.font = `${px}px ArchivoBlack`; const w = g2.measureText(t).width * 1.04; return w > max ? px * max / w : px; };
+  { const a = o.l1 ?? 'IF YOUR FLAG ', b = o.l1b ?? 'HAS', px = taille(a + b, 110, 1000); g2.font = `${px}px ArchivoBlack`; const w1 = g2.measureText(a).width, w2 = g2.measureText(b).width, x0 = 540 - (w1 + w2) / 2; txt(a, x0, 128, px, { align: 'left' }); txt(b, x0 + w1, 128, px, { align: 'left', c: '#FFE600' }); }
+  if (o.l2) puce(o.l2, 540, 410, taille(o.l2, 170, 820), o.c2 ?? '#E01E37', { rot: -0.03 });
+  if (o.l3) txt(o.l3, 540, 630, taille(o.l3, 150, 980), { c: '#FFE600' });
+  if (o.tag) puce(o.tag, 380, 1700, taille(o.tag, 78, 520), o.ctag ?? '#12B76A', { rot: -0.03 });
+  return sortie.toDataURL('image/jpeg', 0.94);
+};
 // ---------- jeu « carte du monde » : si ton drapeau a telle couleur, ton pays s'eteint sur la carte ----------
 let CA = null;
 function decoderCarte(topo) { // TopoJSON -> pays avec leurs polygones [lon, lat] (code maison, pas de dependance)
@@ -1217,6 +1253,56 @@ function imageCarte(t, o = {}) {
   if (si === 9 && ts > 1.2) { puce('COMMENT', 600, 1620, 84, '#12B76A', { s: rebond((ts - 1.2) / 0.3) * (1 + 0.04 * Math.sin(ts * 9)) }); if (ts > 1.7) puce('SUBSCRIBE', 600, 1770, 54, '#FF0000', { s: rebond((ts - 1.7) / 0.3) }); }
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
+// ---------- style « globe » : vrai globe 3D derriere (ocean bleu nuit, terres grises), grande carte-drapeau 3D inclinee, barre et pastilles ----------
+let GLOBE_TEX = null;
+async function globeTex() {
+  if (GLOBE_TEX) return GLOBE_TEX;
+  const topo = await (await fetch('node_modules/world-atlas/countries-110m.json')).json();
+  const c = document.createElement('canvas'); c.width = 4096; c.height = 2048; const g = c.getContext('2d');
+  const oc = g.createLinearGradient(0, 0, 0, 2048); oc.addColorStop(0, '#1B3FA8'); oc.addColorStop(0.5, '#16338F'); oc.addColorStop(1, '#0E2570'); g.fillStyle = oc; g.fillRect(0, 0, 4096, 2048);
+  g.fillStyle = '#C2C6CF'; g.strokeStyle = '#8D93A3'; g.lineWidth = 2; g.lineJoin = 'round';
+  for (const p of decoderCarte(topo)) for (const pl of p.polys) for (const dx of [0, -4096, 4096]) { g.beginPath(); for (const r of pl) { r.forEach((q, i) => { const x = (q[0] + 180) / 360 * 4096 + dx, y = (90 - q[1]) / 180 * 2048; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); } g.fill('evenodd'); g.stroke(); }
+  GLOBE_TEX = new THREE.CanvasTexture(c); GLOBE_TEX.colorSpace = THREE.SRGBColorSpace; GLOBE_TEX.anisotropy = 8; return GLOBE_TEX;
+}
+window.couvertureGlobe = async (o = {}) => {
+  const code = o.code ?? 'jp', vue = o.vue ?? [-100, 48];
+  const img = await new Promise((ok) => { const i = new Image(); i.onload = () => ok(i); i.src = `node_modules/flag-icons/flags/4x3/${code}.svg`; });
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x040818);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x1a2a6a, 1.15));
+  const cle = new THREE.DirectionalLight(0xffffff, 2.2); cle.position.set(-5, 7, 10); scene.add(cle);
+  const pivot = new THREE.Group(), terre = new THREE.Mesh(new THREE.SphereGeometry(10.5, 128, 96), new THREE.MeshStandardMaterial({ map: await globeTex(), roughness: 0.85 }));
+  terre.rotation.y = -(vue[0] + 90) * Math.PI / 180; pivot.rotation.x = vue[1] * Math.PI / 180; pivot.add(terre); pivot.position.set(1.2, -1.2, -13.5); scene.add(pivot);
+  const fc = document.createElement('canvas'); fc.width = 1280; fc.height = 960; { const g = fc.getContext('2d'); g.drawImage(img, 0, 0, 1280, 960);
+    if (o.neon) { g.fillStyle = '#0A0A22'; g.fillRect(0, 0, 1280, 960); g.lineJoin = 'round'; g.lineCap = 'round'; g.translate(640, 480); const neon = (trace) => { for (const [lw, c, b] of [[44, 'rgba(61,245,255,0.35)', 60], [18, '#3DF5FF', 26], [7, '#FFFFFF', 0]]) { g.strokeStyle = c; g.lineWidth = lw; g.shadowColor = '#3DF5FF'; g.shadowBlur = b; g.beginPath(); trace(); g.stroke(); } g.shadowBlur = 0; };
+      neon(() => g.roundRect(-500, -340, 1000, 680, 14)); neon(() => { const a = 80, b = 230; g.moveTo(-a, -b); g.lineTo(a, -b); g.lineTo(a, -a); g.lineTo(b, -a); g.lineTo(b, a); g.lineTo(a, a); g.lineTo(a, b); g.lineTo(-a, b); g.lineTo(-a, a); g.lineTo(-b, a); g.lineTo(-b, -a); g.lineTo(-a, -a); g.closePath(); });
+      const pt = g.createRadialGradient(80, -230, 0, 80, -230, 90); pt.addColorStop(0, '#FFFFFF'); pt.addColorStop(0.3, '#FFE600'); pt.addColorStop(1, 'rgba(255,230,0,0)'); g.fillStyle = pt; g.fillRect(-10, -320, 180, 180); g.setTransform(1, 0, 0, 1, 0, 0); }
+    const br = g.createLinearGradient(0, 0, 1280, 960); br.addColorStop(0, 'rgba(255,255,255,0.22)'); br.addColorStop(0.45, 'rgba(255,255,255,0)'); br.addColorStop(1, 'rgba(0,0,30,0.16)'); g.fillStyle = br; g.fillRect(0, 0, 1280, 960); }
+  const ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace; ft.anisotropy = 8;
+  const carte = new THREE.Group(); carte.add(new THREE.Mesh(new RoundedBoxGeometry(3.86, 2.96, 0.16, 6, 0.09), toy(0xffffff, { roughness: 0.35 })));
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(3.6, 2.7), new THREE.MeshBasicMaterial({ map: ft, toneMapped: false })); face.position.z = 0.085; carte.add(face);
+  carte.position.set(-0.05, 0.35, 0); carte.rotation.set(-0.04, 0.2, 0.03);
+  if (F169) { carte.position.set(-3.75, -0.75, 0); carte.scale.setScalar(1.55); pivot.position.set(0, -3.0, -11.6); } scene.add(carte);
+  const v = vexo({ humeur: 'wow', mainD: V(-1.25, 2.55, 0.3), mainG: V(1.05, 1.0, 0.35), tete: [-0.05, -0.1, 0.04] });
+  v.children[0].visible = false; v.position.set(1.75, -4.2, 0); v.scale.setScalar(0.44); v.rotation.y = -0.2; scene.add(v);
+  if (F169) { v.position.set(6.9, -4.8, 0); v.scale.setScalar(0.8); }
+  const cam = new THREE.PerspectiveCamera(35, W / H, 0.1, 200); cam.position.set(0, 0, 14.5); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  document.getElementById('hud').innerHTML = '';
+  g2.drawImage(canvas, 0, 0);
+  { const vg = g2.createRadialGradient(W / 2, H * 0.47, H * 0.26, W / 2, H * 0.47, H * 0.66); vg.addColorStop(0, 'rgba(2,4,20,0)'); vg.addColorStop(1, F169 ? 'rgba(2,4,20,0.35)' : 'rgba(2,4,20,0.7)'); g2.fillStyle = vg; g2.fillRect(0, 0, W, H);
+    if (!F169) { const hb = g2.createLinearGradient(0, 0, 0, 520); hb.addColorStop(0, 'rgba(2,4,20,0.85)'); hb.addColorStop(1, 'rgba(2,4,20,0)'); g2.fillStyle = hb; g2.fillRect(0, 0, W, 520); }
+    else { const hb = g2.createLinearGradient(900, 0, W, 0); hb.addColorStop(0, 'rgba(2,4,20,0)'); hb.addColorStop(0.4, 'rgba(2,4,20,0.42)'); hb.addColorStop(1, 'rgba(2,4,20,0.42)'); g2.fillStyle = hb; g2.fillRect(0, 0, W, H); } }
+  const taille = (t, px, max) => { g2.font = `${px}px ArchivoBlack`; const w = g2.measureText(t).width * 1.04; return w > max ? px * max / w : px; };
+  const l1 = o.l1 ?? 'IF YOUR FLAG HAS', l2 = o.l2 ?? 'RED…';
+  if (F169) { txt(l1, 1390, 250, taille(l1, 110, 860)); txt(l2, 1390, 440, taille(l2, 200, 880), { c: o.c2 ?? '#FFE600' }); if (o.l3) puce(o.l3, 1330, 690, taille(o.l3, 96, 640), o.c3 ?? '#E01E37', { rot: -0.03 }); }
+  else {
+    txt(l1, 540, 170, taille(l1, 96, 980)); txt(l2, 540, 350, taille(l2, 220, 980), { c: o.c2 ?? '#FF2A3C' });
+    { const x = 150, y = 1230, w = 780, k = o.barre ?? 0.6; g2.fillStyle = '#0B0B1E'; g2.beginPath(); g2.roundRect(x - 8, y - 8, w + 16, 52, 26); g2.fill(); g2.fillStyle = '#2A2D3A'; g2.beginPath(); g2.roundRect(x, y, w, 36, 18); g2.fill(); g2.fillStyle = '#FFE600'; g2.beginPath(); g2.roundRect(x, y, w * k, 36, 18); g2.fill(); }
+    if (o.l3) puce(o.l3, 540, 1420, taille(o.l3, 120, 760), o.c3 ?? '#E01E37', { rot: -0.03 });
+    if (o.tag) puce(o.tag, 400, 1640, taille(o.tag, 70, 560), '#12B76A', { rot: 0.02 });
+  }
+  return sortie.toDataURL('image/jpeg', 0.94);
+};
 const QS = new URLSearchParams(location.search);
 (async () => {
   const ep = await (await fetch(`episodes/${QS.get('ep') || 'ep01'}.json`)).json();
