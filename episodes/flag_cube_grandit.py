@@ -25,11 +25,41 @@ CUBE, CY = 800, 880
 # code, nom, cri faux de Kik, paliers [(n, duree, points)], phrase de Grip a la reponse
 MANCHES = [
     ("CA", "CANADA", "PERU!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (45, 2.8, 0)], "THERE'S THE LEAF!"),
-    ("KR", "SOUTH KOREA", "JAPAN!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 2.8, 0)], "NICE TRY, KIK!"),
-    ("MX", "MEXICO", "ITALY!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 1.1, 0), (75, 3.6, 0)], "75x75... AN EAGLE!"),
-    ("US", None, None, [(3, 7.5, 3)], None),
+    ("KR", "SOUTH KOREA", "JAPAN!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 4.8, 0)], "NICE TRY, KIK!"),
+    ("MX", "MEXICO", "ITALY!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 1.3, 0), (75, 4.4, 0)], "75x75... AN EAGLE!"),
+    ("US", None, None, [(3, 9.0, 3)], None),
 ]
 INTRO = 3.3
+VOIX = os.path.join(HERE, "voix_cube_grandit_01")
+# (manche, palier) -> [(decalage, fichier)] ; manche -1 = intro. g = Grip (Harry), k = Kik (Jessica)
+PAROLES = {(-1, 0): [(0.2, "g1")],
+           (0, 0): [(0.1, "g2"), (3.0, "k1")], (0, 1): [(0.1, "g3")], (0, 2): [(0.1, "g4")], (0, 3): [(0.1, "g5")],
+           (1, 0): [(0.1, "g6"), (2.8, "k2")], (1, 1): [(0.1, "g7")], (1, 2): [(0.1, "g8")], (1, 3): [(0.1, "g9"), (2.7, "g10")],
+           (2, 0): [(0.1, "g11"), (2.8, "k3")], (2, 1): [(0.1, "g12")], (2, 2): [(0.1, "g13"), (1.7, "k4")],
+           (2, 3): [(0.0, "g14")], (2, 4): [(2.1, "g15")], (3, 0): [(0.1, "g16"), (3.6, "k5"), (6.35, "g17")]}
+
+
+def voix():
+    """Deux pistes (Grip, Kik) placees sur le plan, silences coupes."""
+    ev, total = plan()
+    deb = {(m, k): a for a, b, m, k in ev}
+    deb[(-1, 0)] = 0.0
+    p = {"g": np.zeros(int((total + 3) * SR), np.float32), "k": np.zeros(int((total + 3) * SR), np.float32)}
+    fin = 0
+    for cle, l in sorted(PAROLES.items(), key=lambda x: deb[x[0]]):
+        for dec, f in l:
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{VOIX}/{f}.mp3", "-af", "atempo=1.12", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                                 capture_output=True).stdout
+            x = np.frombuffer(raw, np.float32)
+            q = np.where(np.abs(x) > 0.02)[0]
+            x = x[max(0, q[0] - 900):q[-1] + 2600]
+            a = deb[cle] + dec
+            if a < fin - 0.02:
+                print("CHEVAUCHE", f, round(fin - a, 2))
+            fin = a + len(x) / SR
+            i = int(a * SR)
+            p[f[0]][i:i + len(x)] += x
+    return p
 
 
 def grille(code, n):
@@ -122,9 +152,12 @@ def rend(stills=None):
     os.makedirs(OUT, exist_ok=True)
     ev, total = plan()
     total += 0.4
+    pv = voix()
+    hop = SR // FPS
+    rms = {c: np.array([np.sqrt(np.mean(v[i * hop:(i + 1) * hop] ** 2) + 1e-12) for i in range(int(total * FPS) + 3)]) for c, v in pv.items()}
     bg = V.fond()
     pts = [points(i, 0) for i in range(4)]
-    gr = {(e, b): V.grip(e, b, 390) for e in ("smug", "grumpy", "panicked") for b in (0, 2)}
+    gr = {(e, b): V.grip(e, b, 390) for e in ("smug", "grumpy", "panicked") for b in (0, 1, 2)}
     ki = {e: V.kik(e, 230) for e in ("shocked", "cheer", "happy", "determined")}
     bul = {}
 
@@ -134,7 +167,11 @@ def rend(stills=None):
         return bul[a]
 
     def persos(im, t, ge, ke, parle=None, saut=0):
-        b = 2 if parle == "g" and int(t * 8) % 2 == 0 else 0
+        fi = int(t * FPS + 0.5)
+        v, w = rms["g"][fi], rms["k"][max(0, fi - 2):fi + 3].max()
+        b = 2 if v > 0.09 else (1 if v > 0.025 else 0)
+        if w > 0.03:                                    # Kik parle : bouche qui s'ouvre et petit saut
+            ke, saut = ("cheer" if rms["k"][fi] > 0.07 else "happy") if ke != "shocked" else ("shocked" if rms["k"][fi] > 0.07 else "determined"), 0.6
         V.colle(im, gr[(ge, b)], 180, 1665 + 5 * math.sin(t * 4))
         V.colle(im, ki[ke], 890, 1700 - abs(math.sin(t * 9)) * 50 * saut)
 
@@ -181,27 +218,34 @@ def rend(stills=None):
             V.colle_sc(im, V.txt_sprite(str(max(1, math.ceil(f * dur))), 120, WHITE, 15), W - 105, y0 + 26, 1 + 0.2 * (1 - (f * dur) % 1) ** 3)
         # paroles
         if dernier:
-            if 0.5 < u <= 3.8:
+            if 0.5 < u <= 7.2:
                 V.colle_sc(im, V.pilule_sp("NO SECOND CHANCE. WHICH FLAG?", 48, WHITE, BLUE), W / 2, 212 + 200, V.pop((u - 0.5) * 4))
-            if u > 2.0:
-                V.colle_sc(im, bb("COMMENT IT!", 74, RED, "g"), 520, 1490, V.pop((u - 2.0) * 4))
-            if u > 3.8:
-                V.colle_sc(im, V.pilule_sp("AND YOUR SCORE OUT OF 12!", 52, WHITE, GREEN), W / 2, 412, V.pop((u - 3.8) * 4))
-            persos(im, t, "panicked" if u > 2 else "smug", "determined", "g" if 2 < u < 5 else None)
+            if u > 6.2:
+                V.colle_sc(im, bb("COMMENT IT!", 74, RED, "g"), 520, 1490, V.pop((u - 6.2) * 4))
+            if u > 7.2:
+                V.colle_sc(im, V.pilule_sp("AND YOUR SCORE OUT OF 12!", 52, WHITE, GREEN), W / 2, 412, V.pop((u - 7.2) * 4))
+            persos(im, t, "panicked" if u > 6 else "smug", "shocked" if 3.4 < u < 6.2 else "determined")
         elif rep:
             fin = k == len(pal) - 1
             if fin:
-                V.colle_sc(im, V.pilule_sp(nom + "!", 92, WHITE, GREEN), W / 2, 1385, V.pop((u - 0.15) * 4) if u > 0.15 else 0.01)
-                if u > 0.55:
-                    V.colle_sc(im, bb(phrase, 52, BLACK, "g"), 540, 1520, V.pop((u - 0.55) * 4))
+                d0 = 2.0 if n == 75 else 0.15             # Mexique : le nom tombe quand Grip le dit
+                if u > d0:
+                    V.colle_sc(im, V.pilule_sp(nom + "!", 92, WHITE, GREEN), W / 2, 1385, V.pop((u - d0) * 4))
+                elif n == 75:
+                    V.colle_sc(im, V.txt_sprite("BIGGER!", 130, YEL, 16), W / 2, 1400)
+                if m == 1 and u > 2.7:
+                    V.colle_sc(im, V.pilule_sp("SUBSCRIBE", 104, WHITE, RED), 560, 1545, V.pop((u - 2.7) * 4) * (1 + 0.04 * math.sin(t * 13)))
+                    V.colle_sc(im, V.txt_sprite("FOR BIGGER CUBES!", 58, YEL, 11), 560, 1655, V.pop((u - 3.0) * 4) if u > 3.0 else 0.01)
+                elif u > d0 + 0.4:
+                    V.colle_sc(im, bb(phrase, 52, BLACK, "g"), 540, 1520, V.pop((u - d0 - 0.4) * 4))
                 persos(im, t, "smug", "shocked", "g", saut=0.8)
             else:
                 V.colle_sc(im, V.txt_sprite("BIGGER!", 130, YEL, 16), W / 2, 1400, V.pop(u * 5))
                 persos(im, t, "smug", "shocked", "g", saut=1)
         else:
-            if k == 0 and u > 2.2:
-                V.colle_sc(im, bb(faux, 78, RED, "d"), 700, 1500, V.pop((u - 2.2) * 4))
-                persos(im, t, "smug", "cheer", saut=0.8 if u < 3.3 else 0)
+            if k == 0 and u > 2.9:
+                V.colle_sc(im, bb(faux, 78, RED, "d"), 700, 1500, V.pop((u - 2.9) * 4))
+                persos(im, t, "smug", "cheer", saut=0.8 if u < 4.0 else 0)
             elif k > 0 and u < 2.4:
                 txt = f"NOT {faux}" if k == 1 else "LAST CHANCE!"
                 V.colle_sc(im, bb(txt, 62, BLACK, "g"), 500, 1500, V.pop(u * 4))
@@ -234,15 +278,17 @@ def rend(stills=None):
             for j in range(int(dur / 0.5)):
                 add(a + j * 0.5, ton(1500 if j % 2 == 0 else 1050, 0.05, 0.28, 60))
             if k == 0 and MANCHES[m][2]:
-                add(a + 2.2, ton(660, 0.18, 0.3, 14) + ton(880, 0.18, 0.2, 14))
+                add(a + 2.9, ton(660, 0.18, 0.3, 14) + ton(880, 0.18, 0.2, 14))
         elif k == len(MANCHES[m][3]) - 1:
             for j, f in enumerate((659, 784, 1047, 1319)):
                 add(a + 0.15 + j * 0.08, ton(f, 0.45, 0.3, 6))
     sys.path.insert(0, os.path.join(V.ROOT, "archives-code/ff"))
     import flags_in_flag as F
-    mus = (0.13 * F.parkour_music(total + 1)).astype(np.float32)[:len(buf)]
+    g = (pv["g"] + pv["k"])[:len(buf)]
+    buf = buf * 0.8 + g * 0.95
+    mus = (0.08 * F.parkour_music(total + 1)).astype(np.float32)[:len(buf)]
     buf[:len(mus)] += mus
-    out = f"{OUT}/cube-qui-grandit-prototype-muet.mp4"
+    out = f"{OUT}/kik-cube-grows-01.mp4"
     with wave.open(out + ".wav", "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
         w.writeframes((np.clip(buf, -0.97, 0.97) * 32767).astype(np.int16).tobytes())
@@ -255,8 +301,23 @@ def rend(stills=None):
     print("ok", out, round(total, 1))
 
 
+def couverture():
+    """3x3 vert, blanc, rouge : tout le monde pense Italie."""
+    os.makedirs(OUT, exist_ok=True)
+    im = V.fond()
+    V.texte(im, (W / 2, 210), "ITALY?", 250, YEL, 20)
+    V.texte(im, (W / 2, 390), "LOOK AGAIN!", 130, WHITE, 16)
+    V.colle(im, cube("MX", 3), W / 2, 890)
+    V.pilule(im, W / 2, 1385, "NAME IT BEFORE THE CUBE GROWS", 54, WHITE, RED)
+    V.colle(im, V.grip("smug", 2, 450), 240, 1650)
+    V.colle(im, V.kik("shocked", 290), 820, 1680)
+    im.convert("RGB").save(f"{OUT}/kik-cube-grows-01.jpg", quality=92)
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["go"]:
         rend()
+    elif sys.argv[1:2] == ["mini"]:
+        couverture()
     else:
         rend([float(x) for x in sys.argv[2:]])
