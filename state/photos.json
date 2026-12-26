@@ -1,50 +1,6 @@
 {
-  "next_idea": 9,
+  "next_idea": 11,
   "scheduled": {
-    "2026-12-12T14": {
-      "title": "Cranberry Brie Bites",
-      "idea": "Cranberry Brie Bites",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1c87dec07ef9db9abd66",
-      "reel_post_id": "6b1c1ccfd5431eac9b40583f",
-      "reel": "09 h 30"
-    },
-    "2026-12-12T15": {
-      "title": "Melt-in-Your-Mouth Snowball Cookies",
-      "idea": "Snowball Cookies",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1ca7d5431eac9b405797"
-    },
-    "2026-12-12T16": {
-      "title": "Candy Cane Sugar Cookies",
-      "idea": "Candy Cane Cookies",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d05d5512a9df992dfb63a"
-    },
-    "2026-12-12T17": {
-      "title": "Christmas Morning Cinnamon Rolls",
-      "idea": "Christmas Morning Cinnamon Rolls",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d05f41bf1adeb763daf79",
-      "reel_post_id": "6b1d06e8dcbe015e673e038f",
-      "reel": "12 h 30"
-    },
-    "2026-12-12T18": {
-      "title": "Honey Glazed Christmas Ham",
-      "idea": "Honey Glazed Christmas Ham",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d06161bf1adeb763db02e"
-    },
     "2026-12-12T20": {
       "title": "Hot Chocolate Bombs in Minutes",
       "idea": "Hot Chocolate Bombs",
@@ -1519,9 +1475,58 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b2fc4ee9cdc87620ffdba06"
+    },
+    "2026-12-27T14": {
+      "title": "Baked Feta Pasta",
+      "idea": "Baked Feta Pasta",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b30108e5bc84119a45fa2c5",
+      "reel_post_id": "6b30111f5840bd3680813b90",
+      "reel": "09 h 30"
+    },
+    "2026-12-27T15": {
+      "title": "Old-Fashioned Liver and Onions",
+      "idea": "Old-Fashioned Liver and Onions",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3010a91e4e93cbfc0be724"
+    },
+    "2026-12-27T16": {
+      "title": "Southern Collard Greens with Ham Hock",
+      "idea": "Southern Collard Greens with Ham Hock",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3010ca183fb36b6999a2db"
+    },
+    "2026-12-27T17": {
+      "title": "Crispy Parmesan Potatoes",
+      "idea": "Crispy Parmesan Potatoes",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3010ea1e4e93cbfc0be7ed",
+      "reel_post_id": "6b3011345840bd3680813bf2",
+      "reel": "12 h 30"
+    },
+    "2026-12-27T18": {
+      "title": "Easy Broccoli Cheese Casserole",
+      "idea": "Broccoli Cheese Casserole",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b30110a5bc84119a45fa3e8"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 108,
-  "compte_prio": 179
+  "next_idea_prio": 111,
+  "compte_prio": 184
 }
