@@ -382,11 +382,12 @@
       "signature": "alaska:save_face|alaska:save_punch|alaska:goal_nutmeg|alaska:goal_corner|alaska:goal_slip",
       "title": "Kik vs Grip in Alaska 🇺🇸 ⚽",
       "zernio_post_id": "6b2fd99fafc8c951d9ec52b7",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2026-12-27T15:07:00Z",
       "scheduled_for": "2026-12-27T15:07:00Z",
-      "story_post_id": "6b2fd9a04baf656a785457bd"
+      "story_post_id": "6b2fd9a04baf656a785457bd",
+      "story_status": "annulee"
     }
   ]
 }
