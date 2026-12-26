@@ -30,6 +30,11 @@ MANCHES = [
     ("US", None, None, [(3, 9.0, 3)], None),
 ]
 INTRO = 3.3
+# Regle de Zak (26 dec.) : en 3x3 une case ne cache jamais une couleur presque aussi presente que l'autre (mesure : 40 % et plus)
+_R, _B = (189, 61, 68), (25, 47, 93)
+MOITIES = {("KR", 1, 1): ((205, 46, 58), (0, 71, 160))}
+MOITIES.update({("US", x, y): (_R, (255, 255, 255)) for x, y in ((2, 0), (2, 1), (0, 2), (1, 2), (2, 2))})
+FORCE = {("US", 1, 1): _B}                               # centre : bleu 37 %, blanc 35 %, rouge moins
 VOIX = os.path.join(HERE, "voix_cube_grandit_01")
 # (manche, palier) -> [(decalage, fichier)] ; manche -1 = intro. g = Grip (Harry), k = Kik (Jessica)
 PAROLES = {(-1, 0): [(0.2, "g1")],
@@ -89,10 +94,18 @@ def cube(code, n):
     for y in range(n):
         for x in range(n):
             b = (30 + x * p + j / 2, 30 + y * p + j / 2, 30 + (x + 1) * p - j / 2 - 1, 30 + (y + 1) * p - j / 2 - 1)
-            c = tuple(int(v) for v in g[y, x])
+            c = FORCE.get((code, x, y)) if n == 3 and (code, x, y) in FORCE else tuple(int(v) for v in g[y, x])
             if n <= 17:
                 r = p * 0.14
                 d.rounded_rectangle(b, radius=r, fill=c)
+                if n == 3 and (code, x, y) in MOITIES:                # honnete : 2 couleurs presque egales = case coupee en deux
+                    haut, bas = MOITIES[(code, x, y)]
+                    m_ = Image.new("L", im.size, 0)
+                    ImageDraw.Draw(m_).rounded_rectangle(b, radius=r, fill=255)
+                    f_ = Image.new("RGBA", im.size, haut + (255,))
+                    ImageDraw.Draw(f_).rectangle((b[0], (b[1] + b[3]) / 2, b[2] + 1, b[3] + 1), fill=bas + (255,))
+                    im.paste(f_, (0, 0), m_)
+                    continue
                 cl = tuple(min(255, v + 38) for v in c)
                 d.line((b[0] + r, b[1] + 2, b[2] - r, b[1] + 2), fill=cl, width=max(1, int(p * 0.03)))
             else:
