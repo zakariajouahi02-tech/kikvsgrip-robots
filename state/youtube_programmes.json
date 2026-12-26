@@ -2296,5 +2296,47 @@
     "programme_le": "2026-12-26T00:18:56Z",
     "statut": "scheduled",
     "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/flag-v3-weapon|2026-12-26 10:00|v2": {
+    "post_id": "6b2f0d253d55e7baf2f39073",
+    "titre": "If Your Flag Has a WEAPON, It Disappears | Which Country Survives?",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/odd2-short-03|2026-12-27 10:00|v2": {
+    "post_id": "6b2f0d29f0157bf02f8722e1",
+    "titre": "Flag Quiz: Find the Odd One Out 2 (Easy, 3/3)",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/odd2-short-05|2026-12-28 10:00|v2": {
+    "post_id": "6b2f0d2e3d55e7baf2f3909f",
+    "titre": "Flag Quiz: Find the Odd One Out 2 (Medium, 2/3)",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "tiktok/odd-one-out-tiktok-06|2026-12-29 10:00|v2": {
+    "post_id": "6b2f0d3249808bb2e3f28dd6",
+    "titre": "Flag Quiz Hard: Find the Odd One Out (1/5)",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "tiktok/odd-one-out-tiktok-05|2026-12-30 10:00|v2": {
+    "post_id": "6b2f0d363d55e7baf2f390b9",
+    "titre": "Flag Quiz: Find the Odd One Out (Medium, 2/2)",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "tiktok/odd-one-out-tiktok-07|2026-12-31 10:00|v2": {
+    "post_id": "6b2f0d3a3d55e7baf2f390c0",
+    "titre": "Flag Quiz Hard: Find the Odd One Out (2/5)",
+    "programme_le": "2026-12-26T00:41:05Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
   }
 }
