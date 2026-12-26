@@ -411,7 +411,7 @@
   },
   "tiktok/25-states-tiktok-11|2026-12-26 20:00": {
     "post_id": "6b27f7e0cafa3bea25ec1acf",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/last-one-standing-tiktok-06|2026-12-27 07:00": {
@@ -426,7 +426,7 @@
   },
   "tiktok/25-more-states-tiktok-02|2026-12-27 14:00": {
     "post_id": "6b27f7e9f7ec5fea17bc3a80",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/flag-two-tiktok-07|2026-12-27 17:00": {
@@ -446,7 +446,7 @@
   },
   "tiktok/25-more-states-tiktok-03|2026-12-28 11:00": {
     "post_id": "6b27f7f6b4d33719d5dc060e",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/last-one-standing-tiktok-07|2026-12-28 14:00": {
@@ -461,7 +461,7 @@
   },
   "tiktok/25-more-states-tiktok-04|2026-12-28 20:00": {
     "post_id": "6b27f800d75a477bbbee5806",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-06|2026-12-29 07:00": {
@@ -476,7 +476,7 @@
   },
   "tiktok/25-more-states-tiktok-05|2026-12-29 14:00": {
     "post_id": "6b27f809d75a477bbbee583c",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/last-one-standing-tiktok-08|2026-12-29 17:00": {
@@ -491,7 +491,7 @@
   },
   "tiktok/25-more-states-tiktok-06|2026-12-30 07:00": {
     "post_id": "6b27f81537d483e5bdb78386",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-07|2026-12-30 11:00": {
@@ -506,7 +506,7 @@
   },
   "tiktok/25-more-states-tiktok-07|2026-12-30 17:00": {
     "post_id": "6b27f81ed75a477bbbee588b",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-08|2026-12-30 20:00": {
@@ -521,7 +521,7 @@
   },
   "tiktok/25-more-states-tiktok-08|2026-12-31 11:00": {
     "post_id": "6b27f82837d483e5bdb783c8",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-09|2026-12-31 14:00": {
@@ -536,7 +536,7 @@
   },
   "tiktok/25-more-states-tiktok-09|2026-12-31 20:00": {
     "post_id": "6b27f831489167ba57a96534",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-10|2027-01-01 07:00": {
