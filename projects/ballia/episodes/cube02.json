@@ -1,0 +1,203 @@
+{
+ "nom": "vexo-cube02",
+ "jeu": "cube",
+ "graine": 11,
+ "youtube": true,
+ "debut": -0.18,
+ "coup": 0.55,
+ "titre": [
+  "CAN YOU BEAT",
+  "THE CUBE?"
+ ],
+ "manches": [
+  {
+   "bandes": [
+    "h",
+    "#000001",
+    "#dd0000",
+    "#ffce00"
+   ],
+   "options": [
+    [
+     "de",
+     "GERMANY"
+    ],
+    [
+     "be",
+     "BELGIUM"
+    ],
+    [
+     "es",
+     "SPAIN"
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "bandes": [
+    "v",
+    "#002654",
+    "#ffffff",
+    "#ce1126"
+   ],
+   "options": [
+    [
+     "nl",
+     "NETHERLANDS"
+    ],
+    [
+     "gb",
+     "UNITED KINGDOM"
+    ],
+    [
+     "fr",
+     "FRANCE"
+    ]
+   ],
+   "bon": 2
+  },
+  {
+   "bandes": [
+    "v",
+    "#169b62",
+    "#ffffff",
+    "#ff883e"
+   ],
+   "options": [
+    [
+     "ci",
+     "IVORY COAST"
+    ],
+    [
+     "ie",
+     "IRELAND"
+    ],
+    [
+     "it",
+     "ITALY"
+    ]
+   ],
+   "bon": 1
+  },
+  {
+   "bandes": [
+    "h",
+    "#ae1c28",
+    "#ffffff",
+    "#21468b"
+   ],
+   "options": [
+    [
+     "nl",
+     "NETHERLANDS"
+    ],
+    [
+     "fr",
+     "FRANCE"
+    ],
+    [
+     "cz",
+     "CZECHIA"
+    ]
+   ],
+   "bon": 0
+  },
+  {
+   "bandes": [
+    "h",
+    "#009e60",
+    "#fcd116",
+    "#3a75c4"
+   ],
+   "options": [
+    [
+     "rw",
+     "RWANDA"
+    ],
+    [
+     "sl",
+     "SIERRA LEONE"
+    ],
+    [
+     "ga",
+     "GABON"
+    ]
+   ],
+   "bon": 2
+  },
+  {
+   "bandes": [
+    "v",
+    "#14b53a",
+    "#fcd116",
+    "#ce1126"
+   ],
+   "options": [
+    [
+     "sn",
+     "SENEGAL"
+    ],
+    [
+     "ml",
+     "MALI"
+    ],
+    [
+     "gn",
+     "GUINEA"
+    ]
+   ],
+   "bon": -1
+  }
+ ],
+ "voix": [
+  {
+   "t": 0.0,
+   "texte": "This cube solves itself in eight moves. Can you beat it?"
+  },
+  {
+   "t": 5.0,
+   "texte": "Germany! Subscribe for more cubes!"
+  },
+  {
+   "t": 11.2,
+   "texte": "France!"
+  },
+  {
+   "t": 17.4,
+   "texte": "Ireland! Now it gets hard."
+  },
+  {
+   "t": 23.6,
+   "texte": "The Netherlands!"
+  },
+  {
+   "t": 29.8,
+   "texte": "Gabon! Wait for the last one."
+  },
+  {
+   "t": 32.25,
+   "texte": "Last cube. No answer this time!"
+  },
+  {
+   "t": 36.1,
+   "texte": "Do you know this flag? Tell me in the comments, and subscribe to beat the next cube!"
+  }
+ ],
+ "messages": [
+  {
+   "t": 5.75,
+   "d": 2.5,
+   "texte": "SUBSCRIBE FOR MORE CUBES!",
+   "fond": "#7B3DFF",
+   "c": "#fff",
+   "son": "cta"
+  },
+  {
+   "t": 18.7,
+   "d": 2.0,
+   "texte": "NOW IT GETS HARD...",
+   "fond": "#FFE14A",
+   "c": "#1B0F4A"
+  }
+ ]
+}

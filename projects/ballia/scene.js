@@ -959,6 +959,7 @@ function imageVrai(t, o = {}) {
 // =====================================================================
 const KPER = 6.2, KPENSE = 5.0, KDEB = 0.6, KCOUP = 0.5, KN = 8;
 let K = null;
+const DEB = (r) => (r === 0 ? K.ep.debut ?? KDEB : KDEB), COUP = (r) => (r === 0 ? K.ep.coup ?? KCOUP : KCOUP); // manche 1 : le cube peut deja tourner a la 1re image
 function melange(bandes, graine) { // renvoie les etats du cube, du melange (0) au drapeau (KN), et les coups
   let a = graine >>> 0;
   const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
@@ -987,7 +988,7 @@ function initCube(ep) {
   ep.manches.forEach((m, r) => {
     const t0 = KPER * r;
     if (r) evts.push({ t: t0, nom: 'transition', gain: 0.7 });
-    for (let j = 0; j < KN; j++) evts.push({ t: t0 + KDEB + KCOUP * j, nom: j === KN - 1 ? 'tic_final' : 'tic', gain: 0.75 });
+    for (let j = 0; j < KN; j++) { const tt = t0 + (r ? KDEB : ep.debut ?? KDEB) + (r ? KCOUP : ep.coup ?? KCOUP) * j; if (tt >= 0) evts.push({ t: tt, nom: j === KN - 1 ? 'tic_final' : 'tic', gain: 0.75 }); }
     if (r < n - 1) evts.push({ t: t0 + KPENSE, nom: 'bonne_reponse' }, { t: t0 + KPENSE + 0.05, nom: 'elimination', gain: 0.6 });
     m.jeu = melange(m.bandes, (ep.graine ?? 7) * 1000 + r * 97 + 13);
   });
@@ -1049,7 +1050,7 @@ function majCube(t, o = {}) {
   const r = fin ? n - 1 : clamp(Math.floor(t / KPER), 0, n - 1), u = t - KPER * r, m = ep.manches[r], der = r === n - 1;
   const rev = !der && u >= KPENSE, dr = u - KPENSE;
   // etat du cube : coup en cours et avancement
-  const x = clamp((u - KDEB) / KCOUP, 0, KN), ic = Math.min(KN - 1, Math.floor(x)), f = x >= KN ? 1 : lisse((x - ic) / 0.82), restants = KN - Math.floor(x + 0.0001);
+  const x = clamp((u - DEB(r)) / COUP(r), 0, KN), ic = Math.min(KN - 1, Math.floor(x)), f = x >= KN ? 1 : lisse((x - ic) / 0.82), restants = KN - Math.floor(x + 0.0001);
   const g = m.jeu.etats[f >= 1 ? ic + 1 : ic], mv = m.jeu.coups[ic], col = (v) => m.bandes[1 + v];
   const P0 = 1.16; let k = 0;
   for (let rr = 0; rr < 3; rr++) for (let cc = 0; cc < 3; cc++) {
@@ -1072,7 +1073,7 @@ function majCube(t, o = {}) {
     else { extra.scale.y = Math.max(0.001, f); extra.position.set((mv.i - 1) * P0, -d * P0, 1.86); }
   }
   const coupF = x - Math.floor(x), tape = x > 0 && x < KN ? Math.max(0, 1 - coupF * 4) : 0, resolu = x >= KN;
-  const fete = resolu ? Math.max(0, 1 - (u - (KDEB + KCOUP * KN)) * 2.2) : 0;
+  const fete = resolu ? Math.max(0, 1 - (u - (DEB(r) + COUP(r) * KN)) * 2.2) : 0;
   cube.position.set(0.05, 8.55 + Math.sin(t * 1.7) * 0.16, -2.2); cube.scale.setScalar(0.88 * (1 + 0.035 * tape + 0.1 * fete));
   cube.rotation.set(0.1 + Math.sin(t * 1.1) * 0.03, -0.16 + Math.sin(t * 0.8) * 0.09, Math.sin(t * 1.3) * 0.025 + (resolu ? 0 : 0.02 * Math.sin(x * Math.PI)));
   // balles
@@ -1108,15 +1109,15 @@ function majCube(t, o = {}) {
   return { r, u, m, rev, dr, fin, der, P, restants: Math.max(0, restants), resolu, tape };
 }
 function hudCube(t, e, o = {}) {
-  const { r, u, m, rev, dr, fin, der, P, restants, resolu, tape } = e, n = K.n;
-  if (o.couverture) { txt('GUESS THE FLAG', W / 2, 200, 98); txt('BEFORE THE CUBE!', W / 2, 318, 90, { c: '#FFE14A' }); }
+  const { r, u, m, rev, dr, fin, der, P, restants, resolu, tape } = e, n = K.n, T1 = K.ep.titre?.[0] ?? 'GUESS THE FLAG', T2 = K.ep.titre?.[1] ?? 'BEFORE THE CUBE!';
+  if (o.couverture) { txt(T1, W / 2, 200, 98); txt(T2, W / 2, 318, K.ep.titre ? 118 : 90, { c: '#FFE14A' }); }
   else if (fin) {
     const dt = t - K.tFin;
     txt('WHICH FLAG IS IT?', W / 2, 205, 86, { c: '#FFE14A', s: rebond(dt / 0.3) * (1 + 0.03 * Math.sin(t * 9)) });
     puce('TELL ME IN THE COMMENTS!', W / 2, 322, 50, '#2BF0E4', { s: rebond((dt - 0.25) / 0.3), rot: -0.02 });
   } else if (t < 2.4) { // accroche : le jeu tourne deja, le titre est complet des la premiere image
     const s = 1 + 0.05 * Math.sin(t * 11);
-    txt('GUESS THE FLAG', W / 2, 200, 98); txt('BEFORE THE CUBE!', W / 2, 318, 90, { c: '#FFE14A', s });
+    txt(T1, W / 2, 200, 98); txt(T2, W / 2, 318, K.ep.titre ? 118 : 90, { c: '#FFE14A', s });
   } else {
     const a = 'GUESS BEFORE ', b = 'THE CUBE!', px = 62, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2;
     txt(a, x0, 235, px, { align: 'left' }); txt(b, x0 + wa, 235, px, { align: 'left', c: '#FFE14A' });
@@ -1130,7 +1131,7 @@ function hudCube(t, e, o = {}) {
     const Rc = 80, x = 132, y = 660, pop = 1 + 0.22 * tape;
     if (fin) {
       const sc = rebond((t - K.tFin - 0.9) / 0.35) * (1 + 0.05 * Math.sin(t * 8));
-      if (t - K.tFin > 0.9) { puce('FOLLOW', 168, 650, 54, '#7B3DFF', { c: '#fff', s: sc }); txt('FOR THE', 168, 740, 34, { bord: 10 }); txt('ANSWER', 168, 782, 34, { bord: 10 }); }
+      if (t - K.tFin > 0.9) { puce(K.ep.youtube ? 'SUBSCRIBE' : 'FOLLOW', 168, 650, K.ep.youtube ? 38 : 54, '#7B3DFF', { c: '#fff', s: sc }); txt(K.ep.youtube ? 'FOR MORE' : 'FOR THE', 168, 740, 34, { bord: 10 }); txt(K.ep.youtube ? 'CUBES!' : 'ANSWER', 168, 782, 34, { bord: 10 }); }
     } else {
       G.save(); G.translate(x, y); G.scale(pop, pop);
       G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(0, 12, Rc + 22, 0, 7); G.fill(); G.beginPath(); G.arc(0, 0, Rc + 22, 0, 7); G.fill();
@@ -1153,7 +1154,7 @@ function hudCube(t, e, o = {}) {
   if (rev) P.forEach((p) => { if (p && !p.bon && p.chute > -5 && p.chute <= -0.2) { const [x, y] = ecran(V(p.x, p.y + RV + 0.5, p.z)); puce('NOPE', clamp(x, 110, W - 110), y, 40, '#FF4FA3', { c: '#fff', rot: 0.06 }); } });
 }
 function imageCube(t, o = {}) {
-  const tt = o.couverture ? KDEB + KCOUP * 5.0 : t;
+  const tt = o.couverture ? DEB(0) + COUP(0) * 5.0 : t;
   const e = majCube(tt, o);
   renderer.render(K.scene, K.cam);
   G.drawImage(canvas, 0, 0);
