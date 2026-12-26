@@ -19,6 +19,7 @@
  "description": "Name the flag before the cube grows! 3x3 = 3 points, 9x9 = 2, 17x17 = 1.\n\nEverybody gets the third one wrong, until the cube hits 75x75.\n\nThe last flag stays at 3x3. Which one is it? Comment your answer and your score out of 12!\n\n#flags #countryballs #flagquiz #geography",
  "youtube_title": "Name the Flag Before It Grows to 75x75 #shorts",
  "epingle": "Last flag at 3x3: which one is it? And your score out of 12?",
- "approuve": false,
- "version": 1
+ "approuve": true,
+ "version": 1,
+ "approuve_le": "2026-12-26"
 }
