@@ -766,6 +766,17 @@
       "slot": "2026-12-26T00:00:00Z",
       "scheduled_for": "2026-12-26T00:00:00Z",
       "story_post_id": "6b2e5db77589364fe8f7f44b"
+    },
+    {
+      "date": "2026-12-26 01:25",
+      "signature": "ballia-cube01",
+      "title": "Guess the Flag Before the Cube Solves It",
+      "zernio_post_id": "6b2f17a3c0c7a249d4665a69",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-26T12:00:00Z",
+      "scheduled_for": "2026-12-26T12:00:00Z",
+      "story_post_id": "6b2f17a5dd67df8d02d9424d"
     }
   ]
 }
