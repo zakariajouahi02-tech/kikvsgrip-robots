@@ -18,4 +18,6 @@ Règles : aucun pays de `pays_exclus` (`robot/config.json`), aucun écusson, dra
 - RÈGLE VEXO (Zak, 25 déc.) : la DERNIÈRE manche n'a jamais de réponse (`"bon": -1`), VEXO demande à voix haute de répondre en commentaire.
 - Le jeu 1 (Flag Race) est abandonné (Zak, 25 déc.) : ne plus en produire.
 
+- STRUCTURE VEXO (Zak, 25 déc., d'après le reel Ballandia « Pop the Balloons ») : accroche qui lance le jeu, première réponse, puis tout de suite une relance DITE À VOIX HAUTE (« Like and follow for more ... ») vers le premier quart de la vidéo, un « wait for this one » au milieu, dernier drapeau sans réponse (« tell me in the comments »), et la fin s'enchaîne sur le début. Dans un épisode : `messages` (texte à l'écran + son) et une ligne de voix juste après la première réponse. Mettre la relance dans la tâche de voix du reel (0 crédit de plus).
+
 État (25 déc. 2026) : `race01` publié le 25 déc. 7 h, `real01` publié le 25 déc. 19 h, `cube01` (41,2 s) rendu. Copies pour Facebook dans `recettes/a-publier/ballia-*`.

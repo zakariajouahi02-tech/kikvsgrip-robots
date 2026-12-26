@@ -992,6 +992,7 @@ function initCube(ep) {
     m.jeu = melange(m.bandes, (ep.graine ?? 7) * 1000 + r * 97 + 13);
   });
   evts.push({ t: tFin, nom: 'suspense' }, { t: tFin + 1.2, nom: 'cta' });
+  (ep.messages ?? []).forEach((mm) => { if (mm.son) evts.push({ t: mm.t, nom: mm.son }); });
   K = { ep, n, tFin, duree };
   window.jeuInfo = { nom: ep.nom, duree, evenements: evts, paroles: ep.voix.map((v, i) => ({ t: v.t, ligne: i + 1 })), tempo: ep.tempo ?? 1.1, musique: ep.musique ?? 0.34 };
 }
@@ -1140,6 +1141,8 @@ function hudCube(t, e, o = {}) {
       txt('MOVES', x + 2, y + 140, 40, { c: '#FFE14A', bord: 12 }); txt('LEFT', x + 2, y + 186, 40, { c: '#FFE14A', bord: 12 });
     }
   }
+  // relances au milieu de la video (ex. « LIKE + FOLLOW » juste apres la premiere reponse)
+  if (!o.couverture) for (const mm of (K.ep.messages ?? [])) if (t >= mm.t && t < mm.t + mm.d) { const dm = t - mm.t, sc = rebond(dm / 0.3) * clamp((mm.d - dm) / 0.2) * (1 + 0.05 * Math.sin(t * 10)); puce(mm.texte, W / 2, 945, 50, mm.fond, { c: mm.c, s: sc, rot: -0.025 }); }
   // noms au-dessus des trois balles
   P.forEach((p, j) => {
     if (!p || p.chute < -0.2) return;
