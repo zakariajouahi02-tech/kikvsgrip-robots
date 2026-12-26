@@ -691,11 +691,12 @@
       "signature": "flag-v3-triangle-noel",
       "title": "If Your Flag Has a TRIANGLE, It Disappears | Which Country Survives?",
       "zernio_post_id": "6b2d5ca0fff982be11e970e2",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2026-12-26T17:00:00Z",
       "scheduled_for": "2026-12-26T17:00:00Z",
-      "story_post_id": "6b2d5ca2425dd8bddcca7c5e"
+      "story_post_id": "6b2d5ca2425dd8bddcca7c5e",
+      "story_status": "annulee"
     },
     {
       "date": "2026-12-24 17:57",
