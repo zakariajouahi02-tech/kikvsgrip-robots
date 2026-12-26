@@ -98,6 +98,23 @@
         "Baked Ziti"
       ],
       "zernio_post_id": "6b2e7c901f2d658cfa90f4a6"
+    },
+    {
+      "date": "2026-12-27 00:00",
+      "style": "pick3",
+      "famille": "Potato Sides",
+      "plats": [
+        "Twice Baked Potatoes",
+        "Roasted Potatoes",
+        "Funeral Potatoes",
+        "Potato Pancakes",
+        "Au Gratin Potatoes",
+        "Scalloped Potatoes",
+        "Hasselback Potatoes",
+        "Mashed Potatoes",
+        "Potato Salad"
+      ],
+      "zernio_post_id": "6b2fc63ceef3fa6f3d6b592b"
     }
   ]
 }
