@@ -29,7 +29,8 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 OUT, NOM = "/tmp/w/cube", "kik-cube-02"
 VOIX1 = os.path.join(HERE, "voix_cube_01")       # repliques reprises du Short 01
 VOIXS = os.path.join(HERE, "voix_cube_serie")    # repliques propres aux episodes 2 a 4
-TEMPO, MOVE = 1.2, 0.42
+TEMPO, MOVE = 1.2, 0.56
+REFLEX, SOUFFLE, POSE = 1.1, 0.45, 1.0   # temps pour deviner, temps avant la reponse de Grip, temps sur la reponse
 YEL, WHITE, BLACK, RED, GREEN, BLUE = V.YEL, V.WHITE, V.BLACK, V.RED, V.GREEN, V.BLUE
 C = dict(k=(24, 24, 30), r=(222, 30, 40), y=(255, 206, 0), w=(250, 250, 250), b=(0, 70, 180), g=(0, 154, 73), o=(255, 136, 0),
          l=(0, 161, 222), m=(0, 114, 198))
@@ -134,6 +135,12 @@ def plan():
         sons.append((t, qui, i))
         return t + (dg[i] if qui == "g" else dk[i])
 
+    def revele(t, i, code, etapes):
+        """Le cube repart, et Grip dit le vrai pays au moment ou le dernier coup se termine."""
+        fin = joue(t, etapes)
+        debut = max(t, fin - dg[i] * apres(G[i], NOMS[code]))
+        return dit(debut, "g", i), debut + dg[i] * apres(G[i], NOMS[code])
+
     def cri(code):
         return NOMS[code].upper() + "!"
 
@@ -147,14 +154,13 @@ def plan():
     m0 = dict(debut=0.0, total=6)
     depart(m0, [a, b], n * 10 + 1)
     fin_voix = dit(t, "g", 0)
-    joue(0.45, chemin(etat["cur"], F[a], sens(F[a])))
-    t = fin_voix + 0.05
+    fin_cube = joue(0.45, chemin(etat["cur"], F[a], sens(F[a])))
+    t = max(fin_voix + 0.05, fin_cube + REFLEX)
     tk = t
-    t = dit(t, "k", 0) + 0.1
-    t_res = t + dg[1] * apres(G[1], NOMS[b])
-    joue(max(tk + 0.3, t_res - 3 * MOVE - 0.05), chemin(F[a], F[b], sens(F[b])))
+    t = dit(t, "k", 0) + SOUFFLE
+    t, t_res = revele(t, 1, b, chemin(F[a], F[b], sens(F[b])))
     m0.update(resolu=t_res, pays=cri(b), devine=[(tk, cri(a))])
-    t = dit(t, "g", 1) + 0.35
+    t += 0.6
     ev["abonne"] = t
     t = dit(t, "g", 2) + 0.25
     m0["fin"] = t
@@ -163,35 +169,32 @@ def plan():
     a, b = EP["manches"][1][0]
     m1 = dict(debut=t, total=6)
     depart(m1, [a, b], n * 10 + 2)
-    t = joue(t + 0.45, chemin(etat["cur"], F[a], sens(F[a]))) + 0.1
+    t = joue(t + 0.45, chemin(etat["cur"], F[a], sens(F[a]))) + REFLEX
     tk = t
-    t = dit(t, "k", 1) + 0.1
-    t_res = t + dg[3] * apres(G[3], NOMS[b])
-    joue(max(tk + 0.3, t_res - 3 * MOVE - 0.05), chemin(F[a], F[b], sens(F[b])))
+    t = dit(t, "k", 1) + SOUFFLE
+    t, t_res = revele(t, 3, b, chemin(F[a], F[b], sens(F[b])))
     m1.update(resolu=t_res, pays=cri(b), devine=[(tk, cri(a))])
-    t = dit(t, "g", 3) + 0.7
+    t += POSE
     m1["fin"] = t
     manches.append(m1)
     # ---- manche 3 : deux pieges
     a, b, c = EP["manches"][2][0]
     m2 = dict(debut=t, total=9)
     depart(m2, [a, b, c], n * 10 + 3)
-    t = joue(t + 0.45, chemin(etat["cur"], F[a], sens(F[a]))) + 0.1
+    t = joue(t + 0.45, chemin(etat["cur"], F[a], sens(F[a]))) + REFLEX
     tk = t
-    t_b = t + dk[2] * apres(K[2], NOMS[b])
-    joue(max(t + dk[2] * 0.28, t_b - 3 * MOVE), chemin(F[a], F[b], sens(F[b])))
-    t = dit(t, "k", 2) + 0.15
-    t_res = t + dg[4] * apres(G[4], NOMS[c])
-    joue(max(t_b + 0.35, t_res - 3 * MOVE - 0.05), chemin(F[b], F[c], sens(F[c])))
-    m2.update(resolu=t_res, pays=cri(c), devine=[(tk, cri(a)), (t_b, cri(b))])
-    t = dit(t, "g", 4) + 0.6
+    t_b = joue(t + dk[2] * 0.3, chemin(F[a], F[b], sens(F[b])))   # le cube repart pendant que Kik parle
+    t = max(dit(t, "k", 2), t_b + 0.7) + SOUFFLE
+    t, t_res = revele(t, 4, c, chemin(F[b], F[c], sens(F[c])))
+    m2.update(resolu=t_res, pays=cri(c), devine=[(tk, cri(a)), (t_b - 0.15, cri(b))])
+    t += POSE
     m2["fin"] = t
     manches.append(m2)
     # ---- manche 4 : deux drapeaux possibles, sans reponse
     x, _q, etiquette = EP["ouvert"]
     m3 = dict(debut=t, total=4, ouvert=True, pays=etiquette, alt=F[S.JUMEAU[x]])
     depart(m3, [x], n * 10 + 4)
-    t = joue(t + 0.45, chemin(etat["cur"], F[x], sens(F[x]))) + 0.05
+    t = joue(t + 0.45, chemin(etat["cur"], F[x], sens(F[x]))) + 0.5
     ev["miroir"] = t
     t = dit(t, "g", 5) + 0.1
     t = dit(t, "k", 3) + 0.1
