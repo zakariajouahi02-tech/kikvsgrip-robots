@@ -27,5 +27,7 @@
  "ai_label": true,
  "epingle": "What was your score? Easy, medium or hard?",
  "signature": "short-coupe",
- "version": 2
+ "version": 2,
+ "approuve": false,
+ "note": "Poubelle (25 dec. 2026) : montre le drapeau de Cuba (liste exclue) et n'a pas de couverture."
 }
