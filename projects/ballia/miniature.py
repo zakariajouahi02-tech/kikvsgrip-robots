@@ -16,18 +16,18 @@ function yeux(g, z, o) { // gros yeux de dessin anime poses sur la face du cube
   for (const sx of [-1, 1]) { const e = new THREE.Group(); e.position.set(sx * 0.68, 0.1, z);
     const b = new THREE.Mesh(S, new THREE.MeshBasicMaterial({ color: 0x14102A })); b.scale.set(0.66, 0.82, 0.12); const w = new THREE.Mesh(S, toy(0xffffff, { roughness: 0.15, emissive: 0xffffff, emissiveIntensity: 0.25 })); w.scale.set(0.57, 0.73, 0.2);
     const p = new THREE.Mesh(S, new THREE.MeshBasicMaterial({ color: 0x0B0D12 })); p.scale.set(0.24, 0.3, 0.08); p.position.set(o.rx, o.ry, 0.17); const r = new THREE.Mesh(S, new THREE.MeshBasicMaterial({ color: 0xffffff })); r.scale.set(0.085, 0.1, 0.03); r.position.set(o.rx + 0.09, o.ry + 0.12, 0.25);
-    const so = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.22, 0.2, 4, 0.1), new THREE.MeshBasicMaterial({ color: 0x14102A })); so.position.set(0, 1.02, 0.12); so.rotation.z = -sx * 0.34;
+    const so = new THREE.Mesh(new RoundedBoxGeometry(0.95, 0.22, 0.2, 4, 0.1), new THREE.MeshBasicMaterial({ color: 0x14102A })); so.position.set(0, 1.02, 0.12); so.rotation.z = -sx * 0.34 * (o.sc ?? 1); if ((o.sc ?? 1) < 0) so.position.y = 0.8;
     e.add(b, w, p, r, so); g.add(e); }
 }
 window.cube = (o) => { const s = sc(), g = new THREE.Group(); s.add(g);
   g.add(new THREE.Mesh(new RoundedBoxGeometry(3.9, 3.9, 3.9, 8, 0.36), toy(0x140B38, { roughness: 0.3 })));
   const t = new RoundedBoxGeometry(1.14, 1.14, 0.3, 6, 0.14);
-  const m = o.c.map((c) => toy(c, { roughness: 0.2, clearcoat: 1, emissive: c, emissiveIntensity: 0.18 }));
+  const m = [...o.c].map((c) => toy(c, { roughness: 0.2, clearcoat: 1, emissive: c, emissiveIntensity: 0.18 }));
   for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
-    const f = new THREE.Mesh(t, m[r]); f.position.set((c - 1) * 1.22, (1 - r) * 1.22, 1.93); g.add(f);
-    for (const sx of [-1, 1]) { const d = new THREE.Mesh(t, m[r]); d.rotation.y = Math.PI / 2; d.position.set(sx * 1.93, (1 - r) * 1.22, (c - 1) * 1.22); g.add(d); }
-    const h = new THREE.Mesh(t, m[0]); h.rotation.x = Math.PI / 2; h.position.set((c - 1) * 1.22, 1.93, (r - 1) * 1.22); g.add(h); }
-  yeux(g, 2.1, { rx: o.rx ?? 0, ry: o.ry ?? 0 });
+    const M = (F, i, j) => (o.g ? m[o.g[F][i][j]] : m[F === 2 ? 0 : i]); const f = new THREE.Mesh(t, M(0, r, c)); f.position.set((c - 1) * 1.22, (1 - r) * 1.22, 1.93); g.add(f);
+    for (const sx of [-1, 1]) { const d = new THREE.Mesh(t, M(1, r, c)); d.rotation.y = Math.PI / 2; d.position.set(sx * 1.93, (1 - r) * 1.22, (c - 1) * 1.22); g.add(d); }
+    const h = new THREE.Mesh(t, M(2, r, c)); h.rotation.x = Math.PI / 2; h.position.set((c - 1) * 1.22, 1.93, (r - 1) * 1.22); g.add(h); }
+  yeux(g, 2.1, { rx: o.rx ?? 0, ry: o.ry ?? 0, sc: o.sc });
   g.rotation.set(...o.rot); return rendu(s, kam(24, [0, 1.6, 17.5], [0, 0, 0])); };
 window.balle = async (o) => { if (!IMG[o.code]) await loadFlag(o.code); const s = sc(), b = ball(o.code, { r: 1, seg: 96, humeur: o.humeur, regard: o.regard }); b.rotation.set(0, o.ry, o.rz ?? 0); s.add(b); return rendu(s, kam(22, [0, 0.5, 6.4], [0, 0, 0])); };
 window.vex = (o) => { const s = sc(), v = vexo({ humeur: o.humeur, mainD: V(...o.d), mainG: V(...o.g), tete: o.tete }); v.children[0].visible = false; v.rotation.y = o.ry; s.add(v); return rendu(s, kam(24, [0, 2.6, 15], [0, 2.3, 0])); };
@@ -101,5 +101,30 @@ def grows01():
     t.bulle("ME!", 235, 1222, 108, -0.07, (0, 14, 122), VIOLET); t.bulle("NO, ME!", 800, 1222, 90, 0.05, (0, 6, 118), ROSE); return t.a[..., :3]
 
 
+GRILLE = [[[1, 0, 2], [2, 1, 0], [0, 2, 1]], [[2, 1, 0], [0, 2, 1], [1, 0, 2]], [[0, 2, 1], [2, 1, 0], [1, 0, 2]]]
+ALLEMAGNE = [0x15151C, 0xE0102E, 0xFFC800]
+
+
+def cube02():
+    """variante DUEL : ecran coupe en diagonale, VEXO geant contre le cube fache, VS au milieu."""
+    o = objets(dict(cube=("cube", dict(c=ALLEMAGNE, g=GRILLE, rot=[0.1, 0.42, -0.08], rx=-0.2, ry=0.28, sc=-1)),
+        vexo=("vex", dict(humeur="fonce", d=[-1.5, 2.2, 1.2], g=[1.5, 3.0, 1.2], tete=[0.12, 0.35, 0.06], ry=0.25))))
+    a = fond(330, 520, "#6A28F5", "#8E52FF", "#D9C4FF"); b = fond(760, 1390, "#FFB800", "#FFD640", "#FFF7C8")
+    m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([[0, 1180], [W, 800], [W, H], [0, H]])], 1, cv2.LINE_AA); im = a * (1 - m[..., None]) + b * m[..., None]
+    cv2.line(im, (-20, 1187), (W + 20, 793), (255, 255, 255), 26, cv2.LINE_AA)
+    colle(im, o["vexo"], 420, 800, 700, 5, 15); colle(im, o["cube"], 690, 1440, 780, -5, 15)
+    t = Texte(im); t.mot("CAN YOU", 540, 130, 560, BLANC, -0.04, 1.05); t.mot("BEAT IT?", 540, 300, 900, JAUNE, -0.04, 1.1); t.mot("VS", 165, 1290, 260, ROSE, -0.12, 1.15); return t.a[..., :3]
+
+
+def cube02b():
+    """variante ACTION : le cube tombe du ciel sur une balle terrifiee, plongee, lignes de vitesse."""
+    o = objets(dict(cube=("cube", dict(c=ALLEMAGNE, g=GRILLE, rot=[0.45, -0.55, 0.16], rx=0.05, ry=-0.36, sc=-1)), de=("balle", dict(code="de", humeur="peur", regard=[0.1, 1.2], ry=0.0))))
+    im = fond(560, 1230, "#FF4FA3", "#FF7CBC", "#FFF3A0"); r = np.random.default_rng(3)
+    for k in range(16):
+        x = int(r.uniform(0, W)); y = int(r.uniform(0, 900)); cv2.line(im, (x, y), (x + int((560 - x) * -0.12), y + int(r.uniform(150, 420))), (255, 255, 255), int(r.uniform(6, 16)), cv2.LINE_AA)
+    colle(im, o["de"], 540, 1455, 560, 0, 15); colle(im, o["cube"], 540, 740, 960, 7, 16)
+    t = Texte(im); t.mot("8 MOVES", 540, 165, 800, BLANC, 0.03, 1.2); t.mot("LEFT!", 540, 1770, 620, JAUNE, -0.04, 1.1); return t.a[..., :3]
+
+
 if __name__ == "__main__":
-    ep = sys.argv[1]; f = os.path.join(ICI, "out", ep, "miniature.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)
+    ep = sys.argv[1]; f = os.path.join(ICI, "out", ep.rstrip("bc"), f"miniature{ep[len(ep.rstrip('bc')):]}.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)
