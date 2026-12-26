@@ -1,14 +1,6 @@
 {
   "next_idea": 9,
   "scheduled": {
-    "2026-12-12T12": {
-      "title": "Eggnog Cheesecake Bars",
-      "idea": "Eggnog Cheesecake Bars",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1c67cd42bb3d1cb28148"
-    },
     "2026-12-12T14": {
       "title": "Cranberry Brie Bites",
       "idea": "Cranberry Brie Bites",
@@ -1518,9 +1510,18 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b2f618c7310a2f2cf34e441"
+    },
+    "2026-12-27T12": {
+      "title": "Grandma’s Pierogi Casserole",
+      "idea": "Grandma's Pierogi Casserole",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b2fc4ee9cdc87620ffdba06"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 107,
-  "compte_prio": 178
+  "next_idea_prio": 108,
+  "compte_prio": 179
 }
