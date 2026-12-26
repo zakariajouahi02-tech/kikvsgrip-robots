@@ -135,74 +135,74 @@
    "son": "cta"
   }
  ],
- "voix_a_faire": [
-  [
-   0.1,
-   "Name the flag before the cube grows!"
-  ],
-  [
-   2.9,
-   "Bangladesh! Wait..."
-  ],
-  [
-   5.6,
-   "Oops, wrong color! Two points left."
-  ],
-  [
-   9.6,
-   "One point!"
-  ],
-  [
-   13.4,
-   "It's Brazil!"
-  ],
-  [
-   15.9,
-   "Next one. Three points!"
-  ],
-  [
-   18.5,
-   "Iceland! Definitely Iceland!"
-  ],
-  [
-   21.4,
-   "Wait... too many crosses!"
-  ],
-  [
-   29.0,
-   "The United Kingdom! Subscribe for bigger cubes!"
-  ],
-  [
-   32.4,
-   "Now wait for this one."
-  ],
-  [
-   34.9,
-   "Easy! Yemen!"
-  ],
-  [
-   37.8,
-   "Hold on. What's that dot?"
-  ],
-  [
-   41.8,
-   "Last point!"
-  ],
-  [
-   45.2,
-   "Bigger! Bigger!"
-  ],
-  [
-   46.9,
-   "Whoa! An eagle! It's Egypt!"
-  ],
-  [
-   50.9,
-   "Last one. No answer this time!"
-  ],
-  [
-   55.4,
-   "Which flag is it? Comment it, with your score out of twelve!"
-  ]
+ "voix": [
+  {
+   "t": 0.1,
+   "texte": "Name the flag before the cube grows!"
+  },
+  {
+   "t": 2.9,
+   "texte": "Bangladesh! Wait..."
+  },
+  {
+   "t": 5.6,
+   "texte": "Oops, wrong color! Two points left."
+  },
+  {
+   "t": 9.6,
+   "texte": "One point!"
+  },
+  {
+   "t": 13.4,
+   "texte": "It's Brazil!"
+  },
+  {
+   "t": 15.9,
+   "texte": "Next one. Three points!"
+  },
+  {
+   "t": 18.5,
+   "texte": "Iceland! Definitely Iceland!"
+  },
+  {
+   "t": 21.4,
+   "texte": "Wait... too many crosses!"
+  },
+  {
+   "t": 29.0,
+   "texte": "The United Kingdom! Subscribe for bigger cubes!"
+  },
+  {
+   "t": 32.4,
+   "texte": "Now wait for this one."
+  },
+  {
+   "t": 34.9,
+   "texte": "Easy! Yemen!"
+  },
+  {
+   "t": 37.8,
+   "texte": "Hold on. What's that dot?"
+  },
+  {
+   "t": 41.8,
+   "texte": "Last point!"
+  },
+  {
+   "t": 45.2,
+   "texte": "Bigger! Bigger!"
+  },
+  {
+   "t": 46.9,
+   "texte": "Whoa! An eagle! It's Egypt!"
+  },
+  {
+   "t": 50.9,
+   "texte": "Last one. No answer this time!"
+  },
+  {
+   "t": 55.4,
+   "texte": "Which flag is it? Comment it, with your score out of twelve!"
+  }
  ]
 }
