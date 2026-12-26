@@ -1,0 +1,20 @@
+{
+ "jeu": "Minecraft",
+ "verifie_le": "2026-12-26",
+ "note": "Aucun ban national trouve. Statuts = ce que l'ecran dira. Chaque statut a 2 sources.",
+ "pays": [
+  {"pays": "China", "code": "CN", "statut": "RESTRICTED", "detail": "Pas la version mondiale : version locale Minecraft China Edition faite avec NetEase (licence 2016).", "exclu": true,
+   "sources": ["https://techradar.com/news/gaming/minecraft-is-finally-coming-to-china-but-it-s-not-the-version-you-know-1321862", "https://www.gameinformer.com/b/news/archive/2016/05/20/minecraft-is-on-its-way-to-china.aspx"]},
+  {"pays": "Russia", "code": "RU", "statut": "RESTRICTED", "detail": "Pas bloque par l'Etat (Roskomnadzor, mai 2026), mais Microsoft a suspendu les ventes le 4 mars 2022 : retire de l'App Store et de Google Play, toujours pas en vente officielle en 2026.", "exclu": true,
+   "sources": ["https://blogs.microsoft.com/ON-THE-ISSUES/2022/03/04/MICROSOFT-SUSPENDS-RUSSIA-SALES-UKRAINE-CONFLICT/", "https://imore.com/minecraft-removed-app-store-russia", "https://www.fontanka.ru/2026/05/12/76415860/", "https://igm.gg/media/d/kak-kupit-minecraft-v-rossii-v-2026-godu-ofitsialnye-sposoby-i-tseny-0ac1ecc6"]},
+  {"pays": "Iran", "code": "IR", "statut": "BLOCKED", "detail": "Bloque par Microsoft (sanctions americaines), pas par une loi iranienne sur le jeu.", "exclu": true,
+   "sources": ["https://www.timesofisrael.com/iran-gamers-battle-obstacles-of-us-sanctions-we-just-want-to-play/", "https://www.sportskeeda.com/minecraft/is-minecraft-banned-iran-all-need-know"]},
+  {"pays": "South Korea", "code": "KR", "statut": "UNBANNED", "detail": "Juillet 2021 : edition Java reservee aux 19 ans et plus (loi shutdown). Loi abolie le 1er janv. 2022, acces des moins de 19 ans retabli en avril 2022.", "exclu": false,
+   "sources": ["https://www.gamespot.com/articles/minecraft-gets-a-19-age-restriction-in-south-korea/1100-6493636", "https://www.asiae.co.kr/en/article/2022042008425621611", "https://www.asiae.co.kr/en/article/2021123108034309759"]},
+  {"pays": "Turkey", "code": "TR", "statut": "ALLOWED (tentative 2015)", "detail": "2015 : le ministere de la Famille voulait faire interdire le jeu (violence). Aucun ban applique trouve. 2e source a trouver avant le script.", "exclu": true,
+   "sources": ["https://www.theregister.com/2015/03/10/ban_minecraft_thats_jive_turkey/"]},
+  {"pays": "Mexico, Saudi Arabia, Egypt, Vietnam", "statut": "MYTH", "detail": "Listes « 5 pays ont banni Minecraft » = pays de l'Uncensored Library (serveur de Reporters sans frontieres, 2020), pas des bans du jeu.", "exclu": false,
+   "sources": ["https://kathleenmccook.substack.com/p/uncensored-library-in-minecraft", "https://cyberpost.co/how-many-countries-ban-minecraft/"]},
+  {"pays": "North Korea", "code": "KP", "statut": "INCERTAIN", "detail": "Cite partout, aucune source serieuse trouvee. Ne pas afficher de statut.", "exclu": true, "sources": []}
+ ]
+}
