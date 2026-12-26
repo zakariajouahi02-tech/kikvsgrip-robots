@@ -2398,5 +2398,26 @@
     "programme_le": "2026-12-26T12:13:33Z",
     "statut": "scheduled",
     "account_id": "6b2d3ccc0c5e178fc076f9d7"
+  },
+  "youtube/flag-v3-white|2026-12-28 07:00|v1": {
+    "post_id": "6b2ff056823e2e45f3b76a3a",
+    "titre": "If Your Flag Has WHITE, It Disappears | Which Country Survives?",
+    "programme_le": "2026-12-26T16:50:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/kik-fake-02|2026-12-28 10:00|v1": {
+    "post_id": "6b2ff05ad4401d52c0240ec7",
+    "titre": "Real or Fake Flag Quiz 2 | Look Closely at the Last One",
+    "programme_le": "2026-12-26T16:50:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/flag-v3-no-coast|2026-12-28 14:00|v1": {
+    "post_id": "6b2ff05d823e2e45f3b76a79",
+    "titre": "If Your Country Has NO COASTLINE, It Disappears | Who Survives?",
+    "programme_le": "2026-12-26T16:50:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
   }
 }
