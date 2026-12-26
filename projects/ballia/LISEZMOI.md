@@ -14,4 +14,8 @@ Règles : aucun pays de `pays_exclus` (`robot/config.json`), aucun écusson, dra
 
 - Jeu 2, Find the Real Flag (`"jeu": "vrai"`) : 3 balles sur 3 socles, une seule a le vrai drapeau, 5 s puis les deux faux tombent dans le plateau. Faux drapeaux dans la table `FAUX` de `scene.js` (bandes `h` ou `v`, mêmes teintes que le vrai fichier). Le vrai drapeau d'un autre pays peut servir de piège (ex. `ci` contre `ie`).
 
-État (25 déc. 2026) : `race01` (44,5 s) programmé le 26 déc. 7 h; `real01` (45,1 s) rendu. Copies pour Facebook dans `recettes/a-publier/ballia-*`.
+- Jeu 3, Flag Cube (`"jeu": "cube"`) : un cube 3 x 3 mélangé se résout tout seul en drapeau en 8 coups (compteur MOVES LEFT), 3 balles réponses avec leur nom. `bandes` = sens (`h` ou `v`) + les 3 couleurs du vrai fichier. Le jeu tourne dès la première image (accroche urgente, pas d'intro fixe).
+- RÈGLE VEXO (Zak, 25 déc.) : la DERNIÈRE manche n'a jamais de réponse (`"bon": -1`), VEXO demande à voix haute de répondre en commentaire.
+- Le jeu 1 (Flag Race) est abandonné (Zak, 25 déc.) : ne plus en produire.
+
+État (25 déc. 2026) : `race01` publié le 25 déc. 7 h, `real01` publié le 25 déc. 19 h, `cube01` (41,2 s) rendu. Copies pour Facebook dans `recettes/a-publier/ballia-*`.

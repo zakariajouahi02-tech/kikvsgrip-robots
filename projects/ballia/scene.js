@@ -952,13 +952,218 @@ function imageVrai(t, o = {}) {
   hudVrai(tt, e, o);
   return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
 }
-window.imageJeu = (t, o = {}) => (R ? imageVrai(t, o) : imageCourse(t, o));
+
+// =====================================================================
+// JEU 3 : FLAG CUBE (un cube 3 x 3 melange se resout tout seul en drapeau : devine avant le dernier coup)
+// Regle VEXO : la DERNIERE manche n'a jamais de reponse, VEXO demande de repondre en commentaire.
+// =====================================================================
+const KPER = 6.2, KPENSE = 5.0, KDEB = 0.6, KCOUP = 0.5, KN = 8;
+let K = null;
+function melange(bandes, graine) { // renvoie les etats du cube, du melange (0) au drapeau (KN), et les coups
+  let a = graine >>> 0;
+  const rnd = () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
+  const resolu = [0, 1, 2].map((r) => [0, 1, 2].map((c) => (bandes[0] === 'h' ? r : c)));
+  const jouer = (g, m) => { const n = g.map((l) => l.slice()); for (let j = 0; j < 3; j++) { const k = ((j - m.dir) % 3 + 3) % 3; if (m.type === 'l') n[m.i][j] = g[m.i][k]; else n[j][m.i] = g[k][m.i]; } return n; };
+  const egal = (x, y) => JSON.stringify(x) === JSON.stringify(y);
+  for (let essai = 0; essai < 200; essai++) {
+    let g = resolu, coups = [], etats = [resolu], ok = true;
+    for (let i = 0; i < KN && ok; i++) {
+      let fait = false;
+      for (let k = 0; k < 30 && !fait; k++) {
+        const m = { type: rnd() < 0.5 ? 'l' : 'c', i: Math.floor(rnd() * 3), dir: rnd() < 0.5 ? 1 : -1 }, n = jouer(g, m), d = coups[coups.length - 1];
+        if (egal(n, g) || etats.some((e) => egal(e, n)) || (d && d.type === m.type && d.i === m.i)) continue;
+        g = n; coups.push(m); etats.push(n); fait = true;
+      }
+      ok = fait;
+    }
+    const faux = g.flat().filter((v, i) => v !== resolu.flat()[i]).length;
+    if (ok && faux >= 5) return { etats: etats.reverse(), coups: coups.reverse().map((m) => ({ ...m, dir: -m.dir })) };
+  }
+  throw new Error('melange impossible');
+}
+function initCube(ep) {
+  const n = ep.manches.length, tFin = KPER * (n - 1) + KPENSE, duree = tFin + (ep.fin ?? 5.2);
+  const evts = [{ t: 0, nom: 'apparition' }];
+  ep.manches.forEach((m, r) => {
+    const t0 = KPER * r;
+    if (r) evts.push({ t: t0, nom: 'transition', gain: 0.7 });
+    for (let j = 0; j < KN; j++) evts.push({ t: t0 + KDEB + KCOUP * j, nom: j === KN - 1 ? 'tic_final' : 'tic', gain: 0.75 });
+    if (r < n - 1) evts.push({ t: t0 + KPENSE, nom: 'bonne_reponse' }, { t: t0 + KPENSE + 0.05, nom: 'elimination', gain: 0.6 });
+    m.jeu = melange(m.bandes, (ep.graine ?? 7) * 1000 + r * 97 + 13);
+  });
+  evts.push({ t: tFin, nom: 'suspense' }, { t: tFin + 1.2, nom: 'cta' });
+  K = { ep, n, tFin, duree };
+  window.jeuInfo = { nom: ep.nom, duree, evenements: evts, paroles: ep.voix.map((v, i) => ({ t: v.t, ligne: i + 1 })), tempo: ep.tempo ?? 1.1, musique: ep.musique ?? 0.34 };
+}
+function construireCube() {
+  const scene = new THREE.Scene();
+  ciel(scene, { fog: [50, 170], soleil: [5, 16, 12], ombre: 2048 });
+  const dessus = canvasTex(1024, 1024, (g) => {
+    for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? '#5B22DE' : '#7B3DFF'; g.beginPath(); g.moveTo(512, 512); g.arc(512, 512, 512, i * Math.PI / 8, (i + 1) * Math.PI / 8); g.fill(); }
+    g.strokeStyle = '#2BF0E4'; g.lineWidth = 34; g.beginPath(); g.arc(512, 512, 490, 0, 7); g.stroke();
+  });
+  const RP = 9.4;
+  const plat = new THREE.Mesh(new THREE.CylinderGeometry(RP, RP * 0.92, 1.0, 96), [toy(NUIT), toy(0xffffff, { map: dessus, roughness: 0.5 }), toy(NUIT)]); plat.position.y = -0.5; scene.add(plat);
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(RP * 0.86, 7, 64), toy(NUIT, { roughness: 0.7, clearcoat: 0 })); cone.rotation.x = Math.PI; cone.position.y = -4.5; scene.add(cone);
+  const zs = (j) => -0.6 - Math.abs(XS[j]) * 0.12;
+  const socles = ['A', 'B', 'C'].map((lettre, j) => {
+    const lt = canvasTex(1536, 256, (g) => { g.fillStyle = '#19D8E6'; g.fillRect(0, 0, 1536, 256); g.fillStyle = '#fff'; g.fillRect(0, 0, 1536, 26); g.fillStyle = '#1B0F4A'; g.font = '200px ArchivoBlack'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(lettre, 0, 150); g.fillText(lettre, 1536, 150); });
+    const so = new THREE.Mesh(new THREE.CylinderGeometry(1.22, 1.32, HS[j], 48), [toy(0xffffff, { map: lt, roughness: 0.4 }), toy(JAUNE), toy(TURQ)]); scene.add(so); return so;
+  });
+  const trous = XS.map((x, j) => { const q = new THREE.Mesh(new THREE.CircleGeometry(1.34, 40), new THREE.MeshBasicMaterial({ color: 0x120A33 })); q.rotation.x = -Math.PI / 2; q.position.set(x, 0.012, zs(j)); q.userData.noShadow = true; scene.add(q); return q; });
+  const balles = K.ep.manches.map((m) => m.options.map(([code], j) => {
+    const g = new THREE.Group();
+    const norm = ball(code, { r: RV, seg: 56, humeur: 'normal', regard: [(1 - j) * 0.3, 0.45] });
+    const peur = ball(code, { r: RV, seg: 56, humeur: 'peur', regard: [0, 0.6] });
+    g.add(norm, peur); g.visible = false; scene.add(g); return { g, norm, peur };
+  }));
+  // le cube : corps violet nuit, 9 tuiles devant (+ 1 pour la tuile qui fait le tour), tuiles claires sur les autres faces
+  const cube = new THREE.Group(); scene.add(cube);
+  cube.add(new THREE.Mesh(new RoundedBoxGeometry(3.7, 3.7, 3.7, 6, 0.32), toy(NUIT, { roughness: 0.35 })));
+  const tg = new RoundedBoxGeometry(1.06, 1.06, 0.2, 4, 0.09);
+  const tuiles = Array.from({ length: 10 }, () => { const q = new THREE.Mesh(tg, toy(0xffffff, { roughness: 0.22, clearcoat: 1 })); q.position.z = 1.86; cube.add(q); return q; });
+  const cote = toy(0xC9B8FF, { roughness: 0.3 });
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+    const h = new THREE.Mesh(tg, cote); h.rotation.x = Math.PI / 2; h.position.set((c - 1) * 1.16, 1.86, (r - 1) * 1.16); cube.add(h);
+    for (const sx of [-1, 1]) { const d = new THREE.Mesh(tg, cote); d.rotation.y = Math.PI / 2; d.position.set(sx * 1.86, (1 - r) * 1.16, (c - 1) * 1.16); cube.add(d); }
+  }
+  const vx = {
+    cherche: vexo({ humeur: 'cherche', penche: 0.1, mainD: V(-1.5, 2.6, 0.5), mainG: V(1.2, 1.2, 0.5), tete: [0.05, 0.35, 0.05] }),
+    content: vexo({ humeur: 'content', penche: 0.08, mainD: V(-1.3, 3.2, 0.4), mainG: V(1.3, 3.2, 0.4), tete: [0.05, 0.2, 0] }),
+    clin: vexo({ humeur: 'clin', penche: 0.08, mainD: V(-1.35, 3.3, 0.4), mainG: V(1.3, 1.6, 0.6), tete: [0.06, 0.1, 0.08] }),
+  };
+  Object.values(vx).forEach((v) => scene.add(v));
+  soleil(scene, 16, 34, -90, 15);
+  nuages(scene, [[-15, 12, -40, 2.8], [14, 15, -55, 3.4], [-2, 20, -80, 3.6], [-12, -6, -8, 3.0], [13, -7, -14, 3.2], [0, -11, -40, 4.6], [-20, 2, -30, 2.4]]);
+  const bl = [[-9.6, 2.2, -1, 1.6, TURQ], [9.8, 3.4, -4, 1.8, ROSE], [-10.5, 6.0, -12, 2.0, JAUNE], [10.6, 7.2, -14, 1.7, BLANC], [-8.5, 11.5, -16, 1.4, ROSE], [8.8, 12.5, -18, 1.5, TURQ]].map(([x, y, z, sc, c], i) => { const q = new THREE.Mesh(new RoundedBoxGeometry(1, 1, 1, 4, 0.18), toy(c)); q.position.set(x, y, z); q.scale.setScalar(sc); scene.add(q); return { q, y, i }; });
+  ile(scene, -16, 0, -34, 4.6, 0x19C6D8); ile(scene, 17, 3, -46, 5.4, 0xFF8FCB);
+  ombres(scene);
+  const cam = new THREE.PerspectiveCamera(44, W / H, 0.1, 400);
+  Object.assign(K, { scene, socles, trous, balles, cube, tuiles, vx, bl, cam, zs });
+  C = { cam };
+}
+function majCube(t, o = {}) {
+  const { scene, socles, trous, balles, cube, tuiles, vx, bl, cam, ep, n, zs } = K;
+  const fin = t >= K.tFin;
+  const r = fin ? n - 1 : clamp(Math.floor(t / KPER), 0, n - 1), u = t - KPER * r, m = ep.manches[r], der = r === n - 1;
+  const rev = !der && u >= KPENSE, dr = u - KPENSE;
+  // etat du cube : coup en cours et avancement
+  const x = clamp((u - KDEB) / KCOUP, 0, KN), ic = Math.min(KN - 1, Math.floor(x)), f = x >= KN ? 1 : lisse((x - ic) / 0.82), restants = KN - Math.floor(x + 0.0001);
+  const g = m.jeu.etats[f >= 1 ? ic + 1 : ic], mv = m.jeu.coups[ic], col = (v) => m.bandes[1 + v];
+  const P0 = 1.16; let k = 0;
+  for (let rr = 0; rr < 3; rr++) for (let cc = 0; cc < 3; cc++) {
+    const q = tuiles[k++]; q.material.color.set(col(g[rr][cc])); q.scale.set(1, 1, 1);
+    let px = cc - 1, py = 1 - rr;
+    const dansLigne = f < 1 && (mv.type === 'l' ? rr === mv.i : cc === mv.i), pos = mv.type === 'l' ? cc : rr;
+    if (dansLigne) {
+      const sort = pos === (mv.dir > 0 ? 2 : 0);
+      const d = sort ? mv.dir * f / 2 : mv.dir * f;
+      if (mv.type === 'l') { px += d; if (sort) q.scale.x = Math.max(0.001, 1 - f); } else { py -= d; if (sort) q.scale.y = Math.max(0.001, 1 - f); }
+    }
+    q.position.set(px * P0, py * P0, 1.86);
+  }
+  const extra = tuiles[9]; extra.visible = f < 1;
+  if (f < 1) { // la tuile qui sort d'un cote rentre de l'autre
+    const bout = mv.dir > 0 ? 2 : 0, entre = mv.dir > 0 ? 0 : 2, v = mv.type === 'l' ? g[mv.i][bout] : g[bout][mv.i];
+    extra.material.color.set(col(v)); extra.scale.set(1, 1, 1);
+    const d = (entre - 1) - mv.dir * (1 - f) / 2;
+    if (mv.type === 'l') { extra.scale.x = Math.max(0.001, f); extra.position.set(d * P0, (1 - mv.i) * P0, 1.86); }
+    else { extra.scale.y = Math.max(0.001, f); extra.position.set((mv.i - 1) * P0, -d * P0, 1.86); }
+  }
+  const coupF = x - Math.floor(x), tape = x > 0 && x < KN ? Math.max(0, 1 - coupF * 4) : 0, resolu = x >= KN;
+  const fete = resolu ? Math.max(0, 1 - (u - (KDEB + KCOUP * KN)) * 2.2) : 0;
+  cube.position.set(0.05, 8.55 + Math.sin(t * 1.7) * 0.16, -2.2); cube.scale.setScalar(0.88 * (1 + 0.035 * tape + 0.1 * fete));
+  cube.rotation.set(0.1 + Math.sin(t * 1.1) * 0.03, -0.16 + Math.sin(t * 0.8) * 0.09, Math.sin(t * 1.3) * 0.025 + (resolu ? 0 : 0.02 * Math.sin(x * Math.PI)));
+  // balles
+  const P = [];
+  balles.forEach((mb, i) => mb.forEach((b, j) => {
+    b.g.visible = i === r;
+    if (i !== r) return;
+    const bon = j === m.bon;
+    const chute = !bon && rev ? Math.min(0, -15 * Math.max(0, dr - 0.12 - j * 0.05) ** 2) : 0;
+    let y = HS[j] + RV + chute, rz = 0, ech = 1;
+    y += (r > 0 && u < 0.7 ? 1 - rebond(clamp(u / 0.7 - j * 0.08)) : 0) * 9;
+    if (!rev) y += Math.abs(Math.sin(t * (fin ? 7 : 5) + j * 1.3)) * (fin ? 0.4 : 0.18);
+    else if (bon) { const sa = Math.abs(Math.sin(dr * 6.5)); y += sa * 1.1 * Math.max(0.35, 1 - dr * 0.5); ech = 1 + 0.14 * rebond(dr / 0.3); rz = Math.sin(dr * 6.5) * 0.12; }
+    else rz = Math.sin(dr * 14) * 0.25;
+    b.norm.visible = !(!bon && rev); b.peur.visible = !bon && rev;
+    b.g.position.set(XS[j], y, zs(j)); b.g.scale.setScalar(ech); b.g.rotation.set(0.02, -XS[j] * 0.06, rz);
+    if (y < -8) b.g.visible = false;
+    socles[j].position.set(XS[j], HS[j] / 2 + chute, zs(j)); socles[j].visible = chute > -8; trous[j].visible = chute < -0.3;
+    P[j] = { x: XS[j], y, z: zs(j), bon, chute };
+  }));
+  const hum = fin ? 'clin' : rev ? 'content' : 'cherche';
+  for (const [nom, v] of Object.entries(vx)) {
+    v.visible = nom === hum;
+    v.position.set(3.75, 6.3 + Math.sin(t * 2.6) * 0.2 + (rev ? 0.4 * Math.abs(Math.sin(dr * 6)) : 0), -2.6); v.scale.setScalar(0.72);
+    v.rotation.set(0, -0.3, Math.sin(t * 2.1) * 0.05);
+  }
+  bl.forEach(({ q, y, i }) => { q.position.y = y + Math.sin(t * 1.2 + i) * 0.5; q.rotation.set(t * 0.4 + i, t * 0.6 + i * 2, 0.2); });
+  let cx = 0.2 + 1.1 * Math.sin(t * 0.55), cy = 5.8 + 0.3 * Math.sin(t * 0.8), cz = 21.6 - 1.0 * clamp(u / KPENSE), vise = V(0, 6.2, 0);
+  if (t < 0.9) cz -= (1 - lisse(t / 0.9)) * 3.2; // on part serre sur le cube, puis on recule
+  if (o.couverture) { cx = 0.3; cy = 5.6; cz = 21.0; vise = V(0, 6.9, 0); }
+  const tr = (rev && dr < 0.3 ? (0.3 - dr) * 0.4 : 0) + tape * 0.03;
+  cam.position.set(cx + Math.sin(t * 90) * tr, cy + Math.sin(t * 71) * tr, cz); cam.lookAt(vise); cam.rotateZ(0.02 * Math.sin(t * 0.7)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+  return { r, u, m, rev, dr, fin, der, P, restants: Math.max(0, restants), resolu, tape };
+}
+function hudCube(t, e, o = {}) {
+  const { r, u, m, rev, dr, fin, der, P, restants, resolu, tape } = e, n = K.n;
+  if (o.couverture) { txt('GUESS THE FLAG', W / 2, 200, 98); txt('BEFORE THE CUBE!', W / 2, 318, 90, { c: '#FFE14A' }); }
+  else if (fin) {
+    const dt = t - K.tFin;
+    txt('WHICH FLAG IS IT?', W / 2, 205, 86, { c: '#FFE14A', s: rebond(dt / 0.3) * (1 + 0.03 * Math.sin(t * 9)) });
+    puce('TELL ME IN THE COMMENTS!', W / 2, 322, 50, '#2BF0E4', { s: rebond((dt - 0.25) / 0.3), rot: -0.02 });
+  } else if (t < 2.4) { // accroche : le jeu tourne deja, le titre est complet des la premiere image
+    const s = 1 + 0.05 * Math.sin(t * 11);
+    txt('GUESS THE FLAG', W / 2, 200, 98); txt('BEFORE THE CUBE!', W / 2, 318, 90, { c: '#FFE14A', s });
+  } else {
+    const a = 'GUESS BEFORE ', b = 'THE CUBE!', px = 62, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2;
+    txt(a, x0, 235, px, { align: 'left' }); txt(b, x0 + wa, 235, px, { align: 'left', c: '#FFE14A' });
+    for (let i = 0; i < n; i++) {
+      const x = W / 2 + (i - (n - 1) / 2) * 62, fait = i < r || (i === r && rev);
+      G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(x, 333, 23, 0, 7); G.fill();
+      G.fillStyle = fait ? '#2BF0E4' : i === r ? '#FFE14A' : '#fff'; G.beginPath(); G.arc(x, 330, i === r ? 17 + 2 * Math.sin(t * 8) : 15, 0, 7); G.fill();
+    }
+  }
+  if (!o.couverture) { // compteur de coups, a gauche du cube
+    const Rc = 80, x = 132, y = 660, pop = 1 + 0.22 * tape;
+    if (fin) {
+      const sc = rebond((t - K.tFin - 0.9) / 0.35) * (1 + 0.05 * Math.sin(t * 8));
+      if (t - K.tFin > 0.9) { puce('FOLLOW', 168, 650, 54, '#7B3DFF', { c: '#fff', s: sc }); txt('FOR THE', 168, 740, 34, { bord: 10 }); txt('ANSWER', 168, 782, 34, { bord: 10 }); }
+    } else {
+      G.save(); G.translate(x, y); G.scale(pop, pop);
+      G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(0, 12, Rc + 22, 0, 7); G.fill(); G.beginPath(); G.arc(0, 0, Rc + 22, 0, 7); G.fill();
+      G.fillStyle = '#fff'; G.beginPath(); G.arc(0, 0, Rc + 10, 0, 7); G.fill();
+      G.fillStyle = resolu ? '#2BF0E4' : restants <= 2 ? '#FF4FA3' : '#7B3DFF'; G.beginPath(); G.arc(0, 0, Rc - 2, 0, 7); G.fill();
+      G.fillStyle = resolu ? '#1B0F4A' : '#fff'; G.font = '112px ArchivoBlack'; G.textAlign = 'center'; G.textBaseline = 'middle'; G.fillText(String(restants), 0, 8);
+      G.restore();
+      txt('MOVES', x + 2, y + 140, 40, { c: '#FFE14A', bord: 12 }); txt('LEFT', x + 2, y + 186, 40, { c: '#FFE14A', bord: 12 });
+    }
+  }
+  // noms au-dessus des trois balles
+  P.forEach((p, j) => {
+    if (!p || p.chute < -0.2) return;
+    const [x, y] = ecran(V(p.x, p.y + RV * (p.bon && rev ? 1.2 : 1) + 0.42, p.z)), nom = m.options[j][1];
+    if (rev && p.bon) puce(`${nom}!`, clamp(x, 200, W - 200), y, 58, '#FFE14A', { s: rebond(dr / 0.25), rot: -0.04 });
+    else puce(nom, clamp(x, 30 + mesure(nom, 32) / 2 + 30, W - 60 - mesure(nom, 32) / 2), y, 32, '#fff');
+  });
+  if (rev) P.forEach((p) => { if (p && !p.bon && p.chute > -5 && p.chute <= -0.2) { const [x, y] = ecran(V(p.x, p.y + RV + 0.5, p.z)); puce('NOPE', clamp(x, 110, W - 110), y, 40, '#FF4FA3', { c: '#fff', rot: 0.06 }); } });
+}
+function imageCube(t, o = {}) {
+  const tt = o.couverture ? KDEB + KCOUP * 5.0 : t;
+  const e = majCube(tt, o);
+  renderer.render(K.scene, K.cam);
+  G.drawImage(canvas, 0, 0);
+  hudCube(tt, e, o);
+  return sortie.toDataURL('image/jpeg', o.q ?? 0.9);
+}
+window.imageJeu = (t, o = {}) => (K ? imageCube(t, o) : R ? imageVrai(t, o) : imageCourse(t, o));
 
 (async () => {
   const codes = new Set(['us', 'br', 'in', 'ng', 'de', 'au', 'fr', 'ca']);
   let ep = null;
-  if (QS.get('ep')) { ep = await (await fetch(`episodes/${QS.get('ep')}.json`)).json(); (ep.pays ?? []).forEach((p) => codes.add(p[0])); (ep.manches ?? []).forEach((m) => m.options.forEach((c) => { if (!FAUX[c]) codes.add(c); })); }
+  if (QS.get('ep')) { ep = await (await fetch(`episodes/${QS.get('ep')}.json`)).json(); (ep.pays ?? []).forEach((p) => codes.add(p[0])); (ep.manches ?? []).forEach((m) => m.options.forEach((c) => { c = Array.isArray(c) ? c[0] : c; if (!FAUX[c]) codes.add(c); })); }
   await Promise.all([...[...codes].map(loadFlag), document.fonts.load('100px ArchivoBlack')]);
-  if (ep && ep.jeu === 'vrai') { initVrai(ep); construireVrai(); } else if (ep) { initCourse(ep); construireCourse(); }
+  if (ep && ep.jeu === 'cube') { initCube(ep); construireCube(); } else if (ep && ep.jeu === 'vrai') { initVrai(ep); construireVrai(); } else if (ep) { initCourse(ep); construireCourse(); }
   window.pret = true;
 })();

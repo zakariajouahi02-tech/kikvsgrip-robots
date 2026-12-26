@@ -1,0 +1,23 @@
+{
+ "nom": "ballia-cube01",
+ "jeu": "cube",
+ "graine": 7,
+ "manches": [
+  {"bandes": ["v", "#009246", "#ffffff", "#ce2b37"], "options": [["ie", "IRELAND"], ["it", "ITALY"], ["hu", "HUNGARY"]], "bon": 1},
+  {"bandes": ["v", "#008753", "#ffffff", "#008753"], "options": [["sl", "SIERRA LEONE"], ["bg", "BULGARIA"], ["ng", "NIGERIA"]], "bon": 2},
+  {"bandes": ["h", "#ce2939", "#ffffff", "#477050"], "options": [["hu", "HUNGARY"], ["it", "ITALY"], ["bg", "BULGARIA"]], "bon": 0},
+  {"bandes": ["v", "#d91023", "#ffffff", "#d91023"], "options": [["ca", "CANADA"], ["pe", "PERU"], ["at", "AUSTRIA"]], "bon": 1},
+  {"bandes": ["h", "#0072ce", "#000001", "#ffffff"], "options": [["ga", "GABON"], ["de", "GERMANY"], ["ee", "ESTONIA"]], "bon": 2},
+  {"bandes": ["v", "#002b7f", "#fcd116", "#ce1126"], "options": [["ro", "ROMANIA"], ["td", "CHAD"], ["ad", "ANDORRA"]], "bon": -1}
+ ],
+ "voix": [
+  {"t": 0.0, "texte": "Guess the flag before the cube solves it!"},
+  {"t": 5.0, "texte": "Italy!"},
+  {"t": 11.2, "texte": "Nigeria!"},
+  {"t": 17.4, "texte": "Hungary!"},
+  {"t": 23.6, "texte": "Peru!"},
+  {"t": 29.8, "texte": "Estonia!"},
+  {"t": 31.1, "texte": "Last one. No answer this time!"},
+  {"t": 36.1, "texte": "Do you know this flag? Tell me in the comments, and follow VEXO!"}
+ ]
+}
