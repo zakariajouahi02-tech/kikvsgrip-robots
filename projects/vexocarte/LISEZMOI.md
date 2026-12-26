@@ -5,3 +5,7 @@ Carte Natural Earth (domaine public) en vraie perspective + VEXO 3D dans son avi
 - Manches dans `MANCHES`, voix dans `VOIX`. Derniere manche : `tr=None` (jamais de reponse).
 - Frontieres contestees : aucun trait dessine pour les pays de `SANS_TRAIT` (Natural Earth met la Crimee en Russie).
 Etat (26 dec. 2026) : prototype envoye a Zak, 14 credits vidIQ. Liste des 20 pays approuvee : US AU BR IT CA JP / MX FR GB EG ZA / DE NO VN PE KE / ZM PY RO BF (dernier sans reponse).
+
+## BANNED OR ALLOWED? Roblox (`roblox.py`)
+- Meme carte, meme VEXO. `roblox.py stills t...`, `roblox.py video` (52 s = environ 4 min). Voix : `voix/roblox/`. Manches dans `MANCHES` (`st` = verdict, `None` = jamais de reponse).
+- Prototype du 26 dec. 2026 : USA, Egypte, Vietnam, puis Indonesie sans reponse. Attend l'avis de Zak.
