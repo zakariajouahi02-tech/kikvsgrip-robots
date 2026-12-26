@@ -2282,5 +2282,19 @@
     "programme_le": "2026-12-25T04:39:17Z",
     "statut": "scheduled",
     "account_id": "6b2d3ccc0c5e178fc076f9d7"
+  },
+  "youtube/kik-cube-01|2026-12-26 07:00|v1": {
+    "post_id": "6b2f07f489713085aef64614",
+    "titre": "This Cube Becomes a Flag | Guess the Flag Before Kik",
+    "programme_le": "2026-12-26T00:18:56Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/flag-v3-plant|2026-12-27 07:00|v2": {
+    "post_id": "6b2f07f715075238eb41560f",
+    "titre": "If Your Flag Has a PLANT, It Disappears | Which Country Survives?",
+    "programme_le": "2026-12-26T00:18:56Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
   }
 }
