@@ -2071,12 +2071,6 @@
       "date": "2026-12-25 03:51"
     },
     {
-      "pays": "alaska",
-      "platform": "youtube",
-      "comment_id": "Ugz7XxPbufAF_UAGXFJ4AaABAg",
-      "date": "2026-12-25 03:51"
-    },
-    {
       "pays": "usa",
       "platform": "youtube",
       "comment_id": "Ugy-V-XZtZddYutGVzh4AaABAg",
@@ -3675,6 +3669,13 @@
       "comment_id": "UgwEAAjgWLIrMcV8uUp4AaABAg",
       "date": "2026-12-24 23:05",
       "episode_post_id": "6b2ebce54a9b37d4c39f516b"
+    },
+    {
+      "pays": "alaska",
+      "platform": "youtube",
+      "comment_id": "Ugz7XxPbufAF_UAGXFJ4AaABAg",
+      "date": "2026-12-25 03:51",
+      "episode_post_id": "6b2fd99fafc8c951d9ec52b7"
     }
   ]
 }
