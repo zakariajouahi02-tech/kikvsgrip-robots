@@ -77,7 +77,10 @@ def career_path(spec):
     THINK, REVEAL, IN = R["think"], R["reveal"], R["intro"]
     per = IN + THINK + REVEAL
     n = len(rounds)
-    segs, total = F.plan(rounds, per, R["cta"], R["slams"], R["slam"], R["fin_d"])
+    F.CTA = spec.get("cta_d", 2.6)
+    fin_d = spec.get("fin_d", 2.8) if spec.get("comment_end") else R["fin_d"]
+    segs, total = F.plan(rounds, per, spec.get("cta", R["cta"]), R["slams"], R["slam"], fin_d)
+    CE = spec.get("comment_end", False)  # dernier joueur sans reponse : les fans repondent en commentaire
     titre = spec.get("title", "GUESS THE PLAYER")
     opt_pos = [(290, 1490), (790, 1490), (290, 1620), (790, 1620)]
     LW, LH, Y0 = 880, 112, 600
@@ -94,9 +97,12 @@ def career_path(spec):
             son.evenement(t0, "transition")
             son.evenement(t0 + 0.12, "niveau_suivant")
             F.dire(son, t0 + 0.1, F.V_NIVEAU.get(rounds[i].get("level", "EASY"), "fixe_16"))
+        elif kind == "cta":
+            son.evenement(t0 + 0.05, "cta")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
-            F.dire(son, t0 + 0.15, "fixe_18")
+            if not CE:
+                F.dire(son, t0 + 0.15, "fixe_18")
         elif kind == "round":
             r = rounds[i]
             if i == n - 1:
@@ -107,11 +113,45 @@ def career_path(spec):
                 son.evenement(t0 + IN + THINK - 2.0, "suspense")
             for k in range(int(THINK) - 2, int(THINK)):
                 son.evenement(t0 + IN + k, "tic_final" if k == int(THINK) - 1 else "tic")
-            son.evenement(t0 + IN + THINK, "bonne_reponse")
+            if not (CE and i == n - 1):
+                son.evenement(t0 + IN + THINK, "bonne_reponse")
+            else:
+                son.evenement(t0 + IN + THINK, "transition")
 
     def draw(ctx, t):
         kind, t0, d, i = F.seg_at(segs, t)
         u = t - t0
+        if kind == "fin" and CE:
+            rk.fond_anime(ctx, t, LVL_COL["IMPOSSIBLE"])
+            p = max(0.02, rk.ease_back(rk.prog(u, 0, 0.4)))
+            ctx.save()
+            ctx.translate(W / 2, 700)
+            ctx.scale(p, p)
+            rk.texte(ctx, "WHO IS IT?", 0, -160, 120, WHITE, TITLE, stroke=12)
+            b = 1 + 0.05 * math.sin(u * 8)
+            ctx.scale(b, b)
+            rk.texte(ctx, "TELL US IN", 0, 40, 96, GOLD, TITLE, stroke=11)
+            rk.texte(ctx, "THE COMMENTS!", 0, 150, 96, GOLD, TITLE, stroke=11)
+            ctx.restore()
+            s_ = max(0.02, rk.ease_back(rk.prog(u, 0.3, 0.3)))
+            rk.bouton_follow(ctx, W / 2, 1250, s_ * 0.85)
+            F.boucler(ctx, draw, u, d)
+            return
+        if kind == "cta":
+            prevc = LVL_COL.get(rounds[i - 1].get("level", "EASY"), RED)
+            rk.fond_anime(ctx, t, prevc)
+            rk.logo(ctx)
+            p = max(0.02, rk.ease_back(rk.prog(u, 0, 0.35)))
+            ctx.save()
+            ctx.translate(W / 2, 720)
+            ctx.scale(p, p)
+            rk.texte(ctx, f"{i}/{i} SO FAR?", 0, -170, 104, WHITE, TITLE, stroke=12)
+            rk.texte(ctx, "COMMENT", 0, 0, 84, GOLD, TITLE, stroke=10)
+            rk.texte(ctx, "YOUR BEST TEAM!", 0, 100, 84, GOLD, TITLE, stroke=10)
+            ctx.restore()
+            s_ = max(0.02, rk.ease_back(rk.prog(u, 0.35, 0.3)))
+            rk.bouton_follow(ctx, W / 2, 1150, s_ * (1 + 0.05 * math.sin(u * 14)))
+            return
         if kind == "fin":
             rk.fond_anime(ctx, t, GOLD)
             F.fin(ctx, t, u, n, ("WHAT'S", "YOUR SCORE?"), 77, follow=R["rapide"])
@@ -128,7 +168,8 @@ def career_path(spec):
             return
         rk.fond_anime(ctx, t, col)
         t_rev = IN + THINK
-        reveal = u >= t_rev
+        mystere = CE and i == n - 1
+        reveal = u >= t_rev and not mystere
         dx, dy = rk.secousse(u, t_rev, 14)
         ctx.save()
         rk.camera(ctx, 1.0 + 0.03 * (u / per), dx, dy, cy=900)
@@ -147,7 +188,17 @@ def career_path(spec):
             ligne_club(ctx, club, W / 2 + sx, Y0 + k * gap, LW, min(LH, gap - 12), a, col)
             if k < m - 1 and rk.prog(u, t_club(r, k + 1), 0.2) > 0:
                 pass
-        if not reveal:
+        if mystere and u >= t_rev:
+            pm = max(0.02, rk.ease_back(rk.prog(u, t_rev, 0.35)))
+            ctx.save()
+            ctx.translate(W / 2, 1360)
+            ctx.scale(pm, pm)
+            ctx.set_source_rgba(*col, 0.95)
+            rk.rrect(ctx, -440, -58, 880, 116, 30)
+            ctx.fill()
+            rk.texte(ctx, "???", 0, 2, 70, WHITE, TITLE, stroke=8)
+            ctx.restore()
+        elif not reveal:
             left = THINK - max(0.0, u - IN)
             rk.barre_temps(ctx, min(1, left / THINK), str(max(1, math.ceil(left - 1e-6))), y=1360, t=max(0.0, u - IN))
         else:
@@ -190,7 +241,7 @@ def career_path(spec):
         if reveal:
             rk.confettis(ctx, t, t0 + t_rev, W / 2, 1300, n=60, seed=i + 3, d=1.1)
             rk.flash(ctx, u, t_rev, 0.16, WHITE, 0.45)
-        if not reveal and THINK - (u - IN) < 1.0 and u > IN:
+        if not reveal and IN < u < t_rev and THINK - (u - IN) < 1.0:
             rk.flash(ctx, (u - IN) % 1.0, 0.0, 0.25, RED, 0.18)
         F.accroche(ctx, t, spec.get("hook_text"))
 
@@ -199,7 +250,8 @@ def career_path(spec):
 
 # Carrieres verifiees dans 2 sources (26 dec. 2026) : Wikipedia + Goal/SI, MLS/Soccerway, Guardian NG, PSG.fr
 CP1 = {"rapide": True, "think": 6.0, "reveal": 1.7, "intro": 0.35, "title": "GUESS THE PLAYER",
-       "hook_text": "ONLY REAL FANS GET #5!", "rounds": [
+       "cta": True, "comment_end": True,
+       "hook_text": "NOBODY GETS #5!", "rounds": [
     {"clubs": ["Sporting CP", "Man United", "Real Madrid", "Juventus", "Man United", "Al Nassr"],
      "options": ["Messi", "Cristiano Ronaldo", "Neymar", "Benzema"], "answer": "Cristiano Ronaldo", "nat": "PT", "level": "EASY"},
     {"clubs": ["Cannes", "Bordeaux", "Juventus", "Real Madrid"],
