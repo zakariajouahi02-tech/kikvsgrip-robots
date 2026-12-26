@@ -80,7 +80,13 @@ def payload(meta, account_id, video_url, when):
         "visibility": "public",
         "categoryId": "1",
         "madeForKids": False,
-        "containsSyntheticMedia": bool(meta.get("ai_label", True)),
+        # Kik vs Grip (25 dec. 2026, choix de Zak) : animation clairement irreelle, on ne coche plus
+        # l'etiquette IA sur YouTube, sauf si la fiche dit "youtube_ai_label": true.
+        # Les autres chaines (ex. vexoflagquiz) gardent l'ancien comportement ("ai_label", coche par defaut).
+        "containsSyntheticMedia": bool(meta.get(
+            "youtube_ai_label",
+            False if (os.environ.get("CHAINE") or "kikvsgrip").strip().lstrip("@") == "kikvsgrip"
+            else meta.get("ai_label", True))),
     }
     if meta.get("epingle"):
         psd["firstComment"] = meta["epingle"]
