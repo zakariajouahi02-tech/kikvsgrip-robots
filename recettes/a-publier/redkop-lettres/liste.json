@@ -1,92 +1,102 @@
 [
  {
   "nom": "lettres-01",
-  "lettres": "CANADASGLO",
-  "reponses": [
-   "CANADA",
-   "ANGOLA",
-   "LAOS"
-  ]
- },
- {
-  "nom": "lettres-02",
-  "lettres": "NORWAYUSDU",
-  "reponses": [
-   "NORWAY",
-   "NAURU",
-   "SUDAN"
-  ]
- },
- {
-  "nom": "lettres-03",
-  "lettres": "BHUTANJIFI",
-  "reponses": [
-   "BHUTAN",
-   "HAITI",
-   "FIJI"
-  ]
- },
- {
-  "nom": "lettres-04",
-  "lettres": "LATVIAHYNG",
-  "reponses": [
-   "LATVIA",
-   "ITALY",
-   "GHANA"
-  ]
- },
- {
-  "nom": "lettres-05",
-  "lettres": "VIETNAMEYO",
-  "reponses": [
-   "VIETNAM",
-   "YEMEN",
-   "OMAN"
-  ]
- },
- {
-  "nom": "lettres-06",
-  "lettres": "BOLIVIAMAW",
-  "reponses": [
-   "BOLIVIA",
-   "MALAWI",
-   "MALI"
-  ]
- },
- {
-  "nom": "lettres-07",
-  "lettres": "GAMBIATOSO",
-  "reponses": [
-   "GAMBIA",
-   "SAMOA",
-   "TOGO"
-  ]
- },
- {
-  "nom": "lettres-08",
-  "lettres": "JORDANAQTP",
+  "lettres": "NQTPADJAOR",
   "reponses": [
    "JORDAN",
    "JAPAN",
    "QATAR"
-  ]
+  ],
+  "niveau": "EASY"
  },
  {
-  "nom": "lettres-09",
-  "lettres": "GUINEAKYTO",
+  "nom": "lettres-02",
+  "lettres": "LNDASGAAOC",
+  "reponses": [
+   "CANADA",
+   "ANGOLA",
+   "LAOS"
+  ],
+  "niveau": "MEDIUM"
+ },
+ {
+  "nom": "lettres-03",
+  "lettres": "AIYLNVGAHT",
+  "reponses": [
+   "LATVIA",
+   "ITALY",
+   "GHANA"
+  ],
+  "niveau": "MEDIUM"
+ },
+ {
+  "nom": "lettres-04",
+  "lettres": "YEVMAONITE",
+  "reponses": [
+   "VIETNAM",
+   "YEMEN",
+   "OMAN"
+  ],
+  "niveau": "MEDIUM"
+ },
+ {
+  "nom": "lettres-05",
+  "lettres": "RWONSUUYAD",
+  "reponses": [
+   "NORWAY",
+   "NAURU",
+   "SUDAN"
+  ],
+  "niveau": "HARD"
+ },
+ {
+  "nom": "lettres-06",
+  "lettres": "NFTABUIIHJ",
+  "reponses": [
+   "BHUTAN",
+   "HAITI",
+   "FIJI"
+  ],
+  "niveau": "HARD"
+ },
+ {
+  "nom": "lettres-07",
+  "lettres": "IOAWBVAMIL",
+  "reponses": [
+   "BOLIVIA",
+   "MALAWI",
+   "MALI"
+  ],
+  "niveau": "HARD"
+ },
+ {
+  "nom": "lettres-08",
+  "lettres": "TIOEGYUKAN",
   "reponses": [
    "GUINEA",
    "KENYA",
    "TONGA"
-  ]
+  ],
+  "niveau": "HARD"
+ },
+ {
+  "nom": "lettres-09",
+  "lettres": "MIBATAGSOO",
+  "reponses": [
+   "GAMBIA",
+   "SAMOA",
+   "TOGO"
+  ],
+  "niveau": "IMPOSSIBLE"
  },
  {
   "nom": "lettres-10",
-  "lettres": "UGANDAYMPA",
+  "lettres": "AAADUGYNPM",
   "reponses": [
    "UGANDA",
    "PANAMA",
    "GUYANA"
-  ]
+  ],
+  "niveau": "IMPOSSIBLE"
  }
 ]

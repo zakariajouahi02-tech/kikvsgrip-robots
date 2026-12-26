@@ -61,15 +61,17 @@ def chercher(n, taille=10, seed=7, deja=()):
 
 
 def disposer(trio, seed):
-    """Le 1er pays dans l'ordre au debut, le reste des lettres melange."""
+    """Toutes les lettres melangees (Zak, 26 dec. : « Canada c'est clair, tu donnes la reponse »).
+    Refus si 3 lettres de suite d'un pays apparaissent dans l'ordre (a l'endroit ou a l'envers)."""
     u = union(trio)
-    premier = list(trio[0])
-    reste = u.copy()
-    for ch in premier:
-        reste[ch] -= 1
-    autres = [k for k, v in reste.items() for _ in range(v)]
-    random.Random(seed).shuffle(autres)
-    return premier + autres
+    lettres = [k for k, v in u.items() for _ in range(v)]
+    rnd = random.Random(seed)
+    for _ in range(20000):
+        rnd.shuffle(lettres)
+        s = "".join(lettres)
+        if not any(m[i:i + 3] in s or m[i:i + 3][::-1] in s for m in trio for i in range(len(m) - 2)):
+            return list(s)
+    raise RuntimeError("melange impossible")
 
 
 def tuile(ctx, x, y, s, lettre):
@@ -106,7 +108,7 @@ def boule(ctx, x, y, r, col):
     rk.texte(ctx, "?", x, y + 6, int(r * 1.15), col, TITLE, stroke=0)
 
 
-def image(lettres, n_pays, chemin, col):
+def image(lettres, n_pays, chemin, col, niveau=None):
     rk.polices()
     s = cairo.ImageSurface(cairo.FORMAT_ARGB32, W, H)
     ctx = cairo.Context(s)
@@ -123,11 +125,14 @@ def image(lettres, n_pays, chemin, col):
     rk.texte(ctx, "CAN YOU FIND", 0, -48, 80, WHITE, TITLE, stroke=10)
     rk.texte(ctx, f"{n_pays} COUNTRIES?", 0, 52, 104, GOLD, TITLE, stroke=12)
     ctx.restore()
+    if niveau:
+        num = {"EASY": 1, "MEDIUM": 2, "HARD": 3, "IMPOSSIBLE": 4}[niveau]
+        rk.pastille(ctx, f"LEVEL {num}  ·  {niveau}", W / 2, 360, 40, INK, col, padx=34)
     cols = 5
     rows = math.ceil(len(lettres) / cols)
     sz, gap = 172, 22
     x0 = W / 2 - (cols * sz + (cols - 1) * gap) / 2 + sz / 2
-    y0 = 470
+    y0 = 500
     for i, l in enumerate(lettres):
         tuile(ctx, x0 + (i % cols) * (sz + gap), y0 + (i // cols) * (sz + gap), sz, l)
     yb = y0 + rows * (sz + gap) + 150
@@ -144,12 +149,17 @@ if __name__ == "__main__":
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 10
     os.makedirs(OUT, exist_ok=True)
     trios = chercher(n)
-    couleurs = [rk.LVL_COL[k] for k in ("EASY", "MEDIUM", "HARD", "IMPOSSIBLE")]
+    # niveau selon les pays (connus -> peu connus), publie du plus facile au plus dur
+    NIV = {"JORDAN": "EASY", "LATVIA": "MEDIUM", "VIETNAM": "MEDIUM", "CANADA": "MEDIUM", "BHUTAN": "HARD",
+           "BOLIVIA": "HARD", "GUINEA": "HARD", "NORWAY": "HARD", "UGANDA": "IMPOSSIBLE", "GAMBIA": "IMPOSSIBLE"}
+    ordre = ["EASY", "MEDIUM", "HARD", "IMPOSSIBLE"]
+    trios.sort(key=lambda t: ordre.index(NIV.get(t[0], "HARD")))
     liste = []
     for i, trio in enumerate(trios, 1):
+        niv = NIV.get(trio[0], "HARD")
         lettres = disposer(trio, i)
         nom = f"lettres-{i:02d}"
-        image(lettres, 3, os.path.join(OUT, nom + ".jpg"), couleurs[i % 4])
-        liste.append({"nom": nom, "lettres": "".join(lettres), "reponses": trio})
+        image(lettres, 3, os.path.join(OUT, nom + ".jpg"), rk.LVL_COL[niv], niv)
+        liste.append({"nom": nom, "lettres": "".join(lettres), "reponses": trio, "niveau": niv})
         print(nom, "".join(lettres), trio)
     json.dump(liste, open(os.path.join(OUT, "liste.json"), "w"), indent=1)
