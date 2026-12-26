@@ -29,8 +29,8 @@ W, H, FPS, SR = 1080, 1920, 30, 44100
 OUT, NOM = "/tmp/w/cube", "kik-cube-02"
 VOIX1 = os.path.join(HERE, "voix_cube_01")       # repliques reprises du Short 01
 VOIXS = os.path.join(HERE, "voix_cube_serie")    # repliques propres aux episodes 2 a 4
-TEMPO, MOVE = 1.2, 0.56
-REFLEX, SOUFFLE, POSE = 1.1, 0.45, 1.0   # temps pour deviner, temps avant la reponse de Grip, temps sur la reponse
+TEMPO, MOVE = 1.2, 0.64
+REFLEX, SOUFFLE, POSE = 1.9, 0.7, 1.7   # temps pour deviner, temps avant la reponse de Grip, temps sur la reponse
 YEL, WHITE, BLACK, RED, GREEN, BLUE = V.YEL, V.WHITE, V.BLACK, V.RED, V.GREEN, V.BLUE
 C = dict(k=(24, 24, 30), r=(222, 30, 40), y=(255, 206, 0), w=(250, 250, 250), b=(0, 70, 180), g=(0, 154, 73), o=(255, 136, 0),
          l=(0, 161, 222), m=(0, 114, 198))
