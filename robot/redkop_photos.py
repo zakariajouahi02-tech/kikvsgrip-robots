@@ -49,7 +49,7 @@ def main():
                 "mediaItems": [{"type": "image", "url": p["publicUrl"]}],
                 "platforms": [{"platform": "facebook", "accountId": acc["_id"], "customContent": TEXTE}],
                 "scheduledFor": t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "timezone": "UTC"}
-        h = dict(H); h["Idempotency-Key"] = f"redkop-{nom}-{t:%Y%m%d%H%M}"
+        h = dict(H); import hashlib; h["Idempotency-Key"] = f"redkop-{nom}-{t:%Y%m%d%H%M}-" + hashlib.md5(open(f, "rb").read()).hexdigest()[:8]
         r = requests.post(API + "/posts", headers=h, json=body, timeout=300)
         if r.status_code not in (200, 201, 207):
             sys.exit(f"{nom}: Zernio {r.status_code} {r.text[:300]}")
