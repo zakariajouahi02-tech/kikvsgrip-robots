@@ -2447,5 +2447,61 @@
     "programme_le": "2026-12-26T18:31:43Z",
     "statut": "scheduled",
     "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/odd2-short-03|2026-12-27 11:00|v2": {
+    "post_id": "6b30096c5638b254d9f941db",
+    "titre": "Flag Quiz: Find the Odd One Out 2 (Easy, 3/3)",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/flag-v3-circle|2026-12-27 15:00|v1": {
+    "post_id": "6b300972f8e05edfa1ed9bd1",
+    "titre": "If Your Flag Has a CIRCLE, It Disappears | Which Country Survives?",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/kik-fake-02|2026-12-28 11:00|v1": {
+    "post_id": "6b300977d350642579b91d22",
+    "titre": "Real or Fake Flag Quiz 2 | Look Closely at the Last One",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/flag-v3-no-coast|2026-12-28 15:00|v1": {
+    "post_id": "6b30097c5638b254d9f94231",
+    "titre": "If Your Country Has NO COASTLINE, It Disappears | Who Survives?",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/kik-cube-grows-01|2026-12-29 11:00|v1": {
+    "post_id": "6b300982a09801fc3617320d",
+    "titre": "Name the Flag Before the Cube Grows | 3x3 to 75x75",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/last-one-standing-03|2026-12-29 15:00|v2": {
+    "post_id": "6b3009871afa95170090250d",
+    "titre": "North and East Europe: Last One Standing, Only 1 Survives",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/last-one-standing-02|2026-12-30 11:00|v2": {
+    "post_id": "6b30098c1afa951700902529",
+    "titre": "Western Europe: Last One Standing, Only 1 Survives",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "tiktok/odd-one-out-tiktok-05|2026-12-30 15:00|v2": {
+    "post_id": "6b3009911afa951700902548",
+    "titre": "Flag Quiz: Find the Odd One Out (Medium, 2/2)",
+    "programme_le": "2026-12-26T18:37:27Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
   }
 }
