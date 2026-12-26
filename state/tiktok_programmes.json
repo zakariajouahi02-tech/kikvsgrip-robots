@@ -436,12 +436,12 @@
   },
   "tiktok/europe-tiktok-05|2026-12-27 20:00": {
     "post_id": "6b27f7efd75a477bbbee5798",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-04|2026-12-28 07:00": {
     "post_id": "6b27f7f3d75a477bbbee57b4",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/25-more-states-tiktok-03|2026-12-28 11:00": {
@@ -451,12 +451,12 @@
   },
   "tiktok/last-one-standing-tiktok-07|2026-12-28 14:00": {
     "post_id": "6b27f7f8d75a477bbbee57d1",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-05|2026-12-28 17:00": {
     "post_id": "6b27f7fbcafa3bea25ec1b5a",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/25-more-states-tiktok-04|2026-12-28 20:00": {
@@ -466,7 +466,7 @@
   },
   "tiktok/europe-tiktok-06|2026-12-29 07:00": {
     "post_id": "6b27f803d75a477bbbee5820",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-06|2026-12-29 11:00": {
@@ -481,12 +481,12 @@
   },
   "tiktok/last-one-standing-tiktok-08|2026-12-29 17:00": {
     "post_id": "6b27f80dfdf53aafee27a052",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-07|2026-12-29 20:00": {
     "post_id": "6b27f81237d483e5bdb7836e",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/25-more-states-tiktok-06|2026-12-30 07:00": {
@@ -496,12 +496,12 @@
   },
   "tiktok/europe-tiktok-07|2026-12-30 11:00": {
     "post_id": "6b27f818b4d33719d5dc0697",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-08|2026-12-30 14:00": {
     "post_id": "6b27f81b75ba43e2427ec78e",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/25-more-states-tiktok-07|2026-12-30 17:00": {
@@ -511,7 +511,7 @@
   },
   "tiktok/europe-tiktok-08|2026-12-30 20:00": {
     "post_id": "6b27f821489167ba57a964fc",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-09|2026-12-31 07:00": {
@@ -526,12 +526,12 @@
   },
   "tiktok/europe-tiktok-09|2026-12-31 14:00": {
     "post_id": "6b27f82bcafa3bea25ec1c30",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/odd2-tiktok-10|2026-12-31 17:00": {
     "post_id": "6b27f82eb4d33719d5dc06ff",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/25-more-states-tiktok-09|2026-12-31 20:00": {
@@ -551,7 +551,7 @@
   },
   "tiktok/europe-tiktok-11|2027-01-01 14:00": {
     "post_id": "6b27f83cb4d33719d5dc0737",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/flag-red-tiktok-02|2026-12-21 17:00": {
@@ -751,7 +751,7 @@
   },
   "youtube/flag-v3-circle|2026-12-27 12:00": {
     "post_id": "6b2d5b33730f95aa5ebdeaa3",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-24T17:49:07Z"
   },
   "youtube/kik-cube-02|2026-12-26 12:00": {
