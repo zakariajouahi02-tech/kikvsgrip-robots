@@ -1,0 +1,208 @@
+{
+ "nom": "vexo-grows01",
+ "jeu": "grandit",
+ "titre": [
+  "NAME IT BEFORE",
+  "IT GROWS!"
+ ],
+ "couverture": [
+  "YEMEN?",
+  "LOOK AGAIN!"
+ ],
+ "tCouv": 33.6,
+ "manches": [
+  {
+   "code": "br",
+   "nom": "BRAZIL",
+   "faux": [
+    "BANGLADESH!",
+    2.9
+   ],
+   "oups": "OOPS... NOT THAT!",
+   "phrase": "IT'S BRAZIL!",
+   "paliers": [
+    [
+     3,
+     5.5,
+     3
+    ],
+    [
+     9,
+     4.0,
+     2
+    ],
+    [
+     17,
+     3.5,
+     1
+    ],
+    [
+     33,
+     2.8,
+     0
+    ]
+   ]
+  },
+  {
+   "code": "gb",
+   "nom": "UNITED KINGDOM",
+   "faux": [
+    "ICELAND!",
+    2.7
+   ],
+   "oups": "WAIT... NO!",
+   "phrase": "HELLO, UK!",
+   "paliers": [
+    [
+     3,
+     5.5,
+     3
+    ],
+    [
+     9,
+     4.0,
+     2
+    ],
+    [
+     17,
+     3.5,
+     1
+    ],
+    [
+     33,
+     3.4,
+     0
+    ]
+   ]
+  },
+  {
+   "code": "eg",
+   "nom": "EGYPT",
+   "faux": [
+    "EASY! YEMEN!",
+    2.7
+   ],
+   "oups": "WHAT'S THAT DOT?",
+   "phrase": "AN EAGLE!",
+   "paliers": [
+    [
+     3,
+     5.5,
+     3
+    ],
+    [
+     9,
+     4.0,
+     2
+    ],
+    [
+     17,
+     3.5,
+     1
+    ],
+    [
+     33,
+     1.4,
+     0
+    ],
+    [
+     75,
+     4.2,
+     0
+    ]
+   ]
+  },
+  {
+   "code": "ar",
+   "nom": "",
+   "bon": -1,
+   "paliers": [
+    [
+     3,
+     9.0,
+     3
+    ]
+   ]
+  }
+ ],
+ "messages": [
+  {
+   "t": 29.3,
+   "d": 2.9,
+   "texte": "SUBSCRIBE FOR BIGGER CUBES!",
+   "fond": "#7B3DFF",
+   "c": "#fff",
+   "son": "cta"
+  }
+ ],
+ "voix_a_faire": [
+  [
+   0.1,
+   "Name the flag before the cube grows!"
+  ],
+  [
+   2.9,
+   "Bangladesh! Wait..."
+  ],
+  [
+   5.6,
+   "Oops, wrong color! Two points left."
+  ],
+  [
+   9.6,
+   "One point!"
+  ],
+  [
+   13.4,
+   "It's Brazil!"
+  ],
+  [
+   15.9,
+   "Next one. Three points!"
+  ],
+  [
+   18.5,
+   "Iceland! Definitely Iceland!"
+  ],
+  [
+   21.4,
+   "Wait... too many crosses!"
+  ],
+  [
+   29.0,
+   "The United Kingdom! Subscribe for bigger cubes!"
+  ],
+  [
+   32.4,
+   "Now wait for this one."
+  ],
+  [
+   34.9,
+   "Easy! Yemen!"
+  ],
+  [
+   37.8,
+   "Hold on. What's that dot?"
+  ],
+  [
+   41.8,
+   "Last point!"
+  ],
+  [
+   45.2,
+   "Bigger! Bigger!"
+  ],
+  [
+   46.9,
+   "Whoa! An eagle! It's Egypt!"
+  ],
+  [
+   50.9,
+   "Last one. No answer this time!"
+  ],
+  [
+   55.4,
+   "Which flag is it? Comment it, with your score out of twelve!"
+  ]
+ ]
+}
