@@ -99,6 +99,7 @@ def career_path(spec):
             F.dire(son, t0 + 0.1, F.V_NIVEAU.get(rounds[i].get("level", "EASY"), "fixe_16"))
         elif kind == "cta":
             son.evenement(t0 + 0.05, "cta")
+            F.dire(son, t0 + 0.1, "foot_cta")
         elif kind == "fin":
             son.evenement(t0 + 0.05, "victoire")
             if not CE:
@@ -117,6 +118,7 @@ def career_path(spec):
                 son.evenement(t0 + IN + THINK, "bonne_reponse")
             else:
                 son.evenement(t0 + IN + THINK, "transition")
+                F.dire(son, t0 + IN + THINK + 0.05, "foot_comment")
 
     def draw(ctx, t):
         kind, t0, d, i = F.seg_at(segs, t)
@@ -249,13 +251,11 @@ def career_path(spec):
 
 
 # Carrieres verifiees dans 2 sources (26 dec. 2026) : Wikipedia + Goal/SI, MLS/Soccerway, Guardian NG, PSG.fr
-CP1 = {"rapide": True, "think": 6.0, "reveal": 1.7, "intro": 0.35, "title": "GUESS THE PLAYER",
-       "cta": True, "comment_end": True,
-       "hook_text": "NOBODY GETS #5!", "rounds": [
+CP1 = {"rapide": True, "think": 8.0, "reveal": 2.3, "intro": 0.35, "fin_d": 3.2, "title": "GUESS THE PLAYER",
+       "cta": True, "cta_d": 3.0, "comment_end": True,
+       "hook_text": "NOBODY GETS #4!", "rounds": [
     {"clubs": ["Sporting CP", "Man United", "Real Madrid", "Juventus", "Man United", "Al Nassr"],
      "options": ["Messi", "Cristiano Ronaldo", "Neymar", "Benzema"], "answer": "Cristiano Ronaldo", "nat": "PT", "level": "EASY"},
-    {"clubs": ["Cannes", "Bordeaux", "Juventus", "Real Madrid"],
-     "options": ["Henry", "Platini", "Zidane", "Pirlo"], "answer": "Zidane", "nat": "FR", "level": "EASY"},
     {"clubs": ["Real Madrid B", "Real Madrid", "Dortmund", "Inter", "PSG"],
      "options": ["Mazraoui", "Hakimi", "Ziyech", "Mendy"], "answer": "Hakimi", "nat": "MA", "level": "MEDIUM"},
     {"clubs": ["Sao Paulo", "AC Milan", "Real Madrid", "AC Milan", "Orlando City"],
