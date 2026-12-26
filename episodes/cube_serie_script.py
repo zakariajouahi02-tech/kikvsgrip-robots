@@ -5,7 +5,7 @@ Drapeaux verifies le 25 dec. 2026 dans 2 sources : dessins flag-icons (case par 
 et descriptions du CIA World Factbook. Aucun pays de la liste exclue. Pas de Bolivie ni de Perou
 (leurs dessins officiels portent des armoiries au centre).
 
-Grille : 3 lignes de 3 lettres. k noir, r rouge, y jaune, w blanc, b bleu, g vert, o orange, l bleu clair.
+Grille : 3 lignes de 3 lettres. k noir, r rouge, y jaune, w blanc, b bleu fonce, m bleu moyen, l bleu clair, g vert, o orange.
 Une manche = suite de drapeaux ; Kik crie les premiers (faux), Grip attend le dernier (vrai).
 Repliques deja enregistrees dans voix_cube_01, reprises telles quelles : g1 (accroche), g3 (subscribe),
 g7 (« Comment before it stops! »), k4 (« I'm not guessing this one! »).
@@ -21,8 +21,8 @@ F = {
     "HU": rows("r", "w", "g"), "BG": rows("w", "g", "r"), "AT": rows("r", "w", "r"), "ENG": ["wrw", "rrr", "wrw"],
     "JP": ["www", "wrw", "www"], "BD": ["ggg", "grg", "ggg"], "PW": ["lll", "lyl", "lll"],
     "ML": cols("g", "y", "r"), "GN": cols("r", "y", "g"),
-    "AM": rows("r", "b", "o"), "RO": cols("b", "y", "r"), "SL": rows("g", "w", "b"), "GA": rows("g", "y", "b"),
-    "EE": rows("b", "k", "w"), "YE": rows("r", "w", "k"), "DE": rows("k", "r", "y"),
+    "AM": rows("r", "b", "o"), "RO": cols("b", "y", "r"), "SL": rows("g", "w", "m"), "GA": rows("g", "y", "m"),
+    "EE": rows("m", "k", "w"), "YE": rows("r", "w", "k"), "DE": rows("k", "r", "y"),
     "NL": rows("r", "w", "b"), "LU": rows("r", "w", "l"),
     "NG": cols("g", "w", "g"), "IE": cols("g", "w", "o"), "FR": cols("b", "w", "r"), "IT": cols("g", "w", "r"),
     "LT": rows("y", "g", "r"), "BE": cols("k", "y", "r"),
@@ -46,6 +46,12 @@ EPISODES = {
         (["LT", "BG", "HU"], "Lithuania! No, wait, Bulgaria!", "Wrong twice. It's Hungary!"),
     ], ouvert=("DE", "Last cube. Germany, or Belgium?", "GERMANY OR BELGIUM?")),
 }
+
+# Fin ouverte : le cube hesite entre le drapeau montre et son jumeau.
+JUMEAU = {"ML": "GN", "NL": "LU", "DE": "BE"}
+# Couverture : la question ecrite et un cube encore melange.
+COUVERTURES = {2: ("MALI OR GUINEA?", ["gyr", "ryg", "gyy"]), 3: ("NETHERLANDS OR LUXEMBOURG?", ["rwr", "wlb", "blw"]),
+               4: ("NIGERIA OR IRELAND?", ["gwo", "gog", "wgw"])}
 
 GRIP = [g for n in sorted(EPISODES) for g in [m[2] for m in EPISODES[n]["manches"]] + [EPISODES[n]["ouvert"][1]]]
 KIK = [m[1] for n in sorted(EPISODES) for m in EPISODES[n]["manches"]]
