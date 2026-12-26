@@ -1,32 +1,6 @@
 {
-  "next_idea": 8,
+  "next_idea": 9,
   "scheduled": {
-    "2026-12-12T00": {
-      "title": "No-Fail Gingerbread Cookies",
-      "idea": "Gingerbread Cookies",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1c087251d5ebdeadf5d8"
-    },
-    "2026-12-12T01": {
-      "title": "Easy Peppermint Bark",
-      "idea": "Peppermint Bark",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1c27ae45edde6fa2aae4",
-      "reel_post_id": "6b1c1cbb0ab18453e8a073c4",
-      "reel": "20 h 30"
-    },
-    "2026-12-12T02": {
-      "title": "Christmas Tree Brownies",
-      "idea": "Christmas Tree Brownies",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1c1c47ae45edde6fa2abc1"
-    },
     "2026-12-12T12": {
       "title": "Eggnog Cheesecake Bars",
       "idea": "Eggnog Cheesecake Bars",
@@ -1526,9 +1500,27 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b2f0c0a4f0f8059235698c6"
+    },
+    "2026-12-27T01": {
+      "title": "Classic Chicken à la King",
+      "idea": "Classic Chicken a la King",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b2f616e7310a2f2cf34e3e7"
+    },
+    "2026-12-27T02": {
+      "title": "Easy Foolproof Gingerbread Cookies",
+      "idea": "Gingerbread Cookies",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b2f618c7310a2f2cf34e441"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 106,
-  "compte_prio": 176
+  "next_idea_prio": 107,
+  "compte_prio": 178
 }
