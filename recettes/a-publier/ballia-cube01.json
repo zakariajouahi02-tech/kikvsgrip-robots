@@ -8,10 +8,18 @@
   "flag quiz",
   "rubiks cube flag",
   "geography",
-  "VEXO"
+  "VEXO",
+  "guess the flag",
+  "flags of the world",
+  "shorts"
  ],
  "signature": "ballia-cube01",
  "ai_label": true,
  "miniature": "recettes/a-publier/ballia-cube01.jpg",
- "description": "A scrambled cube is turning into a flag, and you only have 8 moves to name it first.\n\nFive flags get an answer. The last one does not.\n\nDo you know the last flag? Tell me in the comments!\n\n#flags #countryballs #flagquiz #geography"
+ "description": "A scrambled cube is turning into a flag, and you only have 8 moves to name it first.\n\nFive flags get an answer. The last one does not.\n\nDo you know the last flag? Tell me in the comments!\n\n#flags #countryballs #flagquiz #geography",
+ "youtube_title": "Guess the Flag Before the Cube Solves It #shorts",
+ "epingle": "Do you know the last flag? Tell me in the comments!",
+ "approuve": true,
+ "approuve_le": "2026-12-26",
+ "version": 1
 }
