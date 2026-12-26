@@ -219,6 +219,43 @@ VARIANTES = {
         lignes=["If your flag has a circle... it disappears!", "Bangladesh? Out! India? Out! Brazil? Out!", "Circles all over the map! Is yours gone too?",
                 "Uganda looks safe. Zoom in... a white circle. Out!", "South Korea? Yin and yang, in a circle. Out!", "Algeria? Just a crescent. It survives!",
                 CTA_DIT, "Five flags gone. Only one of these survives.", "Laos, Vietnam or Palau? Comment!"]),
+    # ---- 26 dec. 2026 : white (dessins flag-icons + Factbook) et coast (world-countries + Factbook : 43 membres de l'ONU + Vatican, sans Kosovo)
+    "white": dict(
+        cle="white", mot="WHITE...", mot_cov="WHITE...", coul=(255, 255, 255), goutte=(240, 243, 250), reflet=(255, 255, 255), vide=(52, 58, 80),
+        masque=lambda r, g, b: (r > 170) & (g > 170) & (b > 170), ouv="GB", longue=True,
+        noms=[("US", "THE USA? OUT!", "USA? Out!", (-98, 40, 62)), ("PH", "PHILIPPINES? OUT!", "Philippines? Out!", (122, 12, 30)),
+              ("CA", "CANADA? OUT!", "Canada? Out!", (-100, 58, 60))],
+        vague=("MORE THAN HALF", "THE WORLD, GONE!"),
+        pieges=[dict(code="BR", zc=(1200, 900), caps=("LOOKS SAFE?", "ZOOM IN..."), zoom="Zoom in...", trouve="white stars."),
+                dict(code="PT", zc=(960, 900), caps=("PORTUGAL?", "A WHITE SHIELD"), zoom="Portugal?", trouve="shield.")],
+        tampon=("WHITE!", (90, 110, 160)),
+        survit=("DE", "GERMANY?", "ZERO WHITE", "Zero white."),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["US", "PH", "CA", "BR", "PT"], barre=True, pil=("5 FLAGS GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("MX", 200, 860, "Mexico,", "?"), ("SE", 540, 860, "Sweden", "?"), ("AR", 880, 860, "Argentina?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Argentina?", com_mot="Comment!"),
+        lignes=["If your flag has white... it disappears!", "The USA? Out! The Philippines? Out! Canada? Out!", "More than half the world, gone!",
+                "Brazil looks safe. Zoom in... white stars. Out!", "Portugal? Tiny white shield. Out!", "Germany? Zero white. It survives!",
+                "Still on the map? Subscribe, then watch the full game below!", "Five flags gone. Only one of these survives.",
+                "Mexico, Sweden or Argentina? Comment!"]),
+    "coast": dict(
+        cle="no_coast", titre="IF YOUR COUNTRY HAS", mot="NO COASTLINE...", mot_cov="NO COASTLINE...", taille_mot=122, coul=(120, 210, 255),
+        goutte=(226, 30, 40), reflet=(255, 150, 150), masque=lambda r, g, b: (r > 150) & (g < 110) & (b < 110), ouv="CH", longue=True, vide=(52, 58, 80),
+        carte=True, compte_tout=True,
+        noms=[("CH", "SWITZERLAND? OUT!", "Switzerland? Out!", (8.3, 46.8, 18)), ("AT", "AUSTRIA? OUT!", "Austria? Out!", (14, 47.6, 20)),
+              ("NP", "NEPAL? OUT!", "Nepal? Out!", (84, 28, 30))],
+        vague=("44 COUNTRIES,", "GONE!"),
+        pieges=[dict(code="BO", vue=(-66, -17, 34), caps=("LOOKS SAFE?", "IT HAS A NAVY!"), zoom="navy!", trouve="no coast."),
+                dict(code="KZ", vue=(63, 47, 50), caps=("KAZAKHSTAN?", "THE CASPIAN DOESN'T COUNT"), taille2=62, zoom="Kazakhstan?", trouve="count.")],
+        tampon=("NO COAST!", (30, 110, 220)), tampon_taille=84,
+        survit=("JO", "JORDAN?", "16 MILES OF COAST", "of coast."),
+        quiz=dict(titre=("ONLY ONE", "SURVIVES"), rang=["CH", "AT", "NP", "BO", "KZ"], barre=True, pil=("5 COUNTRIES GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("HU", 200, 860, "Hungary,", "?"), ("SI", 540, 860, "Slovenia", "?"), ("LA", 880, 860, "Laos?", "?")],
+                  taille=300, bulle=("WHICH ONE SURVIVES?", "COMMENT!"), bulle_mot="Laos?", com_mot="Comment!"),
+        lignes=["If your country has no coastline... it disappears!", "Switzerland? Out! Austria? Out! Nepal? Out!",
+                "Forty-four countries, gone! Is yours one of them?", "Bolivia looks safe. It even has a navy! But no coast. Out!",
+                "Kazakhstan? The Caspian Sea doesn't count. Out!", "Jordan? Just sixteen miles of coast. It survives!",
+                "Still on the map? Subscribe, then watch the full game below!", "Five countries gone. Only one of these survives.",
+                "Hungary, Slovenia or Laos? Comment!"]),
 }
 CFG = VARIANTES[VAR]
 BLEUS = set(DATA[CFG["cle"]])
@@ -829,6 +866,17 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
     st_blue = tampon(CFG["tampon"][0], CFG.get("tampon_taille", 120), CFG["tampon"][1], 10)   # mots longs : tampon_taille plus petit
     st_safe = tampon("SURVIVES!", 110, GREEN, 8)
     cards = {c: ombre_portee(carte_drapeau(c, 860), 14, 20, 14, 150) for c in (P0, P1, SV)}
+    if CFG.get("carte"):                          # regle de geographie : le piege se montre sur la carte, pas sur le drapeau
+        for pg_ in CFG["pieges"]:
+            cx_, cy_, vw_ = cam_lon(*pg_["vue"])
+            v_ = Image.fromarray(monde.vue(cx_, cy_, vw_)).convert("RGBA").crop((0, 110, PW, 110 + 780)).resize((860, 684), Image.LANCZOS)
+            m_ = Image.new("L", v_.size, 0)
+            ImageDraw.Draw(m_).rounded_rectangle((0, 0, v_.width - 1, v_.height - 1), radius=34, fill=255)
+            c_ = Image.new("RGBA", (v_.width + 48, v_.height + 48), (0, 0, 0, 0))
+            ImageDraw.Draw(c_).rounded_rectangle((0, 0, c_.width - 1, c_.height - 1), radius=50, fill=WHITE)
+            ImageDraw.Draw(c_).rounded_rectangle((8, 8, c_.width - 9, c_.height - 9), radius=44, fill=BLACK)
+            c_.paste(v_, (24, 24), m_)
+            cards[pg_["code"]] = ombre_portee(c_, 14, 20, 14, 150)
     bigs = {c: FD.flag_img(c, 2400).convert("RGBA") for c in (P0, P1)}
     gr = FD.flag_img(CFG["ouv"], 900).convert("RGBA")
     gra = np.asarray(gr).astype(np.int16)
@@ -871,6 +919,8 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
         for c in ("n0", "n1", "n2"):
             n += t >= ev[c]
         r0, r1 = ev["rafale"]
+        if CFG.get("compte_tout"):                # le chiffre dit a voix haute inclut deja les 2 pieges
+            return n + int((len(ordre) + 2) * max(0.0, min(1.0, (t - r0) / (r1 - r0))))
         n += int(len(ordre) * max(0.0, min(1.0, (t - r0) / (r1 - r0))))
         n += t >= ev["in_out"]
         n += t >= ev["pt_out"]
@@ -933,7 +983,7 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
             niveau = hh * min(1.05, 0.08 + t / durs[0] * 1.0) + vague
             arr = np.asarray(gr).copy()
             vide = gbleu & (yy < niveau)
-            arr[vide] = (228, 232, 240, 255)
+            arr[vide] = CFG.get("vide", (228, 232, 240)) + (255,)
             fl = Image.fromarray(arr)
             m = Image.new("L", fl.size, 0)
             ImageDraw.Draw(m).rounded_rectangle((0, 0, ww - 1, hh - 1), radius=34, fill=255)
@@ -952,8 +1002,8 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
                 y = bas + 10 + ph * 480
                 d.ellipse((x - 20, y, x + 20, y + 52), fill=CFG["goutte"], outline=BLACK, width=5)
                 d.ellipse((x - 8, y + 10, x + 2, y + 22), fill=CFG["reflet"])
-            colle_sc(im, txt_sprite("IF YOUR FLAG HAS", 92, WHITE), W / 2, 210)
-            colle_sc(im, txt_sprite(CFG["mot"], 190 if len(CFG["mot"]) < 8 else 160, CFG["coul"], 18), W / 2, 345, 1 + 0.06 * math.sin(t * 8))
+            colle_sc(im, txt_sprite(CFG.get("titre", "IF YOUR FLAG HAS"), 92, WHITE), W / 2, 210)
+            colle_sc(im, txt_sprite(CFG["mot"], CFG.get("taille_mot") or (190 if len(CFG["mot"]) < 8 else 160), CFG["coul"], 18), W / 2, 345, 1 + 0.06 * math.sin(t * 8))
             a = t0[0] + durs[0] * frac(0, "...")
             if t >= a:
                 colle_sc(im, pilule_sp("IT DISAPPEARS!", 96), W / 2, 1380, pop((t - a) * 5))
@@ -1007,13 +1057,14 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
             colle_sc(im, cards[code], W / 2 + (1 - entree) * 1100, 820)
             if s == 3:
                 pg = CFG["pieges"][0]
-                zc, tz, tb, to = pg["zc"], ev["in_zoom"], ev["in_bleu"], ev["in_out"]
+                zc, tz, tb, to = pg.get("zc"), ev["in_zoom"], ev["in_bleu"], ev["in_out"]
                 caps = [(a, pg["caps"][0], 112, WHITE), (tz, pg["caps"][1], 104, YEL)]
             else:
                 pg = CFG["pieges"][1]
-                zc, tz, tb, to = pg["zc"], ev["pt_zoom"], ev["pt_bleu"], ev["pt_out"]
-                caps = [(a, pg["caps"][0], 112 if len(pg["caps"][0]) < 12 else 96, WHITE), (tz, pg["caps"][1], 84, YEL)]
-            loupe(im, code, t, tz, zc)
+                zc, tz, tb, to = pg.get("zc"), ev["pt_zoom"], ev["pt_bleu"], ev["pt_out"]
+                caps = [(a, pg["caps"][0], 112 if len(pg["caps"][0]) < 12 else 96, WHITE), (tz, pg["caps"][1], pg.get("taille2", 84), YEL)]
+            if zc:
+                loupe(im, code, t, tz, zc)
             if t >= tb:
                 colle_sc(im, st_blue, 860, 740, pop((t - tb) * 4))
             if t >= to:
@@ -1036,7 +1087,7 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
                 eclats(im, W / 2, 820, 520, 18)
             colle_sc(im, cards[SV], W / 2 + (1 - entree) * 1100, 820, 1 + (0.04 * math.sin((t - ev["ca_ok"]) * 9) if ok else 0))
             texte_haut(im, t, [(a, CFG["survit"][1], 120 if len(CFG["survit"][1]) < 10 else 100, WHITE),
-                               (t0[5] + durs[5] * frac(5, CFG["survit"][3]), CFG["survit"][2], 100, YEL)], 300, 125)
+                               (t0[5] + durs[5] * frac(5, CFG["survit"][3]), CFG["survit"][2], 100 if len(CFG["survit"][2]) < 15 else 84, YEL)], 300, 125)
             if ok:
                 colle_sc(im, st_safe, W / 2, 1230, pop((t - ev["ca_ok"]) * 4))
                 d = ImageDraw.Draw(im)
@@ -1050,6 +1101,9 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
         # ---------------------------------------------------------- 6 : l'abonnement
         elif s == 6:
             a = t0[6] - 0.2
+            for c in (P0, P1):                    # les 2 pieges sont tombes : ils s'eteignent aussi sur la carte
+                if c not in monde.sortis:
+                    monde.sort(c)
             colle_sc(im, txt_sprite("STILL ON", 120, WHITE), W / 2, 230, pop((t - a) * 5))
             colle_sc(im, txt_sprite("THE MAP?", 120, YEL), W / 2, 370, pop((t - a - 0.15) * 5))
             cx, cy, vw = cam_lon(15, 12, 215)
@@ -1069,7 +1123,10 @@ def rend(stills_t=None, out="/tmp/w/v2/flag_v2_blue.mp4", cta="SUBSCRIBE"):
                 cloche = txt_sprite("DING!", 70, YEL)
                 colle_sc(im, cloche, W / 2 + 330, 1080, pop((u - 0.25) * 5), rot=int(12 * math.sin(u * 20)))
             persos(im, t, fi, "smug", "happy", saut=0.6)
-            if t >= ev["abonne"] + 0.2:
+            tl = t0[6] + durs[6] * frac(6, "then") if CFG.get("longue") else 1e9      # Grip envoie vers la longue reliee sous le Short
+            if t >= tl:
+                colle_sc(im, pilule_sp("FULL GAME BELOW", 74, WHITE, (30, 110, 220)), W / 2 + 40, 1395 + 8 * math.sin(t * 9), pop((t - tl) * 5))
+            if ev["abonne"] + 0.2 <= t < (tl if CFG.get("longue") else 1e9):
                 main = txt_sprite("TAP!", 64, WHITE, 10)
                 colle_sc(im, main, W / 2 + 250, 1330 + 14 * math.sin(t * 16))
         # ---------------------------------------------------------- 7-8 : le quiz ferme

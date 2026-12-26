@@ -122,7 +122,8 @@ def main(code, mot, out, coul=YEL, article="HAS"):
     assert code.upper() not in EXCLUS, "pays exclu"
     img = M.fond().convert("RGBA")
     # titre
-    M.texte(img, (W / 2, 140), f"IF YOUR FLAG {article}", 104, WHITE, ep=14)
+    titre = os.environ.get("TITRE") or f"IF YOUR FLAG {article}"
+    M.texte(img, (W / 2, 140), titre, 104 if len(titre) < 18 else 88, WHITE, ep=14)
     # coup de pinceau rouge derriere le mot
     br = Image.new("RGBA", (1000, 220), (0, 0, 0, 0))
     bd = ImageDraw.Draw(br)
@@ -132,7 +133,7 @@ def main(code, mot, out, coul=YEL, article="HAS"):
         bd.line((20 + rnd.uniform(0, 40), y, 980 - rnd.uniform(0, 40), y + rnd.uniform(-6, 6)), fill=(220, 20, 30, 235), width=12)
     br = br.rotate(-2, resample=Image.BICUBIC, expand=True)
     img.paste(br, (int(W / 2 - br.width / 2), 190), br)
-    M.texte(img, (W / 2, 300), mot, 170 if len(mot) < 9 else 140, coul, ep=18)
+    M.texte(img, (W / 2, 300), mot, 170 if len(mot) < 9 else (140 if len(mot) < 13 else 112), coul, ep=18)
     pilule(img, W / 2, 470, [("IT DISAPPEARS!", 110, BLACK)], 960, 170)
     # globe en bas
     g = M.globe(470, 15, 25)
@@ -163,7 +164,7 @@ def main(code, mot, out, coul=YEL, article="HAS"):
     img.paste(gg, (W - gg.width - 40, 1600 - gg.height), gg)
     eclairs(d, 190, 1290, 120, 215, 265, 3, RED)
     # pastille du bas
-    pilule(img, W / 2, 1760, [("WHICH COUNTRIES", 104, BLACK), ("LOSE THEIR FLAG?", 116, RED)], 1000, 290)
+    pilule(img, W / 2, 1760, [("WHICH COUNTRIES", 104, BLACK), (os.environ.get("BAS") or "LOSE THEIR FLAG?", 116, RED)], 1000, 290)
     img = img.convert("RGB")
     img.save(out, quality=92)
     return out

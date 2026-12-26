@@ -29,8 +29,9 @@ import flag_v3 as V  # noqa: E402
 sys.argv = _argv
 W, H, FPS, SR = 1080, 1920, 30, 44100
 OUT = "/tmp/w/fake"
-NOM = "kik-fake-01"
-VOIX = os.path.join(HERE, "voix_fake_01")
+EP = int(os.environ.get("EP", "1"))
+NOM = f"kik-fake-{EP:02d}"
+VOIX = os.path.join(HERE, f"voix_fake_{EP:02d}")
 TEMPO, TIMER, GAP = 1.22, 3.0, 0.12
 YEL, WHITE, BLACK, RED, GREEN, BLUE = V.YEL, V.WHITE, V.BLACK, V.RED, V.GREEN, V.BLUE
 ORANGE = (255, 140, 20)
@@ -49,6 +50,23 @@ MANCHES = [("JP", "JAPAN", "FAKE", "THE CIRCLE IS RED", 1, 2),
            ("FR", "FRANCE", "FAKE", "BLUE COMES FIRST", 5, 6),
            ("CA", "CANADA", "FAKE", "REAL LEAF: 11 POINTS", 7, 8),
            ("PL", "POLAND", None, "REAL OR FAKE? COMMENT!", 10, 11)]
+TIMERS = [TIMER] * 5
+MINI = "JP"
+if EP == 2:                                            # 26 dec. 2026 : faits verifies au Factbook (USA 13 bandes, noir en haut, fond vert)
+    LIGNES = ["Kik faked some of these flags. The last one fools everyone!",
+              "Germany. Real or fake?", "Fake! Black goes on top.",
+              "Jamaica. Real or fake?", "Real! Got both? Hit like!",
+              "Brazil. Real or fake?", "Fake! The background is green.",
+              "The USA. Count the stripes. Real or fake?", "Fake! The real one has thirteen stripes.",
+              "Send this to a friend who thinks they know flags!",
+              "Last one. The UK. Look closely. Real or fake?", "You tell me in the comments!", "Subscribe for round three!"]
+    MANCHES = [("DE", "GERMANY", "FAKE", "BLACK GOES ON TOP", 1, 2),
+               ("JM", "JAMAICA", "REAL", "GOT BOTH? HIT LIKE!", 3, 4),
+               ("BR", "BRAZIL", "FAKE", "THE BACKGROUND IS GREEN", 5, 6),
+               ("US", "USA", "FAKE", "THE REAL ONE: 13 STRIPES", 7, 8),
+               ("GB", "UNITED KINGDOM", None, "REAL OR FAKE? COMMENT!", 10, 11)]
+    TIMERS = [3.0, 3.0, 3.0, 4.5, 4.5]
+    MINI = "BR"
 
 
 # ------------------------------------------------------------------ les drapeaux (vrais et truques)
@@ -65,6 +83,35 @@ def truque(code, w=1600):
         return Image.fromarray(a)
     if code == "FR":                                   # rouge, blanc, bleu
         return ImageOps.mirror(im)
+    if code in ("DE", "GB"):                           # tete en bas
+        return ImageOps.flip(im)
+    if code == "BR":                                   # vert et jaune echanges, le globe ne bouge pas
+        a = np.asarray(im).astype(float)
+        g, y = a[int(20 * w / 1600), int(20 * w / 1600)], a[a.shape[0] // 2, int(a.shape[1] * 0.2)]
+        v = y - g
+        u = ((a - g) @ v) / (v @ v)
+        ecart = np.abs(a - (g + u[..., None] * v)).max(-1)
+        m = (ecart < 40) & (u > -0.1) & (u < 1.1)
+        yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+        m &= np.hypot(yy - a.shape[0] / 2, xx - a.shape[1] / 2) > 0.263 * a.shape[0]
+        a[m] = (g + (1 - u[..., None]) * v)[m]
+        # le jaune entre le losange et le globe devient vert aussi
+        return Image.fromarray(a.clip(0, 255).astype(np.uint8))
+    if code == "US":                                   # 11 bandes au lieu de 13
+        h = im.height
+        a = np.asarray(im)
+        bleu = a[int(h * 0.02), int(w * 0.01)].astype(int)
+        lig = np.abs(a[int(h * 0.02)].astype(int) - bleu).max(1) < 60
+        col = np.abs(a[:, int(w * 0.004)].astype(int) - bleu).max(1) < 60
+        cw, ch = int(np.where(lig)[0].max()) + 1, int(np.where(col)[0].max()) + 1
+        canton = im.crop((0, 0, cw, ch))
+        rouge = im.getpixel((w - 5, 5))
+        out = Image.new("RGB", im.size, (255, 255, 255))
+        d = ImageDraw.Draw(out)
+        for i in range(0, 11, 2):
+            d.rectangle((0, round(i * h / 11), w, round((i + 1) * h / 11) - 1), fill=rouge)
+        out.paste(canton.resize((cw, round(6 * h / 11)), Image.LANCZOS), (0, 0))
+        return out
     if code == "PL":                                   # rouge en haut
         return ImageOps.flip(im)
     if code == "CA":                                   # feuille a 13 pointes : 2 pointes ajoutees en bas
@@ -121,7 +168,7 @@ def plan():
         t0[lq] = t
         t += d[lq] - 0.1
         ev[f"timer{q}"] = t
-        t += TIMER
+        t += TIMERS[q]
         ev[f"rev{q}"] = t
         t0[lr] = t + 0.05
         t += d[lr] + GAP + 0.45
@@ -261,10 +308,10 @@ def rend(stills=None):
             V.colle_sc(im, V.pilule_sp("THE LAST ONE FOOLS EVERYONE", 46, WHITE, BLUE), W / 2, bas_y,
                        V.pop((t - t0[0] - durs[0] * 0.52) / 0.3))
         if en_timer:
-            f = 1 - (t - ev[f"timer{q}"]) / TIMER
+            f = 1 - (t - ev[f"timer{q}"]) / TIMERS[q]
             im.alpha_composite(barre(f), (90, bas_y - 38))
-            sec = math.ceil(f * TIMER)
-            V.colle_sc(im, V.txt_sprite(str(sec), 150, WHITE, 16), 930, CY + 210, 1 + 0.25 * (1 - (f * TIMER) % 1) ** 3)
+            sec = math.ceil(f * TIMERS[q])
+            V.colle_sc(im, V.txt_sprite(str(sec), 150, WHITE, 16), 930, CY + 210, 1 + 0.25 * (1 - (f * TIMERS[q]) % 1) ** 3)
         if rev:
             du = t - ev[f"rev{q}"]
             if rep == "FAKE":
@@ -344,7 +391,7 @@ def rend(stills=None):
     for q, (code, nom, rep, leg, lq, lr) in enumerate(MANCHES):
         if q:
             add(ev[f"entree{q}"], whoosh())
-        for j in range(int(TIMER / 0.5)):                 # tic-tac
+        for j in range(int(TIMERS[q] / 0.5)):                 # tic-tac
             add(ev[f"timer{q}"] + j * 0.5, ton(1500 if j % 2 == 0 else 1050, 0.05, 0.3, 60))
         if rep == "FAKE":
             add(ev[f"rev{q}"], buzzer())
@@ -384,7 +431,7 @@ def couverture():
     """Japon coupe en deux : moitie vraie (rond rouge), moitie truquee (rond bleu). La couverture pose la question."""
     os.makedirs(OUT, exist_ok=True)
     im = V.fond()
-    a, b = vrai("JP"), truque("JP")
+    a, b = vrai(MINI), truque(MINI)
     mix = a.copy()
     mix.paste(b.crop((800, 0, 1600, 1200)), (800, 0))
     ImageDraw.Draw(mix).line((800, 0, 800, 1200), fill=(12, 12, 20), width=14)
