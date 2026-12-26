@@ -24,5 +24,7 @@
  "signature": "kik-cube-01",
  "miniature": "recettes/a-publier/youtube/kik-cube-01.jpg",
  "version": 1,
- "tiktok_caption": "This cube solves itself into a flag. Guess it before Kik! Last one: Ireland or Ivory Coast? Comment! #flags #flagquiz #guesstheflag #kikvsgrip"
+ "tiktok_caption": "This cube solves itself into a flag. Guess it before Kik! Last one: Ireland or Ivory Coast? Comment! #flags #flagquiz #guesstheflag #kikvsgrip",
+ "approuve": false,
+ "note": "Ancien rythme rapide, pas approuve par Zak (25 dec. 2026). A refaire au rythme de flag_cube_serie.py et a lui montrer avant de programmer."
 }

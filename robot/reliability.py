@@ -63,6 +63,9 @@ def prepare_batch(root, items, now, tz, key_of, payload_check, state, platform):
             if not base.is_relative_to(directory):
                 raise ValueError("chemin hors catalogue")
             meta = json.loads(Path(str(base) + ".json").read_text(encoding="utf-8"))
+            if meta.get("approuve") is False:
+                # Regle de Zak (25 dec. 2026) : seule une version qu'il a vue et approuvee se programme.
+                raise ValueError("version non approuvee par Zak (approuve: false dans la fiche)")
             when = dt.datetime.strptime(quand, "%Y-%m-%d %H:%M").replace(tzinfo=tz)
             cle = key_of(nom, quand, meta)
             if cle in seen:
