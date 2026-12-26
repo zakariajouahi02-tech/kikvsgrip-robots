@@ -753,5 +753,11 @@
     "post_id": "6b2d5b33730f95aa5ebdeaa3",
     "statut": "scheduled",
     "programme_le": "2026-12-24T17:49:07Z"
+  },
+  "youtube/kik-cube-02|2026-12-26 12:00": {
+    "post_id": "6b2fb0a5193d31aaeda5e25c",
+    "statut": "scheduled",
+    "programme_le": "2026-12-26T12:18:42Z",
+    "account_id": "6b143ad38dea2d23bb5254ba"
   }
 }
