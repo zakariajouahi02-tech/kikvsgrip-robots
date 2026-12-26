@@ -1,0 +1,92 @@
+[
+ {
+  "nom": "lettres-01",
+  "lettres": "CANADASGLO",
+  "reponses": [
+   "CANADA",
+   "ANGOLA",
+   "LAOS"
+  ]
+ },
+ {
+  "nom": "lettres-02",
+  "lettres": "NORWAYUSDU",
+  "reponses": [
+   "NORWAY",
+   "NAURU",
+   "SUDAN"
+  ]
+ },
+ {
+  "nom": "lettres-03",
+  "lettres": "BHUTANJIFI",
+  "reponses": [
+   "BHUTAN",
+   "HAITI",
+   "FIJI"
+  ]
+ },
+ {
+  "nom": "lettres-04",
+  "lettres": "LATVIAHYNG",
+  "reponses": [
+   "LATVIA",
+   "ITALY",
+   "GHANA"
+  ]
+ },
+ {
+  "nom": "lettres-05",
+  "lettres": "VIETNAMEYO",
+  "reponses": [
+   "VIETNAM",
+   "YEMEN",
+   "OMAN"
+  ]
+ },
+ {
+  "nom": "lettres-06",
+  "lettres": "BOLIVIAMAW",
+  "reponses": [
+   "BOLIVIA",
+   "MALAWI",
+   "MALI"
+  ]
+ },
+ {
+  "nom": "lettres-07",
+  "lettres": "GAMBIATOSO",
+  "reponses": [
+   "GAMBIA",
+   "SAMOA",
+   "TOGO"
+  ]
+ },
+ {
+  "nom": "lettres-08",
+  "lettres": "JORDANAQTP",
+  "reponses": [
+   "JORDAN",
+   "JAPAN",
+   "QATAR"
+  ]
+ },
+ {
+  "nom": "lettres-09",
+  "lettres": "GUINEAKYTO",
+  "reponses": [
+   "GUINEA",
+   "KENYA",
+   "TONGA"
+  ]
+ },
+ {
+  "nom": "lettres-10",
+  "lettres": "UGANDAYMPA",
+  "reponses": [
+   "UGANDA",
+   "PANAMA",
+   "GUYANA"
+  ]
+ }
+]

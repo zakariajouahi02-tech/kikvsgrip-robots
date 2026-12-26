@@ -1,0 +1,32 @@
+name: Red Kop - programmer les photos Can you find 3 countries
+on:
+  workflow_dispatch:
+    inputs:
+      liste:
+        description: "lettres-01@AAAA-MM-JJ HH:MM separes par ; (heure de Toronto)"
+        required: true
+      dry_run:
+        description: "Test sans rien envoyer (true ou false)"
+        default: "true"
+permissions:
+  contents: read
+jobs:
+  programmer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            robot/redkop_photos.py
+            recettes/a-publier/redkop-lettres
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          LISTE: ${{ inputs.liste }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: python robot/redkop_photos.py
