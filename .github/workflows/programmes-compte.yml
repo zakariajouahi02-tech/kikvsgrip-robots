@@ -1,0 +1,27 @@
+name: Outil - publications d'un compte Zernio (lecture seule)
+on:
+  workflow_dispatch:
+    inputs:
+      compte:
+        description: "Morceau du nom du compte (ex. vexo)"
+        required: true
+        default: "vexo"
+permissions:
+  contents: read
+jobs:
+  lire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: outils/programmes_compte.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests
+      - env:
+          ZERNIO_API_KEY: ${{ secrets.ZERNIO_API_KEY }}
+          COMPTE: ${{ inputs.compte }}
+        run: python outils/programmes_compte.py
