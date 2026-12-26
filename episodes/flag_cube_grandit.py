@@ -24,12 +24,12 @@ YEL, WHITE, BLACK, RED, GREEN, BLUE = V.YEL, V.WHITE, V.BLACK, V.RED, V.GREEN, V
 CUBE, CY = 800, 880
 # code, nom, cri faux de Kik, paliers [(n, duree, points)], phrase de Grip a la reponse
 MANCHES = [
-    ("CA", "CANADA", "PERU!", [(3, 4.0, 3), (9, 3.0, 2), (17, 3.0, 1), (45, 2.4, 0)], "THERE'S THE LEAF!"),
-    ("KR", "SOUTH KOREA", "JAPAN!", [(3, 4.0, 3), (9, 3.0, 2), (17, 3.0, 1), (33, 2.4, 0)], "NICE TRY, KIK!"),
-    ("MX", "MEXICO", "ITALY!", [(3, 4.0, 3), (9, 3.0, 2), (17, 3.0, 1), (33, 0.8, 0), (75, 2.8, 0)], "75x75... AN EAGLE!"),
-    ("US", None, None, [(3, 6.5, 3)], None),
+    ("CA", "CANADA", "PERU!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (45, 2.8, 0)], "THERE'S THE LEAF!"),
+    ("KR", "SOUTH KOREA", "JAPAN!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 2.8, 0)], "NICE TRY, KIK!"),
+    ("MX", "MEXICO", "ITALY!", [(3, 5.5, 3), (9, 4.0, 2), (17, 3.5, 1), (33, 1.1, 0), (75, 3.6, 0)], "75x75... AN EAGLE!"),
+    ("US", None, None, [(3, 7.5, 3)], None),
 ]
-INTRO = 2.6
+INTRO = 3.3
 
 
 def grille(code, n):
@@ -144,10 +144,9 @@ def rend(stills=None):
         if t < INTRO:
             V.colle_sc(im, V.txt_sprite("NAME THE FLAG", 124, WHITE, 16), W / 2, 170)
             V.colle_sc(im, V.txt_sprite("BEFORE THE CUBE GROWS!", 76, YEL, 13), W / 2, 295, V.pop((t - 0.5) * 4) if t > 0.5 else 0.01)
-            n = 3 if t < 1.0 else (9 if t < 1.5 else (17 if t < 2.0 else 3))
-            seuil = {3: 0 if t < 1 else 2.0, 9: 1.0, 17: 1.5}[n]
-            code = "KR" if t < 2.0 else "CA"
-            V.colle_sc(im, cg("BR", n) if t < 2.0 else cg("BR", 33), W / 2, CY, 1 + 0.08 * max(0, 1 - (t - seuil) * 5))
+            n = 3 if t < 1.1 else (9 if t < 1.8 else (17 if t < 2.5 else 33))
+            seuil = {3: 0, 9: 1.1, 17: 1.8, 33: 2.5}[n]
+            V.colle_sc(im, cg("BR", n), W / 2, CY, 1 + 0.08 * max(0, 1 - (t - seuil) * 5))
             V.colle_sc(im, V.pilule_sp("THE SMALLER THE CUBE, THE MORE POINTS", 42, WHITE, BLUE), W / 2, 1400, V.pop((t - 0.9) * 4) if t > 0.9 else 0.01)
             persos(im, t, "smug", "happy", "g")
             return im.convert("RGB")
@@ -200,10 +199,10 @@ def rend(stills=None):
                 V.colle_sc(im, V.txt_sprite("BIGGER!", 130, YEL, 16), W / 2, 1400, V.pop(u * 5))
                 persos(im, t, "smug", "shocked", "g", saut=1)
         else:
-            if k == 0 and u > 1.3:
-                V.colle_sc(im, bb(faux, 78, RED, "d"), 700, 1500, V.pop((u - 1.3) * 4))
-                persos(im, t, "smug", "cheer", saut=0.8 if u < 2.4 else 0)
-            elif k > 0 and u < 2.0:
+            if k == 0 and u > 2.2:
+                V.colle_sc(im, bb(faux, 78, RED, "d"), 700, 1500, V.pop((u - 2.2) * 4))
+                persos(im, t, "smug", "cheer", saut=0.8 if u < 3.3 else 0)
+            elif k > 0 and u < 2.4:
                 txt = f"NOT {faux}" if k == 1 else "LAST CHANCE!"
                 V.colle_sc(im, bb(txt, 62, BLACK, "g"), 500, 1500, V.pop(u * 4))
                 persos(im, t, "grumpy" if k == 1 else "smug", "shocked", "g")
@@ -235,7 +234,7 @@ def rend(stills=None):
             for j in range(int(dur / 0.5)):
                 add(a + j * 0.5, ton(1500 if j % 2 == 0 else 1050, 0.05, 0.28, 60))
             if k == 0 and MANCHES[m][2]:
-                add(a + 1.3, ton(660, 0.18, 0.3, 14) + ton(880, 0.18, 0.2, 14))
+                add(a + 2.2, ton(660, 0.18, 0.3, 14) + ton(880, 0.18, 0.2, 14))
         elif k == len(MANCHES[m][3]) - 1:
             for j, f in enumerate((659, 784, 1047, 1319)):
                 add(a + 0.15 + j * 0.08, ton(f, 0.45, 0.3, 6))
