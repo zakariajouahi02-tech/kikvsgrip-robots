@@ -20,12 +20,12 @@
   "quiz shorts",
   "spot the fake flag"
  ],
- "ai_label": true,
+ "ai_label": false,
  "epingle": "Last flag, the UK: real or fake? Look closely!",
  "signature": "kik-fake-02-c1",
  "miniature": "recettes/a-publier/youtube/kik-fake-02.jpg",
  "version": 1,
  "tiktok_caption": "Kik faked some of these flags. Can you catch her? Look closely at the last one. Real or fake? Comment! #flags #flagquiz #realorfake #kikvsgrip",
- "approuve": false,
- "note": "attend l'avis de Zak (26 dec. 2026)"
+ "approuve": true,
+ "approuve_le": "2026-12-26"
 }
