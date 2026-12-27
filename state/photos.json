@@ -1,14 +1,6 @@
 {
   "next_idea": 13,
   "scheduled": {
-    "2026-12-13T12": {
-      "title": "No-Fail Yule Log Cake Roll",
-      "idea": "Yule Log Cake",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de8612ecf63355dbea9d4"
-    },
     "2026-12-13T14": {
       "title": "Easy Christmas Punch",
       "idea": "Christmas Punch",
@@ -1508,9 +1500,18 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b30b1d793f6ab98d0ccdc0f"
+    },
+    "2026-12-28T12": {
+      "title": "Grandma’s Foolproof Baked Spaghetti",
+      "idea": "Grandma's Baked Spaghetti",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3119d6bbf19b3b1c8095be"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 113,
-  "compte_prio": 188
+  "next_idea_prio": 114,
+  "compte_prio": 189
 }
