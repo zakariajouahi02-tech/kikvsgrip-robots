@@ -1,7 +1,7 @@
 {
  "page": "VEXO Ballia Flags",
- "title": "Name the Flag Before the Cube Grows",
- "caption": "Name the flag before the cube grows! 3x3 = 3 points, 9x9 = 2, 17x17 = 1.\n\nEverybody gets the third one wrong... until the cube hits 75x75.\n\nThe last flag stays at 3x3. Which one is it? Comment your answer and your score out of 12!\n\n#flags #countryballs #flagquiz #geography",
+ "title": "Guess the Flag Before the Cube Grows",
+ "caption": "Guess the flag before the cube grows! 3x3 = 3 points, 9x9 = 2, 17x17 = 1.\n\nEverybody gets the third one wrong... until the cube hits 75x75.\n\nThe last flag stays at 3x3. Which one is it? Comment your answer and your score out of 12!\n\n#flags #countryballs #flagquiz #geography",
  "tags": [
   "flags",
   "countryballs",
@@ -16,7 +16,7 @@
  "signature": "ballia-grows01",
  "ai_label": true,
  "miniature": "recettes/a-publier/ballia-grows01.jpg",
- "description": "Name the flag before the cube grows! 3x3 = 3 points, 9x9 = 2, 17x17 = 1.\n\nEverybody gets the third one wrong... until the cube hits 75x75.\n\nThe last flag stays at 3x3. Which one is it? Comment your answer and your score out of 12!\n\n#flags #countryballs #flagquiz #geography",
+ "description": "Guess the flag before the cube grows! 3x3 = 3 points, 9x9 = 2, 17x17 = 1.\n\nEverybody gets the third one wrong... until the cube hits 75x75.\n\nThe last flag stays at 3x3. Which one is it? Comment your answer and your score out of 12!\n\n#flags #countryballs #flagquiz #geography",
  "approuve": false,
- "version": 1
+ "version": 2
 }

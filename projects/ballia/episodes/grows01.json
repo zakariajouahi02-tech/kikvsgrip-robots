@@ -2,8 +2,8 @@
  "nom": "vexo-grows01",
  "jeu": "grandit",
  "titre": [
-  "NAME IT BEFORE",
-  "IT GROWS!"
+  "GUESS THE FLAG",
+  "BEFORE IT GROWS!"
  ],
  "couverture": [
   "YEMEN?",
@@ -138,7 +138,7 @@
  "voix": [
   {
    "t": 0.1,
-   "texte": "Name the flag before the cube grows!"
+   "texte": "Guess the flag before the cube grows!"
   },
   {
    "t": 2.9,
