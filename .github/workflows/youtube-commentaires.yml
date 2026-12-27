@@ -35,7 +35,8 @@ jobs:
     env:
       DRY_RUN: ${{ github.event.inputs.dry_run || 'false' }}
       PLATEFORMES: ${{ github.event.inputs.plateforme || 'youtube tiktok facebook' }}
-      MAX_REPONSES: '75'  # quota commun aux trois plateformes
+      MAX_REPONSES: '90'  # quota commun aux trois plateformes
+      MAX_YOUTUBE: '40'  # YouTube seulement (Zak, 27 dec. 2026)
       MAX_PAR_PLATEFORME: '25'  # par passage et par plateforme
       PAUSE_MIN: '30'
       PAUSE_MAX: '90'

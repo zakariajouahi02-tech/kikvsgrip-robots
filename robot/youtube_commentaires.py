@@ -49,12 +49,26 @@ POLAND = ["Kik checked twice... no Poland in this one 😂🇵🇱", "Poland is 
           "Grip says: still not Poland 😂🇵🇱", "Kik is starting to see Poland in every flag too 😂🇵🇱"]
 NOTED = ["Noted! {x} is on Kik's list 📝", "{x}? Kik is writing it down 📝⚽", "Good one! {x} goes on the list 👀",
          "Grip added {x} to the list 🧤📝", "{x}, nice pick! Kik saved it 📝", "Ooh, {x}! That one could be tricky 👀",
-         "{x} is going on the board 📋⚽", "Kik loves that idea: {x} 🌍", "Grip says {x} won't survive 😏🧤",
+         "{x} is going on the board 📋⚽", "Kik loves that idea: {x} 🌍", "{x}? Grip is curious too 🧤👀",
          "{x}? Challenge accepted 💪⚽"]
+# Un pays nomme sans rien demander : la personne donne son pays ou sa reponse. On relance, sans jamais
+# affirmer un resultat (le robot ne sait pas qui survit) ni donner la bonne reponse.
+SURVIE = ["Team {x}! Did your flag survive? 👀", "{x} in the house! 🙌 Did it make it to the end?",
+          "{x}! Which rule would knock it out? 😏", "Kik is cheering for {x} ⚽ What rule should we try next?",
+          "Respect for {x} 💪 Safe or gone?", "Grip is watching {x} very closely 🧤👀",
+          "{x} is here! Who else is on Team {x}? 🙋", "Big love to {x} ❤️ Who else is from there?",
+          "{x}! How many rules can it survive? 🤔", "Okay {x}, let's see how far you go 🔥"]
+DEVINE = ["{x}? Answer locked in 🔒 Who agrees?", "{x}! How sure are you, 1 to 10? 😏", "Kik said {x} too... is that a good sign? 😂⚽",
+          "{x}, interesting pick 👀 Who has a different answer?", "Grip saw your answer: {x} 🧤 He's not saying a word 🤐",
+          "{x}? Bold! How fast did you get it? ⏱️", "We have a vote for {x} 🗳️ Anyone else?", "{x}! What gave it away? 🔍",
+          "Team {x}, noted 📝 Final answer?", "{x}... Kik is sweating 😅 Final answer?"]
+SCORE = ["Nice score! 🎯 Which one was the hardest?", "Not bad at all 😏 Kik got less than that ⚽😂", "Score saved! 📝 Can your friends beat it?",
+         "Grip respects that score 🧤👏 Which flag got you?", "Solid! 💪 Ready for a harder one?"]
+SUITE = ["More is coming! 🔥 Which rule do you want?", "Kik is already on it ⚽ Any country you want to see?", "Next one is harder 😏 Are you ready?"]
 MESSI = ["Messi's flag, Kik's favorite 🐐🇦🇷", "Kik says Messi is the GOAT 🐐⚽", "Grip still can't stop Messi 🧤🐐"]
 FOUND = ["You found it! 🔍✅", "Sharp eyes! 👀✅", "Yes! That one was hiding in there 🔍",
          "Kik approves this find 🔍⚽", "Nailed it! 🎯", "Grip is impressed... a little 😏🧤",
-         "Correct! Not many people spot that one 👀", "Detective mode: ON 🔍✅", "Boom, found! 💥🔍"]
+         "Yes! Not many people spot that one 👀", "Detective mode: ON 🔍✅", "Boom, found! 💥🔍"]
 THANKS = ["Thanks for watching! ⚽", "Glad you liked it! 🙌", "Kik and Grip say thanks! ⚽🧤",
           "Thank you! More flags coming soon 🔍", "Appreciate you! 🙏⚽", "Kik is blushing right now ⚽😊",
           "Grip pretends he doesn't care, but he does 🧤😄", "That made our day! 🌍", "You're the best! ⚽🧤"]
@@ -76,6 +90,25 @@ POSITIF = re.compile(r"\b(nice|love|loved|cool|great|amazing|awesome|best|funny|
                      r"genius|smart|beautiful|perfect|goat|fire|insane)\b|[😂🤣🔥❤😍👏💯👍🥰😆]", re.I)
 NEGATIF = re.compile(r"\b(wrong|fake|bad|boring|hate|stupid|dumb|ai slop|slop|worst|cringe|dislike|incorrect|"
                      r"mistake|error|not true|actually|official|that'?s not|that not|isn'?t|not the|not a)\b", re.I)
+
+
+DEMANDE = re.compile(r"\b(where('?s| is| are)|what about|how about|you forgot|forgot|missing|do|add|make|try|include|please|pls|plz|next|want|part)\b", re.I)
+NOTE = re.compile(r"\b\d{1,2}\s*(/|out of|of)\s*\d{1,2}\b|\b(i got|got|my score)\s+(all|\d{1,2})\b|\ball correct\b", re.I)
+PLUS = re.compile(r"\b(part\s*\d+|next (one|part|video|episode)|more (please|pls|videos?)|another one|do more)\b", re.I)
+MERCI_AUTRES = re.compile(r"\b(gracias|genial|buen[oa]?s?|me gusta|me encanta|obrigad[oa]|legal|merci|bravo|super|danke|toll|salamat|"
+                          r"ganda|galing|thanks?|thank you|thx|ty|haha+|hehe+|jaja+|kkk+|omg|so true|interesting|respect)\b", re.I)
+INSULTE = re.compile(r"\b(fuck\w*|shit\w*|bitch\w*|idiot\w*|trash|garbage|sucks?|kill\w*|nazi\w*|war|racist\w*|clown|loser|ugly|"
+                     r"mierda|puta|puto|merde|pute|genocide|terroris\w*|occup\w*|free \w+)\b", re.I)
+
+
+def genre_video(titre):
+    """survie (If your flag has, Last One Standing), devine (Scratch, Cube, Quiz, Real or Fake) ou cache."""
+    t = (titre or "").lower()
+    if re.search(r"hidden in|hidden flags|hiding", t):
+        return "cache"
+    if re.search(r"scratch|cube|guess|quiz|real or fake|odd one|banned or allowed", t) and "disappear" not in t:
+        return "devine"
+    return "survie"
 
 
 def load(path, default):
@@ -171,25 +204,26 @@ def all_countries(text, names):
     return keys
 
 
-def reponse(text, cid, names, hidden=frozenset(), subj=None, d=0):
+def reponse(text, cid, names, hidden=frozenset(), subj=None, d=0, genre="cache"):
     """(reponse, theme) ou (None, raison) si Zak doit regarder lui-meme."""
     t = text.strip()
     low = t.lower()
     if not t:
         return None, "vide"
-    if not re.search(r"[^\W\d_]", t):
+    if not re.search(r"[^\W\d_]", t) and not NOTE.search(t) and not flag_names(t):
         # emojis seuls : un vrai createur ne repond pas a tout, on remercie environ une fois sur trois
         return (pick(THANKS, cid, d), "merci") if hache(cid, "emoji") % 3 == 0 else (None, "vide")
     if "http" in low or "www." in low or "@" in t:
         return None, "lien ou mention"
     if len(t) > 160:
         return None, "long texte"
-    if NEGATIF.search(t):
+    if NEGATIF.search(t) or INSULTE.search(t):
         return None, "critique"
     nommes = all_countries(t, names)
     if any(k in hidden for k in nommes):
         return pick(FOUND, cid, d), "trouve"
-    if re.search(r"\b(poland|polska|pologne)\b", low):
+    # « no Poland in this one » n'est vrai que sous les videos de drapeaux caches
+    if genre == "cache" and re.search(r"\b(poland|polska|pologne)\b", low):
         return pick(POLAND, cid, d), "poland"
     if re.search(r"\bmessi\b", low):
         return pick(MESSI, cid, d), "messi"
@@ -203,12 +237,22 @@ def reponse(text, cid, names, hidden=frozenset(), subj=None, d=0):
         nom = th.get("label") or th.get("name") or k.replace("_", " ").title()
         if nom.isupper() and len(nom) > 3:
             nom = nom.title()
-        return pick(NOTED, cid, d).format(x=nom), k
+        if NOTE.search(t):
+            return pick(SCORE, cid, d), "merci"
+        if genre == "cache" or DEMANDE.search(t):
+            return pick(NOTED, cid, d).format(x=nom), k
+        if "?" in t and (len(t) > 40 or re.search(r"\b(did|does|is|was|why|how|who|when)\b", low)) and genre != "devine":
+            return None, "question"
+        return pick(DEVINE if genre == "devine" else SURVIE, cid, d).format(x=nom), k
+    if NOTE.search(t):
+        return pick(SCORE, cid, d), "merci"
     if nommes and POSITIF.search(t + " 🔥") and len(t) <= 80:
         return pick(THANKS, cid, d), "merci"
+    if PLUS.search(t) and len(t) <= 60:
+        return pick(SUITE, cid, d), "merci"
     if "?" in t:
         return None, "question"
-    if POSITIF.search(t) and len(t) <= 80:
+    if (POSITIF.search(t) or MERCI_AUTRES.search(t)) and len(t) <= 80:
         return pick(THANKS, cid, d), "merci"
     return None, "pas clair"
 
@@ -222,11 +266,15 @@ def first_list(data):
     return []
 
 
+REFUS = object()
+
+
 def get(headers, path, **params):
     r = requests.get(f"{API}{path}", headers=headers, params=params, timeout=60)
     if not r.ok:
         print(f"GET inbox -> HTTP {r.status_code}")
-        return None
+        # une video privee, supprimee ou sans commentaires : on la saute, ce n'est pas une panne
+        return REFUS if r.status_code in (403, 404) and path.count("/") > 2 else None
     return r.json()
 
 
@@ -269,7 +317,8 @@ def traiter(PLATEFORME, dem, budget):
     incomplets = 0
     failures = 0
     utilisees, envoyes_ici = {}, 0
-    cap = int(os.environ.get("MAX_PAR_PLATEFORME") or 25)
+    cap = int(os.environ.get(f"MAX_{PLATEFORME.upper()}") or os.environ.get("MAX_PAR_PLATEFORME") or 25)
+    refusees = lues = 0
     def owner(c):
         frm = c.get("from") or {}
         return frm.get("isOwner") is True or str(frm.get("id")) in mine
@@ -288,11 +337,17 @@ def traiter(PLATEFORME, dem, budget):
         except ValueError:
             pass
         titre = (p.get("content") or "").split("\n")[0][:60]
+        genre = genre_video((p.get("title") or "") + " " + titre)
         hidden, subj = hidden_for((p.get("content") or "") + " " + (p.get("title") or ""), eps, names)
         cm = get(headers, f"/inbox/comments/{pid}", accountId=aid)
+        if cm is REFUS:
+            refusees += 1
+            print(f"VIDEO SAUTEE (commentaires inaccessibles) : {titre[:50]!r}")
+            continue
         if cm is None:
             failures += 1
             continue
+        lues += 1
         if not cm:
             continue
         print(f"VIDEO {titre[:50]!r} : {len(first_list(cm))} commentaire(s)")
@@ -308,7 +363,7 @@ def traiter(PLATEFORME, dem, budget):
             if tout and cid and not owner(c):
                 tx = text_of(c)
                 print(f"TOUT | {titre[:30]} | commentaire ...{str(cid)[-6:]} | "
-                      f"{reponse(tx, cid, names, hidden, subj)[1]}")  # detail seulement sur Telegram
+                      f"{reponse(tx, cid, names, hidden, subj, 0, genre)[1]}")  # detail seulement sur Telegram
                 continue
             forcer = any(b.lower() in text_of(c).lower() for b in MANUEL)
             if not cid or owner(c) or (not tout and (
@@ -324,12 +379,12 @@ def traiter(PLATEFORME, dem, budget):
                 incomplets += 1
                 continue
             text = text_of(c)
-            rep, why = reponse(text, cid, names, hidden, subj)
+            rep, why = reponse(text, cid, names, hidden, subj, 0, genre)
             deja = utilisees.setdefault(pid, set())
             for d in range(1, 12):  # jamais la meme reponse deux fois sous la meme video
                 if rep is None or rep not in deja:
                     break
-                rep, why = reponse(text, cid, names, hidden, subj, d)
+                rep, why = reponse(text, cid, names, hidden, subj, d, genre)
             for bout, rep_m in MANUEL.items():
                 if bout.lower() in text.lower():
                     rep, why = rep_m, "manuel"
@@ -396,10 +451,14 @@ def traiter(PLATEFORME, dem, budget):
     if envoyees:
         msg.append((f"💬 {PLATEFORME} : reponses " + ("PROPOSEES (test, rien publie)" if dry else "envoyees")
                      + f" ({len(envoyees)})\n") + "\n".join(envoyees[:20]))
-    if pour_zak:
-        msg.append(f"👀 {PLATEFORME} : a regarder toi-meme ({len(pour_zak)})\n" + "\n".join(pour_zak[:20]))
+    for i in range(0, len(pour_zak), 20):  # tout envoyer, par paquets de 20
+        msg.append(f"👀 {PLATEFORME} : a regarder toi-meme ({i + 1} a {min(i + 20, len(pour_zak))} sur {len(pour_zak)})\n"
+                   + "\n".join(pour_zak[i:i + 20]))
     if msg and not dry and os.environ.get("TELEGRAM_ENVOI", "true") == "true":
-        telegram("\n\n".join(msg))
+        for m in msg:
+            telegram(m)
+    if refusees and not lues:
+        failures += refusees  # tout est refuse : la, c'est une vraie panne de compte
     if failures:
         raise RuntimeError(f"{failures} erreur(s) API sur {PLATEFORME}")
 
