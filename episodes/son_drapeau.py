@@ -15,6 +15,8 @@ import random
 import subprocess
 import sys
 
+import functools
+
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -54,6 +56,21 @@ NOMS_COURTS = {"US": "USA", "GB": "UK", "CI": "IVORY COAST", "BA": "BOSNIA", "KN
 for _n, _c, _q in NIVEAUX:
     for _t in _q:
         assert not (set(_t) & EXCLUS), _t
+
+
+# « Hello » dit par chaque boule-drapeau, dans une langue du pays (verifie : PG, KI, KM, PW dans 2 sources)
+HELLO = {"JP": "KONNICHIWA!", "CA": "HELLO! BONJOUR!", "US": "HOWDY!", "FR": "BONJOUR!", "BR": "OLÁ!",
+         "CH": "GRÜEZI!", "GB": "HELLO!", "DE": "HALLO!", "IT": "CIAO!", "KR": "ANNYEONG!", "SE": "HEJ!",
+         "IN": "NAMASTE!", "GR": "YASSOU!", "AR": "¡HOLA!", "MX": "¡HOLA!", "DK": "HEJ!", "NO": "HEI!",
+         "AU": "G'DAY!", "ZA": "SAWUBONA!", "JM": "WAH GWAAN!", "IE": "DIA DHUIT!", "PT": "OLÁ!",
+         "KE": "JAMBO!", "PH": "KUMUSTA!", "NP": "NAMASTE!", "LK": "AYUBOWAN!", "VN": "XIN CHÀO!",
+         "CY": "YASSOU!", "BA": "ZDRAVO!", "KZ": "SÁLEM!", "PG": "GUDE!", "BB": "HELLO!",
+         "MN": "SAIN UU!", "PW": "ALII!", "TT": "HELLO!", "MZ": "OLÁ!", "KI": "MAURI!",
+         "SC": "BONZOUR!", "DM": "BONJOU!", "GD": "HELLO!", "BT": "KUZUZANGPO!", "KN": "HELLO!",
+         "LC": "BONJOU!", "VC": "HELLO!", "VU": "HALO!", "SB": "HALO!", "ER": "SELAM!", "KM": "JEJE!"}
+for _n, _c, _q in NIVEAUX:
+    for _t in _q:
+        assert _t[0] in HELLO, _t[0]
 
 
 def nom(c):
@@ -185,8 +202,9 @@ def option_sp(lettre, t, etat="neutre", w=540, h=86):
     return sp
 
 
-def boule_drapeau(code, r=62):
-    """Petite boule-drapeau avec des yeux (notre version des countryballs)."""
+@functools.lru_cache(maxsize=256)
+def boule_drapeau(code, r=62, bouche=False):
+    """Boule-drapeau avec des yeux (notre version des countryballs). bouche=True : elle parle."""
     s = 2 * r + 20
     fl = FD.flag_img(code, 4 * r).convert("RGBA")
     k = s / min(fl.size)
@@ -201,6 +219,30 @@ def boule_drapeau(code, r=62):
     for ex in (s * 0.38, s * 0.62):
         d.ellipse((ex - 13, s * 0.42 - 17, ex + 13, s * 0.42 + 17), fill=WHITE, outline=BLACK, width=4)
         d.ellipse((ex - 5, s * 0.42 - 6, ex + 7, s * 0.42 + 8), fill=BLACK)
+    if bouche:
+        d.ellipse((s * 0.43, s * 0.60, s * 0.57, s * 0.76), fill=(70, 10, 20), outline=BLACK, width=4)
+    else:
+        d.arc((s * 0.42, s * 0.56, s * 0.58, s * 0.68), 20, 160, fill=BLACK, width=5)
+    return sp
+
+
+@functools.lru_cache(maxsize=256)
+def bulle_sp(t):
+    """Bulle de BD blanche, queue a gauche vers la boule."""
+    taille = 62
+    while True:
+        f = V.font(taille)
+        tw = int(ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(t, font=f))
+        if tw <= 340 or taille <= 36:
+            break
+        taille -= 2
+    w, h, q = tw + 70, 110, 46
+    sp = Image.new("RGBA", (w + q + 12, h + 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(sp)
+    d.polygon([(q + 30, h - 30), (4, h + 30), (q + 70, h - 6)], fill=WHITE, outline=BLACK, width=7)
+    d.rounded_rectangle((q, 6, q + w, h), radius=48, fill=WHITE, outline=BLACK, width=7)
+    d.polygon([(q + 34, h - 34), (14, h + 20), (q + 66, h - 12)], fill=WHITE)
+    d.text((q + w / 2, h / 2 + 4), t, font=f, fill=(20, 24, 60), anchor="mm")
     return sp
 
 
@@ -217,6 +259,7 @@ def compte_sp(n, frac, col):
 T_Q = 10.3          # une question
 T_DESSIN = (0.7, 5.9)
 T_REV = 6.15
+T_HELLO = 1.45                         # apres la revelation, quand la boule dit bonjour
 INTRO, T_BONUS, T_SCORE = 10.0, 13.0, 15.0
 CARTES = [3.6, 5.6, 6.0, 5.2]      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
 
@@ -349,7 +392,16 @@ class Rendu:
             col = YEL if n > 2 else RED
             V.colle_sc(img, compte_sp(n, max(0.0, reste / (b - a)), col), cx, 880, 1 + 0.08 * max(0, 1 - ((dt - a) % ((b - a) / 5)) * 4))
         if dt >= T_REV + 0.35:
-            V.colle_sc(img, boule_drapeau(dd["rep"]), PX1 - 20, PY1 - 10, V.pop((dt - T_REV - 0.35) * 4))
+            u0 = dt - T_REV - 0.35
+            th = T_HELLO - 0.35
+            dit = th <= u0 < th + 0.9
+            bx, by = 1140, 905 - 14 * abs(math.sin(u0 * 7)) * (1 if dit else 0.3)
+            sc = V.pop(u0 * 3.5) * (1 + (0.07 * abs(math.sin((u0 - th) * 11)) if dit else 0))
+            V.colle_sc(img, boule_drapeau(dd["rep"], 92, dit and int((u0 - th) * 8) % 2 == 0), bx, by, sc,
+                       rot=6 * math.sin(u0 * 3))
+            if u0 >= th:
+                V.colle_sc(img, bulle_sp(HELLO[dd["rep"]]), bx + 95 + bulle_sp(HELLO[dd["rep"]]).width / 2, by - 40,
+                           V.pop((u0 - th) * 4))
         self.hote(img, t, "happy" if dt >= T_REV + 0.35 else ("shocked" if dt > b - 1.2 else "determined"))
 
     def intro(self, img, t, dt):
@@ -462,6 +514,8 @@ def piste(seq, total, rnd_trace):
                 d2 = np.pad(ton(1320, 0.45, 0.2), (2000, 0))[:len(ding)]
                 ding[:len(d2)] += d2
                 add(t0 + T_REV + 0.35, ding)
+                blip = np.concatenate([ton(660, 0.07, 0.16, 25), ton(990, 0.12, 0.16, 18)])
+                add(t0 + T_REV + T_HELLO, blip)
         if typ == "carte":
             for k, f in enumerate((523, 659, 784)):
                 add(t0 + 0.4 + k * 0.09, ton(f, 0.5, 0.22, 5))
