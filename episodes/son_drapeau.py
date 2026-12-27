@@ -260,8 +260,12 @@ T_Q = 10.3          # une question
 T_DESSIN = (0.7, 5.9)
 T_REV = 6.15
 T_HELLO = 1.45                         # apres la revelation, quand la boule dit bonjour
-INTRO, T_BONUS, T_SCORE = 10.0, 13.0, 15.0
-CARTES = [3.6, 5.6, 6.0, 5.2]      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
+INTRO, T_BONUS, T_SCORE = 15.2, 13.0, 15.0     # intro : g1, k49, g2 puis le teaser du bonus (g14)
+CARTES = [3.6, 3.8, 5.2, 5.2]
+CHECK = {5: "STILL PERFECT?", 10: "YOU'RE A PRO!", 15: "IT GETS HARDER NOW!", 20: "STILL PERFECT?",
+         25: "OVER HALFWAY!", 30: "ONLY LEGENDS GET THEM ALL", 35: "IMPOSSIBLE LEVEL IS COMING",
+         40: "JUST 8 TO GO!", 45: "3 LEFT + THE BONUS FLAG"}
+MUSIQUE = os.path.join(HERE, "musique", "son_motivation.mp3")      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
 
 
 def plan():
@@ -280,6 +284,10 @@ def plan():
             rnd.shuffle(choix)
             seq.append((t, t + T_Q, "q", dict(n=n, rep=rep, choix=choix, niv=niv, col=col)))
             t += T_Q
+            if n in CHECK:
+                d = max(3.4, duree(f"c{n}.mp3") + 1.0) + (0.6 if n == 10 else 0)
+                seq.append((t, t + d, "check", dict(n=n, col=col)))
+                t += d
     seq.append((t, t + T_BONUS, "bonus", {}))
     t += T_BONUS
     seq.append((t, t + T_SCORE, "score", {}))
@@ -348,9 +356,35 @@ class Rendu:
         d = ImageDraw.Draw(img)
         d.rounded_rectangle((60, 36, W - 60, 50), radius=7, fill=(30, 40, 75))
         d.rounded_rectangle((60, 36, 60 + (W - 120) * n / 48, 50), radius=7, fill=col)
+        for c in CHECK:
+            x = 60 + (W - 120) * c / 48
+            d.ellipse((x - 9, 34, x + 9, 52), fill=YEL if c <= n else (60, 70, 110), outline=BLACK, width=3)
+        V.colle_sc(img, self.badge_bonus, W / 2, 95)
         d.rounded_rectangle((60, 70, 60 + 46 + 26 * len(niv), 120), radius=25, fill=col, outline=BLACK, width=4)
         d.text((60 + 23 + 13 * len(niv), 99), niv, font=V.font(34), fill=WHITE, anchor="mm", stroke_width=3, stroke_fill=BLACK)
         texte(img, (W - 70, 96), f"{n} / 48", 44, WHITE, 5, "rm")
+
+    @property
+    def badge_bonus(self):
+        if not hasattr(self, "_badge"):
+            self._badge = V.pilule_sp("BONUS FLAG AT THE END", 30, YEL, (40, 50, 100))
+        return self._badge
+
+    def check(self, img, t, dd, dt):
+        n = dd["n"]
+        V.colle_sc(img, self.kik_big["cheer"], 400, 620 + 10 * math.sin(t * 2) - 18 * abs(math.sin(dt * 6)), V.pop(dt * 4))
+        g = parle(self.reps, "grip", t)
+        V.colle_sc(img, self.grip_sp(300), 1640, 640 + 10 * math.sin(t * 2 + 1) - (16 * abs(math.sin(t * 12)) if g else 0), V.pop(dt * 4 - 0.3))
+        texte(img, (1000, 200), "CHECKPOINT", 64, WHITE, 7)
+        sc = V.pop(dt * 4 - 0.3) * (1 + 0.04 * math.sin(t * 8))
+        V.colle_sc(img, V.txt_sprite(f"{n}/{n}?", 230, YEL, 18), 1000, 420, sc)
+        if dt > 0.9:
+            if n == 10:
+                V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 96, WHITE, RED), 1000, 640, V.pop((dt - 0.9) * 4) * (1 + 0.05 * math.sin(t * 9)))
+            else:
+                V.colle_sc(img, V.pilule_sp(f"COMMENT \"{n}/{n}\"", 80, WHITE, RED), 1000, 640, V.pop((dt - 0.9) * 4))
+        if dt > 1.5:
+            texte(img, (1000, 820), CHECK[n], 60, WHITE, 7)
 
     def hote(self, img, t, expr="determined"):
         sp = self.kik.get(expr, self.kik["determined"])
@@ -419,7 +453,13 @@ class Rendu:
         g = self.grip.resize((300, round(300 * self.grip.height / self.grip.width)), Image.LANCZOS)
         gp = parle(self.reps, "grip", t)
         V.colle_sc(img, g, W - 260, 660 + 10 * math.sin(t * 2 + 1) - (16 * abs(math.sin(t * 12)) if gp else 0), V.pop(dt * 3 - 0.5))
-        texte(img, (W / 2, 1010), "LISTEN · 3 COUNTRIES · 5 SECONDS", 48, YEL, 6)
+        g14 = [a for a, f, q in self.reps if f == "g14.mp3" and a <= t]
+        if g14 and t - g14[-1] > 0.2:
+            u = t - g14[-1] - 0.2
+            V.colle_sc(img, V.pilule_sp("STAY FOR THE BONUS FLAG!", 64, WHITE, RED), W / 2, 1000,
+                       V.pop(u * 4) * (1 + 0.04 * math.sin(t * 9)))
+        else:
+            texte(img, (W / 2, 1010), "LISTEN · 3 COUNTRIES · 5 SECONDS", 48, YEL, 6)
 
     def carte(self, img, t, dd, dt):
         V.colle_sc(img, self.kik_big["cheer"], 420, 600 + 10 * math.sin(t * 2), V.pop(dt * 4))
@@ -431,10 +471,8 @@ class Rendu:
         V.colle_sc(img, sp, 1000, 560, sc)
         q0 = dd["k"] * 12 + 1
         texte(img, (1000, 720), f"QUESTIONS {q0}-{q0 + 11}", 56, WHITE, 6)
-        if dd["k"] in (1, 2) and dt > 1.6:
-            V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 80, WHITE, RED), 1000, 880, V.pop((dt - 1.6) * 4) * (1 + 0.04 * math.sin(t * 9)))
-            if dd["k"] == 2:
-                texte(img, (1000, 990), "HALFWAY THERE!", 50, YEL, 6)
+        if dd["k"] == 2 and dt > 1.8:
+            texte(img, (1000, 860), "IT GETS TOUGHER!", 64, YEL, 7)
 
     def bonus(self, img, t, dt):
         self.panneau(img, BONUS, max(0.0, (dt - 1.0) / 6.0))
@@ -467,8 +505,8 @@ class Rendu:
         for a, b, typ, dd in seq:
             if a <= t < b:
                 dt = t - a
-                getattr(self, {"q": "question", "intro": "intro", "carte": "carte", "bonus": "bonus", "score": "score"}[typ])(
-                    img, t, *([dd, dt] if typ in ("q", "carte") else [dt]))
+                getattr(self, {"q": "question", "intro": "intro", "carte": "carte", "bonus": "bonus", "score": "score",
+                               "check": "check"}[typ])(img, t, *([dd, dt] if typ in ("q", "carte", "check") else [dt]))
                 break
         return img.convert("RGB")
 
@@ -516,6 +554,9 @@ def piste(seq, total, rnd_trace):
                 add(t0 + T_REV + 0.35, ding)
                 blip = np.concatenate([ton(660, 0.07, 0.16, 25), ton(990, 0.12, 0.16, 18)])
                 add(t0 + T_REV + T_HELLO, blip)
+        if typ == "check":
+            for k, f in enumerate((659, 784, 988, 1319)):
+                add(t0 + 0.15 + k * 0.07, ton(f, 0.4, 0.16, 6))
         if typ == "carte":
             for k, f in enumerate((523, 659, 784)):
                 add(t0 + 0.4 + k * 0.09, ton(f, 0.5, 0.22, 5))
@@ -545,9 +586,12 @@ def repliques(seq):
         if typ == "intro":
             t = suite(t0 + 0.4, "g1.mp3", "grip")
             t = suite(t, "k49.mp3", "kik")
-            suite(t, "g2.mp3", "grip")
+            t = suite(t, "g2.mp3", "grip")
+            suite(t + 0.2, "g14.mp3", "grip")
         elif typ == "carte":
-            suite(t0 + 0.3, f"g{3 + dd['k']}.mp3", "grip")
+            suite(t0 + 0.3, {1: "g4b.mp3", 2: "g5b.mp3"}.get(dd["k"], f"g{3 + dd['k']}.mp3"), "grip")
+        elif typ == "check":
+            suite(t0 + 0.35, f"c{dd['n']}.mp3", "grip")
         elif typ == "q":
             suite(t0 + 0.1, f"g{7 + (dd['n'] - 1) % 4}.mp3", "grip")
             suite(t0 + T_REV + 0.35, f"k{dd['n']}.mp3", "kik")
@@ -589,6 +633,47 @@ LIGNES = ["Every flag has its own sound. Listen, watch, and guess the country in
           "How many did you get? Comment your score, and subscribe for more!"]
 
 
+def musique_piste(seq, total, reps):
+    if not os.path.exists(MUSIQUE):
+        print("pas de musique", MUSIQUE)
+        return np.zeros(int((total + 1) * SR), np.float32)
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", MUSIQUE, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
+                         capture_output=True, check=True).stdout
+    m = np.frombuffer(raw, np.float32).copy()
+    m /= max(1e-6, np.abs(m).max())
+    n = int((total + 1) * SR)
+    xf = int(2.0 * SR)                      # boucle avec fondu enchaine de 2 s
+    out = np.zeros(n + len(m), np.float32)
+    rampe = np.linspace(0, 1, xf, dtype=np.float32)
+    pos = 0
+    while pos < n:
+        seg = m.copy()
+        if pos > 0:
+            seg[:xf] *= rampe
+        seg[-xf:] *= rampe[::-1]
+        out[pos:pos + len(seg)] += seg
+        pos += len(m) - xf
+    out = out[:n]
+    # gain : 0.20 de base, 0.06 pendant le dessin (on doit entendre le son du drapeau), 0.10 sous les voix
+    g = np.full(n // 441 + 1, 0.20, np.float32)
+    def bas(a, b, v):
+        g[int(a * 100):int(b * 100)] = np.minimum(g[int(a * 100):int(b * 100)], v)
+    for t0, t1, typ, dd in seq:
+        if typ == "q":
+            bas(t0 + T_DESSIN[0] - 0.2, t0 + T_DESSIN[1] + 0.2, 0.06)
+        elif typ == "bonus":
+            bas(t0 + 0.8, t0 + 7.2, 0.06)
+        elif typ == "intro":
+            bas(t0 + 1.8, t0 + 6.7, 0.08)
+    for a, f, q in reps:
+        bas(a - 0.1, a + duree(f) + 0.1, 0.10)
+    g = cv2.blur(g.reshape(1, -1), (25, 1)).ravel()      # transitions douces (0.25 s)
+    env = np.repeat(g, 441)[:n]
+    fin = int((total - 2.5) * SR)
+    env[fin:] *= np.linspace(1, 0, n - fin, dtype=np.float32)
+    return out * env
+
+
 def rend(stills=None, out=None, fin=None):
     os.makedirs(OUT, exist_ok=True)
     seq, total = plan()
@@ -599,7 +684,7 @@ def rend(stills=None, out=None, fin=None):
             R.image(t, seq).save(f"{OUT}/s_{t:07.2f}.jpg", quality=88)
         print("total", round(total, 1))
         return
-    son = piste(seq, total, R.trace) + voix_piste(seq, total)
+    son = piste(seq, total, R.trace) + voix_piste(seq, total) + musique_piste(seq, total, R.reps)
     son = np.clip(son / max(1.0, np.abs(son).max() / 0.95), -1, 1)
     wav = f"{OUT}/son.f32"
     son.astype(np.float32).tofile(wav)
@@ -651,6 +736,19 @@ if __name__ == "__main__":
     elif cmd == "extrait":
         seq, total = plan()
         rend(out=f"{OUT}/extrait.mp4", fin=float(sys.argv[2]) if len(sys.argv) > 2 else 40)
+    elif cmd == "audio":
+        # refait seulement la piste son (ex. quand la musique arrive) et la colle sur la video deja rendue
+        seq, total = plan()
+        R = Rendu()
+        R.reps = repliques(seq)
+        son = piste(seq, total, R.trace) + voix_piste(seq, total) + musique_piste(seq, total, R.reps)
+        son = np.clip(son / max(1.0, np.abs(son).max() / 0.95), -1, 1)
+        son.astype(np.float32).tofile(f"{OUT}/son.f32")
+        src = f"{OUT}/guess_the_flag_by_its_sound.mp4"
+        dst = f"{OUT}/guess_the_flag_by_its_sound_musique.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"{OUT}/son.f32",
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", dst], check=True)
+        print("ok", dst)
     elif cmd == "mini":
         print(miniature())
     elif cmd == "go":
