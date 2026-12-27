@@ -1,50 +1,6 @@
 {
-  "next_idea": 13,
+  "next_idea": 15,
   "scheduled": {
-    "2026-12-13T14": {
-      "title": "Easy Christmas Punch",
-      "idea": "Christmas Punch",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de880160aa1a0d78ece9e",
-      "reel_post_id": "6b1de994cb6fbc3dd80d1ff4",
-      "reel": "09 h 30"
-    },
-    "2026-12-13T15": {
-      "title": "Santa Hat Strawberry Brownie Bites",
-      "idea": "Santa Hat Strawberry Brownie Bites",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de8a0bfe5b4b0dc80e21f"
-    },
-    "2026-12-13T16": {
-      "title": "Melting Snowman Cookies",
-      "idea": "Melting Snowman Cookies",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de8c12b4129a5877b0e61"
-    },
-    "2026-12-13T17": {
-      "title": "Garlic Herb Prime Rib Roast",
-      "idea": "Prime Rib Roast with Garlic Herb Butter",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de8e1dfe42707f22de3ef",
-      "reel_post_id": "6b1de9a73c6dd48a1dabb8fc",
-      "reel": "12 h 30"
-    },
-    "2026-12-13T18": {
-      "title": "Christmas Tree Pull-Apart Bread",
-      "idea": "Christmas Tree Pull-Apart Bread",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de900dfe42707f22de495"
-    },
     "2026-12-13T20": {
       "title": "Classic Peanut Butter Blossoms",
       "idea": "Peanut Butter Blossoms",
@@ -1509,9 +1465,58 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b3119d6bbf19b3b1c8095be"
+    },
+    "2026-12-28T14": {
+      "title": "Chicken Alfredo Bake",
+      "idea": "Chicken Alfredo Bake",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b31629c3ea67203714ccdde",
+      "reel_post_id": "6b31632c3ea67203714cd08b",
+      "reel": "09 h 30"
+    },
+    "2026-12-28T15": {
+      "title": "Old-Fashioned Hamburger Steak",
+      "idea": "Old-Fashioned Hamburger Steak with Onion Gravy",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3162bd6c61dae6a238d2bb"
+    },
+    "2026-12-28T16": {
+      "title": "Classic Corned Beef & Cabbage",
+      "idea": "Classic Corned Beef and Cabbage",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3162dd2fa1c759112f4abf"
+    },
+    "2026-12-28T17": {
+      "title": "Strawberry Shortcake Cups",
+      "idea": "Strawberry Shortcake Cups",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3162fcf51de32f1c8dd77a",
+      "reel_post_id": "6b31633db682b92540cc4e6e",
+      "reel": "12 h 30"
+    },
+    "2026-12-28T18": {
+      "title": "Grandma’s Potato Pancakes",
+      "idea": "Grandma's Potato Pancakes",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b31631ddd4ff3406cea76e4"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 114,
-  "compte_prio": 189
+  "next_idea_prio": 117,
+  "compte_prio": 194
 }
