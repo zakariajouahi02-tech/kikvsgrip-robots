@@ -785,6 +785,10 @@ def musique_piste(seq, total, reps):
     return out * env
 
 
+# compresseur + loudness YouTube : les effets et les hello ressortent sur un cell
+FORT = "acompressor=threshold=-26dB:ratio=4:attack=5:release=150:makeup=2,loudnorm=I=-14:TP=-1.5:LRA=9"
+
+
 def rend(stills=None, out=None, fin=None):
     os.makedirs(OUT, exist_ok=True)
     seq, total = plan()
@@ -801,7 +805,7 @@ def rend(stills=None, out=None, fin=None):
     son.astype(np.float32).tofile(wav)
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", wav, "-c:v", "libx264", "-preset", "veryfast", "-crf", "22",
-                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", out], stdin=subprocess.PIPE)
+                          "-pix_fmt", "yuv420p", "-af", FORT, "-c:a", "aac", "-b:a", "160k", "-ar", str(SR), "-shortest", out], stdin=subprocess.PIPE)
     n = int((fin or total) * FPS)
     for i in range(n):
         p.stdin.write(R.image(i / FPS, seq).tobytes())
@@ -858,7 +862,7 @@ if __name__ == "__main__":
         src = f"{OUT}/guess_the_flag_by_its_sound.mp4"
         dst = f"{OUT}/guess_the_flag_by_its_sound_musique.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", f"{OUT}/son.f32",
-                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", dst], check=True)
+                        "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-af", FORT, "-c:a", "aac", "-b:a", "160k", "-shortest", dst], check=True)
         print("ok", dst)
     elif cmd == "mini":
         print(miniature())
