@@ -137,5 +137,17 @@ def ep07():
     t = Texte(im); t.mot("CAN YOU", 540, 160, 720, BLANC, -0.03, 1.1); t.mot("HEAR IT?!", 540, 370, 860, JAUNE, -0.03, 1.2); return t.a[..., :3]
 
 
+def cube03():
+    """variante FOULE : plein de balles regardent le cube, tout le monde veut savoir si c'est lui."""
+    fo = [("be", "peur"), ("ci", "joie"), ("ye", "fonce"), ("lt", "peur"), ("lu", "joie"), ("bo", "fonce"), ("sl", "peur"), ("gh", "joie")]
+    d = {c: ("balle", dict(code=c, humeur=h, regard=[rx, 1.0], ry=ry)) for (c, h), rx, ry in zip(fo, (.8, .4, -.4, -.8, .7, .2, -.3, -.8), (.3, .15, -.15, -.3, .35, .1, -.1, -.35))}
+    d["cube"] = ("cube", dict(c=[0xFFB400, 0x00753F, 0xD42A30], g=GRILLE, rot=[0.1, -0.38, 0.05], rx=0.0, ry=-0.36, sc=1))
+    d["vexo"] = ("vex", dict(humeur="clin", d=[-1.35, 3.3, 0.4], g=[1.3, 1.6, 0.6], tete=[0.0, 0.1, 0.08], ry=-0.2))
+    o = objets(d); im = fond(540, 800, "#E5127D", "#FF3D9A", "#FFF3A0")
+    colle(im, o["vexo"], 905, 640, 300, -8, 12); colle(im, o["cube"], 500, 810, 690, 3, 15)
+    for c, x, y, l, r in (("be", 165, 1290, 310, 8), ("ci", 420, 1250, 290, 3), ("ye", 670, 1250, 290, -3), ("lt", 920, 1290, 310, -8), ("lu", 150, 1600, 390, 10), ("bo", 410, 1660, 400, 4), ("sl", 680, 1660, 400, -4), ("gh", 940, 1600, 390, -10)): colle(im, o[c], x, y, l, r, 12)
+    t = Texte(im); t.mot("WHICH ONE", 540, 170, 900, BLANC, -0.03, 1.15); t.mot("IS IT?", 540, 370, 620, JAUNE, -0.03, 1.15); return t.a[..., :3]
+
+
 if __name__ == "__main__":
     ep = sys.argv[1]; f = os.path.join(ICI, "out", ep.rstrip("bc"), f"miniature{ep[len(ep.rstrip('bc')):]}.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)

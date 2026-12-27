@@ -1148,7 +1148,7 @@ function hudCube(t, e, o = {}) {
   P.forEach((p, j) => {
     if (!p || p.chute < -0.2) return;
     const [x, y] = ecran(V(p.x, p.y + RV * (p.bon && rev ? 1.2 : 1) + 0.42, p.z)), nom = m.options[j][1];
-    if (rev && p.bon) puce(`${nom}!`, clamp(x, 200, W - 200), y, 58, '#FFE14A', { s: rebond(dr / 0.25), rot: -0.04 });
+    if (rev && p.bon) puce(`${nom}!`, clamp(x, mesure(`${nom}!`, 58) / 2 + 55, W - mesure(`${nom}!`, 58) / 2 - 55), y, 58, '#FFE14A', { s: rebond(dr / 0.25), rot: -0.04 });
     else puce(nom, clamp(x, 30 + mesure(nom, 32) / 2 + 30, W - 60 - mesure(nom, 32) / 2), y, 32, '#fff');
   });
   if (rev) P.forEach((p) => { if (p && !p.bon && p.chute > -5 && p.chute <= -0.2) { const [x, y] = ecran(V(p.x, p.y + RV + 0.5, p.z)); puce('NOPE', clamp(x, 110, W - 110), y, 40, '#FF4FA3', { c: '#fff', rot: 0.06 }); } });
