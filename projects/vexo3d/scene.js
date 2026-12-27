@@ -863,13 +863,18 @@ async function tracerDrapeau(code) { // contours du drapeau (fichier flag-icons 
   const txt = await (await fetch(`node_modules/flag-icons/flags/4x3/${code}.svg`)).text();
   const svg = document.importNode(new DOMParser().parseFromString(txt, 'image/svg+xml').documentElement, true);
   svg.setAttribute('width', 640); svg.setAttribute('height', 480); svg.style.cssText = 'position:absolute;left:-9999px;top:0';
+  for (let k = 0; k < 6; k++) for (const u of [...svg.querySelectorAll('use')]) { // copies <use> : remplacees par de vrais traits
+    const h = (u.getAttribute('href') ?? u.getAttribute('xlink:href') ?? '').slice(1), src = h && [...svg.querySelectorAll('[id]')].find((e) => e.id === h); if (!src || src.contains(u)) { u.remove(); continue; }
+    const G0 = document.createElementNS('http://www.w3.org/2000/svg', 'g'), tf = u.getAttribute('transform') ?? '';
+    G0.setAttribute('transform', `${tf} translate(${parseFloat(u.getAttribute('x') ?? 0) || 0} ${parseFloat(u.getAttribute('y') ?? 0) || 0})`); const c = src.cloneNode(true); c.removeAttribute('id'); G0.appendChild(c); u.replaceWith(G0);
+  }
   document.body.appendChild(svg);
   const polys = [];
   for (const e of svg.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line')) {
     if (e.closest('defs,clipPath,mask')) continue;
-    const L = e.getTotalLength(); if (!(L > 12)) continue;
-    const m = e.getCTM(), pts = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-    for (let d = 0; d <= L; d += 3) { const p = e.getPointAtLength(d).matrixTransform(m); const x = clamp(p.x / 640), y = clamp(p.y / 480); pts.push([x, y]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
+    const m = e.getCTM(), ech = Math.sqrt(Math.abs(m.a * m.d - m.b * m.c)) || 1, L = e.getTotalLength(); if (!(L * ech > 12)) continue;
+    const pts = []; let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (let d = 0; d <= L; d += 3 / ech) { const p = e.getPointAtLength(d).matrixTransform(m); const x = clamp(p.x / 640), y = clamp(p.y / 480); pts.push([x, y]); x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     // on ne dessine pas ce qui longe le bord du drapeau (le cadre de la carte le montre deja)
     const bord = (p) => p[0] < 0.006 || p[0] > 0.994 || p[1] < 0.006 || p[1] > 0.994;
     let cur = [];
@@ -893,25 +898,27 @@ async function initSon(ep) {
   for (const m of ep.manches) for (const c of [m.code, ...(m.montre ?? [])]) if (!tr[c]) tr[c] = await tracerDrapeau(c);
   PAROLES = []; EVTS = [{ t: 0, nom: 'apparition' }]; const tons = [], SEG = [];
   let t = 0;
-  const dit = (tt, f, d = 1.5) => PAROLES.push({ t: tt, fichier: `../redkop/voix/${f}.ogg`, fin: tt + d });
+  const dit = (tt, f, d = 1.5) => PAROLES.push({ t: tt, fichier: f.includes('/') ? `../redkop/voix/${f}` : `../redkop/voix/${f}.ogg`, fin: tt + d });
   if (ep.intro) { SEG.push({ type: 'intro', t0: 0, t1: ep.intro }); (ep.voixIntro ?? []).forEach((f, k) => dit(0.1 + k * 1.35, f, 1.3)); t = ep.intro; }
   ep.manches.forEach((m, i) => {
     if (m.carte) { SEG.push({ type: 'carte', t0: t, t1: t + SON_T.carte, m, i }); EVTS.push({ t, nom: 'niveau_suivant' }); dit(t + 0.15, m.carte.voix); t += SON_T.carte; }
-    SEG.push({ type: 'q', t0: t, t1: t + SON_T.chrono + SON_T.rev, m, i });
+    SEG.push({ type: 'q', t0: t, t1: t + SON_T.chrono + (m.muet ?? SON_T.rev), m, i });
     if (i) EVTS.push({ t, nom: 'transition', gain: 0.6 });
     if (m.voixDebut) dit(t + 0.05, m.voixDebut);
     for (let k = 0; k < SON_T.chrono; k++) EVTS.push({ t: t + k, nom: k === SON_T.chrono - 1 ? 'tic_final' : 'tic', gain: 0.4 });
-    EVTS.push({ t: t + SON_T.chrono, nom: 'bonne_reponse' });
+    EVTS.push({ t: t + SON_T.chrono, nom: m.muet ? 'suspense' : 'bonne_reponse' });
+    if (m.muet) dit(t + SON_T.chrono + 0.1, m.voixMuet, 2.8); // derniere manche : jamais de reponse
     if (m.voixRep) dit(t + SON_T.chrono + 0.15, m.voixRep);
     // hauteur du point, 60 fois par seconde, pour fabriquer la note
     const T = tr[m.code], ys = [], all = T.polys.flat(), sauts = new Set(); let c = 0; for (const p of T.polys) { sauts.add(c); c += p.length; }
     for (let k = 0; k <= SON_T.trace * 60; k++) { const idx = Math.min(all.length - 1, Math.floor(k / (SON_T.trace * 60) * all.length)); ys.push(sauts.has(idx) && k && T.polys.length < 40 ? null : Math.round(all[idx][1] * 1000) / 1000); }
     tons.push({ t: t + 0.15, dt: 1 / 60, ys });
-    t += SON_T.chrono + SON_T.rev;
+    t += SON_T.chrono + (m.muet ?? SON_T.rev);
   });
-  OUT = t; EVTS.push({ t: OUT, nom: 'cta' });
-  const fin = ep.format === '16x9' ? 6 : SON_T.fin;
-  SEG.push({ type: 'fin', t0: OUT, t1: OUT + fin });
+  (ep.relances ?? []).forEach((q) => { dit(q.t, q.voix, 1); EVTS.push({ t: q.t, nom: 'cta' }); });
+  const muet = ep.manches[n - 1].muet; OUT = t; if (!muet) EVTS.push({ t: OUT, nom: 'cta' });
+  const fin = muet ? 0 : ep.format === '16x9' ? 6 : SON_T.fin;
+  if (!muet) SEG.push({ type: 'fin', t0: OUT, t1: OUT + fin });
   if (ep.voixFin) dit(OUT + 0.2, ep.voixFin);
   DUREE = OUT + fin; RETOUR = DUREE - 0.8;
   window.jeuInfo = { nom: ep.nom, duree: DUREE, evenements: EVTS, paroles: PAROLES, tons, musique: 0.2 };
@@ -947,7 +954,7 @@ function imageSon(t, o = {}) {
   if (!SN.sc) construireSon();
   const S = SN.sc, { scene, cam, trame, dyn, tex, poses, P, L, bouches } = S, { tr, n, SEG } = SN;
   const seg = o.couverture ? SEG.find((s) => s.type === 'q') : (SEG.find((s) => t >= s.t0 && t < s.t1) ?? SEG[SEG.length - 1]);
-  const m = seg.m ?? EP.manches[0], ts = t - seg.t0, estQ = seg.type === 'q', rev = estQ && ts >= SON_T.chrono && !o.couverture, tr2 = ts - SON_T.chrono, fin = seg.type === 'fin';
+  const m = seg.m ?? EP.manches[0], ts = t - seg.t0, estQ = seg.type === 'q', rev = estQ && ts >= SON_T.chrono && !o.couverture && !m.muet, dem = estQ && m.muet && ts >= SON_T.chrono, tr2 = ts - SON_T.chrono, fin = seg.type === 'fin';
   const C = P.C, I = { x: C.x + 46, y: C.y + 46, w: C.w - 92, h: C.h - 92 };
   const g = dyn.getContext('2d'); fondVif(g, t); g.drawImage(trame, 0, 0);
   if (estQ || fin) { // carte sombre a bord neon
@@ -1013,16 +1020,18 @@ function imageSon(t, o = {}) {
   g2.fillStyle = 'rgba(7,8,24,0.45)'; g2.beginPath(); g2.roundRect(P.bar[0], P.bar[1], P.bar[2], 12, 6); g2.fill();
   g2.fillStyle = fin ? '#19D36B' : m.couleur; g2.beginPath(); g2.roundRect(P.bar[0], P.bar[1], P.bar[2] * clamp((qn - (estQ ? 1 - ts / (SON_T.chrono + SON_T.rev) : 0)) / n), 12, 6); g2.fill();
   if (estQ) {
-    txt(L ? 'LISTEN TO THE FLAG:' : 'GUESS THE FLAG', P.t1[0], P.t1[1], P.t1[2]); txt(L ? 'WHICH COUNTRY?' : 'BY ITS SOUND', P.t2[0], P.t2[1], P.t2[2], { c: JAUNE });
+    txt(L ? 'LISTEN TO THE FLAG:' : dem ? 'NO ANSWER THIS TIME!' : 'GUESS THE FLAG', P.t1[0], P.t1[1], dem ? 58 : P.t1[2]); txt(L ? 'WHICH COUNTRY?' : dem ? 'WHICH ONE IS IT?' : 'BY ITS SOUND', P.t2[0], P.t2[1], dem ? 70 : P.t2[2], { c: JAUNE });
     m.choix.forEach((c, k) => { const nom = EP.pays.find((p) => p[0] === c)[1], bon = m.bon.includes(c), x = P.bx[k];
       g2.globalAlpha = rev && !bon ? 0.5 : 1; txt(nom, x, P.ny, nom.length > 11 ? 26 : nom.length > 8 ? 32 : 40, { c: rev && bon ? '#8CFFB5' : '#fff' }); g2.globalAlpha = 1;
       if (rev && tr2 > 0.2) txt(bon ? '✓' : '✕', x + P.RB * 0.78, P.by - P.RB * 0.85, 70, { c: bon ? '#3DDC84' : '#FF4D4D', s: rebond((tr2 - 0.2) / 0.25) }); });
-    if (!rev) { const nn = Math.max(1, Math.ceil(SON_T.chrono - ts)), s = 1 + 0.2 * Math.exp(-9 * (ts % 1));
+    if (dem) { const k = rebond(tr2 / 0.3); txt('COMMENT YOUR ANSWER!', 540, P.chr[1] - 45, 62, { c: JAUNE, s: k * (1 + 0.02 * Math.sin(t * 9)) }); puce('SUBSCRIBE FOR THE NEXT SOUND', 540, P.chr[1] + 62, 42, '#FF0000', { s: rebond((tr2 - 0.5) / 0.3) }); }
+    else if (!rev) { const nn = Math.max(1, Math.ceil(SON_T.chrono - ts)), s = 1 + 0.2 * Math.exp(-9 * (ts % 1));
       g2.save(); g2.translate(P.chr[0], P.chr[1]); g2.scale(s, s);
       g2.fillStyle = '#070818'; g2.beginPath(); g2.arc(0, 8, 84, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();
       g2.strokeStyle = JAUNE; g2.lineWidth = 13; g2.lineCap = 'round'; g2.beginPath(); g2.arc(0, 0, 68, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * (1 - ts / SON_T.chrono)); g2.stroke(); g2.restore();
       txt(String(nn), P.chr[0], P.chr[1] + 3, 84, { s });
     } else txt(m.rep, P.chr[0], P.chr[1], m.rep.length > 14 ? (L ? 44 : 64) : m.rep.length > 10 ? (L ? 60 : 74) : (L ? 84 : 100), { c: JAUNE, s: rebond(tr2 / 0.25) });
+    for (const q of (EP.relances ?? [])) if (t >= q.t && t < q.t + q.d) puce(q.texte, 540, 1205, 62, q.fond, { s: rebond((t - q.t) / 0.25) * clamp((q.t + q.d - t) / 0.15) });
   } else if (fin) {
     const to = t - OUT, a = 1 - lisse((t - RETOUR - 0.2) / 0.5); g2.globalAlpha = a;
     txt("WHAT'S YOUR", P.t1[0], P.t1[1], P.t1[2] + 4, { s: rebond(to / 0.25) }); txt(`SCORE /${n}?`, P.t2[0], P.t2[1] + 14, P.t2[2] + 20, { c: JAUNE, s: rebond((to - 0.1) / 0.25) });

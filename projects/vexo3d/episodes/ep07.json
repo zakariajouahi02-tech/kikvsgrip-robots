@@ -1,0 +1,158 @@
+{
+ "nom": "vexo-ep07-sound",
+ "style": "son",
+ "pays": [
+  [
+   "br",
+   "BRAZIL"
+  ],
+  [
+   "jp",
+   "JAPAN"
+  ],
+  [
+   "za",
+   "SOUTH AFRICA"
+  ],
+  [
+   "gb",
+   "UK"
+  ],
+  [
+   "au",
+   "AUSTRALIA"
+  ],
+  [
+   "nz",
+   "NEW ZEALAND"
+  ],
+  [
+   "in",
+   "INDIA"
+  ],
+  [
+   "ne",
+   "NIGER"
+  ],
+  [
+   "kr",
+   "SOUTH KOREA"
+  ],
+  [
+   "vn",
+   "VIETNAM"
+  ],
+  [
+   "de",
+   "GERMANY"
+  ],
+  [
+   "ie",
+   "IRELAND"
+  ],
+  [
+   "gr",
+   "GREECE"
+  ]
+ ],
+ "manches": [
+  {
+   "code": "br",
+   "niveau": "EASY",
+   "couleur": "#1FA84A",
+   "choix": [
+    "de",
+    "br",
+    "jp"
+   ],
+   "bon": [
+    "br"
+   ],
+   "rep": "BRAZIL!",
+   "voixDebut": "fixe_00",
+   "voixRep": "../../ballia/voix/grows01/05.mp3"
+  },
+  {
+   "code": "za",
+   "niveau": "MEDIUM",
+   "couleur": "#FF8A3D",
+   "choix": [
+    "za",
+    "gr",
+    "gb"
+   ],
+   "bon": [
+    "za"
+   ],
+   "rep": "SOUTH AFRICA!",
+   "voixDebut": "fixe_07",
+   "voixRep": "cest_ZA"
+  },
+  {
+   "code": "in",
+   "niveau": "HARD",
+   "couleur": "#E63946",
+   "choix": [
+    "ie",
+    "ne",
+    "in"
+   ],
+   "bon": [
+    "in"
+   ],
+   "rep": "INDIA!",
+   "voixDebut": "fixe_08",
+   "voixRep": "cest_IN"
+  },
+  {
+   "code": "au",
+   "niveau": "EXPERT",
+   "couleur": "#7B5CFF",
+   "choix": [
+    "au",
+    "gb",
+    "nz"
+   ],
+   "bon": [
+    "au"
+   ],
+   "rep": "AUSTRALIA!",
+   "voixDebut": "fixe_09",
+   "voixRep": "cest_AU"
+  },
+  {
+   "code": "kr",
+   "niveau": "LAST ONE",
+   "couleur": "#FF2A5C",
+   "choix": [
+    "vn",
+    "kr",
+    "jp"
+   ],
+   "bon": [
+    "kr"
+   ],
+   "rep": "",
+   "voixDebut": "../../ballia/voix/cube01/08.mp3",
+   "voixRep": null,
+   "muet": 4.6,
+   "voixMuet": "../../vexo3d/voix/ep07/comments.mp3"
+  }
+ ],
+ "relances": [
+  {
+   "t": 6.75,
+   "d": 1.6,
+   "texte": "SUBSCRIBE!",
+   "voix": "../../vexo3d/voix/ep07/subscribe.mp3",
+   "fond": "#FF0000"
+  },
+  {
+   "t": 21.0,
+   "d": 1.8,
+   "texte": "WAIT FOR THE LAST ONE!",
+   "voix": "../../vexo3d/voix/ep07/wait.mp3",
+   "fond": "#7B3DFF"
+  }
+ ]
+}

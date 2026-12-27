@@ -126,5 +126,16 @@ def cube02b():
     t = Texte(im); t.mot("8 MOVES", 540, 165, 800, BLANC, 0.03, 1.2); t.mot("LEFT!", 540, 1770, 620, JAUNE, -0.04, 1.1); return t.a[..., :3]
 
 
+def ep07():
+    """variante TRES GROS PLAN : visage geant coupe par le bord, ondes sonores, une seule question."""
+    o = objets(dict(kr=("balle", dict(code="za", humeur="peur", regard=[-1.0, 0.7], ry=-0.12)), vexo=("vex", dict(humeur="cherche", d=[-1.3, 3.2, 0.6], g=[1.3, 1.6, 0.6], tete=[0.0, 0.35, 0.12], ry=0.35))))
+    im = fond(200, 760, "#FF6A13", "#FF8F3A", "#FFF0A0")
+    lay = np.zeros((H, W), np.float32)
+    for k, R in enumerate((190, 300, 410, 520)): cv2.ellipse(lay, (150, 790), (R, R), 0, -48, 52, 1.0, 46 - 5 * k, cv2.LINE_AA)
+    ker = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31)); b = cv2.dilate(lay, ker)[..., None]; im = im * (1 - b) + np.float32([74, 15, 27]) * b; q = lay[..., None]; im = im * (1 - q) + np.float32([255, 255, 255]) * q
+    colle(im, o["kr"], 800, 1330, 1240, -8, 18); colle(im, o["vexo"], 215, 800, 420, 6, 13)
+    t = Texte(im); t.mot("CAN YOU", 540, 160, 720, BLANC, -0.03, 1.1); t.mot("HEAR IT?!", 540, 370, 860, JAUNE, -0.03, 1.2); return t.a[..., :3]
+
+
 if __name__ == "__main__":
     ep = sys.argv[1]; f = os.path.join(ICI, "out", ep.rstrip("bc"), f"miniature{ep[len(ep.rstrip('bc')):]}.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)
