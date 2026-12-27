@@ -265,7 +265,8 @@ CARTES = [3.6, 3.8, 5.2, 5.2]
 CHECK = {5: "STILL PERFECT?", 10: "YOU'RE A PRO!", 15: "IT GETS HARDER NOW!", 20: "STILL PERFECT?",
          25: "OVER HALFWAY!", 30: "ONLY LEGENDS GET THEM ALL", 35: "IMPOSSIBLE LEVEL IS COMING",
          40: "JUST 8 TO GO!", 45: "3 LEFT + THE BONUS FLAG"}
-MUSIQUE = os.path.join(HERE, "musique", "son_motivation.mp3")      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
+MUSIQUE = os.path.join(HERE, "musique", "son_motivation.mp3")
+HELLO_VOIX = json.load(open(os.path.join(HERE, "voix_son", "hello_index.json")))   # salutation -> fichier (voix de boule)      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
 
 
 def plan():
@@ -282,7 +283,8 @@ def plan():
             rnd = random.Random(n * 7 + 3)
             choix = [rep, d1, d2]
             rnd.shuffle(choix)
-            seq.append((t, t + T_Q, "q", dict(n=n, rep=rep, choix=choix, niv=niv, col=col)))
+            th = max(T_HELLO, 0.35 + duree(f"k{n}.mp3") + 0.1)
+            seq.append((t, t + T_Q, "q", dict(n=n, rep=rep, choix=choix, niv=niv, col=col, th=th)))
             t += T_Q
             if n in CHECK:
                 d = max(3.4, duree(f"c{n}.mp3") + 1.0) + (0.6 if n == 10 else 0)
@@ -427,8 +429,8 @@ class Rendu:
             V.colle_sc(img, compte_sp(n, max(0.0, reste / (b - a)), col), cx, 880, 1 + 0.08 * max(0, 1 - ((dt - a) % ((b - a) / 5)) * 4))
         if dt >= T_REV + 0.35:
             u0 = dt - T_REV - 0.35
-            th = T_HELLO - 0.35
-            dit = th <= u0 < th + 0.9
+            th = dd["th"] - 0.35
+            dit = parle(self.reps, "boule", t)
             bx, by = 1140, 905 - 14 * abs(math.sin(u0 * 7)) * (1 if dit else 0.3)
             sc = V.pop(u0 * 3.5) * (1 + (0.07 * abs(math.sin((u0 - th) * 11)) if dit else 0))
             V.colle_sc(img, boule_drapeau(dd["rep"], 92, dit and int((u0 - th) * 8) % 2 == 0), bx, by, sc,
@@ -518,6 +520,39 @@ def ton(f, dur, vol=0.3, dec=8.0):
     return (np.sin(2 * np.pi * f * tt) * np.exp(-tt * dec) * vol).astype(np.float32)
 
 
+def _sfx():
+    rnd = np.random.default_rng(7)
+    out = {}
+    # « bonne reponse » : arpege brillant, timbre riche (s'entend bien sur un cell)
+    br = np.zeros(int(0.9 * SR), np.float32)
+    for k, f in enumerate((1047, 1319, 1568, 2093)):
+        n0 = int(k * 0.07 * SR)
+        tt = np.arange(int(0.6 * SR)) / SR
+        w = (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(4 * np.pi * f * tt) + 0.15 * np.sin(6 * np.pi * f * tt))
+        w *= np.exp(-tt * 6) * np.minimum(1, tt / 0.004)
+        br[n0:n0 + len(w)] += (w * 0.22).astype(np.float32)
+    out["bravo"] = br
+    # pop de la boule : glissando vers le haut
+    tt = np.arange(int(0.16 * SR)) / SR
+    f = 260 * (1100 / 260) ** (tt / 0.12)
+    out["pop"] = (np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 18) * 0.45).astype(np.float32)
+    # applaudissements : petites claques de bruit filtre, denses puis qui s'eteignent
+    ap = np.zeros(int(1.8 * SR), np.float32)
+    for _ in range(90):
+        t0 = rnd.beta(1.3, 3.0) * 1.6
+        n = int(0.05 * SR)
+        b = rnd.standard_normal(n).astype(np.float32)
+        b = np.diff(b, prepend=0)                        # passe-haut simple
+        b *= np.exp(-np.arange(n) / SR * rnd.uniform(60, 110))
+        i = int(t0 * SR)
+        ap[i:i + n] += b[:len(ap) - i] * rnd.uniform(0.03, 0.07) * (1 - t0 / 1.8)
+    out["applaudit"] = ap
+    return out
+
+
+SFX = _sfx()
+
+
 def piste(seq, total, rnd_trace):
     a = np.zeros(int((total + 1) * SR), np.float32)
 
@@ -548,12 +583,9 @@ def piste(seq, total, rnd_trace):
             if typ == "q":
                 for k in range(5):
                     add(d0 + k * (d1 - d0) / 5, ton(1400 if k < 4 else 1800, 0.08, 0.18, 30))
-                ding = ton(880, 0.5, 0.25)
-                d2 = np.pad(ton(1320, 0.45, 0.2), (2000, 0))[:len(ding)]
-                ding[:len(d2)] += d2
-                add(t0 + T_REV + 0.35, ding)
-                blip = np.concatenate([ton(660, 0.07, 0.16, 25), ton(990, 0.12, 0.16, 18)])
-                add(t0 + T_REV + T_HELLO, blip)
+                add(t0 + T_REV + 0.3, SFX["bravo"])
+                add(t0 + T_REV + 0.45, SFX["applaudit"])
+                add(t0 + T_REV + 0.35, SFX["pop"])
         if typ == "check":
             for k, f in enumerate((659, 784, 988, 1319)):
                 add(t0 + 0.15 + k * 0.07, ton(f, 0.4, 0.16, 6))
@@ -595,6 +627,7 @@ def repliques(seq):
         elif typ == "q":
             suite(t0 + 0.1, f"g{7 + (dd['n'] - 1) % 4}.mp3", "grip")
             suite(t0 + T_REV + 0.35, f"k{dd['n']}.mp3", "kik")
+            suite(t0 + T_REV + dd["th"], HELLO_VOIX[HELLO[dd["rep"]]], "boule")
         elif typ == "bonus":
             suite(t0 + 0.3, "g11.mp3", "grip")
         elif typ == "score":
