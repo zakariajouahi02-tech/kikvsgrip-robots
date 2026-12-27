@@ -1,32 +1,6 @@
 {
-  "next_idea": 12,
+  "next_idea": 13,
   "scheduled": {
-    "2026-12-13T00": {
-      "title": "Gingerbread Cake with Cream Cheese Frosting",
-      "idea": "Gingerbread Cake with Cream Cheese Frosting",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d06979bd3fbdb870e86b4"
-    },
-    "2026-12-13T01": {
-      "title": "Peppermint Mocha Cupcakes",
-      "idea": "Peppermint Mocha Cupcakes",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d06b6512a9df992dfb8d1",
-      "reel_post_id": "6b1d0708143ea753a379fa7f",
-      "reel": "20 h 30"
-    },
-    "2026-12-13T02": {
-      "title": "Cranberry Orange Bread",
-      "idea": "Cranberry Orange Bread",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d06d8143ea753a379f9a1"
-    },
     "2026-12-13T12": {
       "title": "No-Fail Yule Log Cake Roll",
       "idea": "Yule Log Cake",
@@ -1516,9 +1490,27 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b30560ed4a8932f131e56e8"
+    },
+    "2026-12-28T01": {
+      "title": "Classic Chicken Cacciatore Skillet",
+      "idea": "Classic Chicken Cacciatore",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b30b1b8eb246b4692887667"
+    },
+    "2026-12-28T02": {
+      "title": "Easy French Onion Soup",
+      "idea": "French Onion Soup",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b30b1d793f6ab98d0ccdc0f"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 112,
-  "compte_prio": 186
+  "next_idea_prio": 113,
+  "compte_prio": 188
 }
