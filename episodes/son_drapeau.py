@@ -266,6 +266,7 @@ CHECK = {5: "STILL PERFECT?", 10: "YOU'RE A PRO!", 15: "IT GETS HARDER NOW!", 20
          25: "OVER HALFWAY!", 30: "ONLY LEGENDS GET THEM ALL", 35: "IMPOSSIBLE LEVEL IS COMING",
          40: "JUST 8 TO GO!", 45: "3 LEFT + THE BONUS FLAG"}
 MUSIQUE = os.path.join(HERE, "musique", "son_motivation.mp3")
+OUVERT = {5}                            # drapeaux laisses sans reponse : on demande aux gens de repondre en commentaire
 HELLO_VOIX = json.load(open(os.path.join(HERE, "voix_son", "hello_index.json")))   # salutation -> fichier (voix de boule)      # duree de chaque carte de niveau (la phrase de Grip doit tenir)
 
 
@@ -284,10 +285,10 @@ def plan():
             choix = [rep, d1, d2]
             rnd.shuffle(choix)
             th = max(T_HELLO, 0.35 + duree(f"k{n}.mp3") + 0.1)
-            seq.append((t, t + T_Q, "q", dict(n=n, rep=rep, choix=choix, niv=niv, col=col, th=th)))
+            seq.append((t, t + T_Q, "q", dict(n=n, rep=rep, choix=choix, niv=niv, col=col, th=th, ouvert=n in OUVERT)))
             t += T_Q
             if n in CHECK:
-                d = max(3.4, duree(f"c{n}.mp3") + 1.0) + (0.6 if n == 10 else 0)
+                d = 5.6 if n in OUVERT else max(3.4, duree(f"c{n}.mp3") + 1.0) + (0.6 if n == 10 else 0)
                 seq.append((t, t + d, "check", dict(n=n, col=col)))
                 t += d
     seq.append((t, t + T_BONUS, "bonus", {}))
@@ -421,12 +422,18 @@ class Rendu:
         texte(img, (1000, 200), "CHECKPOINT", 64, WHITE, 7)
         sc = V.pop(dt * 4 - 0.3) * (1 + 0.04 * math.sin(t * 8))
         V.colle_sc(img, V.txt_sprite(f"{n}/{n}?", 230, YEL, 18), 1000, 420, sc)
-        if dt > 0.9:
+        if dt > 0.9 and n in OUVERT:
+            V.colle_sc(img, V.pilule_sp(f"COMMENT THE {n}TH FLAG!", 74, WHITE, RED), 1000, 630, V.pop((dt - 0.9) * 4))
+            if dt > 1.8:
+                V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 64, WHITE, RED), 1000, 760, V.pop((dt - 1.8) * 4) * (1 + 0.05 * math.sin(t * 9)))
+        elif dt > 0.9:
             if n == 10:
                 V.colle_sc(img, V.pilule_sp("SUBSCRIBE", 96, WHITE, RED), 1000, 640, V.pop((dt - 0.9) * 4) * (1 + 0.05 * math.sin(t * 9)))
             else:
                 V.colle_sc(img, V.pilule_sp(f"COMMENT \"{n}/{n}\"", 80, WHITE, RED), 1000, 640, V.pop((dt - 0.9) * 4))
-        if dt > 1.5:
+        if dt > 1.5 and n in OUVERT:
+            texte(img, (1000, 880), f"SUBSCRIBE IF YOU GOT {n}/{n}!", 54, WHITE, 6)
+        elif dt > 1.5:
             texte(img, (1000, 820), CHECK[n], 60, WHITE, 7)
         self.confettis(img, n, dt)
 
@@ -451,14 +458,15 @@ class Rendu:
         self.haut(img, dd["n"], dd["col"], dd["niv"])
         a, b = T_DESSIN
         u = (dt - a) / (b - a)
-        rev = (dt - T_REV) / 0.45 if dt >= T_REV else 0.0
+        ouvert = dd.get("ouvert")
+        rev = (dt - T_REV) / 0.45 if dt >= T_REV and not ouvert else 0.0
         self.panneau(img, dd["rep"], max(0.0, u), rev)
         cx = 1500
         texte(img, (cx, 255), "LISTEN TO THE FLAG:", 50, WHITE, 6)
         texte(img, (cx, 320), "WHICH COUNTRY?", 62, YEL, 7)
         for i, c in enumerate(dd["choix"]):
             etat = "neutre"
-            if dt >= T_REV + 0.35:
+            if dt >= T_REV + 0.35 and not ouvert:
                 etat = "bon" if c == dd["rep"] else "faux"
             sc = V.pop((dt - 0.15 - i * 0.12) * 4)
             if c == dd["rep"] and etat == "bon":
@@ -469,7 +477,11 @@ class Rendu:
             n = max(1, min(5, int(math.ceil(reste / ((b - a) / 5)))))
             col = YEL if n > 2 else RED
             V.colle_sc(img, compte_sp(n, max(0.0, reste / (b - a)), col), cx, 880, 1 + 0.08 * max(0, 1 - ((dt - a) % ((b - a) / 5)) * 4))
-        if dt >= T_REV + 0.35:
+        if ouvert and dt >= T_REV:
+            u = dt - T_REV
+            V.colle_sc(img, V.pilule_sp("COMMENT YOUR ANSWER!", 48, WHITE, RED), 1380, 860, V.pop(u * 4) * (1 + 0.05 * math.sin(t * 9)))
+            texte(img, (1380, 945), "NO ANSWER THIS TIME...", 38, YEL, 5)
+        elif dt >= T_REV + 0.35:
             u0 = dt - T_REV - 0.35
             th = dd["th"] - 0.35
             dit = parle(self.reps, "boule", t)
@@ -480,7 +492,8 @@ class Rendu:
             if u0 >= th:
                 V.colle_sc(img, bulle_sp(HELLO[dd["rep"]]), bx + 95 + bulle_sp(HELLO[dd["rep"]]).width / 2, by - 40,
                            V.pop((u0 - th) * 4))
-        self.hote(img, t, "happy" if dt >= T_REV + 0.35 else ("shocked" if dt > b - 1.2 else "determined"))
+        self.hote(img, t, "shocked" if ouvert and dt >= T_REV else
+                  ("happy" if dt >= T_REV + 0.35 else ("shocked" if dt > b - 1.2 else "determined")))
 
     def intro(self, img, t, dt):
         texte(img, (W / 2, 120), "GUESS THE FLAG", 96, WHITE, 10)
@@ -661,9 +674,12 @@ def piste(seq, total, rnd_trace):
             if typ == "q":
                 for k in range(5):
                     add(d0 + k * (d1 - d0) / 5, ton(1400 if k < 4 else 1800, 0.08, 0.18, 30))
-                add(t0 + T_REV + 0.3, SFX["bravo"])
-                add(t0 + T_REV + 0.45, SFX["applaudit"])
-                add(t0 + T_REV + 0.35, SFX["pop"])
+                if dd.get("ouvert"):
+                    add(t0 + T_REV + 0.1, np.concatenate([ton(294, 0.35, 0.3, 4), ton(262, 0.9, 0.3, 3)]))
+                else:
+                    add(t0 + T_REV + 0.3, SFX["bravo"])
+                    add(t0 + T_REV + 0.45, SFX["applaudit"])
+                    add(t0 + T_REV + 0.35, SFX["pop"])
         if typ == "check":
             add(t0 + 0.05, SFX["fanfare10"] if dd["n"] == 10 else SFX["fanfare"])
             add(t0 + 0.5, SFX["ovation"])
@@ -701,11 +717,15 @@ def repliques(seq):
         elif typ == "carte":
             suite(t0 + 0.3, {1: "g4b.mp3", 2: "g5b.mp3"}.get(dd["k"], f"g{3 + dd['k']}.mp3"), "grip")
         elif typ == "check":
-            suite(t0 + 0.35, f"c{dd['n']}.mp3", "grip")
+            f = f"c{dd['n']}.mp3"
+            if dd["n"] in OUVERT and os.path.exists(os.path.join(VOIX, f"c{dd['n']}b.mp3")):
+                f = f"c{dd['n']}b.mp3"        # « Comment the fifth flag! And subscribe if you got five out of five! »
+            suite(t0 + 0.35, f, "grip")
         elif typ == "q":
             suite(t0 + 0.1, f"g{7 + (dd['n'] - 1) % 4}.mp3", "grip")
-            suite(t0 + T_REV + 0.35, f"k{dd['n']}.mp3", "kik")
-            suite(t0 + T_REV + dd["th"], HELLO_VOIX[HELLO[dd["rep"]]], "boule")
+            if not dd.get("ouvert"):
+                suite(t0 + T_REV + 0.35, f"k{dd['n']}.mp3", "kik")
+                suite(t0 + T_REV + dd["th"], HELLO_VOIX[HELLO[dd["rep"]]], "boule")
         elif typ == "bonus":
             suite(t0 + 0.3, "g11.mp3", "grip")
         elif typ == "score":
