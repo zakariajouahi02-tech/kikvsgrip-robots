@@ -1,32 +1,6 @@
 {
-  "next_idea": 11,
+  "next_idea": 12,
   "scheduled": {
-    "2026-12-12T20": {
-      "title": "Hot Chocolate Bombs in Minutes",
-      "idea": "Hot Chocolate Bombs",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d0637c99e9c87a69f328c"
-    },
-    "2026-12-12T22": {
-      "title": "Red Velvet Crinkle Cookies",
-      "idea": "Red Velvet Crinkle Cookies",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d0655c9a20cf97da8d7d0",
-      "reel_post_id": "6b1d06f8143ea753a379fa34",
-      "reel": "17 h 30"
-    },
-    "2026-12-12T23": {
-      "title": "Christmas Wreath Charcuterie Board",
-      "idea": "Christmas Wreath Charcuterie Board",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1d06752eea364bd91977cd"
-    },
     "2026-12-13T00": {
       "title": "Gingerbread Cake with Cream Cheese Frosting",
       "idea": "Gingerbread Cake with Cream Cheese Frosting",
@@ -1524,9 +1498,27 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b30110a5bc84119a45fa3e8"
+    },
+    "2026-12-27T22": {
+      "title": "Easy Hot Chocolate Bombs",
+      "idea": "Hot Chocolate Bombs",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3055ee96acbaeb57632e9b"
+    },
+    "2026-12-27T23": {
+      "title": "Old-Fashioned Split Pea Soup",
+      "idea": "Old-Fashioned Split Pea Soup",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b30560ed4a8932f131e56e8"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 111,
-  "compte_prio": 184
+  "next_idea_prio": 112,
+  "compte_prio": 186
 }
