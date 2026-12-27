@@ -115,6 +115,23 @@
         "Potato Salad"
       ],
       "zernio_post_id": "6b2fc63ceef3fa6f3d6b592b"
+    },
+    {
+      "date": "2026-12-28 00:00",
+      "style": "pick3",
+      "famille": "Cupcakes",
+      "plats": [
+        "Lemon Cupcake",
+        "Carrot Cake Cupcake",
+        "Salted Caramel Cupcake",
+        "Cookies and Cream Cupcake",
+        "Strawberry Cupcake",
+        "Red Velvet Cupcake",
+        "Vanilla Cupcake",
+        "Peppermint Cupcake",
+        "Chocolate Cupcake"
+      ],
+      "zernio_post_id": "6b311b3145af60f0542661c0"
     }
   ]
 }
