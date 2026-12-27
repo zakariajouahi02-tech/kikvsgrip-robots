@@ -372,8 +372,49 @@ class Rendu:
             self._badge = V.pilule_sp("BONUS FLAG AT THE END", 30, YEL, (40, 50, 100))
         return self._badge
 
+    def rayons(self, r=620, n=18):
+        if not hasattr(self, "_rayons"):
+            sp = Image.new("RGBA", (2 * r, 2 * r), (0, 0, 0, 0))
+            d = ImageDraw.Draw(sp)
+            for k in range(n):
+                a0, a1 = 2 * math.pi * k / n, 2 * math.pi * (k + 0.45) / n
+                d.polygon([(r, r), (r + r * math.cos(a0), r + r * math.sin(a0)), (r + r * math.cos(a1), r + r * math.sin(a1))],
+                          fill=(255, 205, 40, 120))
+            m = Image.new("L", (2 * r, 2 * r), 0)
+            ImageDraw.Draw(m).ellipse((0, 0, 2 * r, 2 * r), fill=255)
+            m = m.filter(ImageFilter.GaussianBlur(120))
+            a = np.array(sp)
+            a[..., 3] = (a[..., 3].astype(np.float32) * np.array(m) / 255).astype(np.uint8)
+            self._rayons = Image.fromarray(a)
+        return self._rayons
+
+    def confettis(self, img, n, dt):
+        rnd = random.Random(n * 31)
+        d = ImageDraw.Draw(img)
+        cols = [(255, 215, 0), (255, 80, 90), (60, 200, 120), (70, 150, 255), (255, 140, 0), (255, 255, 255)]
+        if n == 10:
+            cols = [(255, 215, 0), (255, 235, 120), (255, 180, 0), (255, 255, 255)]
+        for _ in range(150):
+            x0 = rnd.uniform(-100, W + 100)
+            d0 = rnd.uniform(0, 0.6)
+            v = rnd.uniform(380, 700)
+            u = dt - 0.25 - d0
+            if u < 0:
+                continue
+            y = -40 + v * u + 60 * u * u
+            if y > H + 40:
+                continue
+            x = x0 + 50 * math.sin(u * rnd.uniform(2, 5) + rnd.uniform(0, 6))
+            a = u * rnd.uniform(4, 10) + rnd.uniform(0, 6)
+            w, h = rnd.uniform(10, 18), rnd.uniform(6, 10) * abs(math.cos(a * 0.7)) + 2
+            c, sn = math.cos(a), math.sin(a)
+            pts = [(x + dx * c - dy * sn, y + dx * sn + dy * c) for dx, dy in ((-w, -h), (w, -h), (w, h), (-w, h))]
+            d.polygon(pts, fill=rnd.choice(cols))
+
     def check(self, img, t, dd, dt):
         n = dd["n"]
+        ray = self.rayons().rotate(dt * 25, resample=Image.BILINEAR)
+        V.colle_sc(img, ray, 1000, 420, V.pop(dt * 3) * (1.15 if n == 10 else 1.0))
         V.colle_sc(img, self.kik_big["cheer"], 400, 620 + 10 * math.sin(t * 2) - 18 * abs(math.sin(dt * 6)), V.pop(dt * 4))
         g = parle(self.reps, "grip", t)
         V.colle_sc(img, self.grip_sp(300), 1640, 640 + 10 * math.sin(t * 2 + 1) - (16 * abs(math.sin(t * 12)) if g else 0), V.pop(dt * 4 - 0.3))
@@ -387,6 +428,7 @@ class Rendu:
                 V.colle_sc(img, V.pilule_sp(f"COMMENT \"{n}/{n}\"", 80, WHITE, RED), 1000, 640, V.pop((dt - 0.9) * 4))
         if dt > 1.5:
             texte(img, (1000, 820), CHECK[n], 60, WHITE, 7)
+        self.confettis(img, n, dt)
 
     def hote(self, img, t, expr="determined"):
         sp = self.kik.get(expr, self.kik["determined"])
@@ -547,6 +589,42 @@ def _sfx():
         i = int(t0 * SR)
         ap[i:i + n] += b[:len(ap) - i] * rnd.uniform(0.03, 0.07) * (1 - t0 / 1.8)
     out["applaudit"] = ap
+
+    def cuivre(f, dur, vol):
+        tt = np.arange(int(dur * SR)) / SR
+        vib = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt) * np.minimum(1, tt / 0.3)
+        w = sum(np.sin(2 * np.pi * f * h * np.cumsum(vib) / SR) / h ** 1.2 for h in range(1, 9))
+        env = np.minimum(1, tt / 0.02) * np.minimum(1, (dur - tt) / 0.08) * (0.75 + 0.25 * np.exp(-tt * 8))
+        return (w * env * vol).astype(np.float32)
+
+    def fanfare(notes):
+        a = np.zeros(int(2.4 * SR), np.float32)
+        for t0, f, dur in notes:
+            c = cuivre(f, dur, 0.09) + cuivre(f * 1.5, dur, 0.03)
+            i = int(t0 * SR)
+            a[i:i + len(c)] += c[:len(a) - i]
+        # coup de grosse caisse + cymbale sur la derniere note
+        tl = notes[-1][0]
+        tt = np.arange(int(0.5 * SR)) / SR
+        kick = np.sin(2 * np.pi * 110 * (0.6 ** (tt * 8)) * tt * 3) * np.exp(-tt * 9) * 0.35
+        cym = np.diff(rnd.standard_normal(int(1.4 * SR)), prepend=0) * np.exp(-np.arange(int(1.4 * SR)) / SR * 2.5) * 0.05
+        i = int(tl * SR)
+        a[i:i + len(kick)] += kick.astype(np.float32)[:len(a) - i]
+        a[i:i + len(cym)] += cym.astype(np.float32)[:len(a) - i]
+        return a
+
+    out["fanfare"] = fanfare([(0.0, 392, 0.12), (0.14, 392, 0.12), (0.28, 392, 0.12), (0.44, 523, 0.9)])
+    out["fanfare10"] = fanfare([(0.0, 523, 0.12), (0.14, 523, 0.12), (0.28, 523, 0.12), (0.44, 659, 0.2),
+                                (0.66, 587, 0.12), (0.8, 659, 0.12), (0.96, 784, 1.1)])
+    ov = np.zeros(int(3.2 * SR), np.float32)
+    for _ in range(260):
+        t0 = rnd.uniform(0, 2.6)
+        n = int(0.05 * SR)
+        b = np.diff(rnd.standard_normal(n).astype(np.float32), prepend=0)
+        b *= np.exp(-np.arange(n) / SR * rnd.uniform(60, 110))
+        i = int(t0 * SR)
+        ov[i:i + n] += b[:len(ov) - i] * rnd.uniform(0.02, 0.05) * min(1, t0 / 0.3) * (1 - t0 / 3.2)
+    out["ovation"] = ov
     return out
 
 
@@ -587,8 +665,8 @@ def piste(seq, total, rnd_trace):
                 add(t0 + T_REV + 0.45, SFX["applaudit"])
                 add(t0 + T_REV + 0.35, SFX["pop"])
         if typ == "check":
-            for k, f in enumerate((659, 784, 988, 1319)):
-                add(t0 + 0.15 + k * 0.07, ton(f, 0.4, 0.16, 6))
+            add(t0 + 0.05, SFX["fanfare10"] if dd["n"] == 10 else SFX["fanfare"])
+            add(t0 + 0.5, SFX["ovation"])
         if typ == "carte":
             for k, f in enumerate((523, 659, 784)):
                 add(t0 + 0.4 + k * 0.09, ton(f, 0.5, 0.22, 5))
