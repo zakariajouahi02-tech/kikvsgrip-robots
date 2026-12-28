@@ -134,29 +134,35 @@ def ny_BR(w, h):
     d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=(40, 50, 90), width=5)
     for (x, y) in ((cx - r * 0.4, cy - r * 0.45), (cx + r * 0.3, cy - r * 0.2), (cx - r * 0.1, cy + r * 0.4)):
         etincelles(d, x, y, r * 0.22, 8, WHITE, rnd, 3)
-    bande = V.pilule_sp("FELIZ ANO NOVO", int(h * 0.055), (20, 120, 60), WHITE)
+    bande = V.pilule_sp("FELIZ 2027", int(h * 0.075), (20, 120, 60), WHITE)
     im.alpha_composite(bande, (int(cx - bande.width / 2), int(cy - bande.height / 2)))
     return im
 
 
 def ny_CA(w, h):
+    import cv2
     im = FD.flag_img("CA", w).convert("RGBA")
     a = np.asarray(im.convert("RGB")).astype(int)
-    rouge = (a[..., 0] > 180) & (a[..., 1] < 80)
-    rouge[:, : int(w * 0.27)] = False
-    rouge[:, int(w * 0.73):] = False
+    rouge = ((a[..., 0] > 180) & (a[..., 1] < 80)).astype(np.uint8) * 255
+    rouge[:, : int(w * 0.27)] = 0
+    rouge[:, int(w * 0.73):] = 0
+    cnts, _ = cv2.findContours(rouge, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_NONE)
+    c = max(cnts, key=cv2.contourArea)[:, 0, :]
+    lueur(im, lambda m: m.polygon([tuple(p) for p in c[::4]], fill=255), 22, GOLD, 1.3)
     d = ImageDraw.Draw(im)
-    d.rectangle((int(w * 0.27), 0, int(w * 0.73), h), fill=WHITE)
-    ys, xs = np.nonzero(rouge)
+    d.polygon([tuple(p) for p in c[::2]], fill=(214, 24, 40))
+    cx, cy = c[:, 0].mean(), c[:, 1].mean()
     rnd = random.Random(4)
-    cx, cy = w / 2, h * 0.47
-    idx = rnd.sample(range(len(xs)), 260)
-    for i in idx:                                  # feu d'artifice qui dessine la feuille
-        x, y = xs[i], ys[i]
-        c = rnd.choice([(220, 20, 40), (255, 60, 60), GOLD])
-        d.line((cx + (x - cx) * 0.15, cy + (y - cy) * 0.15, x, y), fill=c, width=2)
-        d.ellipse((x - 4, y - 4, x + 4, y + 4), fill=c)
-    lueur(im, lambda m: m.ellipse((cx - 40, cy - 40, cx + 40, cy + 40), fill=255), 30)
+    for p in c[:: max(1, len(c) // 90)]:
+        x, y = p
+        dx, dy = x - cx, y - cy
+        n = math.hypot(dx, dy) + 1e-6
+        l = rnd.uniform(25, 60)
+        col = rnd.choice([GOLD, (255, 240, 180), (255, 120, 80)])
+        d.line((x, y, x + dx / n * l, y + dy / n * l), fill=col, width=3)
+        d.ellipse((x + dx / n * l - 4, y + dy / n * l - 4, x + dx / n * l + 4, y + dy / n * l + 4), fill=col)
+    for p in c[:: max(1, len(c) // 60)]:
+        d.ellipse((p[0] - 4, p[1] - 4, p[0] + 4, p[1] + 4), fill=(255, 245, 200))
     return im
 
 
@@ -172,13 +178,13 @@ def ny_US(w, h):
     canton = base.crop((0, 0, cw, ch))
     im.paste(canton, (0, 0))
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, cw, ch), fill=(10, 30, 90))
     rnd = random.Random(5)
-    for i in range(9):
-        for j in range(6 if i % 2 == 0 else 5):
-            x = cw * (j + (0.5 if i % 2 == 0 else 1.0)) / 6
-            y = ch * (i + 0.6) / 9.6
-            etincelles(d, x, y, ch * 0.055, 8, rnd.choice([WHITE, (255, 90, 90), (120, 200, 255), GOLD]), rnd, 2)
+    lueur(im, lambda m: m.rectangle((0, 0, cw, ch), fill=255), 18, (180, 200, 255), 0.7)
+    im.paste(canton, (0, 0))
+    d = ImageDraw.Draw(im)
+    for (x, y, c) in ((cw * 0.25, ch * 0.3, (255, 90, 90)), (cw * 0.7, ch * 0.25, GOLD), (cw * 0.45, ch * 0.7, (120, 220, 255)),
+                      (cw * 0.85, ch * 0.75, WHITE)):
+        etincelles(d, x, y, ch * 0.16, 14, c, rnd, 3)
     return im
 
 
@@ -268,8 +274,8 @@ scene(4.6, "drapeau", code="KI", ny=ny_KI, lignes=[(0.3, "I'M KIRIBATI..."), (1.
       info="FIRST COUNTRY IN THE NEW YEAR!")
 scene(4.6, "groupe", codes=["NO", "SE", "DK", "FI", "IS"], lignes=[(0.3, "OUR CROSSES..."), (1.8, "ARE FIREWORKS!")])
 scene(4.4, "drapeau", code="BR", ny=ny_BR, lignes=[(0.3, "MY GLOBE IS A..."), (1.6, "DISCO BALL!")])
-scene(4.2, "drapeau", code="CA", ny=ny_CA, lignes=[(0.3, "WAIT... MY LEAF..."), (1.7, "EXPLODED!")])
-scene(4.4, "drapeau", code="US", ny=ny_US, lignes=[(0.3, "50 STARS..."), (1.6, "50 FIREWORKS!")])
+scene(4.2, "drapeau", code="CA", ny=ny_CA, lignes=[(0.3, "MY MAPLE LEAF..."), (1.7, "IS A FIREWORK!")])
+scene(4.4, "drapeau", code="US", ny=ny_US, lignes=[(0.3, "MY 50 STARS..."), (1.6, "LIGHT UP THE SKY!")])
 scene(6.0, "drapeau", code="PH", ny=ny_PH, lignes=[(0.3, "POLKA DOTS FOR LUCK!"), (2.6, "JUMP AT MIDNIGHT..."), (4.0, "TO GROW TALLER!")],
       saut=True)
 scene(5.4, "decompte")
@@ -279,6 +285,7 @@ T_TOT = SCENES[-1][1]
 
 
 NY_CACHE = {}
+NY_F = {"JP": ny_JP, "KI": ny_KI, "BR": ny_BR, "CA": ny_CA, "US": ny_US, "PH": ny_PH}
 
 
 def ny_img(code, f, w):
@@ -330,8 +337,8 @@ def sous_titre(img, lignes, u, y=1020):
     S.texte(img, (W / 2, y), ligne, taille, YEL if txt.endswith("!") else WHITE, 11)
 
 
-def boule(img, code, x, y, r, u, parle=False, saut=0.0):
-    b = S.boule_drapeau(code, r, parle and int(u * 8) % 2 == 0)
+def boule(img, code, x, y, r, u, parle=False, saut=0.0, ny=False, expr="happy"):
+    b = boule_img(code, ny, r, expr, parle and int(u * 8) % 2 == 0)
     sh = Image.new("RGBA", (int(r * 2.2), int(r * 0.5)), (0, 0, 0, 0))
     ImageDraw.Draw(sh).ellipse((0, 0, sh.width - 1, sh.height - 1), fill=(0, 0, 0, 90))
     img.alpha_composite(sh, (int(x - sh.width / 2), int(y + r * 0.9)))
@@ -339,7 +346,60 @@ def boule(img, code, x, y, r, u, parle=False, saut=0.0):
                V.pop(u * 3) * (1 + (0.04 * math.sin(u * 14) if parle else 0)))
 
 
+import functools  # noqa: E402
+
+NOMS = {"JP": "JAPAN", "KI": "KIRIBATI", "BR": "BRAZIL", "CA": "CANADA", "US": "USA", "PH": "PHILIPPINES",
+        "NO": "NORWAY", "SE": "SWEDEN", "DK": "DENMARK", "FI": "FINLAND", "IS": "ICELAND", "WS": "SAMOA", "AS": "AMERICAN SAMOA"}
+CENTRE = {"PH": 0.3, "KI": 0.5, "US": 0.35, "WS": 0.3, "AS": 0.55}      # ou centrer la boule dans le drapeau
+
+
+@functools.lru_cache(maxsize=128)
+def boule_img(code, ny, r, expr="happy", bouche=False):
+    norm, nyv = ny_img(code, NY_F.get(code), FW) if code in NY_F or code in ("NO", "SE", "DK", "FI", "IS") else (FD.flag_img(code, FW).convert("RGBA"),) * 2
+    src = nyv if ny else norm
+    h = src.height
+    cx = int(src.width * CENTRE.get(code, 0.5))
+    x0 = max(0, min(src.width - h, cx - h // 2))
+    sq = src.crop((x0, 0, x0 + h, h)).resize((2 * r, 2 * r), Image.LANCZOS)
+    m = Image.new("L", (2 * r, 2 * r), 0)
+    ImageDraw.Draw(m).ellipse((0, 0, 2 * r - 1, 2 * r - 1), fill=255)
+    ball = Image.new("RGBA", (2 * r + 16, 2 * r + 16), (0, 0, 0, 0))
+    ball.paste(sq, (8, 8), m)
+    d = ImageDraw.Draw(ball)
+    # ombrage 3D
+    sh = Image.new("RGBA", ball.size, (0, 0, 0, 0))
+    sd = ImageDraw.Draw(sh)
+    sd.ellipse((8 + r * 0.25, 8 + r * 0.9, 8 + 2 * r * 1.05, 8 + 2 * r * 1.05), fill=(0, 0, 0, 70))
+    sh = sh.filter(ImageFilter.GaussianBlur(r * 0.25))
+    mm = Image.new("L", ball.size, 0)
+    ImageDraw.Draw(mm).ellipse((8, 8, 8 + 2 * r - 1, 8 + 2 * r - 1), fill=255)
+    ball = Image.composite(Image.alpha_composite(ball, sh), ball, mm)
+    d = ImageDraw.Draw(ball)
+    d.ellipse((8, 8, 8 + 2 * r - 1, 8 + 2 * r - 1), outline=BLACK, width=max(4, r // 25))
+    # yeux (style countryball : grands yeux blancs)
+    ey = 8 + r * 0.82
+    for ex in (8 + r * 0.62, 8 + r * 1.38):
+        rw, rh = r * 0.24, r * (0.28 if expr != "sad" else 0.2)
+        d.ellipse((ex - rw, ey - rh, ex + rw, ey + rh), fill=WHITE, outline=BLACK, width=max(3, r // 30))
+        px = ex + (r * 0.05 if expr != "sad" else 0)
+        pr = r * 0.1
+        d.ellipse((px - pr, ey - pr + (r * 0.06 if expr == "sad" else 0), px + pr, ey + pr + (r * 0.06 if expr == "sad" else 0)), fill=BLACK)
+        if expr == "sad":
+            d.line((ex - rw, ey - rh - r * 0.12 + (r * 0.12 if ex < 8 + r else 0), ex + rw, ey - rh - r * 0.12 + (0 if ex < 8 + r else r * 0.12)), fill=BLACK, width=max(4, r // 20))
+    my = 8 + r * 1.38
+    if bouche:
+        d.ellipse((8 + r * 0.82, my - r * 0.14, 8 + r * 1.18, my + r * 0.16), fill=(90, 15, 25), outline=BLACK, width=max(3, r // 30))
+    elif expr == "sad":
+        d.arc((8 + r * 0.75, my, 8 + r * 1.25, my + r * 0.3), 200, 340, fill=BLACK, width=max(4, r // 22))
+    elif expr == "shocked":
+        d.ellipse((8 + r * 0.9, my - r * 0.1, 8 + r * 1.1, my + r * 0.12), fill=(90, 15, 25), outline=BLACK, width=3)
+    else:
+        d.arc((8 + r * 0.72, my - r * 0.25, 8 + r * 1.28, my + r * 0.12), 20, 160, fill=BLACK, width=max(4, r // 22))
+    return ball
+
+
 GRIP = S.Rendu().grip_sp(380)
+GRIP_BIG = S.Rendu().grip_sp(480)
 KIK = {e: V.kik(e, 340) for e in ("cheer", "happy", "shocked")}
 
 
@@ -365,9 +425,9 @@ def image(t):
             V.colle_sc(img, cadre(fi, 5), x, y, V.pop(u * 4 - i * 0.05))
         S.texte(img, (W / 2, 1010), "WHAT IF FLAGS HAD A", 70, WHITE, 9)
         S.texte(img, (W / 2, 1110), "NEW YEAR VERSION?", 96, YEL, 11)
-        V.colle_sc(img, GRIP, 380, 1490 - 14 * abs(math.sin(u * 9)), V.pop(u * 3))
-        megaphone(img, 520, 1400, 1.2)
-        sous_titre(img, [(0.2, "COUNTRIES!")], u, 1260)
+        V.colle_sc(img, GRIP_BIG, 330, 1500 - 14 * abs(math.sin(u * 9)), V.pop(u * 3))
+        if u > 0.2:
+            V.colle_sc(img, V.pilule_sp("COUNTRIES!", 80, WHITE, (200, 40, 60)), 760, 1330, V.pop((u - 0.2) * 4) * (1 + 0.04 * math.sin(u * 10)))
     elif typ == "drapeau":
         code, f = k["code"], k["ny"]
         fl = transforme(code, f, FW, u)
@@ -375,13 +435,15 @@ def image(t):
             extra = [(t0 + 1.9 + 0.25 * j, FX + rnd0.uniform(0, FW), FY + rnd0.uniform(-40, FH), (255, 220, 120), 120) for j in range(3)]
         feux(img, t, extra)
         V.colle_sc(img, cadre(fl), W / 2, FY + FH / 2, V.pop(u * 4))
+        V.colle_sc(img, V.pilule_sp(NOMS[code], 64, WHITE, (30, 40, 90)), W / 2, FY - 30, V.pop(u * 4 - 0.2))
         if k.get("info") and u > 2.6:
             V.colle_sc(img, V.pilule_sp(k["info"], 44, WHITE, (200, 40, 60)), W / 2, 1125, V.pop((u - 2.6) * 4))
         sous_titre(img, k["lignes"], u)
         saut = 0
         if k.get("saut") and u > 4.0:
-            saut = 220 * abs(math.sin((u - 4.0) * 3.2))
-        boule(img, code, W / 2, 1420, 170, u, parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), saut=saut)
+            saut = 110 * abs(math.sin((u - 4.0) * 3.2))
+        boule(img, code, W / 2, 1380, 210, u, parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), saut=saut, ny=u >= 1.9,
+              expr="shocked" if 1.1 <= u < 1.9 else "happy")
     elif typ == "groupe":
         feux(img, t)
         codes = k["codes"]
@@ -390,10 +452,11 @@ def image(t):
             x = 200 + (i % 3) * 340 if i < 3 else 370 + (i - 3) * 340
             y = 330 if i < 3 else 600
             V.colle_sc(img, cadre(fl, 6), x, y, V.pop(u * 4 - i * 0.08))
+            S.texte(img, (x, y + 145), NOMS[c], 34, WHITE, 5)
         sous_titre(img, k["lignes"], u)
         for i, c in enumerate(codes):
-            boule(img, c, 140 + i * 200, 1420 + (30 if i % 2 else 0), 90, u + i * 0.3,
-                  parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]))
+            boule(img, c, 130 + i * 205, 1380 + (40 if i % 2 else 0), 100, u + i * 0.3,
+                  parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), ny=u - i * 0.12 >= 1.9)
     elif typ == "decompte":
         n = 3 - int(u / 1.0)
         if u >= 3.0:
@@ -408,7 +471,7 @@ def image(t):
             V.colle_sc(img, V.txt_sprite("2027", 240, (255, 120, 160), 18), W / 2, 790, V.pop((u - 3.0) * 3))
         V.colle_sc(img, KIK["cheer" if u >= 3.0 else "happy"], W / 2, 1300 - (30 * abs(math.sin(u * 6)) if u >= 3.0 else 0))
         for i, c in enumerate(["JP", "KI", "BR", "CA", "US", "PH"]):
-            boule(img, c, 110 + i * 172, 1700, 70, u + i * 0.2, saut=(40 * abs(math.sin((u - 3) * 6 + i)) if u >= 3.0 else 0))
+            boule(img, c, 110 + i * 172, 1640, 75, u + i * 0.2, saut=(40 * abs(math.sin((u - 3) * 6 + i)) if u >= 3.0 else 0), ny=True)
     elif typ == "samoa":
         feux(img, t)
         ws = FD.flag_img("WS", 420).convert("RGBA")
@@ -421,9 +484,9 @@ def image(t):
         V.colle_sc(img, V.pilule_sp("2026...", 70, WHITE, (90, 90, 110)), 795, 760, V.pop((u - 2.4) * 4))
         lignes = [(0.3, "I'M ALREADY IN 2027!"), (2.4, "WAIT... I'M STILL IN 2026!"), (5.0, "24 HOURS APART!")]
         sous_titre(img, lignes, u, 1010)
-        boule(img, "WS", 285, 1420, 150, u, parle=0.3 <= u < 1.8)
+        boule(img, "WS", 285, 1400, 170, u, parle=0.3 <= u < 1.8)
         triste = u > 2.4
-        boule(img, "AS", 795, 1420 + (0 if not triste else 10), 150, u, parle=2.4 <= u < 4.2)
+        boule(img, "AS", 795, 1400, 170, u, parle=2.4 <= u < 4.2, expr="sad" if triste else "happy")
         if u > 5.0:
             V.colle_sc(img, V.pilule_sp("THE SAME NIGHT, ONE DAY APART", 38, WHITE, (200, 40, 60)), W / 2, 1150, V.pop((u - 5.0) * 4))
     else:  # fin
