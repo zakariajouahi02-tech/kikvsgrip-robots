@@ -132,6 +132,23 @@
         "Chocolate Cupcake"
       ],
       "zernio_post_id": "6b311b3145af60f0542661c0"
+    },
+    {
+      "date": "2026-12-29 00:00",
+      "style": "pick3",
+      "famille": "Comfort Dinners",
+      "plats": [
+        "Lasagna",
+        "Stuffed Peppers",
+        "Meatloaf",
+        "Mac and Cheese",
+        "Fried Chicken",
+        "Chicken Pot Pie",
+        "Chicken and Dumplings",
+        "Salisbury Steak",
+        "Pot Roast"
+      ],
+      "zernio_post_id": "6b329ad6270e7b5bb933086c"
     }
   ]
 }
