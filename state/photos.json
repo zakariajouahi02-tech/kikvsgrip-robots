@@ -1,58 +1,6 @@
 {
-  "next_idea": 17,
+  "next_idea": 19,
   "scheduled": {
-    "2026-12-14T12": {
-      "title": "Christmas Pinwheel Sandwiches",
-      "idea": "Christmas Pinwheel Sandwiches",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1ea428ab9d7cb0d98a6563"
-    },
-    "2026-12-14T14": {
-      "title": "Old-Fashioned Meatloaf with Glaze",
-      "idea": "Old-Fashioned Meatloaf with Brown Sugar Glaze",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f00a0d65f0e6748d875de",
-      "reel_post_id": "6b1f0154b409c0162683d96e",
-      "reel": "09 h 30"
-    },
-    "2026-12-14T15": {
-      "title": "Candy Cane Fudge Swirl Bites",
-      "idea": "Candy Cane Fudge",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f00bf7d37e957eaf338ef"
-    },
-    "2026-12-14T16": {
-      "title": "Creamy Christmas Green Bean Casserole",
-      "idea": "Green Bean Casserole",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f00df7d37e957eaf33975"
-    },
-    "2026-12-14T17": {
-      "title": "Grandma’s Chicken and Dumplings",
-      "idea": "Grandma's Chicken and Dumplings",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f0100affab0280ea90f49",
-      "reel_post_id": "6b1f016ac165d84dee529332",
-      "reel": "12 h 30"
-    },
-    "2026-12-14T18": {
-      "title": "Holiday Spinach Artichoke Dip",
-      "idea": "Holiday Spinach Artichoke Dip",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f011fd65f0e6748d87775"
-    },
     "2026-12-14T20": {
       "title": "Festive Cabbage Roll Soup",
       "idea": "Cabbage Roll Soup",
@@ -1498,9 +1446,67 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b320ef1107a4b691916da15"
+    },
+    "2026-12-29T12": {
+      "title": "Classic Chicken and Biscuits Casserole",
+      "idea": "Classic Chicken and Biscuits Casserole",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b32b88a0151dea07bf5f53b"
+    },
+    "2026-12-29T14": {
+      "title": "Loaded Baked Potato Soup",
+      "idea": "Loaded Baked Potato Soup",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b32b8ad5770eb0af361cb19",
+      "reel_post_id": "6b32b93b5b644b29c49c913e",
+      "reel": "09 h 30"
+    },
+    "2026-12-29T15": {
+      "title": "Grandma’s Mashed Potato Casserole",
+      "idea": "Grandma's Mashed Potato Casserole",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b32b8ca6c605aad7833ebf2"
+    },
+    "2026-12-29T16": {
+      "title": "Old-Fashioned Pigs in a Blanket",
+      "idea": "Old-Fashioned Pigs in a Blanket",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b32b8eb5770eb0af361cc5d"
+    },
+    "2026-12-29T17": {
+      "title": "Cranberry Brie Bites",
+      "idea": "Cranberry Brie Bites",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b32b90b6c605aad7833edbe",
+      "reel_post_id": "6b32b94c72453221809f374c",
+      "reel": "12 h 30"
+    },
+    "2026-12-29T18": {
+      "title": "Classic Turkey Pot Pie",
+      "idea": "Classic Turkey Pot Pie",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b32b92c347eaab3732804f5"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 119,
-  "compte_prio": 198
+  "next_idea_prio": 123,
+  "compte_prio": 204
 }
