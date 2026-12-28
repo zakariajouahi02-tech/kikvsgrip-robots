@@ -23,6 +23,7 @@ sys.path.insert(0, HERE)
 import flag_v2 as V  # noqa: E402
 import flag_disparait as FD  # noqa: E402
 import son_drapeau as S  # noqa: E402
+import nouvel_an_fx as NF  # noqa: E402
 
 W, H, FPS, SR = 1080, 1920, 30, 44100
 OUT = "/tmp/w/na"
@@ -305,23 +306,8 @@ def cadre(im, ep=10):
 
 
 def transforme(code, f, w, u):
-    """u : temps depuis le debut de la scene. 0-1.1 s : drapeau normal; 1.1-1.9 : balayage etincelant; ensuite version Nouvel An."""
-    norm, nyv = ny_img(code, f, w)
-    h = norm.height
-    p = min(1, max(0, (u - 1.1) / 0.8))
-    if p <= 0:
-        return norm
-    if p >= 1:
-        return nyv
-    m = Image.new("L", (w, h), 0)
-    x = p * (w + h) - h
-    ImageDraw.Draw(m).polygon([(x, 0), (x + h * 0.6, 0), (x + h * 0.6 - h, h), (x - h, h)], fill=0)
-    ImageDraw.Draw(m).polygon([(-h, 0), (x, 0), (x - h, h), (-h, h)], fill=255)
-    m = m.filter(ImageFilter.GaussianBlur(6))
-    im = Image.composite(nyv, norm, m)
-    d = ImageDraw.Draw(im)
-    d.line((x, 0, x - h, h), fill=(255, 255, 230), width=14)
-    return im
+    """0-1.1 s : drapeau normal; ensuite la fete animee propre a chaque drapeau (nouvel_an_fx)."""
+    return NF.fx(code, w, u - 1.1)
 
 
 def sous_titre(img, lignes, u, y=1020):
@@ -350,13 +336,14 @@ import functools  # noqa: E402
 
 NOMS = {"JP": "JAPAN", "KI": "KIRIBATI", "BR": "BRAZIL", "CA": "CANADA", "US": "USA", "PH": "PHILIPPINES",
         "NO": "NORWAY", "SE": "SWEDEN", "DK": "DENMARK", "FI": "FINLAND", "IS": "ICELAND", "WS": "SAMOA", "AS": "AMERICAN SAMOA"}
+PIC = {"JP": 0.95, "KI": 0.9, "BR": 0.35, "CA": 0.85, "US": 0.75, "PH": 0.5}   # moment fort de chaque fete (s apres le debut)
 CENTRE = {"PH": 0.3, "KI": 0.5, "US": 0.35, "WS": 0.3, "AS": 0.55}      # ou centrer la boule dans le drapeau
 
 
 @functools.lru_cache(maxsize=128)
 def boule_img(code, ny, r, expr="happy", bouche=False):
-    norm, nyv = ny_img(code, NY_F.get(code), FW) if code in NY_F or code in ("NO", "SE", "DK", "FI", "IS") else (FD.flag_img(code, FW).convert("RGBA"),) * 2
-    src = nyv if ny else norm
+    fete = code in NY_F or code in ("NO", "SE", "DK", "FI", "IS")
+    src = NF.fx(code, FW, 4.0) if (ny and fete) else FD.flag_img(code, FW).convert("RGBA")
     h = src.height
     cx = int(src.width * CENTRE.get(code, 0.5))
     x0 = max(0, min(src.width - h, cx - h // 2))
@@ -429,34 +416,36 @@ def image(t):
         if u > 0.2:
             V.colle_sc(img, V.pilule_sp("COUNTRIES!", 80, WHITE, (200, 40, 60)), 760, 1330, V.pop((u - 0.2) * 4) * (1 + 0.04 * math.sin(u * 10)))
     elif typ == "drapeau":
-        code, f = k["code"], k["ny"]
-        fl = transforme(code, f, FW, u)
-        if u >= 1.9:
-            extra = [(t0 + 1.9 + 0.25 * j, FX + rnd0.uniform(0, FW), FY + rnd0.uniform(-40, FH), (255, 220, 120), 120) for j in range(3)]
-        feux(img, t, extra)
-        V.colle_sc(img, cadre(fl), W / 2, FY + FH / 2, V.pop(u * 4))
+        code = k["code"]
+        fl = transforme(code, None, FW, u)
+        feux(img, t)
+        up = u - 1.1 - PIC.get(code, 0.9)                       # le moment fort de la fete
+        bump = 1 + 0.07 * math.exp(-max(0.0, up) * 6) if up >= 0 else 1
+        V.colle_sc(img, cadre(fl), W / 2, FY + FH / 2, V.pop(u * 4) * bump)
+        img = NF.fete_ecran(img, up, W / 2, FY + FH / 2, FW, FH, seed=len(code) + ord(code[0]))
         V.colle_sc(img, V.pilule_sp(NOMS[code], 64, WHITE, (30, 40, 90)), W / 2, FY - 30, V.pop(u * 4 - 0.2))
+        sous_titre(img, k["lignes"], u, 1030)
         if k.get("info") and u > 2.6:
-            V.colle_sc(img, V.pilule_sp(k["info"], 44, WHITE, (200, 40, 60)), W / 2, 1125, V.pop((u - 2.6) * 4))
-        sous_titre(img, k["lignes"], u)
+            V.colle_sc(img, V.pilule_sp(k["info"], 44, WHITE, (200, 40, 60)), W / 2, 1135, V.pop((u - 2.6) * 4))
         saut = 0
         if k.get("saut") and u > 4.0:
             saut = 110 * abs(math.sin((u - 4.0) * 3.2))
-        boule(img, code, W / 2, 1380, 210, u, parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), saut=saut, ny=u >= 1.9,
-              expr="shocked" if 1.1 <= u < 1.9 else "happy")
+        boule(img, code, W / 2, 1440, 190, u, parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), saut=saut, ny=u >= 1.1 + PIC.get(code, 0.9),
+              expr="shocked" if 1.1 <= u < 1.1 + PIC.get(code, 0.9) else "happy")
     elif typ == "groupe":
         feux(img, t)
         codes = k["codes"]
         for i, c in enumerate(codes):
-            fl = transforme(c, None, 300, u - i * 0.12)
-            x = 200 + (i % 3) * 340 if i < 3 else 370 + (i - 3) * 340
-            y = 330 if i < 3 else 600
+            fl = transforme(c, None, 320, u - i * 0.12)
+            x = 190 + (i % 3) * 350 if i < 3 else 365 + (i - 3) * 350
+            y = 330 if i < 3 else 650
             V.colle_sc(img, cadre(fl, 6), x, y, V.pop(u * 4 - i * 0.08))
-            S.texte(img, (x, y + 145), NOMS[c], 34, WHITE, 5)
-        sous_titre(img, k["lignes"], u)
+            V.colle_sc(img, V.pilule_sp(NOMS[c], 34, WHITE, (30, 40, 90)), x, y + 140, V.pop(u * 4 - i * 0.08 - 0.2))
+        img = NF.fete_ecran(img, u - 2.2, W / 2, 490, 1000, 620, seed=3)
+        sous_titre(img, k["lignes"], u, 1030)
         for i, c in enumerate(codes):
-            boule(img, c, 130 + i * 205, 1380 + (40 if i % 2 else 0), 100, u + i * 0.3,
-                  parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), ny=u - i * 0.12 >= 1.9)
+            boule(img, c, 140 + i * 200, 1400 + (50 if i % 2 else 0), 95, u + i * 0.3,
+                  parle=any(a <= u < a + 1.2 for a, _ in k["lignes"]), ny=u - i * 0.12 >= 2.0)
     elif typ == "decompte":
         n = 3 - int(u / 1.0)
         if u >= 3.0:
@@ -535,9 +524,13 @@ def son():
         if typ in ("drapeau", "groupe"):
             sweep = np.sin(2 * np.pi * np.cumsum(np.linspace(600, 2400, int(0.7 * SR))) / SR) * np.linspace(0, 0.12, int(0.7 * SR))
             add(t0 + 1.1, sweep)
-            add(t0 + 1.9, S.SFX["bravo"])
-            for j in range(3):
-                boum(t0 + 1.9 + 0.25 * j, 0.2)
+            pic = t0 + (2.2 if typ == "groupe" else 1.1 + PIC.get(kk.get("code"), 0.9))
+            add(pic, S.SFX["bravo"])
+            boum(pic, 0.35)
+            for j in range(6):
+                boum(pic + 0.1 + 0.16 * j, 0.22)
+            if kk.get("code") == "JP":
+                add(pic, S.ton(1319, 0.8, 0.3, 3))
         if typ == "decompte":
             for j in range(3):
                 add(t0 + j, S.ton(880, 0.25, 0.3, 8))
