@@ -256,6 +256,25 @@ VARIANTES = {
                 "Kazakhstan? The Caspian Sea doesn't count. Out!", "Jordan? Just sixteen miles of coast. It survives!",
                 "Still on the map? Subscribe, then watch the full game below!", "Five countries gone. Only one of these survives.",
                 "Hungary, Slovenia or Laos? Comment!"]),
+    "roblox": dict(
+        cle="roblox", titre="IF ROBLOX IS BANNED IN", mot="YOUR COUNTRY...", mot_cov="YOUR COUNTRY...", taille_mot=122, coul=(255, 90, 90),
+        goutte=(226, 30, 40), reflet=(255, 150, 150), masque=lambda r, g, b: (r > 150) & (g < 110) & (b < 110), ouv="EG", longue=True, vide=(52, 58, 80),
+        carte=True, compte_tout=True,
+        noms=[("EG", "EGYPT? OUT!", "Egypt? Out!", (30, 27, 22)), ("OM", "OMAN? OUT!", "Oman? Out!", (56, 21, 16)),
+              ("QA", "QATAR? OUT!", "Qatar? Out!", (51.2, 25.3, 6))],
+        vague=("IS YOUR COUNTRY", "STILL HERE?"),
+        pieges=[dict(code="ID", vue=(118, -2, 44), caps=("LOOKS SAFE?", "UNDER 16? BLOCKED!"), taille2=70, zoom="safe.", trouve="Blocked."),
+                dict(code="VN", vue=(106, 16, 22), caps=("VIETNAM?", "UNDER 12? BLOCKED!"), taille2=70, zoom="Vietnam?", trouve="Blocked.")],
+        tampon=("BANNED!", (226, 30, 40)), tampon_taille=96,
+        survit=("KW", "KUWAIT?", "BANNED, THEN BACK!", "back."),
+        quiz=dict(titre=("ONLY ONE", "IS BANNED"), rang=["EG", "OM", "QA", "ID", "VN"], barre=True, pil=("5 COUNTRIES GONE", (226, 30, 40)), pil_mot="gone.",
+                  cartes=[("DZ", 200, 860, "Algeria,", "?"), ("MA", 540, 860, "Morocco", "?"), ("BR", 880, 860, "Brazil?", "?")],
+                  taille=300, bulle=("WHICH ONE IS BANNED?", "COMMENT!"), bulle_mot="Brazil?", com_mot="Comment!"),
+        lignes=["If Roblox is banned in your country... it disappears!", "Egypt? Out! Oman? Out! Qatar? Out!",
+                "Is your country still here?", "Indonesia looks safe. But under sixteen? Blocked. Out!",
+                "Vietnam? Under twelve? Blocked. Out!", "Kuwait? Banned, then back. It survives!",
+                "Still on the map? Subscribe, then check all 195 countries below!", "Five countries gone. Only one of these is banned.",
+                "Algeria, Morocco or Brazil? Comment!"]),
 }
 CFG = VARIANTES[VAR]
 BLEUS = set(DATA[CFG["cle"]])
