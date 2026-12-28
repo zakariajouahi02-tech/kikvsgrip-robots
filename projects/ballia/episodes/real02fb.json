@@ -1,0 +1,150 @@
+{
+ "nom": "ballia-real02",
+ "jeu": "vrai",
+ "acc": 0,
+ "youtube": false,
+ "manches": [
+  {
+   "nom": "NIGERIA",
+   "options": [
+    "ng-couche",
+    "ng",
+    "ng-inverse"
+   ],
+   "bon": 1
+  },
+  {
+   "nom": "INDONESIA",
+   "options": [
+    "id",
+    "id-debout",
+    "pl"
+   ],
+   "bon": 0
+  },
+  {
+   "nom": "ROMANIA",
+   "options": [
+    "ro-melange",
+    "ro-inverse",
+    "ro"
+   ],
+   "bon": 2
+  },
+  {
+   "nom": "GABON",
+   "options": [
+    "ga",
+    "ga-inverse",
+    "ga-melange"
+   ],
+   "bon": 0
+  },
+  {
+   "nom": "LUXEMBOURG",
+   "options": [
+    "nl",
+    "lu",
+    "lu-melange"
+   ],
+   "bon": 1
+  },
+  {
+   "nom": "CHAD",
+   "options": [
+    "ro",
+    "td-inverse",
+    "td"
+   ],
+   "bon": -1
+  }
+ ],
+ "voix": [
+  {
+   "t": 0.0,
+   "texte": "Two fakes, one real."
+  },
+  {
+   "t": 1.75,
+   "texte": "Which one is Nigeria?"
+  },
+  {
+   "t": 5.05,
+   "texte": "It's B!"
+  },
+  {
+   "t": 6.25,
+   "texte": "Which one is Indonesia?"
+  },
+  {
+   "t": 8.25,
+   "texte": "Follow VEXO!"
+  },
+  {
+   "t": 11.25,
+   "texte": "It's A!"
+  },
+  {
+   "t": 12.450000000000001,
+   "texte": "Which one is Romania?"
+  },
+  {
+   "t": 17.45,
+   "texte": "It's C!"
+  },
+  {
+   "t": 18.650000000000002,
+   "texte": "Which one is Gabon?"
+  },
+  {
+   "t": 20.700000000000003,
+   "texte": "Wait for the last one."
+  },
+  {
+   "t": 23.650000000000002,
+   "texte": "It's A!"
+  },
+  {
+   "t": 24.85,
+   "texte": "Which one is Luxembourg?"
+  },
+  {
+   "t": 29.85,
+   "texte": "It's B!"
+  },
+  {
+   "t": 31.05,
+   "texte": "Last one."
+  },
+  {
+   "t": 31.8,
+   "texte": "Which one is Chad?"
+  },
+  {
+   "t": 36.05,
+   "texte": "No answer this time!"
+  },
+  {
+   "t": 37.45,
+   "texte": "Tell me in the comments!"
+  }
+ ],
+ "messages": [
+  {
+   "t": 8.2,
+   "d": 2.4,
+   "texte": "FOLLOW FOR FLAG GAMES!",
+   "fond": "#7B3DFF",
+   "c": "#fff",
+   "son": "cta"
+  },
+  {
+   "t": 20.6,
+   "d": 2.2,
+   "texte": "THE LAST ONE IS EVIL...",
+   "fond": "#FFE14A",
+   "c": "#1B0F4A"
+  }
+ ],
+ "plus": true
+}

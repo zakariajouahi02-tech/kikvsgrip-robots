@@ -911,7 +911,7 @@ function hudVrai(t, e, o = {}) {
     return;
   }
   for (const mm of (R.ep.messages ?? [])) if (t >= mm.t && t < mm.t + mm.d) { const dm = t - mm.t; puce(mm.texte, W / 2, 1735, 52, mm.fond, { c: mm.c, s: rebond(dm / 0.3) * clamp((mm.d - dm) / 0.2) * (1 + 0.04 * Math.sin(t * 10)), rot: -0.025 }); }
-  if (dem) { txt('NO ANSWER!', W / 2, 235, 118, { s: rebond(dr / 0.3) }); txt('A, B OR C?', W / 2, 375, 134, { c: '#FFE14A', s: rebond((dr - 0.1) / 0.3) * (1 + 0.03 * Math.sin(t * 9)) }); puce('TELL ME IN THE COMMENTS!', W / 2, 505, 52, '#2BF0E4', { s: rebond((dr - 1.4) / 0.3), rot: -0.02 }); puce('SUBSCRIBE FOR MORE!', W / 2, 1735, 56, '#7B3DFF', { c: '#fff', s: rebond((dr - 2.4) / 0.3) * (1 + 0.04 * Math.sin(t * 9)) }); return; }
+  if (dem) { txt('NO ANSWER!', W / 2, 235, 118, { s: rebond(dr / 0.3) }); txt('A, B OR C?', W / 2, 375, 134, { c: '#FFE14A', s: rebond((dr - 0.1) / 0.3) * (1 + 0.03 * Math.sin(t * 9)) }); puce('TELL ME IN THE COMMENTS!', W / 2, 505, 52, '#2BF0E4', { s: rebond((dr - 1.4) / 0.3), rot: -0.02 }); puce(R.ep.youtube ? 'SUBSCRIBE FOR MORE!' : 'FOLLOW FOR MORE!', W / 2, 1735, 56, '#7B3DFF', { c: '#fff', s: rebond((dr - 2.4) / 0.3) * (1 + 0.04 * Math.sin(t * 9)) }); return; }
   if (!fin) {
     const a = 'ONLY ONE IS ', b = 'REAL!', px = 74, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2;
     if (R.ep.acc === 0 && t < 2.6) txt('2 FAKES. 1 REAL.', W / 2, 235, 100, { c: '#FFE14A', s: 1 + 0.03 * Math.sin(t * 11) });
@@ -1139,7 +1139,7 @@ function hudCube(t, e, o = {}) {
     const Rc = 80, x = 132, y = 660, pop = 1 + 0.22 * tape;
     if (fin) {
       const sc = rebond((t - K.tFin - 0.9) / 0.35) * (1 + 0.05 * Math.sin(t * 8));
-      if (t - K.tFin > 0.9) { puce(K.ep.youtube ? 'SUBSCRIBE' : 'FOLLOW', 168, 650, K.ep.youtube ? 38 : 54, '#7B3DFF', { c: '#fff', s: sc }); txt(K.ep.youtube ? 'FOR MORE' : 'FOR THE', 168, 740, 34, { bord: 10 }); txt(K.ep.youtube ? 'CUBES!' : 'ANSWER', 168, 782, 34, { bord: 10 }); }
+      if (t - K.tFin > 0.9) { puce(K.ep.youtube ? 'SUBSCRIBE' : 'FOLLOW', 168, 650, K.ep.youtube ? 38 : 54, '#7B3DFF', { c: '#fff', s: sc }); txt(K.ep.youtube || K.ep.plus ? 'FOR MORE' : 'FOR THE', 168, 740, 34, { bord: 10 }); txt(K.ep.youtube || K.ep.plus ? 'CUBES!' : 'ANSWER', 168, 782, 34, { bord: 10 }); }
     } else {
       G.save(); G.translate(x, y); G.scale(pop, pop);
       G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(0, 12, Rc + 22, 0, 7); G.fill(); G.beginPath(); G.arc(0, 0, Rc + 22, 0, 7); G.fill();
