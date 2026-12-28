@@ -149,5 +149,17 @@ def cube03():
     t = Texte(im); t.mot("WHICH ONE", 540, 170, 900, BLANC, -0.03, 1.15); t.mot("IS IT?", 540, 370, 620, JAUNE, -0.03, 1.15); return t.a[..., :3]
 
 
+def real02():
+    """variante JUMEAUX : deux visages geants presque identiques, coupes par les bords, eclair au milieu."""
+    o = objets(dict(ro=("balle", dict(code="ro", humeur="fonce", regard=[1.0, 0.15], ry=0.16)), td=("balle", dict(code="td", humeur="fonce", regard=[-1.0, 0.15], ry=-0.16)), vexo=("vex", dict(humeur="wow", d=[-1.3, 3.5, 0.6], g=[1.3, 3.5, 0.6], tete=[-0.05, 0, 0], ry=0))))
+    a = fond(180, 1000, "#0E8BE8", "#35B5FF", "#E6FBFF"); b = fond(900, 1000, "#12B76A", "#3DDC8E", "#F1FFD0")
+    z = np.int32([[590, -20], [500, 420], [600, 440], [480, 900], [610, 930], [470, 1420], [600, 1450], [500, H + 20]])
+    m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.vstack([z, [[W + 20, H + 20], [W + 20, -20]]]).astype(np.int32)], 1, cv2.LINE_AA); im = a * (1 - m[..., None]) + b * m[..., None]
+    for c, w in (((74, 15, 27), 74), ((255, 255, 255), 46), ((74, 225, 255), 24)): cv2.polylines(im, [z], False, c, w, cv2.LINE_AA)
+    colle(im, o["ro"], 262, 860, 540, 6, 16); colle(im, o["td"], 818, 860, 540, -6, 16)
+    colle(im, o["vexo"], 540, 1500, 560, 0, 15)
+    t = Texte(im); t.mot("WHO IS", 540, 165, 640, BLANC, -0.03, 1.15); t.mot("FAKE?!", 540, 375, 820, JAUNE, -0.03, 1.2); return t.a[..., :3]
+
+
 if __name__ == "__main__":
     ep = sys.argv[1]; f = os.path.join(ICI, "out", ep.rstrip("bc"), f"miniature{ep[len(ep.rstrip('bc')):]}.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)

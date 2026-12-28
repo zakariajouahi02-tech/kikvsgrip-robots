@@ -47,11 +47,14 @@ const FAUX = {
   'it-inverse': ['v', '#ce2b37', '#ffffff', '#009246'], 'it-melange': ['v', '#009246', '#ce2b37', '#ffffff'],
   'be-inverse': ['v', '#f31830', '#ffd90c', '#000001'], 'be-melange': ['v', '#000001', '#f31830', '#ffd90c'],
   'nl-melange': ['h', '#21468b', '#ae1c28', '#ffffff'], 'nl-decale': ['h', '#ffffff', '#ae1c28', '#21468b'],
+  'ng-inverse': ['v', '#ffffff', '#008753', '#ffffff'], 'ng-couche': ['h', '#008753', '#ffffff', '#008753'], 'id-debout': ['v', '#e70011', '#ffffff'],
+  'ro-inverse': ['v', '#ce1126', '#fcd116', '#002b7f'], 'ro-melange': ['v', '#fcd116', '#002b7f', '#ce1126'], 'td-inverse': ['v', '#c60c30', '#fecb00', '#002664'],
+  'ga-inverse': ['h', '#3a75c4', '#fcd116', '#009e60'], 'ga-melange': ['h', '#009e60', '#3a75c4', '#fcd116'], 'lu-melange': ['h', '#00a1de', '#ffffff', '#ed2939'],
   'ie-melange': ['v', '#169b62', '#ff883e', '#ffffff'],
 };
 function flagTex(code) {
   return canvasTex(768, 768, (g, w, h) => {
-    if (FAUX[code]) FAUX[code].slice(1).forEach((c, i) => { g.fillStyle = c; if (FAUX[code][0] === 'h') g.fillRect(0, i * h / 3, w, h / 3 + 1); else g.fillRect(i * w / 3, 0, w / 3 + 1, h); });
+    if (FAUX[code]) FAUX[code].slice(1).forEach((c, i, L) => { const q = L.length; g.fillStyle = c; if (FAUX[code][0] === 'h') g.fillRect(0, i * h / q, w, h / q + 1); else g.fillRect(i * w / q, 0, w / q + 1, h); });
     else g.drawImage(IMG[code], 0, 0, w, h);
   });
 }
@@ -788,18 +791,20 @@ function imageCourse(t, o = {}) {
 // =====================================================================
 // JEU 2 : FIND THE REAL FLAG (3 balles sur 3 socles, une seule a le vrai drapeau, 5 s pour trouver)
 // =====================================================================
-const ACC = 2.5, PER = 6.2, PENSE = 5.0, RV = 1.12, XS = [-2.9, 0, 2.9], HS = [1.5, 2.0, 1.5];
+let ACC = 2.5; const PER = 6.2, PENSE = 5.0, RV = 1.12, XS = [-2.9, 0, 2.9], HS = [1.5, 2.0, 1.5];
 let R = null;
 function initVrai(ep) {
-  const n = ep.manches.length, tFin = ACC + PER * n, duree = tFin + 5.4;
+  ACC = ep.acc ?? 2.5; const n = ep.manches.length, muet = ep.manches[n - 1].bon === -1, tFin = muet ? 1e9 : ACC + PER * n, duree = muet ? ACC + PER * (n - 1) + PENSE + 4.4 : tFin + 5.4;
   const evts = [{ t: 0, nom: 'apparition' }];
+  (ep.messages ?? []).forEach((mm) => { if (mm.son) evts.push({ t: mm.t, nom: mm.son }); });
   ep.manches.forEach((m, r) => {
     const t0 = ACC + PER * r;
     if (r) evts.push({ t: t0, nom: 'transition', gain: 0.7 });
     for (let j = 0; j < 5; j++) evts.push({ t: t0 + j, nom: j === 4 ? 'tic_final' : 'tic', gain: 0.7 });
-    evts.push({ t: t0 + PENSE, nom: 'bonne_reponse' }, { t: t0 + PENSE + 0.05, nom: 'elimination', gain: 0.6 });
+    if (m.bon === -1) evts.push({ t: t0 + PENSE, nom: 'suspense', gain: 0.7 }, { t: t0 + PENSE + 2.4, nom: 'cta' });
+    else evts.push({ t: t0 + PENSE, nom: 'bonne_reponse' }, { t: t0 + PENSE + 0.05, nom: 'elimination', gain: 0.6 });
   });
-  evts.push({ t: tFin + 0.1, nom: 'victoire', gain: 0.8 }, { t: tFin + 1.5, nom: 'cta' });
+  if (!muet) evts.push({ t: tFin + 0.1, nom: 'victoire', gain: 0.8 }, { t: tFin + 1.5, nom: 'cta' });
   R = { ep, n, tFin, duree };
   window.jeuInfo = { nom: ep.nom, duree, evenements: evts, paroles: ep.voix.map((v, i) => ({ t: v.t, ligne: i + 1 })), tempo: ep.tempo ?? 1.1, musique: ep.musique ?? 0.34 };
 }
@@ -822,7 +827,7 @@ function construireVrai() {
   const trous = XS.map((x, j) => { const q = new THREE.Mesh(new THREE.CircleGeometry(1.34, 40), new THREE.MeshBasicMaterial({ color: 0x120A33 })); q.rotation.x = -Math.PI / 2; q.position.set(x, 0.012, -0.6 - Math.abs(x) * 0.12); q.userData.noShadow = true; scene.add(q); return q; });
   const balles = R.ep.manches.map((m) => m.options.map((code, j) => {
     const g = new THREE.Group();
-    const norm = ball(code, { r: RV, seg: 56, humeur: j === m.bon ? 'joie' : 'normal', regard: [(1 - j) * 0.45, 0.05] });
+    const norm = ball(code, { r: RV, seg: 56, humeur: 'normal', regard: [(1 - j) * 0.45, 0.05] }); // jamais de sourire avant la reponse : ca la donnait
     const peur = ball(code, { r: RV, seg: 56, humeur: 'peur', regard: [0, 0.6] });
     g.add(norm, peur); g.visible = false; scene.add(g); return { g, norm, peur };
   }));
@@ -852,7 +857,7 @@ function majVrai(t, o = {}) {
   const { scene, socles, trous, balles, vx, bl, cam, ep, n } = R;
   const fin = t >= R.tFin;
   const r = clamp(Math.floor((t - ACC) / PER), 0, n - 1), u = fin ? PER : t - (ACC + PER * r), m = ep.manches[r];
-  const rev = u >= PENSE, dr = u - PENSE;
+  const rev = u >= PENSE && m.bon !== -1, dr = u - PENSE, dem = u >= PENSE && m.bon === -1;
   const zs = (j) => -0.6 - Math.abs(XS[j]) * 0.12;
   const P = [];
   balles.forEach((mb, i) => mb.forEach((b, j) => {
@@ -874,7 +879,7 @@ function majVrai(t, o = {}) {
     P[j] = { x: XS[j], y, z: zs(j), bon, chute };
   }));
   // VEXO
-  const hum = fin ? 'clin' : rev ? 'content' : 'cherche', bob = Math.sin(t * 2.6) * 0.18;
+  const hum = fin || dem ? 'clin' : rev ? 'content' : 'cherche', bob = Math.sin(t * 2.6) * 0.18;
   for (const [nom, v] of Object.entries(vx)) {
     v.visible = nom === hum;
     v.position.set(Math.sin(t * 0.9) * 0.9, 3.5 + bob + (rev && !fin ? 0.5 * Math.abs(Math.sin(dr * 6)) : 0), -4.4); v.scale.setScalar(o.couverture ? 1.25 : 1.1);
@@ -891,10 +896,10 @@ function majVrai(t, o = {}) {
   if (o.couverture) { cx = 0.3; cy = 5.2; cz = 19.4; vise = V(0, 5.9, 0); fov = 44; }
   const tr = rev && dr < 0.3 ? (0.3 - dr) * 0.4 : 0;
   cam.position.set(cx + Math.sin(t * 90) * tr, cy + Math.sin(t * 71) * tr, cz); cam.fov = fov; cam.lookAt(vise); cam.rotateZ(0.02 * Math.sin(t * 0.7)); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
-  return { r, u, m, rev, dr, fin, P };
+  return { r, u, m, rev, dr, fin, dem, P };
 }
 function hudVrai(t, e, o = {}) {
-  const { r, u, m, rev, dr, fin, P } = e, n = R.n;
+  const { r, u, m, rev, dr, fin, dem, P } = e, n = R.n;
   if (o.couverture) {
     txt('ONLY ONE', W / 2, 240, 150); txt('IS REAL!', W / 2, 400, 170, { c: '#FFE14A' });
     puce(`WHICH ONE IS ${m.nom}?`, W / 2, 560, 58, '#2BF0E4', { rot: -0.02 });
@@ -905,9 +910,12 @@ function hudVrai(t, e, o = {}) {
     puce('CAN YOU GET 6/6?', W / 2, 615, 64, '#2BF0E4', { rot: -0.03 });
     return;
   }
+  for (const mm of (R.ep.messages ?? [])) if (t >= mm.t && t < mm.t + mm.d) { const dm = t - mm.t; puce(mm.texte, W / 2, 1735, 52, mm.fond, { c: mm.c, s: rebond(dm / 0.3) * clamp((mm.d - dm) / 0.2) * (1 + 0.04 * Math.sin(t * 10)), rot: -0.025 }); }
+  if (dem) { txt('NO ANSWER!', W / 2, 235, 118, { s: rebond(dr / 0.3) }); txt('A, B OR C?', W / 2, 375, 134, { c: '#FFE14A', s: rebond((dr - 0.1) / 0.3) * (1 + 0.03 * Math.sin(t * 9)) }); puce('TELL ME IN THE COMMENTS!', W / 2, 505, 52, '#2BF0E4', { s: rebond((dr - 1.4) / 0.3), rot: -0.02 }); puce('SUBSCRIBE FOR MORE!', W / 2, 1735, 56, '#7B3DFF', { c: '#fff', s: rebond((dr - 2.4) / 0.3) * (1 + 0.04 * Math.sin(t * 9)) }); return; }
   if (!fin) {
     const a = 'ONLY ONE IS ', b = 'REAL!', px = 74, wa = mesure(a, px), wb = mesure(b, px), x0 = W / 2 - (wa + wb) / 2;
-    txt(a, x0, 250, px, { align: 'left' }); txt(b, x0 + wa, 250, px, { align: 'left', c: '#FFE14A' });
+    if (R.ep.acc === 0 && t < 2.6) txt('2 FAKES. 1 REAL.', W / 2, 235, 100, { c: '#FFE14A', s: 1 + 0.03 * Math.sin(t * 11) });
+    else { txt(a, x0, 250, px, { align: 'left' }); txt(b, x0 + wa, 250, px, { align: 'left', c: '#FFE14A' }); }
     for (let i = 0; i < n; i++) { // avancement
       const x = W / 2 + (i - (n - 1) / 2) * 62, fait = i < r || (i === r && rev);
       G.fillStyle = '#1B0F4A'; G.beginPath(); G.arc(x, 348, 23, 0, 7); G.fill();
