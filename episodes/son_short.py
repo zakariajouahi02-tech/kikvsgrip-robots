@@ -38,9 +38,9 @@ def fond(out):
     S.texte(img, (W / 2, 320), "BY ITS SOUND", 128, S.YEL, 13)
     V.colle_sc(img, V.pilule_sp("TURN THE SOUND ON!", 56, S.WHITE, S.RED), W / 2, 480, 1, rot=-2)
     d.rounded_rectangle((-10, VY - 12, W + 10, VY + 608 + 12), radius=0, fill=(8, 12, 30, 255))
-    S.texte(img, (W / 2, 1330), "5 FLAGS HERE...", 76, S.WHITE, 9)
-    S.texte(img, (W / 2, 1440), "48 IN THE FULL VIDEO!", 82, S.YEL, 9)
-    V.colle_sc(img, V.pilule_sp("WATCH THE FULL VIDEO", 58, S.WHITE, S.RED), W / 2, 1580, 1)
+    S.texte(img, (W / 2, 1335), "THINK YOU'RE A GENIUS?", 78, S.WHITE, 9)
+    V.colle_sc(img, V.pilule_sp("FULL VIDEO ON THE LINK BELOW!", 50, S.WHITE, S.RED), W / 2, 1480, 1)
+    S.texte(img, (W / 2, 1590), "ALL 48 FLAGS · 4 LEVELS", 50, S.YEL, 7)
     d = ImageDraw.Draw(img)
     for i in range(3):                                    # fleches vers le lien de la video liee
         y = 1660 + i * 34
@@ -48,11 +48,42 @@ def fond(out):
     img.convert("RGB").save(out, quality=95)
 
 
+VOIX_FIN = os.path.join(HERE, "voix_son", "g_genius.mp3")     # « Think you're a genius? Full video on the link below! »
+
+
+def outro(bg, out, dur):
+    """Fin du Short : Grip, en grand, montre le lien et dit la phrase."""
+    import numpy as np
+    base = Image.open(bg).convert("RGBA")
+    pan = Image.new("RGBA", (W, 608), (24, 32, 70, 255))
+    S.texte(pan, (W / 2, 80), "WANT ALL 48 FLAGS?", 70, S.YEL, 8)
+    vd = S.duree(VOIX_FIN)
+    kik = V.kik("cheer", 230)
+    p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", "30",
+                          "-i", "-", "-i", VOIX_FIN, "-filter_complex", "[1:a]adelay=200|200,apad[a]", "-map", "0:v", "-map", "[a]",
+                          "-t", f"{dur:.2f}", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+                          "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "1", out], stdin=subprocess.PIPE)
+    for i in range(int(dur * 30)):
+        t = i / 30
+        img = base.copy()
+        pp = pan.copy()
+        parle = 0.2 <= t <= 0.2 + vd
+        V.colle_sc(pp, R_GRIP, 640, 380 - (22 * abs(math.sin(t * 12)) if parle else 6 * math.sin(t * 3)), V.pop(t * 4) * 1.0)
+        V.colle_sc(pp, kik, 260, 400 - 10 * abs(math.sin(t * 5)), V.pop(t * 4 - 0.3))
+        img.alpha_composite(pp, (0, VY))
+        p.stdin.write(np.asarray(img.convert("RGB")).tobytes())
+    p.stdin.close()
+    p.wait()
+
+
+R_GRIP = S.Rendu().grip_sp(330)
+
+
 def main():
     src = sys.argv[1] if len(sys.argv) > 1 else f"{S.OUT}/guess_the_flag_by_its_sound.mp4"
     out = sys.argv[2] if len(sys.argv) > 2 else f"{S.OUT}/by_its_sound_short.mp4"
     a, b = debut_fin()
-    a -= 0.3
+    a += 0.05                     # la 1re image est deja la question, pas la carte du niveau
     bg = f"{S.OUT}/short_fond.jpg"
     fond(bg)
     dur = b - a
@@ -60,8 +91,14 @@ def main():
                     "-filter_complex", f"[1:v]scale=1080:608[v];[0:v][v]overlay=0:{VY}:shortest=1,format=yuv420p[o];"
                     f"[1:a]afade=t=in:d=0.3,afade=t=out:st={dur - 0.6:.2f}:d=0.6[a]",
                     "-map", "[o]", "-map", "[a]", "-t", f"{dur:.2f}", "-r", "30", "-c:v", "libx264", "-preset", "veryfast",
+                    "-crf", "20", "-c:a", "aac", "-b:a", "160k", "-ar", "44100", "-ac", "1", out + ".p1.mp4"], check=True)
+    fin = S.duree(VOIX_FIN) + 0.9
+    outro(bg, out + ".p2.mp4", fin)
+    with open(out + ".txt", "w") as fh:
+        fh.write(f"file '{out}.p1.mp4'\nfile '{out}.p2.mp4'\n")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", out + ".txt", "-c:v", "libx264", "-preset", "veryfast",
                     "-crf", "20", "-c:a", "aac", "-b:a", "160k", out], check=True)
-    print("ok", out, round(dur, 1))
+    print("ok", out, round(dur + fin, 1))
 
 
 if __name__ == "__main__":
