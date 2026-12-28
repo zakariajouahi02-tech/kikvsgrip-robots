@@ -19,6 +19,7 @@
  "description": "Guess the flag before the cube solves itself! You have 8 moves.\n\nWatch the blue on number 5... and the last flag gets no answer.\n\nWhich flag is the last one? Tell me in the comments!\n\n#flags #countryballs #guesstheflag #geography",
  "youtube_title": "Guess the Flag in 8 Moves! Which One Is It? #shorts",
  "epingle": "Last flag: Ghana, Lithuania or Bolivia?",
- "approuve": false,
- "version": 1
+ "approuve": true,
+ "version": 1,
+ "approuve_le": "2026-12-27"
 }
