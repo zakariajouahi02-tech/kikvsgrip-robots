@@ -1,32 +1,6 @@
 {
-  "next_idea": 16,
+  "next_idea": 17,
   "scheduled": {
-    "2026-12-14T00": {
-      "title": "Reindeer Chocolate Cupcakes",
-      "idea": "Reindeer Chocolate Cupcakes",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1de9812b4129a5877b112c"
-    },
-    "2026-12-14T01": {
-      "title": "Grandma’s Christmas Lasagna",
-      "idea": "Grandma's Old-Fashioned Lasagna",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1ea3ead51abf5253f3de52",
-      "reel_post_id": "6b1ea433d0b092bb9e8b0cb7",
-      "reel": "20 h 30"
-    },
-    "2026-12-14T02": {
-      "title": "Creamy Funeral Potatoes",
-      "idea": "Funeral Potatoes",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1ea408d51abf5253f3def9"
-    },
     "2026-12-14T12": {
       "title": "Christmas Pinwheel Sandwiches",
       "idea": "Christmas Pinwheel Sandwiches",
@@ -1506,9 +1480,27 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b31aaa01b8a0e60b88ce098"
+    },
+    "2026-12-29T01": {
+      "title": "Southern Shrimp and Grits",
+      "idea": "Southern Shrimp and Grits",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b320ecf69606b8055cbe9db"
+    },
+    "2026-12-29T02": {
+      "title": "Easy Snowball Cookies",
+      "idea": "Snowball Cookies",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b320ef1107a4b691916da15"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 118,
-  "compte_prio": 196
+  "next_idea_prio": 119,
+  "compte_prio": 198
 }
