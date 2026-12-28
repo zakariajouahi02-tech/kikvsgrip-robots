@@ -50,7 +50,12 @@ jobs:
         run: pip install -q requests openpyxl pillow
 
       - name: Verifier FFprobe
-        run: command -v ffprobe >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }
+        # apt peut bloquer de longues minutes sur les runners : on coupe a 4 min et on prend un ffmpeg statique (pip)
+        run: |
+          command -v ffprobe >/dev/null && exit 0
+          if ! timeout 240 bash -c 'sudo apt-get install -y -qq ffmpeg || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg; }'; then
+            pip install -q static-ffmpeg && static_ffmpeg_paths && echo "$(python -c 'import static_ffmpeg.run as r,os;print(os.path.dirname(r.get_or_fetch_platform_executables_else_raise()[1]))')" >> "$GITHUB_PATH"
+          fi
 
       - name: Preparer la video et la page
         run: |
