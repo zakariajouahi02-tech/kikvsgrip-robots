@@ -1,58 +1,6 @@
 {
-  "next_idea": 21,
+  "next_idea": 23,
   "scheduled": {
-    "2026-12-15T14": {
-      "title": "Christmas Watergate Salad Cups",
-      "idea": "Watergate Salad",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b202a664c9504cee6325171",
-      "reel_post_id": "6b202ad8fb54429d8275e042",
-      "reel": "09 h 30"
-    },
-    "2026-12-15T15": {
-      "title": "Grandma’s Festive Chicken Pot Pie",
-      "idea": "Grandma's Homemade Chicken Pot Pie",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b202a877cface3d5bba4b7a"
-    },
-    "2026-12-15T16": {
-      "title": "Easy Mint Chocolate Chip Cookies",
-      "idea": "Mint Chocolate Chip Christmas Cookies",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b202aaf01c46f6a7392ed88"
-    },
-    "2026-12-15T17": {
-      "title": "Fluffy Old-Fashioned Christmas Pancakes",
-      "idea": "Old-Fashioned Fluffy Pancakes",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b202ac917e9dbc87f5a226d",
-      "reel_post_id": "6b202ae88f2bdff5685598d1",
-      "reel": "12 h 30"
-    },
-    "2026-12-15T18": {
-      "title": "Roast Turkey Breast Cranberry Glaze",
-      "idea": "Roast Turkey Breast with Cranberry Glaze",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20aa6edc6b803196e5e905"
-    },
-    "2026-12-15T20": {
-      "title": "Old-Fashioned Scalloped Potatoes",
-      "idea": "Old-Fashioned Scalloped Potatoes",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20aa8e7914b6bce18b5180"
-    },
     "2026-12-15T22": {
       "title": "Crock Pot Christmas Mac and Cheese",
       "idea": "Crock Pot Mac and Cheese",
@@ -1493,9 +1441,58 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b33affe6dbe2a0d331fa365"
+    },
+    "2026-12-30T14": {
+      "title": "Caramel Apple Crumble",
+      "idea": "Caramel Apple Crumble",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b342780f5fff429c4a31f21",
+      "reel_post_id": "6b342813b587b4e14be4ddb1",
+      "reel": "09 h 30"
+    },
+    "2026-12-30T15": {
+      "title": "Grandma’s Tomato Macaroni",
+      "idea": "Grandma's Tomato Macaroni",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b34279fd68d6fe1e6c1ec4c"
+    },
+    "2026-12-30T16": {
+      "title": "Old-Fashioned Cabbage and Sausage",
+      "idea": "Old-Fashioned Cabbage and Sausage Skillet",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3427bf3204070e78c33bac"
+    },
+    "2026-12-30T17": {
+      "title": "Creamy Spinach Artichoke Dip",
+      "idea": "Spinach Artichoke Dip",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3427e142c8633e808df692",
+      "reel_post_id": "6b342826b587b4e14be4de0a",
+      "reel": "12 h 30"
+    },
+    "2026-12-30T18": {
+      "title": "Classic French Onion Soup",
+      "idea": "Classic French Onion Soup",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3428004bb34b52cb474d25"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 126,
-  "compte_prio": 209
+  "next_idea_prio": 129,
+  "compte_prio": 214
 }
