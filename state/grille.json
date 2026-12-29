@@ -149,6 +149,23 @@
         "Pot Roast"
       ],
       "zernio_post_id": "6b329ad6270e7b5bb933086c"
+    },
+    {
+      "date": "2026-12-30 00:00",
+      "style": "pick3",
+      "famille": "Hot Drinks",
+      "plats": [
+        "Gingerbread Latte",
+        "Hot Chocolate",
+        "Apple Cider",
+        "White Hot Chocolate",
+        "Caramel Macchiato",
+        "Pumpkin Spice Latte",
+        "Chai Latte",
+        "Eggnog Latte",
+        "Peppermint Mocha"
+      ],
+      "zernio_post_id": "6b33d2b8e4b1b6ca07e77e38"
     }
   ]
 }
