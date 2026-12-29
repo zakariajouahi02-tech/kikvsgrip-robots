@@ -1,14 +1,6 @@
 {
   "next_idea": 21,
   "scheduled": {
-    "2026-12-15T12": {
-      "title": "Cranberry Pecan Baked Brie",
-      "idea": "Cranberry Pecan Baked Brie",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b202a482209407b489a182c"
-    },
     "2026-12-15T14": {
       "title": "Christmas Watergate Salad Cups",
       "idea": "Watergate Salad",
@@ -1492,9 +1484,18 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b3325eaaafa5c7bfecc7fe0"
+    },
+    "2026-12-30T12": {
+      "title": "Classic Hot Chicken Sandwich with Gravy",
+      "idea": "Classic Hot Chicken Sandwich with Gravy",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b33affe6dbe2a0d331fa365"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 125,
-  "compte_prio": 208
+  "next_idea_prio": 126,
+  "compte_prio": 209
 }
