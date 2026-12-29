@@ -1,58 +1,6 @@
 {
-  "next_idea": 19,
+  "next_idea": 21,
   "scheduled": {
-    "2026-12-14T20": {
-      "title": "Festive Cabbage Roll Soup",
-      "idea": "Cabbage Roll Soup",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f0140c165d84dee529285"
-    },
-    "2026-12-14T22": {
-      "title": "Gingerbread Pancakes",
-      "idea": "Gingerbread Pancakes",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f5d49fadfb567bbf6feeb",
-      "reel_post_id": "6b1f5ddf3554d38a1cb9f977",
-      "reel": "17 h 30"
-    },
-    "2026-12-14T23": {
-      "title": "Christmas Pot Roast with Veggies",
-      "idea": "Old-Fashioned Pot Roast with Carrots and Potatoes",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f5d686a41ec7795142228"
-    },
-    "2026-12-15T00": {
-      "title": "Festive Corn Casserole",
-      "idea": "Corn Casserole",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f5d88fadfb567bbf6ffbd"
-    },
-    "2026-12-15T01": {
-      "title": "Christmas Crack Toffee",
-      "idea": "Christmas Crack Toffee",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f5da9fadfb567bbf70021",
-      "reel_post_id": "6b1f5df6f09a2d1277be3b6e",
-      "reel": "20 h 30"
-    },
-    "2026-12-15T02": {
-      "title": "Cozy Christmas Shepherd's Pie",
-      "idea": "Classic Shepherd's Pie",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b1f5dc83cf85de2c48c6705"
-    },
     "2026-12-15T12": {
       "title": "Cranberry Pecan Baked Brie",
       "idea": "Cranberry Pecan Baked Brie",
@@ -1504,9 +1452,49 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b32b92c347eaab3732804f5"
+    },
+    "2026-12-29T22": {
+      "title": "Easy Chocolate Lava Cakes",
+      "idea": "Chocolate Lava Cakes",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b33258ba468201b6bdd553c",
+      "reel_post_id": "6b3325fbaafa5c7bfecc802c",
+      "reel": "17 h 30"
+    },
+    "2026-12-29T23": {
+      "title": "Grandma’s Sunday Roast Chicken",
+      "idea": "Grandma's Sunday Roast Chicken",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3325ab9fae756f9f22fe9e"
+    },
+    "2026-12-30T01": {
+      "title": "Old-Fashioned Cheese Souffle",
+      "idea": "Old-Fashioned Cheese Souffle",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3325cbaafa5c7bfecc7f4d",
+      "reel_post_id": "6b33260baafa5c7bfecc8092",
+      "reel": "20 h 30"
+    },
+    "2026-12-30T02": {
+      "title": "Teriyaki Chicken Rice Bowls",
+      "idea": "Teriyaki Chicken Rice Bowls",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3325eaaafa5c7bfecc7fe0"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 123,
-  "compte_prio": 204
+  "next_idea_prio": 125,
+  "compte_prio": 208
 }
