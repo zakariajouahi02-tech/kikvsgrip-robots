@@ -265,7 +265,7 @@ VARIANTES = {
         vague=("IS YOUR COUNTRY", "STILL HERE?"),
         pieges=[dict(code="ID", vue=(118, -2, 44), caps=("LOOKS SAFE?", "UNDER 16? BLOCKED!"), taille2=70, zoom="safe.", trouve="Blocked."),
                 dict(code="VN", vue=(106, 16, 22), caps=("VIETNAM?", "UNDER 12? BLOCKED!"), taille2=70, zoom="Vietnam?", trouve="Blocked.")],
-        tampon=("BANNED!", (226, 30, 40)), tampon_taille=96,
+        tampon=("BLOCKED!", (226, 30, 40)), tampon_taille=92,
         survit=("KW", "KUWAIT?", "BANNED, THEN BACK!", "back."),
         quiz=dict(titre=("ONLY ONE", "IS BANNED"), rang=["EG", "OM", "QA", "ID", "VN"], barre=True, pil=("5 COUNTRIES GONE", (226, 30, 40)), pil_mot="gone.",
                   cartes=[("DZ", 200, 860, "Algeria,", "?"), ("MA", 540, 860, "Morocco", "?"), ("BR", 880, 860, "Brazil?", "?")],
