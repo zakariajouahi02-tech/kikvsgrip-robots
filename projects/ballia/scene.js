@@ -1277,7 +1277,7 @@ function hudGrandit(t, e, o = {}) {
   const fin = der && u > 5.5;
   if (fin) { const k = rebond((u - 5.5) / 0.3); txt('COMMENT THE FLAG', W / 2, 205, 88, { c: '#FFE14A', s: k * (1 + 0.02 * Math.sin(t * 9)) }); puce('+ YOUR SCORE OUT OF 12', W / 2, 322, 54, '#2BF0E4', { s: rebond((u - 5.8) / 0.3), rot: -0.02 }); }
   else if (rev) { const k = rebond(u / 0.3); txt(`${m.nom}!`, W / 2, 215, Math.min(140, 140 * 900 / mesure(`${m.nom}!`, 140)), { c: '#FFE14A', s: gros || p.k > 3 ? 1 : k }); if (gros) txt('75 x 75', W / 2, 352, 104, { s: rebond((u - 0.3) / 0.35) * (1 + 0.03 * Math.sin(t * 12)) }); else puce(`${p.n} x ${p.n}`, W / 2, 345, 50, '#2BF0E4', {}); }
-  else if (encore) { txt('STILL YEMEN?', W / 2, 215, 104, { c: '#FFE14A' }); puce('33 x 33... BIGGER!', W / 2, 345, 56, '#2BF0E4', { s: 1 + 0.04 * Math.sin(t * 14) }); }
+  else if (encore) { txt(m.doute ?? 'STILL YEMEN?', W / 2, 215, 104, { c: '#FFE14A' }); puce('33 x 33... BIGGER!', W / 2, 345, 56, '#2BF0E4', { s: 1 + 0.04 * Math.sin(t * 14) }); }
   else if (t < 3) { txt(T1, W / 2, 200, 96); txt(T2, W / 2, 325, Math.min(124, 124 * 950 / mesure(T2, 124)), { c: '#FFE14A', s: 1 + 0.04 * Math.sin(t * 11) }); }
   else { // etapes : 3x3 = 3 points...
     txt(der ? 'LAST ONE: NO ANSWER!' : `FLAG ${p.r + 1} OF ${n}`, W / 2, 190, 66, der ? { c: '#FFE14A' } : {});

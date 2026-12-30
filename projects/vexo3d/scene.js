@@ -1024,7 +1024,7 @@ function imageSon(t, o = {}) {
     m.choix.forEach((c, k) => { const nom = EP.pays.find((p) => p[0] === c)[1], bon = m.bon.includes(c), x = P.bx[k];
       g2.globalAlpha = rev && !bon ? 0.5 : 1; txt(nom, x, P.ny, nom.length > 11 ? 26 : nom.length > 8 ? 32 : 40, { c: rev && bon ? '#8CFFB5' : '#fff' }); g2.globalAlpha = 1;
       if (rev && tr2 > 0.2) txt(bon ? '✓' : '✕', x + P.RB * 0.78, P.by - P.RB * 0.85, 70, { c: bon ? '#3DDC84' : '#FF4D4D', s: rebond((tr2 - 0.2) / 0.25) }); });
-    if (dem) { const k = rebond(tr2 / 0.3); txt('COMMENT YOUR ANSWER!', 540, P.chr[1] - 45, 62, { c: JAUNE, s: k * (1 + 0.02 * Math.sin(t * 9)) }); puce('SUBSCRIBE FOR THE NEXT SOUND', 540, P.chr[1] + 62, 42, '#FF0000', { s: rebond((tr2 - 0.5) / 0.3) }); }
+    if (dem) { const k = rebond(tr2 / 0.3); txt('COMMENT YOUR ANSWER!', 540, P.chr[1] - 45, 62, { c: JAUNE, s: k * (1 + 0.02 * Math.sin(t * 9)) }); puce(EP.facebook ? 'FOLLOW FOR THE NEXT SOUND' : 'SUBSCRIBE FOR THE NEXT SOUND', 540, P.chr[1] + 62, 42, EP.facebook ? '#7B3DFF' : '#FF0000', { s: rebond((tr2 - 0.5) / 0.3) }); }
     else if (!rev) { const nn = Math.max(1, Math.ceil(SON_T.chrono - ts)), s = 1 + 0.2 * Math.exp(-9 * (ts % 1));
       g2.save(); g2.translate(P.chr[0], P.chr[1]); g2.scale(s, s);
       g2.fillStyle = '#070818'; g2.beginPath(); g2.arc(0, 8, 84, 0, 7); g2.fill(); g2.beginPath(); g2.arc(0, 0, 84, 0, 7); g2.fill();

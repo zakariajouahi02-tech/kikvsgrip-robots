@@ -161,5 +161,29 @@ def real02():
     t = Texte(im); t.mot("WHO IS", 540, 165, 640, BLANC, -0.03, 1.15); t.mot("FAKE?!", 540, 375, 820, JAUNE, -0.03, 1.2); return t.a[..., :3]
 
 
+def note(im, x, y, k, col):
+    """note de musique avec contour nuit puis blanc."""
+    for e, c in ((30, (74, 15, 27)), (18, (255, 255, 255)), (0, col)):
+        q = lambda v: int(v * k)
+        cv2.ellipse(im, (x, y), (q(46) + e, q(34) + e), -20, 0, 360, c, -1, cv2.LINE_AA); cv2.line(im, (x + q(38), y - q(8)), (x + q(38), y - q(170)), c, q(18) + 2 * e, cv2.LINE_AA); cv2.line(im, (x + q(38), y - q(166)), (x + q(100), y - q(120)), c, q(26) + 2 * e, cv2.LINE_AA)
+
+
+def ep08():
+    """variante CHORALE : trois pays en escalier qui chantent, notes de musique."""
+    o = objets(dict(de=("balle", dict(code="de", humeur="joie", regard=[.7, .6], ry=.2)), se=("balle", dict(code="se", humeur="peur", regard=[0, .8], ry=0)), ke=("balle", dict(code="ke", humeur="joie", regard=[-.7, .6], ry=-.2)), vexo=("vex", dict(humeur="content", d=[-1.4, 3.3, 0.6], g=[1.4, 2.4, 0.6], tete=[0, 0, .08], ry=0))))
+    im = fond(540, 1060, "#F5A800", "#FFC933", "#FFFBE0")
+    colle(im, o["de"], 262, 1480, 520, -8, 15); colle(im, o["ke"], 818, 1480, 520, 8, 15); colle(im, o["se"], 540, 960, 600, 0, 16); colle(im, o["vexo"], 540, 1700, 330, 0, 13)
+    for x, y, k, c in ((130, 860, 1.25, (255, 61, 123)), (925, 900, 1.35, (163, 79, 255)), (150, 1150, .85, (228, 240, 43)), (905, 1170, .8, (255, 61, 123))): note(im, x, y, k, c)
+    t = Texte(im); t.mot("WHO SINGS", 540, 160, 920, BLANC, -0.03, 1.15); t.mot("THIS?!", 540, 380, 720, (0.48, 0.24, 1.0), -0.03, 1.2); return t.a[..., :3]
+
+
+def grows02():
+    """variante AVANT / APRES : cube 3x3 sur en haut, vrai pays geant en bas."""
+    o = objets(dict(cube=("cube", dict(c=[0x046A38, 0xFFFFFF, 0xE0102E], g=[[[0, 2, 2]] * 3, [[2, 2, 2]] * 3, [[0, 2, 2]] * 3], rot=[0.1, -0.35, 0.05], rx=0, ry=-.3)), pt=("balle", dict(code="pt", humeur="fonce", regard=[0, .8], ry=0)), vexo=("vex", dict(humeur="wow", d=[-1.3, 3.5, 0.6], g=[1.3, 3.5, 0.6], tete=[-0.05, 0, 0.05], ry=-.2))))
+    a = fond(540, 560, "#0E8BE8", "#35B5FF", "#E6FBFF"); b = fond(540, 1420, "#E5127D", "#FF3D9A", "#FFE1F0"); m = np.zeros((H, W), np.float32); cv2.fillPoly(m, [np.int32([[0, 1010], [W, 930], [W, H], [0, H]])], 1, cv2.LINE_AA); im = a * (1 - m[..., None]) + b * m[..., None]; cv2.line(im, (-20, 1011), (W + 20, 929), (255, 255, 255), 26, cv2.LINE_AA)
+    colle(im, o["cube"], 360, 660, 520, 4, 14); colle(im, o["vexo"], 860, 720, 300, -8, 12); colle(im, o["pt"], 540, 1390, 760, 0, 17)
+    t = Texte(im); t.mot("ITALY?", 540, 205, 780, BLANC, -0.03, 1.2); t.mot("NOPE!!", 540, 1770, 760, JAUNE, 0.03, 1.15); return t.a[..., :3]
+
+
 if __name__ == "__main__":
     ep = sys.argv[1]; f = os.path.join(ICI, "out", ep.rstrip("bc"), f"miniature{ep[len(ep.rstrip('bc')):]}.jpg"); cv2.imwrite(f, globals()[ep](), [1, 93]); print(f)
