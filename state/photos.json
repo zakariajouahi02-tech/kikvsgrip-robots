@@ -1,50 +1,6 @@
 {
-  "next_idea": 23,
+  "next_idea": 25,
   "scheduled": {
-    "2026-12-15T22": {
-      "title": "Crock Pot Christmas Mac and Cheese",
-      "idea": "Crock Pot Mac and Cheese",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20aaad7914b6bce18b5240",
-      "reel_post_id": "6b20ab4434dee736a59ad1c2",
-      "reel": "17 h 30"
-    },
-    "2026-12-15T23": {
-      "title": "Hot Cocoa Cookies",
-      "idea": "Hot Cocoa Cookies",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20aace7cf605fef260c303"
-    },
-    "2026-12-16T00": {
-      "title": "Grandma’s Baked Ziti for Christmas",
-      "idea": "Baked Ziti Like Grandma Made",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20aaeedc6b803196e5ead3"
-    },
-    "2026-12-16T01": {
-      "title": "Christmas Sugar Cookie Bars",
-      "idea": "Christmas Sugar Cookie Bars",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20ab0d7914b6bce18b52b8",
-      "reel_post_id": "6b20ab5a44c3bca24b09dc03",
-      "reel": "20 h 30"
-    },
-    "2026-12-16T02": {
-      "title": "Old-Fashioned Christmas Beef Stew",
-      "idea": "Old-Fashioned Beef Stew",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b20ab2fbf080418fb55e6c4"
-    },
     "2026-12-16T12": {
       "title": "Classic Salisbury Steak & Gravy",
       "idea": "Classic Salisbury Steak with Onion Gravy",
@@ -1490,9 +1446,49 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b3428004bb34b52cb474d25"
+    },
+    "2026-12-30T22": {
+      "title": "Classic Beef Lasagna",
+      "idea": "Classic Beef Lasagna",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3474421d9e51600266e98f",
+      "reel_post_id": "6b3474b1cb9eff1d9d061a33",
+      "reel": "17 h 30"
+    },
+    "2026-12-30T23": {
+      "title": "Grandma’s Meat and Potato Pie",
+      "idea": "Grandma's Meat and Potato Pie",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b347461e3235face8be5feb"
+    },
+    "2026-12-31T01": {
+      "title": "Grandma’s Old-Fashioned Lasagna",
+      "idea": "Grandma's Old-Fashioned Lasagna",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3474819ceefd8a71265f63",
+      "reel_post_id": "6b3474c3563420fedd50f2d3",
+      "reel": "20 h 30"
+    },
+    "2026-12-31T02": {
+      "title": "Eggnog French Toast",
+      "idea": "Eggnog French Toast",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3474a1320ffe0c1ba81d8e"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 129,
-  "compte_prio": 214
+  "next_idea_prio": 131,
+  "compte_prio": 218
 }
