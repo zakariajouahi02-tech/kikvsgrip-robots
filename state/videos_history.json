@@ -938,6 +938,18 @@
       "slot": "2026-12-28T17:00:00Z",
       "scheduled_for": "2026-12-28T17:00:00Z",
       "story_post_id": "6b31ed4fa8bcbca4f8a0cebe"
+    },
+    {
+      "date": "2026-12-30 03:31",
+      "signature": "roblox-disappears-fb1",
+      "title": "If Roblox Is Banned in Your Country, It Disappears",
+      "zernio_post_id": "6b347b15f72812c09dd1a75c",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2026-12-30T14:00:00Z",
+      "scheduled_for": "2026-12-30T14:00:00Z",
+      "story_post_id": "6b347b168ac9d6d203e19f4e",
+      "account_id": "6b144cc25fed0ee10bdd3acc"
     }
   ]
 }
