@@ -166,6 +166,23 @@
         "Peppermint Mocha"
       ],
       "zernio_post_id": "6b33d2b8e4b1b6ca07e77e38"
+    },
+    {
+      "date": "2026-12-31 00:00",
+      "style": "pick3",
+      "famille": "Soups",
+      "plats": [
+        "Beef Stew",
+        "Minestrone",
+        "Split Pea Soup",
+        "Clam Chowder",
+        "Chicken Noodle Soup",
+        "French Onion Soup",
+        "Tomato Soup",
+        "Broccoli Cheddar Soup",
+        "Potato Soup"
+      ],
+      "zernio_post_id": "6b3519ab872dce7bf6d7690e"
     }
   ]
 }
