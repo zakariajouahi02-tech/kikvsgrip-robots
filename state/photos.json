@@ -1486,9 +1486,18 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b3474a1320ffe0c1ba81d8e"
+    },
+    "2026-12-31T12": {
+      "title": "Classic Funeral Potatoes",
+      "idea": "Funeral Potatoes",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b34f664651550bdfc7e97f5"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 131,
-  "compte_prio": 218
+  "next_idea_prio": 132,
+  "compte_prio": 219
 }
