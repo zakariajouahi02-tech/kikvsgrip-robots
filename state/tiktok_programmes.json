@@ -867,5 +867,11 @@
     "statut": "scheduled",
     "programme_le": "2026-12-28T03:57:35Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
+  },
+  "youtube/roblox-disappears|2026-12-30 09:00": {
+    "post_id": "6b347b40b4e9539558be97b0",
+    "statut": "scheduled",
+    "programme_le": "2026-12-30T03:32:13Z",
+    "account_id": "6b143ad38dea2d23bb5254ba"
   }
 }
