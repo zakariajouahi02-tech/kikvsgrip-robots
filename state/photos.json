@@ -1,58 +1,6 @@
 {
-  "next_idea": 25,
+  "next_idea": 27,
   "scheduled": {
-    "2026-12-16T12": {
-      "title": "Classic Salisbury Steak & Gravy",
-      "idea": "Classic Salisbury Steak with Onion Gravy",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b217bb27935ed65741b47f0"
-    },
-    "2026-12-16T14": {
-      "title": "Christmas Kitchen Sink Cookies",
-      "idea": "Christmas Kitchen Sink Cookies",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b217bd22aaf351fecc69ec7",
-      "reel_post_id": "6b217c457935ed65741b48ae",
-      "reel": "09 h 30"
-    },
-    "2026-12-16T15": {
-      "title": "Grandma’s Festive Stuffed Cabbage",
-      "idea": "Grandma's Stuffed Cabbage Rolls",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b217bf22aaf351fecc69f86"
-    },
-    "2026-12-16T16": {
-      "title": "Christmas Sugar Cookie Bars",
-      "idea": "Christmas Sugar Cookie Bars",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b217c127ae10da04d9e2911"
-    },
-    "2026-12-16T17": {
-      "title": "Old-Fashioned Baked Mac and Cheese",
-      "idea": "Old-Fashioned Baked Macaroni and Cheese",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b217c31e5c6ccbe1a9343b7",
-      "reel_post_id": "6b217c5a87eb8741a4caa707",
-      "reel": "12 h 30"
-    },
-    "2026-12-16T18": {
-      "title": "Easy Quebec Tourtière Meat Pie",
-      "idea": "Quebec Tourtiere Meat Pie",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "zernio_post_id": "6b21dfebb2dd7030df98b614"
-    },
     "2026-12-16T20": {
       "title": "Rudolph Pretzel Bites",
       "idea": "Rudolph Pretzel Bites",
@@ -1495,9 +1443,58 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b34f664651550bdfc7e97f5"
+    },
+    "2026-12-31T14": {
+      "title": "Garlic Parmesan Chicken Wings",
+      "idea": "Garlic Parmesan Chicken Wings",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3561c8f211c8e1a043ed2a",
+      "reel_post_id": "6b35625b164b58833765b0e2",
+      "reel": "09 h 30"
+    },
+    "2026-12-31T15": {
+      "title": "Old-Fashioned Meatloaf with Sweet Glaze",
+      "idea": "Old-Fashioned Meatloaf with Brown Sugar Glaze",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3561e82de92c2266344333"
+    },
+    "2026-12-31T16": {
+      "title": "Foolproof Green Bean Casserole",
+      "idea": "Green Bean Casserole",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3562098f4d82089bbec1c2"
+    },
+    "2026-12-31T17": {
+      "title": "Easy Red Velvet Cupcakes",
+      "idea": "Red Velvet Cupcakes",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3562292de92c22663444b4",
+      "reel_post_id": "6b35626f09396a2280592949",
+      "reel": "12 h 30"
+    },
+    "2026-12-31T18": {
+      "title": "Grandma’s Chicken and Dumplings",
+      "idea": "Grandma's Chicken and Dumplings",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b356248164b58833765b075"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 132,
-  "compte_prio": 219
+  "next_idea_prio": 135,
+  "compte_prio": 224
 }
