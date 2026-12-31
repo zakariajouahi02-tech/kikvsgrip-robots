@@ -546,7 +546,7 @@
   },
   "tiktok/odd2-tiktok-11|2027-01-01 11:00": {
     "post_id": "6b27f837b4d33719d5dc0724",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-20T15:43:05Z"
   },
   "tiktok/europe-tiktok-11|2027-01-01 14:00": {
@@ -834,7 +834,7 @@
   },
   "tiktok/europe-tiktok-11|2027-01-01 15:00": {
     "post_id": "6b3012363867524077c1192e",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-26T19:13:56Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
