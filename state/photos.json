@@ -1,26 +1,6 @@
 {
-  "next_idea": 28,
+  "next_idea": 29,
   "scheduled": {
-    "2026-12-17T01": {
-      "title": "Grandma’s Christmas Stuffed Peppers",
-      "idea": "Grandma's Stuffed Peppers",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b22967f807b052d7fc304e2",
-      "reel_post_id": "6b2296d0dd1570ff38ea8239",
-      "reel": "20 h 30"
-    },
-    "2026-12-17T02": {
-      "title": "Chocolate Peppermint Brownies",
-      "idea": "Chocolate Peppermint Brownies",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b22969f807b052d7fc305d0"
-    },
     "2026-12-17T12": {
       "title": "Festive Ham and Bean Soup",
       "idea": "Old-Fashioned Ham and Bean Soup",
@@ -1489,9 +1469,18 @@
       "zernio_post_id": "6b35ae2f8a26b6c2221ea0f8",
       "reel_post_id": "6b35ae493b73c2d827b8ddb4",
       "reel": "20 h 30"
+    },
+    "2027-01-01T02": {
+      "title": "Easy Cheesy Stuffed Peppers",
+      "idea": "Stuffed Bell Peppers",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3625f38abef8261314f5c1"
     }
   },
   "next_idea_christmas": 202,
   "next_idea_prio": 137,
-  "compte_prio": 227
+  "compte_prio": 228
 }
