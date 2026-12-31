@@ -2713,5 +2713,19 @@
     "programme_le": "2026-12-31T10:23:06Z",
     "statut": "scheduled",
     "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/odd2-short-08|2026-12-31 12:00|v3": {
+    "post_id": "6b362efdbde010b6982afbdb",
+    "titre": "Flag Quiz Hard: Find the Odd One Out 2 (2/4)",
+    "programme_le": "2026-12-31T10:31:22Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
+  },
+  "youtube/last-one-standing-04|2026-12-31 17:00|v3": {
+    "post_id": "6b362f01cd18dbb699b9d28d",
+    "titre": "Asia-Pacific: Last One Standing, Only 1 Survives",
+    "programme_le": "2026-12-31T10:31:22Z",
+    "statut": "scheduled",
+    "account_id": "6b143b54eba77f2dac062004"
   }
 }
