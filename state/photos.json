@@ -1,55 +1,6 @@
 {
-  "next_idea": 29,
+  "next_idea": 31,
   "scheduled": {
-    "2026-12-17T12": {
-      "title": "Festive Ham and Bean Soup",
-      "idea": "Old-Fashioned Ham and Bean Soup",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b2296bfb4b95d9aa0f11de0"
-    },
-    "2026-12-17T14": {
-      "title": "Cinnamon Sugar Christmas Palmiers",
-      "idea": "Cinnamon Sugar Christmas Palmiers",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b22e16949efe9bc5df6cf39",
-      "reel_post_id": "6b22e202ba18d40f6c81bb47",
-      "reel": "09 h 30"
-    },
-    "2026-12-17T15": {
-      "title": "Classic Tuna Noodle Casserole",
-      "idea": "Classic Tuna Noodle Casserole",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b22e18944a9daa5d07ac7c1"
-    },
-    "2026-12-17T16": {
-      "title": "Creamy Christmas Ambrosia Salad",
-      "idea": "Ambrosia Salad",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b22e1a8fe3a03b037349807"
-    },
-    "2026-12-17T17": {
-      "title": "Maple Glazed Holiday Carrots",
-      "idea": "Maple Glazed Holiday Carrots",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b22e1c87fa659150b1b6770",
-      "reel_post_id": "6b22e21d2f2d23b15d715b44",
-      "reel": "12 h 30"
-    },
     "2026-12-17T18": {
       "title": "Grandma’s Swedish Meatballs",
       "idea": "Grandma's Swedish Meatballs",
@@ -1478,9 +1429,67 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b3625f38abef8261314f5c1"
+    },
+    "2027-01-01T12": {
+      "title": "Easy Creamy Corn Casserole",
+      "idea": "Corn Casserole",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b369b0e2b7e0c79bbf62a0c"
+    },
+    "2027-01-01T14": {
+      "title": "Classic Peanut Butter Blossoms",
+      "idea": "Peanut Butter Blossoms",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b369b2e26b8fe0f4a580373",
+      "reel_post_id": "6b369bc2000f3e7074dc7398",
+      "reel": "09 h 30"
+    },
+    "2027-01-01T15": {
+      "title": "Classic Shepherd's Pie",
+      "idea": "Classic Shepherd's Pie",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b369b4fab68360a09c58def"
+    },
+    "2027-01-01T16": {
+      "title": "Easy Watergate Salad",
+      "idea": "Watergate Salad",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b369b6dab68360a09c58eb8"
+    },
+    "2027-01-01T17": {
+      "title": "20-Minute Shrimp Scampi Linguine",
+      "idea": "Shrimp Scampi Linguine",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b369b8f000f3e7074dc7281",
+      "reel_post_id": "6b369bd78432a91fd915eb14",
+      "reel": "12 h 30"
+    },
+    "2027-01-01T18": {
+      "title": "Grandma’s Easy Chicken Pot Pie",
+      "idea": "Grandma's Homemade Chicken Pot Pie",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b369bad8432a91fd915ea2d"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 137,
-  "compte_prio": 228
+  "next_idea_prio": 141,
+  "compte_prio": 234
 }
