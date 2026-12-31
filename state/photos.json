@@ -1,33 +1,6 @@
 {
-  "next_idea": 31,
+  "next_idea": 32,
   "scheduled": {
-    "2026-12-17T18": {
-      "title": "Grandma’s Swedish Meatballs",
-      "idea": "Grandma's Swedish Meatballs",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b22e1e9bfdce124a531d7f2"
-    },
-    "2026-12-17T20": {
-      "title": "Festive Christmas Rice Krispies",
-      "idea": "Christmas Rice Krispie Treats",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b230f9f77539bc82bc9fd3a"
-    },
-    "2026-12-17T22": {
-      "title": "Creamed Chipped Beef on Toast",
-      "idea": "Old-Fashioned Creamed Chipped Beef on Toast",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b230fc0fc689a3b0a665818"
-    },
     "2026-12-17T23": {
       "title": "Southern Chicken and Rice Casserole",
       "idea": "Southern Chicken and Rice Casserole",
@@ -1487,9 +1460,27 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b369bad8432a91fd915ea2d"
+    },
+    "2027-01-01T22": {
+      "title": "Easy Banana Pudding Cups",
+      "idea": "Banana Pudding",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b36eb713f4126439ac48310"
+    },
+    "2027-01-01T23": {
+      "title": "Old-Fashioned Fluffy Pancakes",
+      "idea": "Old-Fashioned Fluffy Pancakes",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b36eb909b136978f34ada67"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 141,
-  "compte_prio": 234
+  "next_idea_prio": 142,
+  "compte_prio": 236
 }
