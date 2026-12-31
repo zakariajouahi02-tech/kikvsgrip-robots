@@ -1008,6 +1008,18 @@
       "scheduled_for": "2026-12-31T12:00:00Z",
       "story_post_id": "6b35e071bfddf9e7a5b7ca45",
       "account_id": "6b144cc25fed0ee10bdd3acc"
+    },
+    {
+      "date": "2026-12-31 04:58",
+      "signature": "flag-v3-cross-fb1",
+      "title": "If Your Flag Has a CROSS, It Disappears | Which Country Survives?",
+      "zernio_post_id": "6b35e0ec2ddb3d623f288ab4",
+      "status": "scheduled",
+      "urls": {},
+      "slot": "2027-01-01T00:00:00Z",
+      "scheduled_for": "2027-01-01T00:00:00Z",
+      "story_post_id": "6b35e0ed2ddb3d623f288abc",
+      "account_id": "6b144cc25fed0ee10bdd3acc"
     }
   ]
 }
