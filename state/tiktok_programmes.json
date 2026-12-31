@@ -822,13 +822,13 @@
   },
   "tiktok/europe-tiktok-09|2026-12-31 11:00": {
     "post_id": "6b30122bada8d8d9291da0d6",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-26T19:13:56Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
   "tiktok/odd2-tiktok-10|2026-12-31 15:00": {
     "post_id": "6b301230c5c936e2f4ae01ee",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-26T19:13:56Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
