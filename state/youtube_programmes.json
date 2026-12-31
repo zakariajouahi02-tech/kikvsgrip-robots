@@ -2648,14 +2648,14 @@
     "post_id": "6b35dd4d76d72c423269c1b1",
     "titre": "If Your Flag Has RED, It Disappears | Which Country Survives?",
     "programme_le": "2026-12-31T04:42:49Z",
-    "statut": "scheduled",
+    "statut": "annulee",
     "account_id": "6b143b54eba77f2dac062004"
   },
   "youtube/flag-v3-star|2026-12-31 12:00|v1": {
     "post_id": "6b35dd51fff9440ee38fde1c",
     "titre": "If Your Flag Has a STAR, It Disappears | Which Country Survives?",
     "programme_le": "2026-12-31T04:42:49Z",
-    "statut": "scheduled",
+    "statut": "annulee",
     "account_id": "6b143b54eba77f2dac062004"
   },
   "youtube/flag-v3-green|2026-12-31 07:00|v1": {
@@ -2676,7 +2676,7 @@
     "post_id": "6b35e06681949bd373606702",
     "titre": "If Your Flag Has a CROSS, It Disappears | Which Country Survives?",
     "programme_le": "2026-12-31T04:55:52Z",
-    "statut": "scheduled",
+    "statut": "annulee",
     "account_id": "6b143b54eba77f2dac062004"
   }
 }

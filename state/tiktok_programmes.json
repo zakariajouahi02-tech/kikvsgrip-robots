@@ -876,13 +876,13 @@
   },
   "youtube/flag-v3-red|2026-12-31 08:00": {
     "post_id": "6b35dd5afff9440ee38fde49",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-31T04:43:04Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
   "youtube/flag-v3-star|2026-12-31 12:00": {
     "post_id": "6b35dd5d8e6524c8f2f6e2c4",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-31T04:43:04Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
@@ -894,13 +894,13 @@
   },
   "youtube/flag-v3-cross|2026-12-31 19:00": {
     "post_id": "6b35e0f4d9be0b6ccedef969",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-31T04:58:23Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   },
   "tiktok/odd2-tiktok-09|2026-12-31 10:00": {
     "post_id": "6b35e15975ba983ca32508d7",
-    "statut": "scheduled",
+    "statut": "annulee",
     "programme_le": "2026-12-31T05:00:07Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
   }

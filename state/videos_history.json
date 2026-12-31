@@ -978,12 +978,13 @@
       "signature": "flag-v3-red-fb1",
       "title": "If Your Flag Has RED, It Disappears | Which Country Survives?",
       "zernio_post_id": "6b35dd5676d72c423269c1cc",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2026-12-31T13:00:00Z",
       "scheduled_for": "2026-12-31T13:00:00Z",
       "story_post_id": "6b35dd578e6524c8f2f6e2a8",
-      "account_id": "6b144cc25fed0ee10bdd3acc"
+      "account_id": "6b144cc25fed0ee10bdd3acc",
+      "story_status": "annulee"
     },
     {
       "date": "2026-12-31 04:44",
@@ -1014,12 +1015,13 @@
       "signature": "flag-v3-cross-fb1",
       "title": "If Your Flag Has a CROSS, It Disappears | Which Country Survives?",
       "zernio_post_id": "6b35e0ec2ddb3d623f288ab4",
-      "status": "scheduled",
+      "status": "annulee",
       "urls": {},
       "slot": "2027-01-01T00:00:00Z",
       "scheduled_for": "2027-01-01T00:00:00Z",
       "story_post_id": "6b35e0ed2ddb3d623f288abc",
-      "account_id": "6b144cc25fed0ee10bdd3acc"
+      "account_id": "6b144cc25fed0ee10bdd3acc",
+      "story_status": "annulee"
     }
   ]
 }
