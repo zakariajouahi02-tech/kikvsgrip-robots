@@ -885,5 +885,17 @@
     "statut": "scheduled",
     "programme_le": "2026-12-31T04:43:04Z",
     "account_id": "6b143ad38dea2d23bb5254ba"
+  },
+  "youtube/flag-v3-green|2026-12-31 07:00": {
+    "post_id": "6b35e0f12ddb3d623f288acd",
+    "statut": "scheduled",
+    "programme_le": "2026-12-31T04:58:23Z",
+    "account_id": "6b143ad38dea2d23bb5254ba"
+  },
+  "youtube/flag-v3-cross|2026-12-31 19:00": {
+    "post_id": "6b35e0f4d9be0b6ccedef969",
+    "statut": "scheduled",
+    "programme_le": "2026-12-31T04:58:23Z",
+    "account_id": "6b143ad38dea2d23bb5254ba"
   }
 }
