@@ -183,6 +183,23 @@
         "Potato Soup"
       ],
       "zernio_post_id": "6b3519ab872dce7bf6d7690e"
+    },
+    {
+      "date": "2027-01-01 00:00",
+      "style": "pick3",
+      "famille": "Christmas Cookies",
+      "plats": [
+        "Molasses Cookies",
+        "Pecan Sandies",
+        "Thumbprint Cookies",
+        "Chocolate Crinkles",
+        "Shortbread",
+        "Sugar Cookies",
+        "Snickerdoodles",
+        "Gingerbread Men",
+        "Peanut Butter Blossoms"
+      ],
+      "zernio_post_id": "6b366e0ddc1f79349c452d0d"
     }
   ]
 }
