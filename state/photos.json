@@ -1,44 +1,6 @@
 {
-  "next_idea": 32,
+  "next_idea": 33,
   "scheduled": {
-    "2026-12-17T23": {
-      "title": "Southern Chicken and Rice Casserole",
-      "idea": "Southern Chicken and Rice Casserole",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b234e602c8fb71005a0c02e"
-    },
-    "2026-12-18T00": {
-      "title": "Easy Eggnog Christmas Cookies",
-      "idea": "Eggnog Cookies",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b234e7f2c8fb71005a0c090"
-    },
-    "2026-12-18T01": {
-      "title": "Old-Fashioned Festive Goulash",
-      "idea": "Old-Fashioned Goulash",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b234e9ff513e31d3afdf817",
-      "reel_post_id": "6b234ecee34e57618b6032e4",
-      "reel": "20 h 30"
-    },
-    "2026-12-18T02": {
-      "title": "Grinch Cupcakes",
-      "idea": "Grinch Cupcakes",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b234ebf7047f68a0fe95c70"
-    },
     "2026-12-18T12": {
       "title": "Grandma’s Festive Baked Beans",
       "idea": "Grandma's Baked Beans with Bacon",
@@ -1478,9 +1440,27 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b36eb909b136978f34ada67"
+    },
+    "2027-01-02T01": {
+      "title": "Old-Fashioned Scalloped Potatoes",
+      "idea": "Old-Fashioned Scalloped Potatoes",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3758557fce267844bc7f17"
+    },
+    "2027-01-02T02": {
+      "title": "Easy Chicken Pot Pie Cups",
+      "idea": "Chicken Pot Pie",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b375876f6410b78005c8117"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 142,
-  "compte_prio": 236
+  "next_idea_prio": 143,
+  "compte_prio": 238
 }
