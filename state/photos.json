@@ -1,35 +1,6 @@
 {
-  "next_idea": 33,
+  "next_idea": 34,
   "scheduled": {
-    "2026-12-18T12": {
-      "title": "Grandma’s Festive Baked Beans",
-      "idea": "Grandma's Baked Beans with Bacon",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b241f0c121aa26d02dc6c81"
-    },
-    "2026-12-18T14": {
-      "title": "Christmas Beef Stroganoff",
-      "idea": "Classic Beef Stroganoff",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b241f2b0f50b39cb8562845",
-      "reel_post_id": "6b241fa35ed733d7d274e642",
-      "reel": "09 h 30"
-    },
-    "2026-12-18T15": {
-      "title": "Holiday Christmas Cheese Ball",
-      "idea": "Holiday Cheese Ball",
-      "source": "ia",
-      "local": "10 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b241f4c0f50b39cb85628da"
-    },
     "2026-12-18T16": {
       "title": "Old-Fashioned Christmas Chicken Soup",
       "idea": "Old-Fashioned Chicken Noodle Soup",
@@ -1458,9 +1429,47 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b375876f6410b78005c8117"
+    },
+    "2027-01-02T12": {
+      "title": "Crock Pot Mac and Cheese",
+      "idea": "Crock Pot Mac and Cheese",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b37dadd08ac51153f2448d3"
+    },
+    "2027-01-02T14": {
+      "title": "Maple Glazed Carrots",
+      "idea": "Maple Glazed Carrots",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b37dafd6618b83327da79fd",
+      "reel_post_id": "6b37db4916c2a28dd99baedb",
+      "reel": "09 h 30"
+    },
+    "2027-01-02T15": {
+      "title": "Grandma-Style Baked Ziti",
+      "idea": "Baked Ziti Like Grandma Made",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b37db1e7253afd94b3843eb"
+    },
+    "2027-01-02T16": {
+      "title": "Old-Fashioned Beef Stew",
+      "idea": "Old-Fashioned Beef Stew",
+      "source": "ia",
+      "local": "11 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b37db3db1a9910c9dcc49f7"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 143,
-  "compte_prio": 238
+  "next_idea_prio": 146,
+  "compte_prio": 242
 }
