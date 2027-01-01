@@ -200,6 +200,23 @@
         "Peanut Butter Blossoms"
       ],
       "zernio_post_id": "6b366e0ddc1f79349c452d0d"
+    },
+    {
+      "date": "2027-01-02 00:00",
+      "style": "pick3",
+      "famille": "Puddings",
+      "plats": [
+        "Classic Chocolate Pudding",
+        "Classic Vanilla Pudding",
+        "Banana Pudding",
+        "Strawberry Cheesecake Pudding",
+        "Cookies & Cream Pudding",
+        "Salted Caramel Pudding",
+        "Mango Pudding",
+        "Lemon Pudding",
+        "Coconut Cream Pudding"
+      ],
+      "zernio_post_id": "6b37c6786739675b8aedb97a"
     }
   ]
 }
