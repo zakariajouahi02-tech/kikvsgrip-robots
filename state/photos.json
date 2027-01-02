@@ -1,26 +1,6 @@
 {
-  "next_idea": 37,
+  "next_idea": 38,
   "scheduled": {
-    "2026-12-19T12": {
-      "title": "Christmas Pecan Pie Bars",
-      "idea": "Pecan Pie Bars",
-      "source": "ia",
-      "local": "07 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b25600040f442df0b760c80"
-    },
-    "2026-12-19T14": {
-      "title": "Grandma’s Festive Sloppy Joes",
-      "idea": "Grandma's Sloppy Joes",
-      "source": "ia",
-      "local": "09 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b25601febedc6abafb83f11",
-      "reel_post_id": "6b25606e47969335d02c7161",
-      "reel": "09 h 30"
-    },
     "2026-12-19T15": {
       "title": "Sparkling Sugared Cranberries",
       "idea": "Sugared Cranberries",
@@ -1440,9 +1420,38 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b38a2b5ba9c90778a8a80bc"
+    },
+    "2027-01-03T12": {
+      "title": "Easy Quebec Tourtière Pie",
+      "idea": "Quebec Tourtiere Meat Pie",
+      "source": "ia",
+      "local": "07 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b391d101903d284d6ee6513"
+    },
+    "2027-01-03T14": {
+      "title": "Sausage Breakfast Casserole",
+      "idea": "Sausage Breakfast Casserole",
+      "source": "ia",
+      "local": "09 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b391d32e70277607797e4d7",
+      "reel_post_id": "6b391d5935d09dae1d985acc",
+      "reel": "09 h 30"
+    },
+    "2027-01-03T15": {
+      "title": "Southern Smothered Pork Chops",
+      "idea": "Southern Smothered Pork Chops",
+      "source": "ia",
+      "local": "10 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b391d518b40a9469dc41366"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 149,
-  "compte_prio": 248
+  "next_idea_prio": 151,
+  "compte_prio": 251
 }
