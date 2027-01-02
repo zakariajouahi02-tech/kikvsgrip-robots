@@ -1,35 +1,6 @@
 {
-  "next_idea": 36,
+  "next_idea": 37,
   "scheduled": {
-    "2026-12-19T00": {
-      "title": "Christmas Tiramisu Cups",
-      "idea": "Christmas Tiramisu",
-      "source": "ia",
-      "local": "19 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b24914e5af89ab7343b3f20"
-    },
-    "2026-12-19T01": {
-      "title": "Classic Ricotta Stuffed Shells",
-      "idea": "Classic Stuffed Shells with Ricotta",
-      "source": "ia",
-      "local": "20 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b24916f4840aa485c137066",
-      "reel_post_id": "6b24917cdd9735f2daf4507f",
-      "reel": "20 h 30"
-    },
-    "2026-12-19T02": {
-      "title": "Classic Pork Roast with Gravy",
-      "idea": "Old-Fashioned Pork Roast with Gravy",
-      "source": "ia",
-      "local": "21 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b24f42756b122acfe4efccd"
-    },
     "2026-12-19T12": {
       "title": "Christmas Pecan Pie Bars",
       "idea": "Pecan Pie Bars",
@@ -1451,9 +1422,27 @@
       "theme": "",
       "style": "glam",
       "zernio_post_id": "6b38412bfc86572d89a1a21b"
+    },
+    "2027-01-03T01": {
+      "title": "Old-Fashioned Baked Mac and Cheese",
+      "idea": "Old-Fashioned Baked Macaroni and Cheese",
+      "source": "ia",
+      "local": "20 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b38a296ec5335e4a64f8d9f"
+    },
+    "2027-01-03T02": {
+      "title": "No-Bake Mini Cheesecakes",
+      "idea": "Mini Cheesecakes",
+      "source": "ia",
+      "local": "21 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b38a2b5ba9c90778a8a80bc"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 148,
-  "compte_prio": 246
+  "next_idea_prio": 149,
+  "compte_prio": 248
 }
