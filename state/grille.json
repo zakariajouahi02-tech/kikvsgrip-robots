@@ -217,6 +217,23 @@
         "Coconut Cream Pudding"
       ],
       "zernio_post_id": "6b37c6786739675b8aedb97a"
+    },
+    {
+      "date": "2027-01-03 00:00",
+      "style": "pick3",
+      "famille": "Comfort Dinners",
+      "plats": [
+        "Fried Chicken",
+        "Stuffed Peppers",
+        "Lasagna",
+        "Chicken and Dumplings",
+        "Pot Roast",
+        "Meatloaf",
+        "Salisbury Steak",
+        "Mac and Cheese",
+        "Chicken Pot Pie"
+      ],
+      "zernio_post_id": "6b3905272ffa2049952e7497"
     }
   ]
 }
