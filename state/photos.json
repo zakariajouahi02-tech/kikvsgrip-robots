@@ -1,62 +1,6 @@
 {
-  "next_idea": 34,
+  "next_idea": 36,
   "scheduled": {
-    "2026-12-18T16": {
-      "title": "Old-Fashioned Christmas Chicken Soup",
-      "idea": "Old-Fashioned Chicken Noodle Soup",
-      "source": "ia",
-      "local": "11 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b241f6b5ed733d7d274e585"
-    },
-    "2026-12-18T17": {
-      "title": "Gingerbread Latte in Minutes",
-      "idea": "Gingerbread Latte",
-      "source": "ia",
-      "local": "12 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b241f8c7a384aaa0e30dd7d",
-      "reel_post_id": "6b241fbcacb8d138652af619",
-      "reel": "12 h 30"
-    },
-    "2026-12-18T18": {
-      "title": "Grandma’s Festive Cornbread Dressing",
-      "idea": "Grandma's Cornbread Dressing",
-      "source": "ia",
-      "local": "13 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b2424c6dc9002eae4cc8519"
-    },
-    "2026-12-18T20": {
-      "title": "Creamy Old-Fashioned Potato Soup",
-      "idea": "Old-Fashioned Potato Soup",
-      "source": "ia",
-      "local": "15 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b24630b9b520d435b89ee4b"
-    },
-    "2026-12-18T22": {
-      "title": "Cranberry Glazed Meatballs",
-      "idea": "Cranberry Meatballs",
-      "source": "ia",
-      "local": "17 h",
-      "theme": "christmas",
-      "style": "bande",
-      "zernio_post_id": "6b24632b9b520d435b89eec6"
-    },
-    "2026-12-18T23": {
-      "title": "Sweet Potato Casserole with Pecans",
-      "idea": "Sweet Potato Casserole with Pecan Topping",
-      "source": "ia",
-      "local": "18 h",
-      "theme": "christmas",
-      "style": "glam",
-      "zernio_post_id": "6b249130e74f0c9148c43c7f"
-    },
     "2026-12-19T00": {
       "title": "Christmas Tiramisu Cups",
       "idea": "Christmas Tiramisu",
@@ -1467,9 +1411,49 @@
       "theme": "",
       "style": "bande",
       "zernio_post_id": "6b37db3db1a9910c9dcc49f7"
+    },
+    "2027-01-02T17": {
+      "title": "Pecan Pie Bars",
+      "idea": "Pecan Pie Bars",
+      "source": "ia",
+      "local": "12 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b3840cc0bf656c93baf6a3e",
+      "reel_post_id": "6b38413a9e4a8847f140a45b",
+      "reel": "12 h 30"
+    },
+    "2027-01-02T18": {
+      "title": "Classic Salisbury Steak & Gravy",
+      "idea": "Classic Salisbury Steak with Onion Gravy",
+      "source": "ia",
+      "local": "13 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b3840eb0bf656c93baf6ad5"
+    },
+    "2027-01-02T22": {
+      "title": "Easy Butter Chicken Skillet",
+      "idea": "Butter Chicken",
+      "source": "ia",
+      "local": "17 h",
+      "theme": "",
+      "style": "bande",
+      "zernio_post_id": "6b38410cfc86572d89a1a1a7",
+      "reel_post_id": "6b38414bb26dc7031abe96b8",
+      "reel": "17 h 30"
+    },
+    "2027-01-02T23": {
+      "title": "Grandma’s Stuffed Cabbage Rolls",
+      "idea": "Grandma's Stuffed Cabbage Rolls",
+      "source": "ia",
+      "local": "18 h",
+      "theme": "",
+      "style": "glam",
+      "zernio_post_id": "6b38412bfc86572d89a1a21b"
     }
   },
   "next_idea_christmas": 202,
-  "next_idea_prio": 146,
-  "compte_prio": 242
+  "next_idea_prio": 148,
+  "compte_prio": 246
 }
